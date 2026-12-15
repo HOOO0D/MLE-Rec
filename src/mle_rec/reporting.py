@@ -1,0 +1,44 @@
+from pathlib import Path
+
+from .schemas import Record, TaskSpec, dump, write
+
+
+def export(root: Path, t: TaskSpec, state: Record, records: list[Record]) -> Path:
+    title = "MOCK · no recommendation benchmark" if t.adapter == "mock" else "Validation only"
+    lines = [f"# {t.task_name}", "", title, "",
+             f"Campaign `{t.campaign_id}` · {state['status']} · {state.get('reason') or ''}",
+             f"Champion iteration {state['champion']} · {state['seconds']:.3f} reserved-device seconds used"
+             f" · {state['calls']} provider calls", "",
+             f"| Iteration | {t.primary_metric} | Execution | Decision | Seconds |",
+             "|---|---|---|---|---|"]
+    for r in records:
+        lines.append(f"| {r['iteration']} | {r['primary_metric']} | {r['execution_status']} | "
+                     f"{r['promotion_status']} | {r['training_time']:.3f} |")
+    for r in records:
+        folder = root / r["experiment_id"]
+        folder.mkdir(exist_ok=True)
+        body = [f"## {r['experiment_id']}", "", r["hypothesis"], "", r["plan"],
+                "", r["modification_summary"], "", f"Decision · {r.get('reason', '')}",
+                "", r["reflection"], "", "~~~diff", r["code_diff"], "~~~",
+                "", "~~~json", dump({k: v for k, v in r.items() if k != "code_diff"}), "~~~"]
+        write(folder / "record.json", dump(r))
+        if "verification" in r:
+            write(folder / "verification.json", dump(r["verification"]))
+            gates = ["### Verification", "", "| Gate | Status | Seconds | Failures | Unverified |",
+                     "|---|---|---|---|---|"]
+            for gate, report in r["verification"].items():
+                unknown = [k for k, status in report["checks"].items() if status == "NOT_VERIFIABLE"]
+                gates.append(f"| {gate} | {report['status']} | {report['execution_time']:.5f} | "
+                             f"{', '.join(report['failed_checks'])} | {', '.join(unknown)} |")
+            gates.extend(["", r.get("confirmation_scope", "Confirmation not reached"),
+                          "", r.get("failure_type", ""), ""])
+            body[2:2] = gates
+        write(folder / "report.md", "\n".join([title, "", *body]))
+        lines.extend(["", *body])
+    if state["champion"] is not None:
+        write(root / "champion.json", dump(records[state["champion"]]))
+    write(root / "forbidden_patterns.json",
+          dump([p for r in records for p in r.get("failure_patterns", [])]))
+    path = root / "report.md"
+    write(path, "\n".join(lines))
+    return path

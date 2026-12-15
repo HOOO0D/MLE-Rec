@@ -1,0 +1,70 @@
+# MLE-Rec V1 · Verification Cascade
+
+固定 Harness 控制 G0 到 G4，Agent 不能返回验证结论。详见 [验证协议、PyTorch 探针和失败处置](docs/verification.md)。V0 实验可以继续查看历史，V1 需要新建 Campaign，旧任务的环境指纹和探针接口与新版本不同。
+
+单 Research Agent、每轮一个 Candidate、固定验证协议。需要 Python 3.11+、Git、PyYAML、filelock。运行测试需要 pytest，真实适配器另需 PyTorch 和 NumPy。可直接在项目根目录运行，无需安装本项目。
+
+## 离线验收
+
+```powershell
+python mle.py init configs/tasks/mock.yaml
+python mle.py baseline demo
+python mle.py step demo
+python mle.py pause demo
+python mle.py resume demo
+python mle.py run demo -n 3
+python mle.py status demo
+python mle.py champion demo
+python mle.py history demo
+python mle.py report demo
+python -m pytest -q --basetemp="runs/test-$(New-Guid)"
+```
+
+同一 ID 不会覆盖旧实验。需要并存多份时，在每条命令的子命令前加同一个 `--root runs/other`。pytest 使用新的独占临时目录，避免覆盖已有产物。只测 Mock 可追加 `tests/test_harness.py`。使用 Windows PowerShell 查看中文 JSON 时按 UTF-8 解码。
+
+示例配置仅演示控制流程。Mock 用一次标量梯度更新计算模拟权重，独立验证入口计算与目标的距离，完全不需要数据集、GPU 和 API。分数与任何推荐算法基准无关。种子 42 用于初筛，43 用于复验。固定 Mock 策略会重复提交退化方向，已失败的相同修改会在再次训练前被拦截。
+
+## 控制和恢复
+
+- 任务按 YAML 所在目录解析路径。初始化后以 SQLite 的任务、实验、事件和 Champion 引用为准。根目录默认是 `runs/<campaign_id>/`。环境和 Harness 源码指纹随任务固定，恢复需使用同一套代码、依赖与解释器。
+- `baseline` 只建立一次初始快照。每次 `step` 最多启动一轮，`run -n N` 在终止条件前最多执行 N 轮。根目录下的控制器使用互斥锁。请使用同一根目录管理同一设备。
+- `pause` 提交持久化请求，当前原子步骤结束后暂停。中断后执行 `resume`，只完成原先正在执行的一轮。无在途任务时解除暂停，继续实验需另行指定轮数。已完成的结果不会再次晋升。CLI 意外退出后，独立监督进程可继续在限额内完成当前步骤，恢复会复用回执。
+- `report` 可随时重新生成汇总 Markdown、每轮 Markdown、JSON 以及 Champion 镜像。报告只有 Validation 结果。本版本没有 Test 入口。
+- `harness.sqlite3` 包含 campaign、experiments 和追加式 events 表。每轮目录保存实际工作副本、请求、日志、回执、结果及权重。可用 `git --git-dir runs/demo/versions.git log --all --oneline` 审计版本。无需提交用户工作树。
+- 单设备预算以每个子进程占用墙钟秒数保守计算，包含基础检查、训练和验证。Mock 同样计时以测试预算。GPU 显存按 PyTorch 峰值分配量记录，单位 MiB。进程启动、终止与回收可能产生额外开销，实际超时照实入账。API 按请求次数预算，发送前先记账，中断或失败的请求也占额度。Mock 调用也走计数逻辑。
+- `min_delta` 为按优化方向折算的绝对均值改善量，同时必须严格改善且达到 `min_seed_wins` 个配对种子胜出。一次通过仅表示达到配置阈值。可设置 `max_parameters` 与 `peak_gpu_limit_mb`。修复仅针对提案、改码或基础检查，失败尝试保存在同一个实验中。
+- 单轮至少需要两次 Provider 调用，预算不足时不开新一轮。若监督进程和工作进程都已消失且无完成回执，恢复会标记中断，按完整预留额度保守记账，保留原 Champion 并停止。没有实现任意训练器内部的 Epoch 级续训。
+- 终态不会继续启动实验。需要切换配置、模型、协议或代码时应在新 Campaign 中重新建立 Baseline。
+
+## 接入已有 PyTorch 模型
+
+复制 `configs/tasks/mock.yaml` 到新的任务配置，使用新的 ID，改为 `adapter: torch` 和 `provider: openai_compatible`。填入真实的任务类型、模型名、数据名、指标及预算。现有入口需提供以下 Python 契约，可以通过薄包装调用项目原有实现。
+
+| 参数 | 契约 |
+|---|---|
+| source_dir | 可信的模型源码目录，只复制明确列出的 Python 文件 |
+| allowed_modifications | 相对 Python 文件路径到可修改的模块级数值赋值名列表。每轮替换一个数值，禁止任意 Python 片段 |
+| protected_files | 其他需要复制的只读模型依赖文件列表。训练入口和验证入口位于工作区外 |
+| dataset_path | 已固定的训练输入文件 |
+| validation_path | 独立验证输入文件，仅发给验证入口 |
+| protocol | 固定的划分标识、负采样、Top-K 与过滤规则。具体实现由可信验证入口负责 |
+| train_entrypoint | 独立 Python 文件，提供 build_model、verification_batch、compute_loss、smoke_test、train |
+| confirmation_path | 可选，独立确认验证文件。没有该文件时至少需要两个不同的随机种子才能晋升 |
+| verification_loss | 可选，mse、cross_entropy 或 bce_logits，按默认 mean 归约对比探针损失 |
+| module_bindings | 可选，从获准的源码赋值名映射到模型属性。请替换示例中的 Mock 绑定 |
+| minimum_job_seconds | 单个子进程最低预算秒数，默认 0.01。实际执行受剩余额度和超时上限约束 |
+| evaluation_entrypoint | 独立 Python 文件，提供 build_model、evaluate |
+| training_config | 固定的 JSON 兼容训练参数，如优化器、批量、轮数、设备 |
+| primary_metric / secondary_metrics | 验证入口必须恰好返回这些有限数值指标 |
+
+两个受信任的入口都需要提供 `build_model(source: Path, config: dict) -> torch.nn.Module`，从参数指定的快照加载模型，按配置选择设备。Python 使用隔离模式，入口需显式加载快照中的模块，不要从用户原始目录导入同名模型。入口脚本需自包含或使用已安装依赖。只有列出的文件会做指纹校验。不要把 Test 数据和密钥写进模型文件、数据清单或配置。
+
+- `smoke_test(model, config)` 运行原有基础测试，失败时抛异常。
+- `train(model, train_path: Path, config: dict, seed: int)` 原位训练传入模型，返回前恢复所需权重。Harness 在独立进程保存 state_dict。现有训练器需遵守固定训练协议。
+- `evaluate(model, validation_path: Path, protocol: dict, seed: int) -> dict[str, float]` 在独立进程中严格加载权重后，以 eval 和 inference_mode 执行。由可信验证脚本负责指标计算。模型只应接收推理所需的特征。
+- 运行环境变量 `MLE_REC_ENDPOINT` 指向受信任的完整 HTTPS Chat Completions 地址，`MLE_REC_MODEL` 指定模型，`MLE_REC_API_KEY` 通过环境注入。无需将它们写入 YAML。真实 Provider 会发送允许编辑的源代码和最近五轮摘要，请先确认代码可发送至指定服务。固定入口和数据路径、原始日志、验证和测试标签不会进入构造的 Agent 上下文。
+- `tests/test_torch_contract.py` 使用无数据集的 CPU 单参数模型演示入口与权重回读契约。
+
+## 边界
+
+V1 仅支持受信任的本地模型和训练、验证脚本。文件白名单、AST 数值替换和独立子进程限制了自动修改范围，未提供操作系统级只读挂载、网络隔离或对任意恶意 Python 的沙箱。模型、配置和可信入口均不得包含密钥。真实指标定义与数据划分需要在接入时单独核验。多 Agent、Skill 演化和自动最终 Test 均不在本阶段范围内。

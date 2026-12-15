@@ -1,0 +1,431 @@
+"""Serial, checkpointed campaign controller. No agent-controlled transitions."""
+from __future__ import annotations
+
+import hashlib
+import json
+import platform
+import subprocess
+import sys
+from dataclasses import asdict
+from importlib.metadata import PackageNotFoundError, version
+from pathlib import Path
+from uuid import uuid4
+
+from filelock import FileLock
+
+from . import feedback, verification as V
+from .adapters import BackboneAdapter, EvaluationAdapter, MockAdapter, PyTorchAdapter
+from .agent import MockProvider, OpenAICompatible, ResearchAgent
+from .policy import BudgetManager, PromotionPolicy
+from .reporting import export
+from .schemas import Record, TaskSpec, dump, fingerprint, require, write
+from .storage import EDGES, Store
+from .workspace import Workspace
+
+
+def environment() -> Record:
+    packages = {}
+    for name in ("torch", "numpy", "filelock", "PyYAML"):
+        try:
+            packages[name] = version(name)
+        except PackageNotFoundError:
+            pass
+    return dict(python=sys.version, executable=sys.executable, platform=platform.platform(),
+                packages=packages, harness={p.name: fingerprint(p) for p in
+                                            Path(__file__).parent.glob("*.py")})
+
+
+def adapter_for(t: TaskSpec, workspace: Workspace) -> BackboneAdapter:
+    return {"mock": MockAdapter, "torch": PyTorchAdapter}[t.adapter](t, workspace)
+
+
+class ExperimentManager:
+    def __init__(self, root: Path, db: Store):
+        self.root, self.db = root, db
+        self.task, self.state = db.load()
+        t = self.task
+        self.workspace = Workspace(root, t)
+        self.adapter = adapter_for(t, self.workspace)
+        self.budget = BudgetManager(t, self.state)
+        self.policy = PromotionPolicy(t)
+        self.evaluator = EvaluationAdapter(t)
+        self.agent = ResearchAgent(MockProvider() if t.provider == "mock" else OpenAICompatible())
+
+    def champion(self) -> Record | None:
+        index = self.state["champion"]
+        return self.db.get(index) if index is not None else None
+
+    def create(self, baseline: bool) -> Record:
+        s, t = self.state, self.task
+        parent = self.champion()
+        require(s["active"] is None and baseline == (parent is None), "invalid experiment start")
+        if not baseline:
+            s["iterations"] += 1
+        i = s["iterations"]
+        eid = f"{t.campaign_id}-{i:04d}"
+        s.update(active=i, status="BASELINE" if baseline else "RUNNING", reason=None)
+        r = dict(experiment_id=eid, campaign_id=t.campaign_id, iteration=i,
+                 parent_experiment_id=parent["experiment_id"] if parent else None,
+                 parent_commit=parent["git_commit"] if parent else None,
+                 phase="CREATED", hypothesis="Original baseline" if baseline else "",
+                 plan="", modification_summary="", changed_files=[], code_diff="", git_commit=None,
+                 random_seed=t.random_seeds[0], random_seeds=t.random_seeds,
+                 training_config=t.training_config, primary_metric=None, secondary_metrics={},
+                 metric_name=t.primary_metric, training_time=0.0, peak_gpu_memory=0, gpu_seconds=0.0,
+                 parameters=0, execution_status="PENDING", promotion_status="PENDING", reflection="",
+                 artifact_paths=[], trials=[], confirmation=[], repairs=0, attempts=[], job=None,
+                 parent_iteration=s["champion"], verification=V.reports(eid),
+                 protocol_hash=s["protocol_hash"], adapter=t.adapter, provider_calls=0)
+        self.db.save(s, r, "created")
+        return r
+
+    def transition(self, r: Record, phase: str) -> None:
+        previous = r["phase"]
+        require(phase in EDGES[previous], f"illegal transition {previous} -> {phase}")
+        r["phase"] = phase
+        self.db.save(self.state, r, "transition", previous=previous)
+
+    def charge_call(self, r: Record) -> None:
+        require(self.budget.remaining()["calls"] > 0, "provider budget exhausted")
+        self.state["calls"] += 1
+        r["provider_calls"] += 1
+        self.db.save(self.state, r, "provider_call", number=self.state["calls"])
+
+    def check_inputs(self, r: Record) -> None:
+        try:
+            require(self.task.inputs() == self.state["inputs"], "fixed inputs changed")
+            if r.get("source"):
+                self.workspace.verify(Path(r["source"]), r["manifest"])
+        except (ValueError, OSError) as exc:
+            raise V.GateError("G0", "integrity", V.PROTOCOL, str(exc)) from exc
+
+    def run_job(self, r: Record, stage: str) -> None:
+        gate = "G2" if stage == "verify" else ("G4" if r["trials"] else "G3")
+        if gate == "G2":
+            V.require_pass(r, "G0")
+        else:
+            V.require_pass(r, "G0", "G1", "G2")
+            if gate == "G4":
+                V.require_pass(r, "G3")
+        self.check_inputs(r)
+        if not r["job"]:
+            if stage in ("evaluate", "confirm"):
+                ref = r["trials"][len(r["confirmation"])] if stage == "confirm" else r
+                self.adapter.load_weights(ref)
+            path = self.root / r["experiment_id"] / (stage + "-" + uuid4().hex)
+            r["job"] = self.budget.reserve(r, stage, str(path))
+            self.db.save(self.state, r, "reserve", **r["job"])
+        job = r["job"]
+        operation = {"verify": self.adapter.verify, "train": self.adapter.train,
+                     "evaluate": self.adapter.evaluate, "confirm": self.adapter.evaluate}[stage]
+        receipt = operation(job, r)
+        elapsed = receipt["seconds"]
+        self.budget.settle(r, elapsed)
+        directory = Path(job["directory"])
+        r["artifact_paths"].append(str(directory))
+        r["attempts"].append({**job, **receipt, "gate": gate})
+        r["job"] = None
+        report = r["verification"][gate]
+        report["execution_time"] += elapsed
+        report["resource_usage"]["worker_seconds"] += elapsed
+        if receipt["status"] != "OK":
+            status = receipt["status"]
+            if status in ("TIMEOUT", "INTERRUPTED"):
+                self.state["reason"] = "worker " + status.lower()
+            error = directory / "error.json"
+            detail = f"{stage} {status}"
+            if error.exists():
+                info = json.loads(error.read_text(encoding="utf-8"))
+                detail += f" {info['type']}: {info['message']}"
+            raise V.GateError(gate, stage, V.classify(gate, detail), detail)
+        self.check_inputs(r)
+        output = json.loads((directory / "output.json").read_text(encoding="utf-8"))
+        resources = self.adapter.resources(output)
+        r["parameters"] = resources.get("parameters", r["parameters"])
+        peak = resources.get("peak_gpu_memory", 0)
+        usage = report["resource_usage"]
+        usage["peak_gpu_memory_mb"] = max(usage["peak_gpu_memory_mb"], peak)
+        r["peak_gpu_memory"] = max(r["peak_gpu_memory"], peak)
+        r["training_time"] += resources.get("training_time", 0)
+        self.policy.check_resources(r)
+        if self.budget.remaining()["seconds"] < 0:
+            raise V.GateError(gate, "campaign_budget", V.RESOURCE, "campaign budget exceeded")
+        if stage == "verify":
+            V.verify_probe(r, output, elapsed)
+            V.require_pass(r, "G1", "G2")
+            self.transition(r, "TRAINING")
+        elif stage == "train":
+            file = directory / "weights.pt"
+            r.update(checkpoint=str(file), checkpoint_hash=fingerprint(file))
+            V.check(r, gate, f"training_seed_{job['seed']}", V.PASS, resources)
+            self.transition(r, "EVALUATION")
+        elif stage == "confirm":
+            metrics = self.evaluator.metrics(output)
+            r["confirmation"].append(dict(seed=job["seed"], metrics=metrics))
+            self.db.save(self.state, r, "confirmation_evaluated", seed=job["seed"])
+        else:
+            metrics = self.evaluator.metrics(output)
+            r["trials"].append(dict(seed=job["seed"], metrics=metrics,
+                                    checkpoint=r["checkpoint"], checkpoint_hash=r["checkpoint_hash"]))
+            if gate == "G3":
+                V.preliminary(self.task, r, self.champion())
+            self.transition(r, "CONFIRMATION")
+
+    def confirm(self, r: Record) -> None:
+        V.require_pass(r, "G0", "G1", "G2", "G3")
+        t = self.task
+        remaining = len(t.random_seeds) - len(r["trials"])
+        split_jobs = len(t.random_seeds) - len(r["confirmation"]) if t.confirmation_path else 0
+        available = min(self.budget.remaining()["seconds"],
+                        t.gpu_budget["experiment_seconds"] - r["gpu_seconds"])
+        if not r["job"] and available < (2 * remaining + split_jobs) * t.minimum_job_seconds:
+            raise V.GateError("G4", "budget", V.RESOURCE, "insufficient confirmation budget")
+        if remaining:
+            self.transition(r, "TRAINING")
+        elif split_jobs:
+            self.run_job(r, "confirm")
+        else:
+            r["execution_status"] = "SUCCESS"
+            parent = self.champion()
+            decision, _ = self.policy.decide(r, parent)
+            V.confirmation(t, r, parent, decision)
+            self.transition(r, "PROMOTION")
+
+    def advance(self, r: Record) -> None:
+        s, t, phase = self.state, self.task, r["phase"]
+        parent = self.champion()
+        if phase == "CREATED":
+            self.transition(r, "PROPOSAL" if parent else "CANDIDATE")
+        elif phase == "PROPOSAL":
+            self.check_inputs(parent)
+            structure = self.adapter.structure(Path(parent["source"]))
+            self.charge_call(r)
+            r.update(self.agent.propose(t, parent, self.db.history()[:-1], structure,
+                                        self.budget.remaining(), r.get("repair_reason")))
+            self.transition(r, "CANDIDATE")
+        elif phase == "CANDIDATE":
+            if parent:
+                change = r["change"]
+                if (not isinstance(change["file"], str) or change["variable"] not in
+                        t.allowed_modifications.get(change["file"], [])):
+                    raise V.GateError("G0", "allowed_modifications", V.PROTOCOL,
+                                      "unauthorized file or assignment")
+            else:
+                require(self.workspace.manifest(Path(t.source_dir)) == s["original"], "source changed")
+            r.update(self.workspace.snapshot(r, parent, r.get("change")))
+            r["artifact_paths"].append(r["source"])
+            self.transition(r, "VERIFICATION")
+        elif phase == "VERIFICATION":
+            V.protocol(t, s, r, parent, self.workspace, self.budget.remaining())
+            if parent and feedback.blocked(t, r, self.db.history()[:-1]):
+                raise V.GateError("G1", "repeated_direction", V.PERFORMANCE,
+                                  "same failed change on the same Champion and task")
+            self.run_job(r, "verify")
+        elif phase in ("TRAINING", "EVALUATION"):
+            self.run_job(r, "train" if phase == "TRAINING" else "evaluate")
+        elif phase == "CONFIRMATION":
+            self.confirm(r)
+        elif phase == "PROMOTION":
+            V.require_pass(r, "G0", "G1", "G2", "G3")
+            if parent:
+                V.require_pass(r, "G4")
+            self.check_inputs(r)
+            for trial in r["trials"]:
+                self.adapter.load_weights(trial)
+            if parent:
+                self.check_inputs(parent)
+            decision, reason = self.policy.decide(r, parent)
+            r.update(promotion_status=decision, reason=reason)
+            if decision != "REJECTED":
+                s["champion"] = r["iteration"]
+                if not parent:
+                    s["baseline"] = r["experiment_id"]
+                self.transition(r, "PROMOTED")
+            else:
+                self.transition(r, "REJECTED")
+        elif phase in ("PROMOTED", "REJECTED", "FAILED"):
+            previous = self.db.get(r["parent_iteration"]) if r["parent_iteration"] is not None else None
+            r["trajectory"] = feedback.trajectory(r, previous)
+            self.transition(r, "REFLECTION")
+        elif phase == "REFLECTION":
+            if not r["iteration"]:
+                r["reflection"] = "Baseline recorded." if s["baseline"] else "Baseline failed."
+            else:
+                try:
+                    self.charge_call(r)
+                    r["reflection"] = self.agent.reflect(r)
+                except (ValueError, RuntimeError, TypeError, KeyError, AttributeError):
+                    r["reflection"] = f"Fallback. {r['promotion_status']} · {r['reason']}"
+            self.transition(r, "MEMORY_UPDATE")
+        elif phase == "MEMORY_UPDATE":
+            reason = s["reason"] or self.budget.exhausted()
+            if not s["baseline"]:
+                s.update(status="FAILED", reason=r["reason"])
+            elif reason:
+                s.update(status="COMPLETED", reason=reason)
+            else:
+                s.update(status="READY")
+            s["active"] = None
+            self.transition(r, "COMPLETED")
+        else:
+            raise RuntimeError(f"unknown phase {phase}")
+
+    def handle_error(self, r: Record, error: Exception) -> None:
+        phase = r["phase"]
+        if phase not in ("PROPOSAL", "CANDIDATE", "VERIFICATION", "TRAINING",
+                         "EVALUATION", "CONFIRMATION", "PROMOTION"):
+            raise error
+        gate = {"PROPOSAL": "G1", "CANDIDATE": "G1", "VERIFICATION": "G2",
+                "CONFIRMATION": "G4", "PROMOTION": "G4"}.get(phase, "G4" if r["trials"] else "G3")
+        reason = str(error)[:400] or type(error).__name__
+        if not isinstance(error, V.GateError):
+            kind = V.classify(gate, reason)
+            if isinstance(error, (OSError, subprocess.SubprocessError)):
+                kind = V.INFRA
+            if any(word in reason for word in ("integrity", "source changed", "checkpoint changed",
+                                                "spec changed", "incomparable", "forbidden")):
+                gate, kind = "G0", V.PROTOCOL
+            error = V.GateError(gate, phase.lower(), kind, reason)
+        if r["job"] and error.kind != V.PROTOCOL:
+            self.state.update(status="PAUSED", reason="unresolved job, resume to reconcile")
+            self.db.save(self.state, r, "pending_receipt", diagnostic=reason)
+            raise error
+        if r["job"]:
+            self.budget.settle(r, r["job"]["limit"])
+            r["attempts"].append(dict(r["job"], status="INVALIDATED", estimated=True,
+                                      seconds=r["job"]["limit"]))
+            r["job"] = None
+        report = r["verification"][error.gate]
+        if error.key not in ("verification_batch", "confirmation_required") or (
+                report["status"] != V.NV):
+            V.check(r, error.gate, error.key, V.FAIL, reason)
+        report["failure_type"] = error.kind
+        feedback.record_failure(self.task, r, self.db.history()[:-1], error)
+        r.update(failure_type=error.kind, failed_stage=phase, reason=reason)
+        if error.kind == V.PROTOCOL:
+            self.state["reason"] = "protocol violation"
+            r["security_event"] = dict(check=error.key, detail=reason)
+        elif error.kind == V.PERFORMANCE:
+            r.update(execution_status="SUCCESS" if r["trials"] else "SKIPPED",
+                     promotion_status="REJECTED")
+            self.transition(r, "REJECTED")
+            return
+        elif (error.kind in (V.EXECUTION, V.SEMANTIC) and r["iteration"]
+              and phase in ("PROPOSAL", "CANDIDATE", "VERIFICATION")
+              and not self.state["reason"] and self.budget.remaining()["calls"] >= 2):
+            if r["repairs"] < self.task.max_repairs:
+                r.setdefault("repair_history", []).append({k: r.get(k) for k in (
+                    "change", "hypothesis", "git_commit", "code_diff", "source",
+                    "verification", "reason", "failure_type")})
+                r.update(repairs=r["repairs"] + 1, repair_reason=f"{error.kind}: {error.key}",
+                         verification=V.reports(r["experiment_id"]))
+                for field in ("failure_type", "failed_stage", "reason", "source", "manifest"):
+                    r.pop(field, None)
+                r.update(changed_files=[], git_commit=None, code_diff="")
+                if phase == "PROPOSAL":
+                    self.db.save(self.state, r, "retry", reason=reason)
+                else:
+                    self.transition(r, "PROPOSAL")
+                return
+            self.state["reason"] = "repair budget exhausted"
+        if "budget" in reason or error.kind == V.INFRA:
+            self.state["reason"] = self.state["reason"] or reason
+        r.update(execution_status="FAILED", promotion_status="FAILED")
+        self.transition(r, "FAILED")
+
+
+class Harness:
+    def __init__(self, root: Path):
+        self.root = root.resolve()
+        self.pause_flag = self.root / "pause.request"
+        self.lock = FileLock(self.root.parent / ".runner.lock", timeout=0)
+
+    @classmethod
+    def initialize(cls, base: Path, t: TaskSpec) -> Harness:
+        root = (base / t.campaign_id).resolve()
+        workspace = Workspace(root, t)
+        adapter_for(t, workspace).check()
+        inputs = t.inputs()
+        env = environment()
+        contract = dump([inputs, asdict(t), env])
+        state = dict(status="CREATED", champion=None, baseline=None, active=None, iterations=0,
+                     calls=0, seconds=0.0, reason=None, inputs=inputs, environment=env,
+                     original=workspace.manifest(Path(t.source_dir)),
+                     protocol_hash=hashlib.sha256(contract.encode()).hexdigest())
+        root.mkdir(parents=True, exist_ok=False)
+        db = Store(root, create=True)
+        try:
+            db.initialize(asdict(t), state)
+            write(root / "task.resolved.json", dump(asdict(t)))
+            write(root / "environment.json", dump(env))
+        finally:
+            db.db.close()
+        return cls(root)
+
+    def pause(self) -> None:
+        require((self.root / "harness.sqlite3").is_file(), "unknown campaign")
+        self.pause_flag.touch()
+        try:
+            with self.lock:
+                db = Store(self.root)
+                try:
+                    _, s = db.load()
+                    if s["status"] not in ("COMPLETED", "FAILED"):
+                        s["status"] = "PAUSED"
+                        db.save(s, None, "paused")
+                finally:
+                    db.db.close()
+        except TimeoutError:
+            pass  # runner polls the durable request at phase boundaries
+
+    def run(self, command: str, count: int = 1) -> Record:
+        require(command in ("baseline", "run", "resume") and type(count) is int and count > 0,
+                "invalid run request")
+        with self.lock:
+            db = Store(self.root)
+            try:
+                manager = ExperimentManager(self.root, db)
+                s = manager.state
+                if s["status"] in ("COMPLETED", "FAILED"):
+                    export(self.root, manager.task, s, db.history())
+                    return s
+                if command == "resume":
+                    self.pause_flag.unlink(missing_ok=True)
+                    if s["status"] == "PAUSED" and s["active"] is None:
+                        s["status"] = "READY" if s["baseline"] else "CREATED"
+                        db.save(s, None, "resumed")
+                    count = int(s["active"] is not None)
+                else:
+                    require(s["active"] is None and s["status"] != "PAUSED", "use resume first")
+                    require((command == "baseline") == (s["baseline"] is None),
+                            "run baseline exactly once before candidates")
+                    if command == "baseline":
+                        count = 1
+                require(s["environment"] == environment(), "environment or harness changed")
+                for _ in range(count):
+                    if s["active"] is None:
+                        if command != "baseline" and manager.budget.exhausted():
+                            break
+                        r = manager.create(command == "baseline")
+                    else:
+                        r = db.get(s["active"])
+                        s.update(status="RUNNING" if s["active"] else "BASELINE")
+                        if s["reason"] == "unresolved job, resume to reconcile":
+                            s["reason"] = None
+                        db.save(s, r, "resumed")
+                    while r["phase"] != "COMPLETED":
+                        if self.pause_flag.exists():
+                            s["status"] = "PAUSED"
+                            db.save(s, r, "paused")
+                            return s
+                        try:
+                            manager.advance(r)
+                        except (OSError, ValueError, RuntimeError, KeyError, TypeError,
+                                AttributeError, SyntaxError, subprocess.SubprocessError) as exc:
+                            manager.handle_error(r, exc)
+                    export(self.root, manager.task, s, db.history())
+                    if s["status"] != "READY":
+                        break
+                return s
+            finally:
+                db.db.close()

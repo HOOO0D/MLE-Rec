@@ -1,0 +1,16 @@
+[project]
+name = "mle-rec"
+version = "0.2.0"
+requires-python = ">=3.11"
+dependencies = ["PyYAML>=6", "filelock>=3"]
+
+[project.optional-dependencies]
+torch = ["torch>=2", "numpy"]
+test = ["pytest>=8"]
+
+[project.scripts]
+mle-rec = "mle_rec.cli:entry"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

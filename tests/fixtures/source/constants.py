@@ -1,0 +1,1 @@
+INITIAL_WEIGHT = 0.0
