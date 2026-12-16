@@ -15,10 +15,13 @@ from .skills import METHODS, SkillLibrary, digest, now
 
 
 def scope_of(t: TaskSpec, state: Record) -> str:
-    return digest([t.adapter, t.task_type, t.backbone_name, t.dataset_name, t.primary_metric,
+    scope = [t.adapter, t.task_type, t.backbone_name, t.dataset_name, t.primary_metric,
                    t.metric_direction, t.secondary_metrics, t.protocol, state["original"],
                    sorted(state["inputs"].items()), t.training_config, t.module_bindings,
-                   t.allowed_modifications, t.verification_loss])
+                   t.allowed_modifications, t.verification_loss]
+    if t.mutation_mode != "NUMERIC_ONLY":
+        scope.extend([t.mutation_mode, t.mutation_policy])
+    return digest(scope)
 
 
 def terms(text: str) -> set[str]:
@@ -94,6 +97,9 @@ class Memory:
         eid, i = r["experiment_id"], r["iteration"]
         scope = scope_of(t, s)
         if self.db.execute("SELECT 1 FROM mem.episodes WHERE id=?", (eid,)).fetchone():
+            if (s.get("campaign") and self.episode(eid)["OBSERVED_FACT"].get("protocol_hash") == r["protocol_hash"]
+                    and self.db.execute("SELECT record FROM experiments WHERE iteration=?", (i,)).fetchone()==(dump(r),)):
+                return
             raise ValueError("campaign id already archived; choose a new id")
         subject = dict(backbone=t.backbone_name, dataset=t.dataset_name, task=t.task_type)
         parent = {}
@@ -102,10 +108,13 @@ class Memory:
         duplicate = self.match(t, scope, parent, r)
         r["duplicate"] = duplicate
         hypothesis = {k: r[k] for k in ("hypothesis", "plan", "modification_summary")}
-        facts = {k: v for k, v in r.items() if k not in (*hypothesis, "reflection", "repair_history")}
+        if "structured_proposal" in r:
+            hypothesis["structured_proposal"] = r["structured_proposal"]
+        facts = {k: v for k, v in r.items() if k not in (*hypothesis, "reflection", "structured_reflection", "repair_history")}
         facts.update(subject, scope=scope)
-        hypotheses = dict(hypothesis, repairs=[h.get("hypothesis") for h in r.get("repair_history", [])])
-        facts["repair_history"] = [{k: v for k, v in h.items() if k != "hypothesis"}
+        hypotheses = dict(hypothesis, repairs=[h.get("structured_proposal") or h.get("hypothesis")
+                                                for h in r.get("repair_history", [])])
+        facts["repair_history"] = [{k: v for k, v in h.items() if k not in ("hypothesis", "structured_proposal")}
                                    for h in r.get("repair_history", [])]
         projection = summary(r)
         projection["duplicate"] = duplicate["status"]
@@ -113,7 +122,7 @@ class Memory:
         self.db.execute("""INSERT INTO mem.episodes VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
             (eid, t.campaign_id, i, scope, t.backbone_name, t.dataset_name, t.task_type,
              duplicate["signature"], duplicate["direction"], dump(facts), dump(hypotheses),
-             dump({"reflection": r["reflection"]}), dump(projection), now()))
+             dump({k: r[k] for k in ("reflection", "structured_reflection") if k in r}), dump(projection), now()))
         for pattern in r.get("failure_patterns", []):
             attempt = pattern["supporting_evidence"]["attempt"]
             attempted = (r.get("repair_history", []) + [r])[attempt]
@@ -124,8 +133,11 @@ class Memory:
                            else f"{eid}/verification")
             self.db.execute("INSERT INTO mem.failures VALUES(?,?,?,?,?)",
                             (eid, attempt, scope, pattern["failure_type"], dump(failure)))
-        if i and not s.get("study"):
+        if i and not s.get("study") and r.get("proposal_status", "PROPOSED") == "PROPOSED":
             self.distill(t, scope, r, parent, subject, s)
+        if s.get("campaign"):
+            from .distillation import persist
+            persist(self,scope,subject,r)
 
     def distill(self, t: TaskSpec, scope: str, r: Record, parent: Record, subject: Record,
                 state: Record) -> None:
@@ -177,7 +189,7 @@ class Memory:
             self.db.execute("INSERT OR REPLACE INTO mem.semantic VALUES(?,?,?,?,?,?)",
                             (digest([scope, "DATASET_PROFILE"]), scope, "DATASET_PROFILE",
                              dump([{"id": p["experiment_id"]} for p in measured]), dump(profile), now()))
-        if not triggers:
+        if not triggers or state.get("campaign",{}).get("skill_mode") in ("STATIC","LLM_DISTILL"):
             return
         versions = []
         groups = {}
@@ -235,7 +247,10 @@ class Memory:
                 return False
             return True
 
-        if state.get("study"):
+        if "skill_snapshot" in state:
+            for advice in state["skill_snapshot"]:
+                require(append("skills", advice), "frozen skill context exceeds budget")
+        elif state.get("study"):
             for advice in state["study"]["skills"]:
                 require(append("skills", advice), "study skill context exceeds budget")
         else:

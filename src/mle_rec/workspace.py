@@ -8,6 +8,7 @@ from pathlib import Path
 from uuid import uuid4
 
 from .schemas import Record, TaskSpec, fingerprint, number, require
+from .mutation import FILE, MutationPolicy, PatchValidator
 
 
 def fields(code: str) -> dict[str, ast.expr]:
@@ -44,6 +45,9 @@ class Workspace:
     def __init__(self, root: Path, task: TaskSpec):
         self.root, self.task = root, task
         self.files = [*task.allowed_modifications, *task.protected_files]
+        self.policy = MutationPolicy.parse(task)
+        if self.policy.level != "L0":
+            self.files.append(FILE)
 
     def manifest(self, source: Path) -> dict[str, str]:
         result = {}
@@ -86,7 +90,10 @@ class Workspace:
             compile(content, name, "exec")
             target.write_bytes(content)
         self.verify(source, before)
-        if change:
+        if change and self.policy.level != "L0":
+            content = PatchValidator(self.policy).apply(parent, experiment, experiment["patch"])
+            (source / FILE).write_bytes(content)
+        elif change:
             name, variable = change["file"], change["variable"]
             require(variable in self.task.allowed_modifications.get(name, []), "forbidden edit")
             target = source / name
@@ -114,4 +121,7 @@ class Workspace:
             values = {n: ast.literal_eval(variables[n]) for n in names}
             require(all(number(v) for v in values.values()), "numeric assignment required")
             result[key] = {"source": code, "editable": values}
+        if self.policy.level != "L0":
+            return {FILE: {"source": (source/FILE).read_text(encoding="utf-8"),
+                           "editable": dict.fromkeys(self.policy.components)}}
         return result

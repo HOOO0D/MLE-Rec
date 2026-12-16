@@ -4,7 +4,10 @@ import torch
 
 def build(config: dict) -> torch.nn.Module:
     if config["model"] == "sasrec":
-        from sasrec import SASRec
+        if config.get("modular"):
+            from modular import SASRec
+        else:
+            from sasrec import SASRec
         model = SASRec(config)
     elif config["model"] == "bpr-mf":
         from bpr_mf import BPRMF

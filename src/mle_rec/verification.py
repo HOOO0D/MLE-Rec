@@ -9,6 +9,7 @@ from statistics import fmean
 
 from .schemas import Record, TaskSpec, dump
 from .workspace import Workspace, edit
+from .mutation import FILE, PatchValidator, digest
 
 PASS, FAIL, NV = "PASS", "FAIL", "NOT_VERIFIABLE"
 PROTOCOL = "PROTOCOL_FAILURE"
@@ -82,6 +83,12 @@ def protocol(t: TaskSpec, s: Record, r: Record, parent: Record | None,
         if contract != s["protocol_hash"] or contract != r["protocol_hash"]:
             raise ValueError("task or protocol hash mismatch")
         check(r, "G0", key, PASS, contract)
+        if workspace.policy.level != "L0":
+            key = "mutation_policy"
+            frozen = (workspace.root/"mutation_policy.json").read_text(encoding="utf-8")
+            if frozen != dump(asdict(workspace.policy)):
+                raise ValueError("mutation policy changed")
+            check(r, "G0", key, PASS, digest(frozen))
         key = "parent"
         source = Path(r["source"])
         if parent:
@@ -105,14 +112,29 @@ def protocol(t: TaskSpec, s: Record, r: Record, parent: Record | None,
         if parent:
             change = r["change"]
             path, var = change["file"], change["variable"]
-            if var not in t.allowed_modifications.get(path, []) or r["changed_files"] != [path]:
+            if r["changed_files"] != [path]:
                 raise ValueError("edit outside whitelist")
-            data = edit((Path(parent["source"]) / path).read_bytes(), var, change["value"])
+            if workspace.policy.level != "L0":
+                if (path != FILE or digest(r["patch"]) != r["patch_hash"]
+                        or digest(r["structured_proposal"]) != r["hypothesis_id"]
+                        or r["structured_proposal"]["change"]["variable"] != var):
+                    raise ValueError("patch integrity mismatch")
+                data = PatchValidator(workspace.policy).apply(parent, r, r["patch"])
+                check(r, "G0", "patch_hash", PASS, r["patch_hash"])
+            else:
+                if var not in t.allowed_modifications.get(path, []):
+                    raise ValueError("edit outside whitelist")
+                data = edit((Path(parent["source"]) / path).read_bytes(), var, change["value"])
             expected[path] = hashlib.sha256(data).hexdigest()
         if actual != expected:
             raise ValueError("source differs from reconstructed patch")
         workspace.git(source, "diff", "--exit-code", r["git_commit"], "--", *workspace.files)
         check(r, "G0", key, PASS, actual)
+        if workspace.policy.level != "L0":
+            key = "execution_backend"
+            if workspace.policy.level == "L2" and not s.get("isolation_proof"):
+                raise ValueError("isolation unavailable")
+            check(r, "G0", key, PASS, workspace.policy.backend)
         key = "dataset_split_evaluator"
         if t.inputs() != s["inputs"]:
             raise ValueError("fixed inputs changed")
@@ -181,7 +203,14 @@ def preliminary(t: TaskSpec, r: Record, parent: Record | None) -> None:
     check(r, "G3", "training_diagnostics", PASS, dict(seconds=r["training_time"],
           parameters=r["parameters"], peak_gpu_memory_mb=r["peak_gpu_memory"],
           checkpoint_hash=first["checkpoint_hash"]))
-    check(r, "G3", "epoch_loss_curve", NV, "entrypoint does not supply trusted per-epoch telemetry")
+    epochs = r.get("diagnostics", {}).get(str(first["seed"]), {}).get("training_diagnostics", {}).get("epochs")
+    if epochs:
+        valid = all(row["epoch"] == i and isinstance(row.get("training_loss"), (int, float))
+                    and row["nonfinite_loss_count"] == 0 for i, row in enumerate(epochs, 1))
+        check(r, "G3", "epoch_loss_curve", PASS if valid else NV,
+              "epoch log available, no convergence claim" if valid else "incomplete trace")
+    else:
+        check(r, "G3", "epoch_loss_curve", NV, "entrypoint does not supply trusted per-epoch telemetry")
     if parent:
         delta = paired(t, [first], parent["trials"][:1])[0]
         r["delta"] = delta

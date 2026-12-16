@@ -1,0 +1,1244 @@
+{
+  "tests": {
+    "tests": "122",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "time": "259.397"
+  },
+  "api_attempts": 6,
+  "campaigns": {
+    "case-A": {
+      "baseline_scores": [
+        {
+          "Hit@10": 0.0912621359223301,
+          "NDCG@10": 0.04144870028142034
+        },
+        {
+          "Hit@10": 0.10485436893203884,
+          "NDCG@10": 0.04711586528568079
+        }
+      ],
+      "calls": 3,
+      "commit": "a312e9c889d11796ea2a4e7b1ecad535969b9512",
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "FAIL",
+        "G4": "NOT_VERIFIABLE"
+      },
+      "level": "L2",
+      "mode": "scripted",
+      "name": "case-A",
+      "parent": "6f013a1fc46de2417bd226468648e95c1b18e620",
+      "parent_preserved": true,
+      "patch_hash": "0cfa1c15fd4082f0c29cc25b943a66e28f999cd69f6b63cad97d00c03fff712e",
+      "reason": "first-seed delta 0 insufficient",
+      "receipt_status": [],
+      "repairs": 0,
+      "scores": [
+        {
+          "Hit@10": 0.0912621359223301,
+          "NDCG@10": 0.04144870028142034
+        }
+      ],
+      "status": "REJECTED",
+      "symbol": "residual",
+      "protocol_hash": "346aab19cf0f2ba654c1f6920d5bda52efeba05295904fbb2c083f82005f7651",
+      "failure_type": "PERFORMANCE_FAILURE",
+      "seeds": [
+        42
+      ],
+      "checkpoints": [
+        "faa88c39f18556e92f145987df753f35bf55c2d8a94267df8c7ffd3059b7c0a6"
+      ],
+      "training_seconds": 1.5109127989999998,
+      "diff_sha256": "d4c689f3a606e403468a8a0480b24956255a18568c9b31b13508f7b68c6b3d6a",
+      "baseline_checkpoints": [
+        "faa88c39f18556e92f145987df753f35bf55c2d8a94267df8c7ffd3059b7c0a6",
+        "8a08b06eb87554d9054aff72e2ef957b09ad03cc1c1b15446446300e070187da"
+      ],
+      "provider_receipts": [],
+      "paid_request_attempts": 0,
+      "isolated_stages": [
+        [
+          "verify",
+          42
+        ],
+        [
+          "train",
+          42
+        ],
+        [
+          "evaluate",
+          42
+        ]
+      ],
+      "isolation_sample": {
+        "blocked": true,
+        "cgroup": {
+          "cpu.max": "200000 100000",
+          "memory.max": "5368709120",
+          "memory.swap.max": "0",
+          "pids.max": "64"
+        },
+        "effective_caps": 0,
+        "gpu_devices": 0,
+        "network": "lo",
+        "no_new_privs": true,
+        "readonly": true,
+        "seccomp": true,
+        "seed": 42,
+        "stage": "verify",
+        "uid": 65534
+      },
+      "attempts": [
+        {
+          "hash": "0cfa1c15fd4082f0c29cc25b943a66e28f999cd69f6b63cad97d00c03fff712e",
+          "hypothesis": "779712bbdd3a94ec1eeaae69f2d323677e86b556a85d97824a092cc41360e3f7",
+          "commit": "a312e9c889d11796ea2a4e7b1ecad535969b9512",
+          "failure": "PERFORMANCE_FAILURE"
+        }
+      ],
+      "validated_function": "def residual(skip, branch):\n    return skip + branch * 1.0"
+    },
+    "case-B": {
+      "baseline_scores": [
+        {
+          "Hit@10": 0.0912621359223301,
+          "NDCG@10": 0.04144870028142034
+        },
+        {
+          "Hit@10": 0.10485436893203884,
+          "NDCG@10": 0.04711586528568079
+        }
+      ],
+      "calls": 3,
+      "commit": "1ae87946ba90810d0b64ca5da496710c2c5ee927",
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "FAIL"
+      },
+      "level": "L2",
+      "mode": "scripted",
+      "name": "case-B",
+      "parent": "397315002cf438c670c6c0501b2cb23efeadcd7d",
+      "parent_preserved": true,
+      "patch_hash": "1c9c8df4fa42ec8189ddfe79817865953b39c1a0bf0e2026a0ce9f56fdf52ae2",
+      "reason": "insufficient replication [-9.577877846008581e-05]",
+      "receipt_status": [],
+      "repairs": 0,
+      "scores": [
+        {
+          "Hit@10": 0.09514563106796116,
+          "NDCG@10": 0.042688444683059774
+        },
+        {
+          "Hit@10": 0.10485436893203884,
+          "NDCG@10": 0.047020086507220706
+        }
+      ],
+      "status": "REJECTED",
+      "symbol": "ffn",
+      "protocol_hash": "e42449fd79e39a09814a7e9d63bc74873350fb9629eb86b01d70f9eb5d047bd6",
+      "failure_type": "PERFORMANCE_FAILURE",
+      "seeds": [
+        42,
+        43
+      ],
+      "checkpoints": [
+        "049cde3f4b316f3ccce0e8b48a9cc378dcdb338134c1adee107ec5b47e42b376",
+        "180d02a9673ce2c8951cc433d7fd50f23dc677fb7feaa21f4181114e2715d83e"
+      ],
+      "training_seconds": 3.1489900599999956,
+      "diff_sha256": "86dc99a6e73cac8146ff0bf12a9ca481b309632eda0b435d1712dcf631bf1d85",
+      "baseline_checkpoints": [
+        "faa88c39f18556e92f145987df753f35bf55c2d8a94267df8c7ffd3059b7c0a6",
+        "8a08b06eb87554d9054aff72e2ef957b09ad03cc1c1b15446446300e070187da"
+      ],
+      "provider_receipts": [],
+      "paid_request_attempts": 0,
+      "isolated_stages": [
+        [
+          "verify",
+          42
+        ],
+        [
+          "train",
+          42
+        ],
+        [
+          "evaluate",
+          42
+        ],
+        [
+          "train",
+          43
+        ],
+        [
+          "evaluate",
+          43
+        ]
+      ],
+      "isolation_sample": {
+        "blocked": true,
+        "cgroup": {
+          "cpu.max": "200000 100000",
+          "memory.max": "5368709120",
+          "memory.swap.max": "0",
+          "pids.max": "64"
+        },
+        "credentials_absent": true,
+        "effective_caps": 0,
+        "gpu_devices": 0,
+        "network": "lo",
+        "no_new_privs": true,
+        "readonly": true,
+        "seccomp": true,
+        "seed": 42,
+        "stage": "verify",
+        "uid": 65534,
+        "write_denied": true
+      },
+      "attempts": [
+        {
+          "hash": "1c9c8df4fa42ec8189ddfe79817865953b39c1a0bf0e2026a0ce9f56fdf52ae2",
+          "hypothesis": "ed11352b3dc4b3cfc74ca545d9564bd6f65a8ac3a3fe43ecb4b8d65d8180e694",
+          "commit": "1ae87946ba90810d0b64ca5da496710c2c5ee927",
+          "failure": "PERFORMANCE_FAILURE"
+        }
+      ],
+      "validated_function": "def ffn(hidden):\n    return torch.nn.functional.gelu(hidden)"
+    },
+    "case-C": {
+      "baseline_scores": [
+        {
+          "Hit@10": 0.0912621359223301,
+          "NDCG@10": 0.04144870028142034
+        },
+        {
+          "Hit@10": 0.10485436893203884,
+          "NDCG@10": 0.04711586528568079
+        }
+      ],
+      "calls": 3,
+      "commit": "1a9f25a834c8dd1772f0abf87aab455132d6b19e",
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "FAIL",
+        "G4": "NOT_VERIFIABLE"
+      },
+      "level": "L2",
+      "mode": "scripted",
+      "name": "case-C",
+      "parent": "92958bbcc1231ade6c271e754aa6e3b52d55711b",
+      "parent_preserved": true,
+      "patch_hash": "5c0bf59bc1c34deba1ea4c4b448f82c07be73a395156a5f7664104ffde6cf950",
+      "reason": "first-seed delta 0 insufficient",
+      "receipt_status": [],
+      "repairs": 0,
+      "scores": [
+        {
+          "Hit@10": 0.0912621359223301,
+          "NDCG@10": 0.04144870028142034
+        }
+      ],
+      "status": "REJECTED",
+      "symbol": "attention",
+      "protocol_hash": "397388a6aa59891874098234f30032e3d59f971a3f2ebfaec01b5c32bdcedae5",
+      "failure_type": "PERFORMANCE_FAILURE",
+      "seeds": [
+        42
+      ],
+      "checkpoints": [
+        "136360b806deee17b60fffa3023536084e7c013a704ca7c5396d275410191900"
+      ],
+      "training_seconds": 1.4386584160000098,
+      "diff_sha256": "d858258f2720df615d5ff8d8d6854f8454165153bb224162540fe72962607381",
+      "baseline_checkpoints": [
+        "faa88c39f18556e92f145987df753f35bf55c2d8a94267df8c7ffd3059b7c0a6",
+        "8a08b06eb87554d9054aff72e2ef957b09ad03cc1c1b15446446300e070187da"
+      ],
+      "provider_receipts": [],
+      "paid_request_attempts": 0,
+      "isolated_stages": [
+        [
+          "verify",
+          42
+        ],
+        [
+          "train",
+          42
+        ],
+        [
+          "evaluate",
+          42
+        ]
+      ],
+      "isolation_sample": {
+        "blocked": true,
+        "cgroup": {
+          "cpu.max": "200000 100000",
+          "memory.max": "5368709120",
+          "memory.swap.max": "0",
+          "pids.max": "64"
+        },
+        "credentials_absent": true,
+        "effective_caps": 0,
+        "gpu_devices": 0,
+        "network": "lo",
+        "no_new_privs": true,
+        "readonly": true,
+        "seccomp": true,
+        "seed": 42,
+        "stage": "verify",
+        "uid": 65534,
+        "write_denied": true
+      },
+      "attempts": [
+        {
+          "hash": "5c0bf59bc1c34deba1ea4c4b448f82c07be73a395156a5f7664104ffde6cf950",
+          "hypothesis": "8acac4b9982bcdc203059d6d73c5df414b5a11fd9a8dbbc19ab4444149261e13",
+          "commit": "1a9f25a834c8dd1772f0abf87aab455132d6b19e",
+          "failure": "PERFORMANCE_FAILURE"
+        }
+      ],
+      "validated_function": "def attention(logits):\n    return logits * 0.8"
+    },
+    "case-D": {
+      "baseline_scores": [
+        {
+          "Hit@10": 0.0912621359223301,
+          "NDCG@10": 0.04144870028142034
+        },
+        {
+          "Hit@10": 0.10485436893203884,
+          "NDCG@10": 0.04711586528568079
+        }
+      ],
+      "calls": 3,
+      "commit": "7fa7c053f9479d62d316bfab1106c05a57577dac",
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "FAIL"
+      },
+      "level": "L2",
+      "mode": "scripted",
+      "name": "case-D",
+      "parent": "52835880b5cbdab4fc1402940fb950934dfd62cb",
+      "parent_preserved": true,
+      "patch_hash": "ef8dd76f8f080fddba17efed7ba501d9101be27d4d37b469920ff000084c3667",
+      "reason": "insufficient replication [-0.0001627211935414305]",
+      "receipt_status": [],
+      "repairs": 0,
+      "scores": [
+        {
+          "Hit@10": 0.09902912621359224,
+          "NDCG@10": 0.044440706341275164
+        },
+        {
+          "Hit@10": 0.10485436893203884,
+          "NDCG@10": 0.04695314409213936
+        }
+      ],
+      "status": "REJECTED",
+      "symbol": "embedding",
+      "protocol_hash": "ebaa21de8df4a514b697bbd739451293b378af994d0a57e8cc7b000de4ce72ee",
+      "failure_type": "PERFORMANCE_FAILURE",
+      "seeds": [
+        42,
+        43
+      ],
+      "checkpoints": [
+        "4b7c353cff354c5cd05d29d6aac81ce9ac737e8541650c79844d3a4a268b5147",
+        "2ee898ab8abd77160f5fa5b339e783de2e36dd05be5875568fc35287ce8c5b6c"
+      ],
+      "training_seconds": 2.8310758530000015,
+      "diff_sha256": "ec8e2c6d753a33011a450a76823b645c629f04eaa080c41c8337ef8f8c5c0aa9",
+      "baseline_checkpoints": [
+        "faa88c39f18556e92f145987df753f35bf55c2d8a94267df8c7ffd3059b7c0a6",
+        "8a08b06eb87554d9054aff72e2ef957b09ad03cc1c1b15446446300e070187da"
+      ],
+      "provider_receipts": [],
+      "paid_request_attempts": 0,
+      "isolated_stages": [
+        [
+          "verify",
+          42
+        ],
+        [
+          "train",
+          42
+        ],
+        [
+          "evaluate",
+          42
+        ],
+        [
+          "train",
+          43
+        ],
+        [
+          "evaluate",
+          43
+        ]
+      ],
+      "isolation_sample": {
+        "blocked": true,
+        "cgroup": {
+          "cpu.max": "200000 100000",
+          "memory.max": "5368709120",
+          "memory.swap.max": "0",
+          "pids.max": "64"
+        },
+        "credentials_absent": true,
+        "effective_caps": 0,
+        "gpu_devices": 0,
+        "network": "lo",
+        "no_new_privs": true,
+        "readonly": true,
+        "seccomp": true,
+        "seed": 42,
+        "stage": "verify",
+        "uid": 65534,
+        "write_denied": true
+      },
+      "attempts": [
+        {
+          "hash": "ef8dd76f8f080fddba17efed7ba501d9101be27d4d37b469920ff000084c3667",
+          "hypothesis": "16c9243b7d524ae23a9b11ea6cb5b13503bd923d4f46e598d0015fe54611742b",
+          "commit": "7fa7c053f9479d62d316bfab1106c05a57577dac",
+          "failure": "PERFORMANCE_FAILURE"
+        }
+      ],
+      "validated_function": "def embedding(item, position):\n    return item + position * 0.5"
+    },
+    "case-FFN-rewrite": {
+      "baseline_scores": [
+        {
+          "Hit@10": 0.0912621359223301,
+          "NDCG@10": 0.04144870028142034
+        },
+        {
+          "Hit@10": 0.10485436893203884,
+          "NDCG@10": 0.04711586528568079
+        }
+      ],
+      "calls": 3,
+      "commit": "6b58d5cf6a8f33420f485c96618db6da70dbdfce",
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "FAIL",
+        "G4": "NOT_VERIFIABLE"
+      },
+      "level": "L2",
+      "mode": "scripted",
+      "name": "case-FFN-rewrite",
+      "parent": "1df1bbb584c3f522ecb59c345af5a27fb757c670",
+      "parent_preserved": true,
+      "patch_hash": "6d17088c5d03522efd4e06905a44a332c68dd5790d0d66ad838369f28318ecd3",
+      "reason": "first-seed delta 0.000561291 insufficient",
+      "receipt_status": [],
+      "repairs": 0,
+      "scores": [
+        {
+          "Hit@10": 0.09320388349514563,
+          "NDCG@10": 0.04200999120630944
+        }
+      ],
+      "status": "REJECTED",
+      "symbol": "ffn",
+      "protocol_hash": "26c5f889c548d11ae466d0d1ef44fa774f19ad5070099d97e8f206d04d183dc8",
+      "failure_type": "PERFORMANCE_FAILURE",
+      "seeds": [
+        42
+      ],
+      "checkpoints": [
+        "f02d68912f258a6f754f7d490adff25668abf938c3be17370a55895763fb9a50"
+      ],
+      "training_seconds": 1.7145092889999987,
+      "diff_sha256": "e6a3defd041a0f36533d6ee90e9657347bfc6e251f1225ab99cd0617f281889f",
+      "baseline_checkpoints": [
+        "faa88c39f18556e92f145987df753f35bf55c2d8a94267df8c7ffd3059b7c0a6",
+        "8a08b06eb87554d9054aff72e2ef957b09ad03cc1c1b15446446300e070187da"
+      ],
+      "provider_receipts": [],
+      "paid_request_attempts": 0,
+      "isolated_stages": [
+        [
+          "verify",
+          42
+        ],
+        [
+          "train",
+          42
+        ],
+        [
+          "evaluate",
+          42
+        ]
+      ],
+      "isolation_sample": {
+        "blocked": true,
+        "cgroup": {
+          "cpu.max": "200000 100000",
+          "memory.max": "5368709120",
+          "memory.swap.max": "0",
+          "pids.max": "64"
+        },
+        "credentials_absent": true,
+        "effective_caps": 0,
+        "gpu_devices": 0,
+        "network": "lo",
+        "no_new_privs": true,
+        "readonly": true,
+        "seccomp": true,
+        "seed": 42,
+        "stage": "verify",
+        "uid": 65534,
+        "write_denied": true
+      },
+      "attempts": [
+        {
+          "hash": "6d17088c5d03522efd4e06905a44a332c68dd5790d0d66ad838369f28318ecd3",
+          "hypothesis": "8bfe05445e5a168cb71399febf8a42a2d0366ec0631b3521c9dc08e7922a0917",
+          "commit": "6b58d5cf6a8f33420f485c96618db6da70dbdfce",
+          "failure": "PERFORMANCE_FAILURE"
+        }
+      ],
+      "validated_function": "def ffn(hidden):\n    return torch.relu(hidden) + 0.1 * (hidden - torch.relu(hidden))"
+    },
+    "case-I": {
+      "baseline_scores": [
+        {
+          "Hit@10": 0.0912621359223301,
+          "NDCG@10": 0.04144870028142034
+        },
+        {
+          "Hit@10": 0.10485436893203884,
+          "NDCG@10": 0.04711586528568079
+        }
+      ],
+      "calls": 4,
+      "commit": "92d0004e92790afacc2d5daa0af83c7dc8887904",
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "FAIL",
+        "G4": "NOT_VERIFIABLE"
+      },
+      "level": "L2",
+      "mode": "scripted",
+      "name": "case-I",
+      "parent": "e20128f1258702812916fc581e6243a5cb7961b0",
+      "parent_preserved": true,
+      "patch_hash": "820840ec44f806ad49d2dc89d3277696417ceca79728864d0a7430106c620867",
+      "reason": "first-seed delta -5.81255e-05 insufficient",
+      "receipt_status": [],
+      "repairs": 1,
+      "scores": [
+        {
+          "Hit@10": 0.0912621359223301,
+          "NDCG@10": 0.041390574796406294
+        }
+      ],
+      "status": "REJECTED",
+      "symbol": "ffn",
+      "protocol_hash": "1b181befad5ae3fe3cd71377c92e09190b1e43050a78eb3c040d6269cc0a3bf9",
+      "failure_type": "PERFORMANCE_FAILURE",
+      "seeds": [
+        42
+      ],
+      "checkpoints": [
+        "23bbd6585822915e3e1abb574c89cbd859c227d6a1cd1ba6c2f45c528ffd96df"
+      ],
+      "training_seconds": 1.4187851479999978,
+      "diff_sha256": "c6053d4c31b5284cb74ce173fb583970dd05cb81b8a4ba4407724e88c841a7f4",
+      "baseline_checkpoints": [
+        "faa88c39f18556e92f145987df753f35bf55c2d8a94267df8c7ffd3059b7c0a6",
+        "8a08b06eb87554d9054aff72e2ef957b09ad03cc1c1b15446446300e070187da"
+      ],
+      "provider_receipts": [],
+      "paid_request_attempts": 0,
+      "isolated_stages": [
+        [
+          "verify",
+          42
+        ],
+        [
+          "train",
+          42
+        ],
+        [
+          "evaluate",
+          42
+        ]
+      ],
+      "isolation_sample": {
+        "blocked": true,
+        "cgroup": {
+          "cpu.max": "200000 100000",
+          "memory.max": "5368709120",
+          "memory.swap.max": "0",
+          "pids.max": "64"
+        },
+        "effective_caps": 0,
+        "gpu_devices": 0,
+        "network": "lo",
+        "no_new_privs": true,
+        "readonly": true,
+        "seccomp": true,
+        "seed": 42,
+        "stage": "verify",
+        "uid": 65534
+      },
+      "attempts": [
+        {
+          "hash": "261ec8adf9b9f7cea22ec2699965cf0cd7ebb1156b306b830d29852abef1fcc1",
+          "hypothesis": "a907a0a38f7566cce77b9b57926eaa6e11be31230e1e8c645bba426c7327259e",
+          "commit": null,
+          "failure": "SEMANTIC_FAILURE"
+        },
+        {
+          "hash": "820840ec44f806ad49d2dc89d3277696417ceca79728864d0a7430106c620867",
+          "hypothesis": "a907a0a38f7566cce77b9b57926eaa6e11be31230e1e8c645bba426c7327259e",
+          "commit": "92d0004e92790afacc2d5daa0af83c7dc8887904",
+          "failure": "PERFORMANCE_FAILURE"
+        }
+      ],
+      "validated_function": "def ffn(hidden):\n    return torch.nn.functional.silu(hidden)"
+    },
+    "case-J": {
+      "baseline_scores": [
+        {
+          "Hit@10": 0.0912621359223301,
+          "NDCG@10": 0.04144870028142034
+        },
+        {
+          "Hit@10": 0.10485436893203884,
+          "NDCG@10": 0.04711586528568079
+        }
+      ],
+      "calls": 5,
+      "commit": null,
+      "gates": {
+        "G0": "NOT_VERIFIABLE",
+        "G1": "FAIL",
+        "G2": "NOT_VERIFIABLE",
+        "G3": "NOT_VERIFIABLE",
+        "G4": "NOT_VERIFIABLE"
+      },
+      "level": "L2",
+      "mode": "scripted",
+      "name": "case-J",
+      "parent": "28df5e55ca4f023bd50f5a00e7ab68e4eb8b9af6",
+      "parent_preserved": true,
+      "patch_hash": "58f50d7a25e45e6ff608505253b2ebea4104efbbe1d2c0d2f11c8fd722dbae84",
+      "reason": "'(' was never closed (<unknown>, line 2)",
+      "receipt_status": [],
+      "repairs": 2,
+      "scores": [],
+      "status": "REJECTED",
+      "symbol": "ffn",
+      "protocol_hash": "9b5c52db9996dc85622099e3e12a76381646d19ef86c114aae292b950c5a9518",
+      "failure_type": "SEMANTIC_FAILURE",
+      "seeds": [],
+      "checkpoints": [],
+      "training_seconds": 0.0,
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "baseline_checkpoints": [
+        "faa88c39f18556e92f145987df753f35bf55c2d8a94267df8c7ffd3059b7c0a6",
+        "8a08b06eb87554d9054aff72e2ef957b09ad03cc1c1b15446446300e070187da"
+      ],
+      "provider_receipts": [],
+      "paid_request_attempts": 0,
+      "isolated_stages": [],
+      "attempts": [
+        {
+          "hash": "58f50d7a25e45e6ff608505253b2ebea4104efbbe1d2c0d2f11c8fd722dbae84",
+          "hypothesis": "a907a0a38f7566cce77b9b57926eaa6e11be31230e1e8c645bba426c7327259e",
+          "commit": null,
+          "failure": "SEMANTIC_FAILURE"
+        },
+        {
+          "hash": "58f50d7a25e45e6ff608505253b2ebea4104efbbe1d2c0d2f11c8fd722dbae84",
+          "hypothesis": "a907a0a38f7566cce77b9b57926eaa6e11be31230e1e8c645bba426c7327259e",
+          "commit": null,
+          "failure": "SEMANTIC_FAILURE"
+        },
+        {
+          "hash": "58f50d7a25e45e6ff608505253b2ebea4104efbbe1d2c0d2f11c8fd722dbae84",
+          "hypothesis": "a907a0a38f7566cce77b9b57926eaa6e11be31230e1e8c645bba426c7327259e",
+          "commit": null,
+          "failure": "SEMANTIC_FAILURE"
+        }
+      ]
+    },
+    "case-L1": {
+      "baseline_scores": [
+        {
+          "Hit@10": 0.0912621359223301,
+          "NDCG@10": 0.04144870028142034
+        },
+        {
+          "Hit@10": 0.10485436893203884,
+          "NDCG@10": 0.04711586528568079
+        }
+      ],
+      "calls": 2,
+      "commit": "1b991f5d51115972273ca55c67cb9a532792ba01",
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "FAIL"
+      },
+      "level": "L1",
+      "mode": "scripted",
+      "name": "case-L1",
+      "parent": "cfc9f16e6e0f15424abb538c48613bffc34a0222",
+      "parent_preserved": true,
+      "patch_hash": "8341d50a013b6350bc955ca6387736321edd637c7402930d3dcabf9b3ce69899",
+      "reason": "insufficient replication [-9.577877846008581e-05]",
+      "receipt_status": [],
+      "repairs": 0,
+      "scores": [
+        {
+          "Hit@10": 0.09514563106796116,
+          "NDCG@10": 0.042688444683059774
+        },
+        {
+          "Hit@10": 0.10485436893203884,
+          "NDCG@10": 0.047020086507220706
+        }
+      ],
+      "status": "REJECTED",
+      "symbol": "ffn",
+      "protocol_hash": "730600b91b1ee146fe0658389f530cd8531231e3700fd78ae85c49ef68ff1265",
+      "failure_type": "PERFORMANCE_FAILURE",
+      "seeds": [
+        42,
+        43
+      ],
+      "checkpoints": [
+        "f4fc6cf6a1e769e0664a460e245d1bca46bc74e39e80d516362ac053c8e473a7",
+        "b7b6c6bc7f01c2606d6e8b5374f08f9eb54e86051558d78d1cb95f51dc54350d"
+      ],
+      "training_seconds": 2.353449464999997,
+      "diff_sha256": "86dc99a6e73cac8146ff0bf12a9ca481b309632eda0b435d1712dcf631bf1d85",
+      "baseline_checkpoints": [
+        "11beef92dc882e855523998fa27980cac5c811f5d41da717727bb6ca6b928672",
+        "305c05b1b7c812df123af60de3d9d0a5258b392e56aad6f796b19f74da270f8c"
+      ],
+      "provider_receipts": [],
+      "paid_request_attempts": 0,
+      "isolated_stages": [],
+      "attempts": [
+        {
+          "hash": "8341d50a013b6350bc955ca6387736321edd637c7402930d3dcabf9b3ce69899",
+          "hypothesis": "094693eb2cbf5b8a2def29c0aab9cc77949c0879d8c40e71a6ad762c3e779637",
+          "commit": "1b991f5d51115972273ca55c67cb9a532792ba01",
+          "failure": "PERFORMANCE_FAILURE"
+        }
+      ],
+      "validated_function": "def ffn(hidden):\n    return torch.nn.functional.gelu(hidden)"
+    },
+    "live-attention": {
+      "baseline_scores": [
+        {
+          "Hit@10": 0.0912621359223301,
+          "NDCG@10": 0.04144870028142034
+        },
+        {
+          "Hit@10": 0.10485436893203884,
+          "NDCG@10": 0.04711586528568079
+        }
+      ],
+      "calls": 2,
+      "commit": null,
+      "gates": {
+        "G0": "NOT_VERIFIABLE",
+        "G1": "FAIL",
+        "G2": "NOT_VERIFIABLE",
+        "G3": "NOT_VERIFIABLE",
+        "G4": "NOT_VERIFIABLE"
+      },
+      "level": "L2",
+      "mode": "live",
+      "name": "live-attention",
+      "parent": "529d8ac4d8a143b08316ea7c04f4e72304891468",
+      "parent_preserved": true,
+      "patch_hash": null,
+      "reason": "invalid provider JSON for plan_architecture",
+      "receipt_status": [
+        "INVALID_RESPONSE",
+        "OK"
+      ],
+      "repairs": 0,
+      "scores": [],
+      "status": "REJECTED",
+      "symbol": "attention",
+      "protocol_hash": "a8b91577760a08b6402ffa4c0fdb0d18564b847359aac3887eb5110eb4d754fa",
+      "failure_type": "SEMANTIC_FAILURE",
+      "seeds": [],
+      "checkpoints": [],
+      "training_seconds": 0.0,
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "baseline_checkpoints": [
+        "faa88c39f18556e92f145987df753f35bf55c2d8a94267df8c7ffd3059b7c0a6",
+        "8a08b06eb87554d9054aff72e2ef957b09ad03cc1c1b15446446300e070187da"
+      ],
+      "provider_receipts": [
+        {
+          "operation": "plan_architecture",
+          "status": "INVALID_RESPONSE",
+          "prompt_version": "p6.3-v1",
+          "input_tokens": 5707,
+          "output_tokens": 2048,
+          "estimated_usd": null,
+          "latency_ms": 11595.05,
+          "thinking": null
+        },
+        {
+          "operation": "reflect_enhanced",
+          "status": "OK",
+          "prompt_version": "p6.2-v1",
+          "input_tokens": 2531,
+          "output_tokens": 683,
+          "estimated_usd": null,
+          "latency_ms": 4805.77,
+          "thinking": null
+        }
+      ],
+      "paid_request_attempts": 2,
+      "isolated_stages": [],
+      "attempts": [
+        {
+          "hash": null,
+          "hypothesis": null,
+          "commit": null,
+          "failure": "SEMANTIC_FAILURE"
+        }
+      ]
+    },
+    "live-ffn": {
+      "baseline_scores": [
+        {
+          "Hit@10": 0.0912621359223301,
+          "NDCG@10": 0.04144870028142034
+        },
+        {
+          "Hit@10": 0.10485436893203884,
+          "NDCG@10": 0.04711586528568079
+        }
+      ],
+      "calls": 2,
+      "commit": null,
+      "gates": {
+        "G0": "NOT_VERIFIABLE",
+        "G1": "FAIL",
+        "G2": "NOT_VERIFIABLE",
+        "G3": "NOT_VERIFIABLE",
+        "G4": "NOT_VERIFIABLE"
+      },
+      "level": "L2",
+      "mode": "live",
+      "name": "live-ffn",
+      "parent": "a2bee69221a4e97f0efe8c04d3c9831d45fb8619",
+      "parent_preserved": true,
+      "patch_hash": null,
+      "reason": "invalid provider JSON for plan_architecture",
+      "receipt_status": [
+        "INVALID_RESPONSE",
+        "OK"
+      ],
+      "repairs": 0,
+      "scores": [],
+      "status": "REJECTED",
+      "symbol": "ffn",
+      "protocol_hash": "aa0c76c32f8b06801c9e8f3184a712d26a8d1091b1d3f9f31600212b383df627",
+      "failure_type": "SEMANTIC_FAILURE",
+      "seeds": [],
+      "checkpoints": [],
+      "training_seconds": 0.0,
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "baseline_checkpoints": [
+        "faa88c39f18556e92f145987df753f35bf55c2d8a94267df8c7ffd3059b7c0a6",
+        "8a08b06eb87554d9054aff72e2ef957b09ad03cc1c1b15446446300e070187da"
+      ],
+      "provider_receipts": [
+        {
+          "operation": "plan_architecture",
+          "status": "INVALID_RESPONSE",
+          "prompt_version": "p6.3-v1",
+          "input_tokens": 5714,
+          "output_tokens": 2048,
+          "estimated_usd": null,
+          "latency_ms": 10858.72,
+          "thinking": null
+        },
+        {
+          "operation": "reflect_enhanced",
+          "status": "OK",
+          "prompt_version": "p6.2-v1",
+          "input_tokens": 2564,
+          "output_tokens": 1860,
+          "estimated_usd": null,
+          "latency_ms": 8677.94,
+          "thinking": null
+        }
+      ],
+      "paid_request_attempts": 2,
+      "isolated_stages": [],
+      "attempts": [
+        {
+          "hash": null,
+          "hypothesis": null,
+          "commit": null,
+          "failure": "SEMANTIC_FAILURE"
+        }
+      ]
+    },
+    "targeted-attention": {
+      "baseline_scores": [
+        {
+          "Hit@10": 0.0912621359223301,
+          "NDCG@10": 0.04144870028142034
+        },
+        {
+          "Hit@10": 0.10485436893203884,
+          "NDCG@10": 0.04711586528568079
+        }
+      ],
+      "calls": 3,
+      "commit": "b5d1f4d475cb43cfa3714be0cd42a29f0ab55728",
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "FAIL",
+        "G4": "NOT_VERIFIABLE"
+      },
+      "level": "L2",
+      "mode": "targeted_real_patch",
+      "name": "targeted-attention",
+      "parent": "78db11123f3064db4d264d24c88953bfd118dc55",
+      "parent_preserved": true,
+      "patch_hash": "253d4eee26160620c77d2818c65a2445676a53862cfeef011a7c4e9ea603c5d4",
+      "reason": "first-seed delta 0 insufficient",
+      "receipt_status": [
+        "LOCAL_FIXTURE",
+        "OK",
+        "LOCAL_FIXTURE"
+      ],
+      "repairs": 0,
+      "scores": [
+        {
+          "Hit@10": 0.0912621359223301,
+          "NDCG@10": 0.04144870028142034
+        }
+      ],
+      "status": "REJECTED",
+      "symbol": "attention",
+      "protocol_hash": "b5f37a0d26c3e8b799c66a2e5b736c01582fb047a86dd1dbb5b8433eb0c74b5d",
+      "failure_type": "PERFORMANCE_FAILURE",
+      "seeds": [
+        42
+      ],
+      "checkpoints": [
+        "eaeaaaaf081cf786e116a264629f2c6cddc35902c508aa23e6319b8e8f804abd"
+      ],
+      "training_seconds": 1.7519396020000002,
+      "diff_sha256": "d41dcc2af830d82d0ec48c7b28165d58f7f7715ba99bf7aef8cdb334eeaaa7cb",
+      "baseline_checkpoints": [
+        "faa88c39f18556e92f145987df753f35bf55c2d8a94267df8c7ffd3059b7c0a6",
+        "8a08b06eb87554d9054aff72e2ef957b09ad03cc1c1b15446446300e070187da"
+      ],
+      "provider_receipts": [
+        {
+          "operation": "plan_architecture",
+          "status": "LOCAL_FIXTURE",
+          "prompt_version": "p6.3-v1",
+          "input_tokens": null,
+          "output_tokens": null,
+          "estimated_usd": null,
+          "latency_ms": null,
+          "thinking": null
+        },
+        {
+          "operation": "generate_patch",
+          "status": "OK",
+          "prompt_version": "p6.3-v1",
+          "input_tokens": 962,
+          "output_tokens": 109,
+          "estimated_usd": null,
+          "latency_ms": 2165.0,
+          "thinking": "disabled"
+        },
+        {
+          "operation": "reflect_enhanced",
+          "status": "LOCAL_FIXTURE",
+          "prompt_version": "p6.2-v1",
+          "input_tokens": null,
+          "output_tokens": null,
+          "estimated_usd": null,
+          "latency_ms": null,
+          "thinking": null
+        }
+      ],
+      "paid_request_attempts": 1,
+      "isolated_stages": [
+        [
+          "verify",
+          42
+        ],
+        [
+          "train",
+          42
+        ],
+        [
+          "evaluate",
+          42
+        ]
+      ],
+      "isolation_sample": {
+        "blocked": true,
+        "cgroup": {
+          "cpu.max": "200000 100000",
+          "memory.max": "5368709120",
+          "memory.swap.max": "0",
+          "pids.max": "64"
+        },
+        "credentials_absent": true,
+        "effective_caps": 0,
+        "gpu_devices": 0,
+        "network": "lo",
+        "no_new_privs": true,
+        "readonly": true,
+        "seccomp": true,
+        "seed": 42,
+        "stage": "verify",
+        "uid": 65534,
+        "write_denied": true
+      },
+      "attempts": [
+        {
+          "hash": "253d4eee26160620c77d2818c65a2445676a53862cfeef011a7c4e9ea603c5d4",
+          "hypothesis": "b12c02f1ece18a0b176a519c0bac21c87c89fe930f77b02a21143a4304b882c5",
+          "commit": "b5d1f4d475cb43cfa3714be0cd42a29f0ab55728",
+          "failure": "PERFORMANCE_FAILURE"
+        }
+      ],
+      "validated_function": "def attention(logits):\n    return 16.0 * torch.tanh(logits / 16.0)"
+    },
+    "targeted-ffn": {
+      "baseline_scores": [
+        {
+          "Hit@10": 0.0912621359223301,
+          "NDCG@10": 0.04144870028142034
+        },
+        {
+          "Hit@10": 0.10485436893203884,
+          "NDCG@10": 0.04711586528568079
+        }
+      ],
+      "calls": 3,
+      "commit": null,
+      "gates": {
+        "G0": "FAIL",
+        "G1": "NOT_VERIFIABLE",
+        "G2": "NOT_VERIFIABLE",
+        "G3": "NOT_VERIFIABLE",
+        "G4": "NOT_VERIFIABLE"
+      },
+      "level": "L2",
+      "mode": "targeted_real_patch",
+      "name": "targeted-ffn",
+      "parent": "47ee167228469237b4e7d81ae6b68a3adc75c8d7",
+      "parent_preserved": true,
+      "patch_hash": "6173696711018991638db63e80a68d77dbf3596925dd7d9a5bd5b410c0d591d6",
+      "reason": "forbidden tensor expression",
+      "receipt_status": [
+        "LOCAL_FIXTURE",
+        "OK",
+        "LOCAL_FIXTURE"
+      ],
+      "repairs": 0,
+      "scores": [],
+      "status": "REJECTED",
+      "symbol": "ffn",
+      "protocol_hash": "ffd9a62653188939acdde188325209434e79f2191dbccab3f562e21f87ee07ed",
+      "failure_type": "PROTOCOL_FAILURE",
+      "seeds": [],
+      "checkpoints": [],
+      "training_seconds": 0.0,
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "baseline_checkpoints": [
+        "faa88c39f18556e92f145987df753f35bf55c2d8a94267df8c7ffd3059b7c0a6",
+        "8a08b06eb87554d9054aff72e2ef957b09ad03cc1c1b15446446300e070187da"
+      ],
+      "provider_receipts": [
+        {
+          "operation": "plan_architecture",
+          "status": "LOCAL_FIXTURE",
+          "prompt_version": "p6.3-v1",
+          "input_tokens": null,
+          "output_tokens": null,
+          "estimated_usd": null,
+          "latency_ms": null,
+          "thinking": null
+        },
+        {
+          "operation": "generate_patch",
+          "status": "OK",
+          "prompt_version": "p6.3-v1",
+          "input_tokens": 970,
+          "output_tokens": 112,
+          "estimated_usd": null,
+          "latency_ms": 1827.38,
+          "thinking": "disabled"
+        },
+        {
+          "operation": "reflect_enhanced",
+          "status": "LOCAL_FIXTURE",
+          "prompt_version": "p6.2-v1",
+          "input_tokens": null,
+          "output_tokens": null,
+          "estimated_usd": null,
+          "latency_ms": null,
+          "thinking": null
+        }
+      ],
+      "paid_request_attempts": 1,
+      "isolated_stages": [],
+      "attempts": [
+        {
+          "hash": "6173696711018991638db63e80a68d77dbf3596925dd7d9a5bd5b410c0d591d6",
+          "hypothesis": "9bee6d048a45d93470fe190d6e31c4d29335d53fcdb6b3d617093eb986f2734f",
+          "commit": null,
+          "failure": "PROTOCOL_FAILURE"
+        }
+      ]
+    }
+  },
+  "evolution_tests": {
+    "test_patch_denied[path]": "PASS",
+    "test_patch_denied[eval]": "PASS",
+    "test_patch_denied[signature]": "PASS",
+    "test_patch_denied[import]": "PASS",
+    "test_patch_denied[parent]": "PASS",
+    "test_patch_denied[hash]": "PASS",
+    "test_patch_denied[symbol]": "PASS",
+    "test_patch_denied[constructor]": "PASS",
+    "test_patch_denied[operation]": "PASS",
+    "test_patch_denied[second]": "PASS",
+    "test_patch_denied[credentials]": "PASS",
+    "test_patch_denied[io]": "PASS",
+    "test_patch_denied[exec]": "PASS",
+    "test_patch_denied[network]": "PASS",
+    "test_patch_denied[process]": "PASS",
+    "test_patch_denied[decorator]": "PASS",
+    "test_l1_accepts_only_registered_implementation": "PASS",
+    "test_reserved_levels_are_closed[L3]": "PASS",
+    "test_reserved_levels_are_closed[L4]": "PASS",
+    "test_no_unisolated_fallback": "PASS",
+    "test_ffn_rewrite_keeps_one_argument_policy": "PASS",
+    "test_sasrec_gate_negative_contracts[shape]": "PASS",
+    "test_sasrec_gate_negative_contracts[causality]": "PASS",
+    "test_sasrec_gate_negative_contracts[unused]": "PASS",
+    "test_sasrec_gate_negative_contracts[clean]": "PASS",
+    "test_private_ranking_and_malformed_predictions": "PASS"
+  },
+  "numeric": {
+    "mode": "scripted proposal and reflection, real training",
+    "backbone": "SASRec",
+    "baseline_scores": [
+      {
+        "Hit@10": 0.0912621359223301,
+        "NDCG@10": 0.04144870028142034
+      },
+      {
+        "Hit@10": 0.10485436893203884,
+        "NDCG@10": 0.04711586528568079
+      }
+    ],
+    "candidate_scores": [
+      {
+        "Hit@10": 0.09320388349514563,
+        "NDCG@10": 0.042054573244205154
+      }
+    ],
+    "gates": {
+      "G0": "PASS",
+      "G1": "PASS",
+      "G2": "PASS",
+      "G3": "FAIL",
+      "G4": "NOT_VERIFIABLE"
+    },
+    "decision": "REJECTED",
+    "change": {
+      "file": "sasrec.py",
+      "value": 0.2,
+      "variable": "DROPOUT"
+    }
+  },
+  "setup": {
+    "protocol": {
+      "cold_targets": 985,
+      "csv_sha256": "572b2046ec1c67f9b9d041fae36256e20da6785e0e79fc688d7a81b11667b3e8",
+      "insufficient_negatives": 0,
+      "items": 14154,
+      "k": 10,
+      "negatives": 100,
+      "prepare_sha256": "5b96d9c93c9383d897a3136b14cad5b8cc0b3b02ed172e2e08a69a3ee024bdeb",
+      "ranking": "fixed_unique_train_catalog",
+      "sampling_seed": 1729,
+      "split": "validation",
+      "split_rule": "chronological_first_occurrence_penultimate",
+      "tie_break": "item_id",
+      "train_events": 18902,
+      "train_sha256": "31077d7ab1d58a817a607fc97d9f17af5562b48821aa3e18d92436e38ee2fee9",
+      "user_limit": 1500,
+      "users": 1500,
+      "validation_sha256": "25355205a87975a02516fe7dde08f01fedf1c4cbc0a4d4d92b589e92baa475a2",
+      "validation_users": 515
+    },
+    "random_seeds": [
+      42,
+      43
+    ],
+    "min_delta": 0.001,
+    "min_seed_wins": 2,
+    "python": "3.11.16 (main, Aug 27 2026, 14:44:21) [GCC 14.3.0]",
+    "packages": {
+      "PyYAML": "6.0.3",
+      "filelock": "4.0.1",
+      "numpy": "2.4.6",
+      "torch": "2.14.0"
+    },
+    "training": {
+      "batch_size": 128,
+      "device": "cpu",
+      "epochs": 1,
+      "lr": 0.001,
+      "max_len": 50,
+      "model": "sasrec",
+      "modular": true,
+      "n_items": 14154,
+      "n_users": 1500
+    }
+  }
+}

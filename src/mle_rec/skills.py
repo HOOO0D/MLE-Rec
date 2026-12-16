@@ -42,12 +42,14 @@ class SkillLibrary:
         self.db = db
 
     def list(self, scope: str | None = None, status: str | None = None) -> list[Record]:
+        # 列出所有Skill
         rows = self.db.execute("""SELECT data FROM mem.skills WHERE
             (? IS NULL OR scope=?) AND (? IS NULL OR status=?) ORDER BY rowid""",
             (scope, scope, status, status))
         return [json.loads(row[0]) for row in rows]
 
     def get(self, sid: str, version: int) -> Record:
+        # 获取Skill
         row = self.db.execute("SELECT data FROM mem.skills WHERE id=? AND version=?",
                               (sid, version)).fetchone()
         require(row, "unknown skill version")
@@ -85,11 +87,13 @@ class SkillLibrary:
                      confidence=0.0, created_at=now(), validation_ids=[])
         return self._save(skill, "PROPOSED", "draft")
 
-    def organize(self, sid: str, v: int) -> Record:
+    def organize(self, sid: str, v: int, *, counter_evidence=None, validation_plan=None) -> Record:
         skill = self.get(sid, v)
         evidence = skill["supporting_experiments"]
         require(len(set(evidence)) >= 2, "two distinct experiments required")
-        for eid in evidence:
+        if validation_plan is not None:
+            skill.update(validation_plan=validation_plan,counter_evidence=counter_evidence or [])
+        for eid in evidence + skill["counter_evidence"]:
             require(self.db.execute("""SELECT 1 FROM mem.episodes WHERE id=? AND scope=?
                 AND iteration>0""", (eid, skill["scope"])).fetchone(), "invalid skill evidence")
         skill["confidence"] = 0.25

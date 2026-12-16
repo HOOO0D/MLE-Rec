@@ -21,18 +21,19 @@ def ranks(scores: torch.Tensor, items: torch.Tensor) -> torch.Tensor:
     return better.sum(dim=1) + 1
 
 
-def evaluate(model, validation_path: Path, protocol: dict, seed: int) -> dict:
-    from amazon import left_pad
-    if (model.training or protocol["split"] != "validation" or protocol["k"] != 10
+def evaluate(model, validation_path: Path, protocol: dict, seed: int, *, observer=None, predictions=None) -> dict:
+    if model is not None:
+        from amazon import left_pad
+    if ((model is not None and model.training) or protocol["split"] != "validation" or protocol["k"] != 10
             or protocol["negatives"] != 100 or protocol["tie_break"] != "item_id"
             or protocol["ranking"] != "fixed_unique_train_catalog"):
         raise ValueError("invalid validation protocol")
-    device = next(model.parameters()).device
+    device = next(model.parameters()).device if model is not None else "cpu"
     seen_users = set()
     hits = ndcg = 0
     with validation_path.open(encoding="ascii") as f:
         while lines := list(islice(f, 256)):
-            users, histories, candidates = [], [], []
+            users, histories, candidates, lengths = [], [], [], []
             for line in lines:
                 uid, *values = map(int, line.split())
                 items, prefix = values[:101], values[101:]
@@ -42,10 +43,15 @@ def evaluate(model, validation_path: Path, protocol: dict, seed: int) -> dict:
                     raise ValueError("invalid validation row")
                 seen_users.add(uid)
                 users.append(uid)
-                histories.append(left_pad(prefix, getattr(model, "max_len", 1)))
+                if model is not None:
+                    histories.append(left_pad(prefix, getattr(model, "max_len", 1)))
                 candidates.append(items)
+                lengths.append(len(prefix))
             args = [torch.tensor(v, device=device) for v in (users, histories, candidates)]
-            rank = ranks(model.score_candidates(*args), args[2])
+            scores = model.score_candidates(*args) if model is not None else predictions(len(users))
+            rank = ranks(scores, args[2])
+            if observer:
+                observer.batch(scores, rank, candidates, lengths)
             hit = rank <= 10
             hits += hit.sum().item()
             ndcg += (hit / torch.log2(rank.double() + 1)).sum().item()

@@ -32,7 +32,8 @@ def supervise() -> None:
     begin = time.perf_counter()
     status = "FAILED"
     with Path("worker.log").open("wb") as log:
-        proc = subprocess.Popen([sys.executable, "-I", "-B", str(Path(__file__).with_name("worker.py"))],
+        script = "execution.py" if req.get("architecture") else "worker.py"
+        proc = subprocess.Popen([sys.executable, "-I", "-B", str(Path(__file__).with_name(script))],
                                 stdout=log, stderr=subprocess.STDOUT, start_new_session=os.name != "nt")
         Path("pid").write_text(str(proc.pid))
         try:

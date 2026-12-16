@@ -1,5 +1,11 @@
 # MLE-Rec V1 · Verification, Memory & Skill Evolution
 
+P6.4 [长程自主实验手册](docs/p64/README.md) 与 [验收记录](docs/p64/evidence/README.md) 提供单轮复验、五轮 Pilot、Full 准入、预算和恢复流程。真实实验只使用 Validation。
+
+P6.3 [SASRec 受控代码演化与验收记录](docs/p63/README.md) 支持 L1 注册变体和 L2 单函数补丁。默认仍为 L0 数值编辑。L2 仅在通过隔离自检的 Linux CPU 环境执行。
+
+P6.2 [研究上下文、诊断证据与配对实验](docs/p62/README.md) 新增 `ENHANCED_CONTEXT`。默认保留 `BASIC_CONTEXT`，数值编辑白名单不变。新实验使用新目录和新基线，历史报告可继续读取。
+
 P6.1 [真实 API 连接与 SASRec 第一轮](docs/p61/README.md) 支持显式加载本地 `.env`、离线配置检查、单次连通性测试和逐请求用量报告。新检出可复制 [.env.example](.env.example) 到 `.env`，已有文件请直接编辑。执行 `python mle.py --env-file .env llm-check` 只校验本地配置。真实请求需要执行 `llm-check --live` 或启动真实 Provider 实验。
 
 P5 [Amazon 实验手册与离线验收](docs/p5/README.md) 提供 `backbone/` 下的 SASRec 和 BPR-MF。每个 Campaign 固定一个模型，使用真实 PyTorch 训练、独立验证和双种子确认。可先跑无需 API 的 Baseline，再按需连接真实 LLM。

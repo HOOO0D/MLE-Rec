@@ -110,8 +110,12 @@ def split(path: Path, out: Path, limit: int) -> dict:
 
 
 def prepare(path: Path, out: Path, model: str, *, users: int = 10000, epochs: int = 3,
-            device: str = "cpu", campaign_id: str | None = None) -> Path:
+            device: str = "cpu", campaign_id: str | None = None,
+            context_mode: str = "BASIC_CONTEXT", diagnostics: bool = False, level: str = "L0") -> Path:
     label, filename, bindings = MODELS[model]
+    if level != "L0" and (model != "sasrec" or level not in ("L1", "L2") or
+                          (level == "L2" and device != "cpu")):
+        raise ValueError("controlled mode requires SASRec and L2 requires CPU")
     if epochs < 1 or device not in ("cpu", "cuda"):
         raise ValueError("invalid training options")
     out = out.resolve()
@@ -126,6 +130,7 @@ def prepare(path: Path, out: Path, model: str, *, users: int = 10000, epochs: in
         source_dir=str(ROOT), train_entrypoint=str(ROOT / "train.py"),
         evaluation_entrypoint=str(ROOT / "evaluate.py"),
         adapter="torch", provider="openai_compatible",
+        context_mode=context_mode, collect_diagnostics=diagnostics or context_mode == "ENHANCED_CONTEXT",
         primary_metric="NDCG@10", secondary_metrics=["Hit@10"], metric_direction="maximize",
         random_seeds=[42, 43], min_seed_wins=2, min_delta=0.001,
         gpu_budget=dict(experiment_seconds=3600, campaign_seconds=14400),
@@ -141,6 +146,11 @@ def prepare(path: Path, out: Path, model: str, *, users: int = 10000, epochs: in
         protocol=dict(split="validation", ranking="fixed_unique_train_catalog", k=10,
                       negatives=NEGATIVES, sampling_seed=SPLIT_SEED, tie_break="item_id",
                       split_rule="chronological_first_occurrence_penultimate", **stats))
+    if level != "L0":
+        task.update(mutation_mode="CONTROLLED_CODE_EVOLUTION", mutation_policy=dict(level=level),
+                    max_repairs=2, context_mode="ENHANCED_CONTEXT", collect_diagnostics=True)
+        task["training_config"]["modular"] = True
+        task["protected_files"].append("modular.py")
     spec = out / "task.yaml"
     spec.write_text(yaml.safe_dump(task, sort_keys=False), encoding="utf-8")
     return spec
@@ -155,6 +165,11 @@ if __name__ == "__main__":
     parser.add_argument("--epochs", type=int, default=3)
     parser.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
     parser.add_argument("--campaign-id")
+    parser.add_argument("--level", choices=["L0", "L1", "L2"], default="L0")
+    parser.add_argument("--context-mode", choices=["BASIC_CONTEXT", "ENHANCED_CONTEXT"],
+                        default="BASIC_CONTEXT")
+    parser.add_argument("--diagnostics", action="store_true")
     args = parser.parse_args()
     print(prepare(args.csv, args.output, args.model, users=args.users, epochs=args.epochs,
-                  device=args.device, campaign_id=args.campaign_id))
+                  device=args.device, campaign_id=args.campaign_id,
+                  context_mode=args.context_mode, diagnostics=args.diagnostics, level=args.level))

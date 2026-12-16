@@ -36,6 +36,11 @@ def export(root: Path, t: TaskSpec, state: Record, records: list[Record]) -> Pat
                 "", r["reflection"], "", "~~~diff", r["code_diff"], "~~~",
                 "", "~~~json", dump({k: v for k, v in r.items() if k != "code_diff"}), "~~~"]
         write(folder / "record.json", dump(r))
+        if "comparisons" in r:
+            write(folder / "comparison.json", dump(r["comparisons"]))
+        if "proposal_status" in r:
+            body[2:2] = ["### Research proposal", "", r["proposal_status"], "",
+                         "~~~json", dump(r["structured_proposal"]), "~~~", ""]
         if "duplicate" in r:
             used = [f"{sid} v{v}" for sid, v in r.get("skills_used", [])]
             body[2:2] = ["### Memory", "", f"Duplicate check · {r['duplicate']['status']}",
@@ -59,5 +64,8 @@ def export(root: Path, t: TaskSpec, state: Record, records: list[Record]) -> Pat
     write(root / "forbidden_patterns.json",
           dump([p for r in records for p in r.get("failure_patterns", [])]))
     path = root / "report.md"
+    if "campaign" in state:
+        from .campaign_report import export_campaign
+        lines.extend(export_campaign(root,t,state,records))
     write(path, "\n".join(lines))
     return path

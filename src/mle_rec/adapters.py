@@ -76,12 +76,20 @@ class PyTorchAdapter:
                        source=record["source"], config=self.task.training_config,
                        adapter=self.task.adapter, entry=self.task.train_entrypoint,
                        checkpoint=str(checkpoint or directory / "weights.pt"))
+        if self.task.collect_diagnostics and self.task.adapter == "torch" and job["stage"] in ("train", "evaluate"):
+            request["diagnostic_groups"] = str(self.workspace.root / "dataset_groups.json")
+        if self.workspace.policy.level != "L0":
+            request.update(architecture=True, reference=record["iteration"] == 0,
+                           backend=self.workspace.policy.backend,
+                           training_input=self.task.dataset_path)
         if job["stage"] == "verify":
             request["reference_loss"] = self.task.verification_loss
             request["peak_limit"] = self.task.peak_gpu_limit_mb
             structure = self.structure(Path(record["source"]))
             request["bindings"] = []
             for key, attr in self.task.module_bindings.items():
+                if self.workspace.policy.level != "L0":
+                    continue
                 file, _, name = key.partition(":")
                 request["bindings"].append([attr, structure[file]["editable"][name]])
         if checkpoint:
@@ -96,6 +104,7 @@ class PyTorchAdapter:
         else:
             write(path, dump(request))
         keep = {"PATH", "SYSTEMROOT", "SYSTEMDRIVE", "WINDIR", "COMSPEC", "TEMP", "TMP",
+                "XDG_RUNTIME_DIR", "DBUS_SESSION_BUS_ADDRESS",
                 "HOME", "USERPROFILE", "CUDA_VISIBLE_DEVICES", "CUDA_PATH", "LOCALAPPDATA"}
         env = {k: v for k, v in os.environ.items() if k.upper() in keep}
         flags = subprocess.CREATE_NEW_PROCESS_GROUP if os.name == "nt" else 0

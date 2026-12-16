@@ -11,7 +11,7 @@ from .schemas import Record, TaskSpec, dump, require
 
 EDGES = {
     "CREATED": {"PROPOSAL", "CANDIDATE", "FAILED"},
-    "PROPOSAL": {"CANDIDATE", "FAILED"},
+    "PROPOSAL": {"CANDIDATE", "FAILED", "MEMORY_UPDATE"},
     "CANDIDATE": {"PROPOSAL", "VERIFICATION", "FAILED"},
     "VERIFICATION": {"PROPOSAL", "TRAINING", "REJECTED", "FAILED"},
     "TRAINING": {"EVALUATION", "FAILED"},

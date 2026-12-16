@@ -1,0 +1,792 @@
+{
+  "backbone": "SASRec",
+  "baseline_id": "fixture-p62-sasrec-0000",
+  "baseline_scores": [
+    {
+      "Hit@10": 0.1009577641701994,
+      "NDCG@10": 0.04566464870559556
+    },
+    {
+      "Hit@10": 0.09530538546082587,
+      "NDCG@10": 0.043128921064228394
+    }
+  ],
+  "candidate_scores": [
+    {
+      "Hit@10": 0.1017428167687235,
+      "NDCG@10": 0.045989263114996126
+    }
+  ],
+  "comparison": {
+    "fixture-p62-sasrec-0000": {
+      "architecture_changes": [
+        "sasrec.py"
+      ],
+      "embedding_statistics_delta": {
+        "42": {
+          "item_embedding": {
+            "embedding_dimension": 0,
+            "near_zero_vector_ratio": 0.0,
+            "norm_mean": -0.0012621482205519285,
+            "norm_quantiles": {
+              "0.1": 0.009278932713122856,
+              "0.5": -0.003681552594202664,
+              "0.9": -0.0027557989424913387
+            },
+            "norm_std": -0.0004379934725738943,
+            "pair_count": 0,
+            "sampled_embedding_count": 0,
+            "sampled_pairwise_cosine_similarity": 0.0001654338727483714
+          },
+          "position_embedding": {
+            "embedding_dimension": 0,
+            "near_zero_vector_ratio": 0.0,
+            "norm_mean": -0.0027842417873769065,
+            "norm_quantiles": {
+              "0.1": -0.012825183683035313,
+              "0.5": -0.014075921026034166,
+              "0.9": 0.0007826297778041891
+            },
+            "norm_std": -0.00026511868940426453,
+            "pair_count": 0,
+            "sampled_embedding_count": 0,
+            "sampled_pairwise_cosine_similarity": 0.000466660839651422
+          }
+        }
+      },
+      "experiment_id": "fixture-p62-sasrec-0001",
+      "gradient_statistics_delta": {
+        "42": {
+          "global_gradient_l2_norm": -0.004554617766464819,
+          "inf_gradient_count": 0.0,
+          "max_absolute_gradient": 0.0008944809436798179,
+          "mean_absolute_gradient": 1.5162180195521158e-06,
+          "missing_gradient_count": 0.0,
+          "nan_gradient_count": 0.0,
+          "nonzero_gradient_ratio": 0.0009028121436409423,
+          "per_module_gradient_norm": {
+            "attention": -0.0012536319216987085,
+            "embedding": -0.0012262257047775948,
+            "ffn": -0.0013478548382907796,
+            "normalization": -0.003936529967501379
+          },
+          "samples": 0
+        }
+      },
+      "group_metric_delta": {
+        "42": {
+          "active": {
+            "Hit@10": -0.000359324469996411,
+            "NDCG@10": 0.0005707461891122506,
+            "n": 0
+          },
+          "head": {
+            "Hit@10": 0.0010804970286331789,
+            "NDCG@10": 0.0003685371137203963,
+            "n": 0
+          },
+          "less_active": {
+            "Hit@10": 0.0016731734523145608,
+            "NDCG@10": 0.0001335980282132776,
+            "n": 0
+          },
+          "long": {
+            "Hit@10": 0.0,
+            "NDCG@10": 0.001259225556645649,
+            "n": 0
+          },
+          "short": {
+            "Hit@10": 0.0008591065292096189,
+            "NDCG@10": 0.0002364526362325925,
+            "n": 0
+          },
+          "tail": {
+            "Hit@10": 0.0003749531308586407,
+            "NDCG@10": 0.00026364633613765176,
+            "n": 0
+          }
+        }
+      },
+      "numeric_changes": {
+        "sasrec.py:DROPOUT": [
+          0.5,
+          0.2
+        ]
+      },
+      "parameter_delta": 0,
+      "per_seed_delta": {
+        "42": {
+          "Hit@10": 0.0007850525985240997,
+          "NDCG@10": 0.0003246144094005629
+        }
+      },
+      "primary_metric_delta": 0.0003246144094005629,
+      "reference": "fixture-p62-sasrec-0000",
+      "secondary_metric_delta": {
+        "Hit@10": 0.0007850525985240997
+      },
+      "status": "PRELIMINARY",
+      "training_time_delta": {
+        "42": -0.1737636999996539
+      },
+      "verification_differences": {
+        "G3": [
+          "PASS",
+          "FAIL"
+        ],
+        "G4": [
+          "PASS",
+          "NOT_VERIFIABLE"
+        ]
+      }
+    }
+  },
+  "decision": "REJECTED",
+  "diagnostic_reports": {
+    "42": {
+      "embedding_statistics": {
+        "item_embedding": {
+          "embedding_dimension": 50,
+          "matrix_shape": [
+            45913,
+            50
+          ],
+          "near_zero_vector_ratio": 0.0,
+          "norm_mean": 7.042112759545241,
+          "norm_quantiles": {
+            "0.1": 6.13993471981415,
+            "0.5": 7.06592226260145,
+            "0.9": 7.862758848824698
+          },
+          "norm_std": 0.6930992227232826,
+          "pair_count": 256,
+          "sampled_embedding_count": 512,
+          "sampled_pairwise_cosine_similarity": 0.001085302486446661,
+          "sampling": "local RNG, uniform without replacement, exclude PAD, disjoint pairs",
+          "seconds": 0.0017559999996592524,
+          "seed": 42
+        },
+        "position_embedding": {
+          "embedding_dimension": 50,
+          "matrix_shape": [
+            50,
+            50
+          ],
+          "near_zero_vector_ratio": 0.0,
+          "norm_mean": 7.058818192185653,
+          "norm_quantiles": {
+            "0.1": 6.099076244492604,
+            "0.5": 7.067490228602557,
+            "0.9": 7.94774413379998
+          },
+          "norm_std": 0.6854978587585779,
+          "pair_count": 25,
+          "sampled_embedding_count": 50,
+          "sampled_pairwise_cosine_similarity": 0.011679466058076918,
+          "sampling": "local RNG, uniform without replacement, exclude PAD, disjoint pairs",
+          "seconds": 0.0004678999994212063,
+          "seed": 42
+        }
+      },
+      "eval_artifact": "fixture-p62-sasrec-0000/evaluate-8cd0228e397f4f1e9391a9fb7858a7b7/diagnostics.json",
+      "eval_artifact_sha256": "fdba209fe1ca10738b0eee966f5f5a1b453658c66e04f9d90caa71d1498d9485",
+      "evaluation_diagnostics": {
+        "groups": {
+          "active": {
+            "Hit@10": 0.1013295005389867,
+            "NDCG@10": 0.044732285476326336,
+            "n": 2783
+          },
+          "head": {
+            "Hit@10": 0.10588870880605078,
+            "NDCG@10": 0.04769266015419325,
+            "n": 3702
+          },
+          "less_active": {
+            "Hit@10": 0.10066926938092582,
+            "NDCG@10": 0.04638823121174611,
+            "n": 3586
+          },
+          "long": {
+            "Hit@10": 0.11293260473588343,
+            "NDCG@10": 0.05100950822131284,
+            "n": 549
+          },
+          "short": {
+            "Hit@10": 0.09982817869415808,
+            "NDCG@10": 0.045160468658494414,
+            "n": 5820
+          },
+          "tail": {
+            "Hit@10": 0.09411323584551931,
+            "NDCG@10": 0.04284961369145652,
+            "n": 2667
+          }
+        },
+        "scores": {
+          "candidates": {
+            "max": 30.389402389526367,
+            "mean": -0.00390125649256053,
+            "min": -28.015295028686523,
+            "n": 643269,
+            "std": 5.459898000583247
+          },
+          "margin": {
+            "max": 23.675014945268632,
+            "mean": 0.012758872078848335,
+            "min": -22.807091907858847,
+            "n": 6369,
+            "std": 5.500950095675237
+          },
+          "negative": {
+            "max": 30.389402389526367,
+            "mean": -0.004027581958687742,
+            "min": -28.015295028686523,
+            "n": 636900,
+            "std": 5.459785762419283
+          },
+          "positive": {
+            "max": 23.047306060791016,
+            "mean": 0.008731290120160605,
+            "min": -22.148374557495117,
+            "n": 6369,
+            "std": 5.471095459356284
+          }
+        },
+        "seconds": 0.013728399999308749,
+        "thresholds": {
+          "activity_cut": 5.0,
+          "length_cut": 16
+        }
+      },
+      "gradient_statistics": {
+        "global_gradient_l2_norm": 0.45686766312516475,
+        "inf_gradient_count": 0.0,
+        "interval": 50,
+        "max_absolute_gradient": 0.0934711366891861,
+        "mean_absolute_gradient": 1.7616822780836835e-05,
+        "missing_gradient_count": 0.0,
+        "nan_gradient_count": 0.0,
+        "nonzero_gradient_ratio": 0.049276502356004045,
+        "per_module_gradient_norm": {
+          "attention": 0.09190177290012196,
+          "embedding": 0.14620701858995513,
+          "ffn": 0.09033830352139477,
+          "normalization": 0.4130277811024735
+        },
+        "samples": 5,
+        "seconds": 0.053604999999151914
+      },
+      "train_artifact": "fixture-p62-sasrec-0000/train-572cfe3656d24cb1914b3068221d3226/diagnostics.json",
+      "train_artifact_sha256": "867b18dcf430228e1fc86b95760eb0fdbb5697edc4cce455fb930706bfad6c44",
+      "training_diagnostics": {
+        "epochs": [
+          {
+            "epoch": 1,
+            "learning_rate": 0.001,
+            "loss": 2.828167366701986,
+            "nonfinite_loss_count": 0,
+            "optimizer_steps": 79,
+            "parameter_count": 2323850,
+            "peak_gpu_memory": 90.61376953125,
+            "positions": 70966,
+            "training_loss": 2.828167366701986,
+            "training_time": 1.1056791000000885,
+            "validation_metric_if_scheduled": null
+          },
+          {
+            "epoch": 2,
+            "learning_rate": 0.001,
+            "loss": 2.593588462885951,
+            "nonfinite_loss_count": 0,
+            "optimizer_steps": 79,
+            "parameter_count": 2323850,
+            "peak_gpu_memory": 90.6279296875,
+            "positions": 70966,
+            "training_loss": 2.593588462885951,
+            "training_time": 0.8203626000004078,
+            "validation_metric_if_scheduled": null
+          },
+          {
+            "epoch": 3,
+            "learning_rate": 0.001,
+            "loss": 2.348209192363593,
+            "nonfinite_loss_count": 0,
+            "optimizer_steps": 79,
+            "parameter_count": 2323850,
+            "peak_gpu_memory": 90.6435546875,
+            "positions": 70966,
+            "training_loss": 2.348209192363593,
+            "training_time": 0.7810272999995505,
+            "validation_metric_if_scheduled": null
+          }
+        ],
+        "observations": []
+      },
+      "training_time": 3.9194516999996267
+    },
+    "43": {
+      "embedding_statistics": {
+        "item_embedding": {
+          "embedding_dimension": 50,
+          "matrix_shape": [
+            45913,
+            50
+          ],
+          "near_zero_vector_ratio": 0.0,
+          "norm_mean": 7.009563193597003,
+          "norm_quantiles": {
+            "0.1": 6.172983900267728,
+            "0.5": 6.993331409222838,
+            "0.9": 7.900615752415518
+          },
+          "norm_std": 0.6946123043455891,
+          "pair_count": 256,
+          "sampled_embedding_count": 512,
+          "sampled_pairwise_cosine_similarity": 0.0016213533998386987,
+          "sampling": "local RNG, uniform without replacement, exclude PAD, disjoint pairs",
+          "seconds": 0.0017368000007991213,
+          "seed": 43
+        },
+        "position_embedding": {
+          "embedding_dimension": 50,
+          "matrix_shape": [
+            50,
+            50
+          ],
+          "near_zero_vector_ratio": 0.0,
+          "norm_mean": 7.349939711510979,
+          "norm_quantiles": {
+            "0.1": 6.307406501809709,
+            "0.5": 7.424698205978039,
+            "0.9": 8.429252784894775
+          },
+          "norm_std": 0.8674515504751937,
+          "pair_count": 25,
+          "sampled_embedding_count": 50,
+          "sampled_pairwise_cosine_similarity": -0.04159499748706734,
+          "sampling": "local RNG, uniform without replacement, exclude PAD, disjoint pairs",
+          "seconds": 0.0005701000000044587,
+          "seed": 43
+        }
+      },
+      "eval_artifact": "fixture-p62-sasrec-0000/evaluate-f8d6f096beb447d09cb9a12659d7cafb/diagnostics.json",
+      "eval_artifact_sha256": "cd85f19425b8137e21a25290d3d7ad563cbf07eced7f9958ac0ed5dd1ce2fbfa",
+      "evaluation_diagnostics": {
+        "groups": {
+          "active": {
+            "Hit@10": 0.09270571325907294,
+            "NDCG@10": 0.040965756461182765,
+            "n": 2783
+          },
+          "head": {
+            "Hit@10": 0.10075634792004322,
+            "NDCG@10": 0.045968827266608725,
+            "n": 3702
+          },
+          "less_active": {
+            "Hit@10": 0.0973229224762967,
+            "NDCG@10": 0.04480769604757353,
+            "n": 3586
+          },
+          "long": {
+            "Hit@10": 0.09836065573770492,
+            "NDCG@10": 0.041181644803571005,
+            "n": 549
+          },
+          "short": {
+            "Hit@10": 0.09501718213058419,
+            "NDCG@10": 0.0433126074331461,
+            "n": 5820
+          },
+          "tail": {
+            "Hit@10": 0.08773903262092239,
+            "NDCG@10": 0.0391869140296531,
+            "n": 2667
+          }
+        },
+        "scores": {
+          "candidates": {
+            "max": 25.351909637451172,
+            "mean": -0.008276155105591538,
+            "min": -24.346664428710938,
+            "n": 643269,
+            "std": 5.4630047804560675
+          },
+          "margin": {
+            "max": 21.874288898706435,
+            "mean": -0.09139794161316597,
+            "min": -20.441565309762954,
+            "n": 6369,
+            "std": 5.509726667986632
+          },
+          "negative": {
+            "max": 25.351909637451172,
+            "mean": -0.007371224990609696,
+            "min": -24.346664428710938,
+            "n": 636900,
+            "std": 5.462802097210088
+          },
+          "positive": {
+            "max": 21.232467651367188,
+            "mean": -0.09876916660377567,
+            "min": -20.2926025390625,
+            "n": 6369,
+            "std": 5.482481022000528
+          }
+        },
+        "seconds": 0.014830100000835955,
+        "thresholds": {
+          "activity_cut": 5.0,
+          "length_cut": 16
+        }
+      },
+      "gradient_statistics": {
+        "global_gradient_l2_norm": 0.46084086818377246,
+        "inf_gradient_count": 0.0,
+        "interval": 50,
+        "max_absolute_gradient": 0.09535729736089707,
+        "mean_absolute_gradient": 1.7621056589732564e-05,
+        "missing_gradient_count": 0.0,
+        "nan_gradient_count": 0.0,
+        "nonzero_gradient_ratio": 0.050722637003248916,
+        "per_module_gradient_norm": {
+          "attention": 0.08926423052107475,
+          "embedding": 0.1439702521632,
+          "ffn": 0.0891131749663063,
+          "normalization": 0.4191268310981928
+        },
+        "samples": 5,
+        "seconds": 0.07487529999980325
+      },
+      "train_artifact": "fixture-p62-sasrec-0000/train-ca8eadbdd99e469198ba4bf515e772e3/diagnostics.json",
+      "train_artifact_sha256": "c7fd33b94c266742e7b1373fba2f7b50fb797095f883e36fd1a98cc624bf620e",
+      "training_diagnostics": {
+        "epochs": [
+          {
+            "epoch": 1,
+            "learning_rate": 0.001,
+            "loss": 2.802869625953362,
+            "nonfinite_loss_count": 0,
+            "optimizer_steps": 79,
+            "parameter_count": 2323850,
+            "peak_gpu_memory": 90.62255859375,
+            "positions": 70966,
+            "training_loss": 2.802869625953362,
+            "training_time": 1.0771675000005416,
+            "validation_metric_if_scheduled": null
+          },
+          {
+            "epoch": 2,
+            "learning_rate": 0.001,
+            "loss": 2.5821691707401926,
+            "nonfinite_loss_count": 0,
+            "optimizer_steps": 79,
+            "parameter_count": 2323850,
+            "peak_gpu_memory": 90.66162109375,
+            "positions": 70966,
+            "training_loss": 2.5821691707401926,
+            "training_time": 0.7460645000001023,
+            "validation_metric_if_scheduled": null
+          },
+          {
+            "epoch": 3,
+            "learning_rate": 0.001,
+            "loss": 2.344303270161422,
+            "nonfinite_loss_count": 0,
+            "optimizer_steps": 79,
+            "parameter_count": 2323850,
+            "peak_gpu_memory": 90.66162109375,
+            "positions": 70966,
+            "training_loss": 2.344303270161422,
+            "training_time": 0.7567270999998073,
+            "validation_metric_if_scheduled": null
+          }
+        ],
+        "observations": []
+      },
+      "training_time": 3.818563200000426
+    }
+  },
+  "feedback": {
+    "HYPOTHESIS": "Training duration may matter",
+    "INCONCLUSIVE": "No causal identification",
+    "INTERPRETATION": "Paired comparison: PRELIMINARY",
+    "OBSERVED_FACT": [
+      "EV:fixture-p62-sasrec-0001:all:vs-fixture-p62-sasrec-0000"
+    ]
+  },
+  "gates": {
+    "G0": "PASS",
+    "G1": "PASS",
+    "G2": "PASS",
+    "G3": "FAIL",
+    "G4": "NOT_VERIFIABLE"
+  },
+  "mode": "scripted proposal and reflection, real training",
+  "profile": {
+    "dataset_hash": "22ffaebaf6da5ba80e0a60920c0584c46f6db7b4b9ba76a3439c382ee79bcfc4",
+    "methods": {
+      "coverage": "Frozen manifest: eligible/U, excluded=U-eligible. Cold and insufficient counts among U. No validation labels read.",
+      "general": "train.tsv rows U, distinct items I, events N. Density=N/(U*I), sparsity=1-density. Mean=N/U, median=middle or middle pair average.",
+      "histograms": "Frequency -> item count over I or prefix length -> user count over U.",
+      "popularity": "Head=ceil(0.2*I) most frequent items, ascending ID breaks ties. Ratios divide by I. Concentration=head events/N.",
+      "sequence": "Full deduplicated training prefix lengths over U. Nearest-rank p90/p95."
+    },
+    "seconds": 0.04412739999952464,
+    "values": {
+      "cold_start_target_count": 3631,
+      "eligible_validation_users": 6369,
+      "excluded_validation_users": 3631,
+      "head_item_ratio": 0.20001306847882908,
+      "insufficient_negatives_count": 0,
+      "interaction_concentration": 0.5013643265706881,
+      "interaction_density": 0.00019077583202648546,
+      "item_popularity_distribution": {
+        "1": 29783,
+        "10": 121,
+        "11": 105,
+        "117": 1,
+        "12": 83,
+        "128": 1,
+        "13": 51,
+        "14": 49,
+        "15": 39,
+        "16": 22,
+        "17": 24,
+        "18": 18,
+        "19": 23,
+        "2": 8584,
+        "20": 12,
+        "21": 10,
+        "22": 15,
+        "23": 15,
+        "24": 9,
+        "25": 6,
+        "26": 4,
+        "27": 7,
+        "279": 1,
+        "28": 7,
+        "29": 7,
+        "3": 3279,
+        "30": 1,
+        "32": 2,
+        "34": 3,
+        "35": 4,
+        "36": 3,
+        "37": 1,
+        "38": 3,
+        "39": 3,
+        "4": 1473,
+        "40": 3,
+        "41": 2,
+        "42": 3,
+        "43": 1,
+        "44": 5,
+        "45": 2,
+        "46": 1,
+        "5": 864,
+        "50": 1,
+        "51": 3,
+        "52": 1,
+        "55": 2,
+        "57": 1,
+        "58": 2,
+        "6": 529,
+        "60": 2,
+        "61": 1,
+        "7": 346,
+        "79": 1,
+        "8": 210,
+        "9": 162,
+        "95": 1
+      },
+      "mean_interactions_per_user": 8.7589,
+      "median_interactions_per_user": 5.0,
+      "number_of_interactions": 87589,
+      "number_of_items": 45912,
+      "number_of_users": 10000,
+      "sequence_length_max": 680,
+      "sequence_length_mean": 8.7589,
+      "sequence_length_median": 5.0,
+      "sequence_length_min": 3,
+      "sequence_length_p90": 16,
+      "sequence_length_p95": 24,
+      "sparsity": 0.9998092241679735,
+      "tail_item_ratio": 0.799986931521171,
+      "user_activity_distribution": {
+        "10": 293,
+        "100": 1,
+        "101": 1,
+        "103": 1,
+        "107": 1,
+        "11": 228,
+        "112": 1,
+        "115": 1,
+        "117": 1,
+        "12": 186,
+        "121": 1,
+        "122": 3,
+        "123": 1,
+        "124": 1,
+        "127": 2,
+        "129": 1,
+        "13": 141,
+        "130": 1,
+        "134": 1,
+        "14": 151,
+        "142": 1,
+        "146": 1,
+        "149": 1,
+        "15": 133,
+        "16": 96,
+        "165": 1,
+        "169": 1,
+        "17": 111,
+        "18": 87,
+        "181": 2,
+        "19": 58,
+        "20": 66,
+        "203": 1,
+        "209": 1,
+        "21": 56,
+        "212": 1,
+        "22": 55,
+        "226": 1,
+        "23": 31,
+        "230": 1,
+        "24": 41,
+        "248": 1,
+        "25": 37,
+        "252": 1,
+        "26": 26,
+        "27": 31,
+        "28": 20,
+        "29": 20,
+        "293": 1,
+        "3": 2515,
+        "30": 25,
+        "31": 17,
+        "317": 1,
+        "32": 12,
+        "33": 19,
+        "34": 18,
+        "35": 11,
+        "36": 13,
+        "37": 12,
+        "379": 1,
+        "38": 10,
+        "382": 1,
+        "39": 13,
+        "4": 1730,
+        "40": 5,
+        "41": 1,
+        "42": 3,
+        "43": 8,
+        "44": 8,
+        "45": 9,
+        "46": 10,
+        "47": 8,
+        "48": 4,
+        "49": 2,
+        "5": 1178,
+        "50": 5,
+        "51": 4,
+        "52": 4,
+        "53": 5,
+        "54": 4,
+        "55": 4,
+        "56": 6,
+        "57": 2,
+        "58": 3,
+        "59": 2,
+        "6": 812,
+        "60": 6,
+        "61": 3,
+        "62": 1,
+        "63": 1,
+        "64": 5,
+        "65": 5,
+        "66": 4,
+        "67": 1,
+        "68": 1,
+        "680": 1,
+        "69": 2,
+        "7": 647,
+        "70": 5,
+        "71": 1,
+        "72": 4,
+        "73": 1,
+        "76": 2,
+        "78": 5,
+        "79": 2,
+        "8": 498,
+        "81": 2,
+        "83": 1,
+        "84": 1,
+        "85": 3,
+        "89": 1,
+        "9": 403,
+        "90": 2,
+        "91": 2,
+        "95": 1,
+        "97": 1,
+        "98": 1,
+        "99": 2
+      },
+      "validation_coverage": 0.6369
+    }
+  },
+  "proposal": {
+    "change": {
+      "file": "sasrec.py",
+      "value": 0.2,
+      "variable": "DROPOUT"
+    },
+    "experiment_plan": {
+      "controlled_variables": [
+        "seeds",
+        "epochs"
+      ],
+      "diagnostic_targets": [
+        "loss",
+        "NDCG@10"
+      ],
+      "estimated_cost": "At most two seed runs",
+      "failure_criteria": "Either seed below threshold",
+      "primary_metric": "NDCG@10",
+      "secondary_metrics": [
+        "Hit@10"
+      ],
+      "success_criteria": "Pass both paired seeds"
+    },
+    "hypothesis": {
+      "alternative_explanations": [
+        "Limited training epochs"
+      ],
+      "assumptions": [
+        "Identical validation candidates"
+      ],
+      "evidence_ids": [
+        "EV:fixture-p62-sasrec-0000:42:training_diagnostics"
+      ],
+      "falsification_conditions": [
+        "Either seed improves by less than 0.001"
+      ],
+      "observation": "Last recorded training loss 2.3482.",
+      "predicted_outcomes": [
+        "Paired NDCG@10 increases by >=0.001 on both seeds"
+      ],
+      "proposed_intervention": "DROPOUT -> 0.2",
+      "suspected_mechanism": "Weaker masking may help fitting",
+      "target_component": "DROPOUT",
+      "uncertainty": "No independent split"
+    },
+    "novelty_check": {
+      "difference_from_prior_attempts": "First candidate",
+      "justification": "Single controlled intervention",
+      "related_experiment_ids": []
+    },
+    "status": "PROPOSED"
+  }
+}

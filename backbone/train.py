@@ -2,6 +2,7 @@
 import json
 import random
 import sys
+import time
 from itertools import islice
 from pathlib import Path
 
@@ -100,7 +101,7 @@ def smoke_test(model, config):
         raise ValueError("padding row changed")
 
 
-def train(model, train_path: Path, config: dict, seed: int) -> None:
+def train(model, train_path: Path, config: dict, seed: int, *, observer=None) -> None:
     rows = histories(train_path, config)
     samples = examples(rows, config)
     rng = random.Random(seed)
@@ -109,6 +110,7 @@ def train(model, train_path: Path, config: dict, seed: int) -> None:
     model.train()
     with Path("epochs.jsonl").open("x", encoding="utf-8") as log:
         for epoch in range(config["epochs"]):
+            start = time.perf_counter()
             rng.shuffle(samples)
             total = count = 0
             for offset in range(0, len(samples), size):
@@ -116,11 +118,19 @@ def train(model, train_path: Path, config: dict, seed: int) -> None:
                 optimizer.zero_grad(set_to_none=True)
                 loss = compute_loss(model(*batch["args"]), batch, config)
                 if not torch.isfinite(loss).item():
+                    if observer:
+                        failed = observer.epoch(None, start, offset//size, optimizer.param_groups[0]["lr"])
+                        print(json.dumps(dict(epoch=epoch+1, **failed)), file=log, flush=True)
                     raise ValueError("non-finite training loss")
                 loss.backward()
+                if observer:
+                    observer.backward_done()
                 optimizer.step()
                 weight = len(batch["target"])
                 total += loss.item() * weight
                 count += weight
-            print(json.dumps(dict(epoch=epoch+1, positions=count, loss=total/count),
-                             allow_nan=False), file=log, flush=True)
+            row = dict(epoch=epoch+1, positions=count, loss=total/count)
+            if observer:
+                row.update(observer.epoch(row["loss"], start, (len(samples)+size-1)//size,
+                                          optimizer.param_groups[0]["lr"]))
+            print(json.dumps(row, allow_nan=False), file=log, flush=True)

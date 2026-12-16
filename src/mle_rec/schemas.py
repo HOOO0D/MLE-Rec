@@ -76,6 +76,11 @@ class TaskSpec:
     max_parameters: int | None = None
     memory_context_bytes: int = 16384
     distill_interval: int = 5
+    context_mode: str = "BASIC_CONTEXT"
+    context_bytes: int = 32768
+    collect_diagnostics: bool = False
+    mutation_mode: str = "NUMERIC_ONLY"
+    mutation_policy: Record = field(default_factory=dict)
 
     @classmethod
     def load(cls, path: Path) -> TaskSpec:
@@ -94,6 +99,11 @@ class TaskSpec:
         return cls(**raw)
 
     def __post_init__(self) -> None:
+        from .mutation import MutationPolicy
+        MutationPolicy.parse(self)
+        require(self.context_mode in ("BASIC_CONTEXT", "ENHANCED_CONTEXT"), "invalid context mode")
+        require(type(self.context_bytes) is int and self.context_bytes >= 1024, "invalid context budget")
+        require(type(self.collect_diagnostics) is bool, "invalid diagnostic switch")
         require(all(isinstance(s, str) and s.strip() for s in (
             self.task_name, self.task_type, self.backbone_name, self.dataset_name,
             self.source_dir, self.train_entrypoint, self.evaluation_entrypoint)), "missing task field")

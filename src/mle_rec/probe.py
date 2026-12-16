@@ -52,6 +52,14 @@ def run(entry, model, request: dict, count: int) -> dict:
                 check(name, None, "missing verification_batch(config, seed)")
                 raise LookupError("required probe unavailable")
             batch = entry.verification_batch(config, request["seed"])
+            if request.get("architecture"):
+                from architecture import ArchitectureVerifier
+                name = "architecture_contract"
+                ArchitectureVerifier.check(model, config, batch, request["reference"])
+                check(name, True, "shape, dtype, index, causality, padding, modes, candidate scores")
+                if request["reference"]:
+                    check("reference_equivalence", True, "forward, loss, scores, gradients, count")
+                check("intended_mechanism", None, "natural-language mechanism needs review")
             args = batch["args"]
             shapes = batch["input_shapes"]
             check("input_shapes", bool(args) and len(args) == len(shapes) and all(

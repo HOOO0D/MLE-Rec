@@ -1,0 +1,3 @@
+iteration,candidate,best_so_far,reserved_device_seconds,api_calls,cumulative_tokens,cumulative_estimated_usd,failure,repeated_proposal_rate,new_skills
+0,0.04397031323882814,0.04397031323882814,22.510770737000005,0,0,0,,,0
+1,0.044162221339199226,0.04397031323882814,42.70370984,3,15671,,PERFORMANCE_FAILURE,0.0,0

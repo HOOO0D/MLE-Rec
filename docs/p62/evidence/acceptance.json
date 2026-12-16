@@ -1,0 +1,114 @@
+{
+  "tests": {
+    "tests": "96",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "time": "210.467"
+  },
+  "sasrec_parity": [
+    {
+      "seed": 42,
+      "metrics": {
+        "Hit@10": 0.1009577641701994,
+        "NDCG@10": 0.04566464870559556
+      },
+      "equal_tensors": 26,
+      "tensors": 26
+    },
+    {
+      "seed": 43,
+      "metrics": {
+        "Hit@10": 0.09530538546082587,
+        "NDCG@10": 0.043128921064228394
+      },
+      "equal_tensors": 26,
+      "tensors": 26
+    }
+  ],
+  "live_first_attempt": {
+    "ENHANCED_CONTEXT": {
+      "http_status": 404,
+      "status": "HTTP_ERROR",
+      "latency_ms": 1787.79
+    }
+  },
+  "offline_pair": {
+    "arms": {
+      "BASIC_CONTEXT": {
+        "context_bytes": 6149,
+        "context_sha256": "595eb2990cc2ce0d2a8adb238f4afca455d0d9284cf2c8dd191cbaca426732b4",
+        "duplicate": 0,
+        "label": "Y",
+        "novelty": {
+          "references": [],
+          "status": "NEW"
+        },
+        "status": "PROPOSED",
+        "valid_proposal": 1,
+        "valid_reference_rate": 1.0
+      },
+      "ENHANCED_CONTEXT": {
+        "context_bytes": 22582,
+        "context_sha256": "627e741f70dcf7ce7239d2f707a2a4dea5be6043613529797084ec422643b75c",
+        "duplicate": 0,
+        "label": "X",
+        "novelty": {
+          "references": [],
+          "status": "NEW"
+        },
+        "status": "PROPOSED",
+        "valid_proposal": 1,
+        "valid_reference_rate": 1.0
+      }
+    },
+    "frozen": {
+      "calls_per_arm": 1,
+      "champion": "p62-sasrec-0000",
+      "commit": "4663a7d3e89ba80f3d9fe5bd4092cd1c54f25907",
+      "editable": {
+        "sasrec.py": [
+          "DIM",
+          "HEADS",
+          "BLOCKS",
+          "DROPOUT"
+        ]
+      },
+      "max_output_tokens": 2048,
+      "protocol_hash": "24d13f1010d3f65e686c4489e4adc440bf426f24964123289658d2287eae3510",
+      "remaining": {
+        "calls": 12,
+        "iterations": 5,
+        "seconds": 14376.384461599999
+      },
+      "seed_list": [
+        42,
+        43
+      ],
+      "skills_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "mode": "fixture",
+    "rubric": {
+      "alternatives": [
+        "absent or paraphrase",
+        "distinct plausible explanation",
+        "credible rival with a discriminating observation"
+      ],
+      "falsifiability": [
+        "no disconfirming result",
+        "metric and direction",
+        "quantitative paired threshold plus explicit disconfirming diagnostic"
+      ],
+      "grounding": [
+        "material unsupported fact",
+        "valid source but weak inference",
+        "correct numbers, scope and calibrated interpretation"
+      ],
+      "mechanism": [
+        "unsupported assertion",
+        "plausible link to one observation",
+        "specific measurable mechanism linked to evidence with scope limits"
+      ]
+    }
+  }
+}

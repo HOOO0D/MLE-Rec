@@ -11,13 +11,18 @@ class BudgetManager:
         self.task, self.state = task, state
 
     def remaining(self) -> Record:
+        seconds = self.task.gpu_budget["campaign_seconds"] - self.state["seconds"]
+        if "campaign" in self.state:
+            from .campaign import wall
+            seconds = min(seconds, wall(self.state))
         return dict(iterations=self.task.max_iterations - self.state["iterations"],
                     calls=self.task.llm_call_budget - self.state["calls"],
-                    seconds=self.task.gpu_budget["campaign_seconds"] - self.state["seconds"])
+                    seconds=seconds)
 
     def exhausted(self) -> str | None:
         # Do not admit a round that cannot afford both planning and reflection.
-        return next((k for k, v in self.remaining().items() if v < 2 and k == "calls"
+        need = 3 if self.task.mutation_policy.get("level") == "L2" else 2
+        return next((k for k, v in self.remaining().items() if v < need and k == "calls"
                      or v <= 0), None)
 
     def reserve(self, r: Record, stage: str, directory: str) -> Record:

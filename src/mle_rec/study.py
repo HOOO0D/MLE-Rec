@@ -59,8 +59,9 @@ def validate(base: Path, memory: Memory, sid: str, version: int, task: TaskSpec)
     library = memory.skills
     candidate = library.get(sid, version)
     require(candidate["validation_status"] == "CANDIDATE", "expected a candidate skill")
-    require(task.max_iterations >= 3 and task.llm_call_budget >= 2 * task.max_iterations,
-            "each arm needs at least three rounds and two provider calls per round")
+    calls = 3 if task.mutation_policy.get("level") == "L2" else 2
+    require(task.max_iterations >= 3 and task.llm_call_budget >= calls * task.max_iterations,
+            f"each arm needs at least three rounds and {calls} provider calls per round")
     require(len(task.random_seeds) > 1 or task.confirmation_path, "confirmation required")
     frozen = dict(original=Workspace(base, task).manifest(Path(task.source_dir)), inputs=task.inputs())
     scope = scope_of(task, frozen)

@@ -1,0 +1,36 @@
+[
+  {
+    "seed": 42,
+    "validation": {
+      "NDCG@10": 0.045203918388745386,
+      "Hit@10": 0.0993876589731512
+    },
+    "identical_validation": true,
+    "parameters": 2323850,
+    "checks": [
+      "initial weights",
+      "forward",
+      "scores",
+      "loss",
+      "gradients",
+      "parameter count"
+    ]
+  },
+  {
+    "seed": 43,
+    "validation": {
+      "NDCG@10": 0.04235062845285216,
+      "Hit@10": 0.09373528026377767
+    },
+    "identical_validation": true,
+    "parameters": 2323850,
+    "checks": [
+      "initial weights",
+      "forward",
+      "scores",
+      "loss",
+      "gradients",
+      "parameter count"
+    ]
+  }
+]

@@ -40,10 +40,22 @@ def trajectory(r: Record, parent: Record | None) -> Record:
         diagnostic[gate] = dict(status=report["status"], failed_checks=report["failed_checks"],
                                 unverified=[k for k, v in report["checks"].items()
                                             if v == "NOT_VERIFIABLE"])
-    return dict(previous_modification=r.get("change"), verification_diagnostics=diagnostic,
+    comparison = r.get("comparisons", {}).get(r.get("parent_experiment_id"), {})
+    details = {}
+    if comparison:
+        details = dict(comparison_status=comparison["status"],
+                       historical_references=list(r["comparisons"]),
+                       paired_performance=comparison.get("per_seed_delta"),
+                       training_dynamics={k: v.get("training_diagnostics", {}).get("observations", [])
+                                          for k, v in r.get("diagnostics", {}).items()},
+                       diagnostic_evidence={k: f"{r['experiment_id']}/comparison.json#/{r['parent_experiment_id']}/{k}"
+                         for k in ("gradient_statistics_delta", "embedding_statistics_delta", "group_metric_delta")
+                         if k in comparison})
+    return dict(**details, previous_modification=r.get("change"), verification_diagnostics=diagnostic,
                 metric_changes={"directional_validation_delta": r.get("delta")},
                 resource_changes={k: r[k] - parent[k] for k in (
-                    "training_time", "peak_gpu_memory", "parameters", "gpu_seconds")} if parent else {},
+                    "training_time", "peak_gpu_memory", "parameters", "gpu_seconds")}
+                    if parent and len(parent["trials"]) == len(r["trials"]) else {},
                 failure_patterns=r.get("failure_patterns", []),
                 repeated_failed_directions=[p["pattern_id"] for p in r.get("failure_patterns", [])
                                             if len(p["related_experiments"]) > 1])

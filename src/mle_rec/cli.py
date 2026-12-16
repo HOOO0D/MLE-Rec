@@ -23,20 +23,26 @@ from .study import validate
 
 def knowledge_command(args) -> int:
     root = args.root.resolve()
+    # 执行具体指令
     require((root / "knowledge.sqlite3").is_file(), "run a baseline in this root first")
+    # sqlite3.connect(":memory:")是内存数据库（存于内存），链接关闭就会数据消失
     with FileLock(root / ".runner.lock", timeout=0), closing(sqlite3.connect(":memory:")) as db:
         memory = Memory(root, db)
         library = memory.skills
         cmd = args.command
         if cmd == "skills":
+            # 列举相关Skill
             result = library.list(status=args.status)
         elif cmd == "episode":
+            # 查看单次实验记录
             result = memory.episode(args.experiment_id)
         elif cmd == "study":
+            # 查看研究报告
             row = db.execute("SELECT report FROM mem.studies WHERE id=?", (args.study_id,)).fetchone()
             require(row, "unknown study")
             result = json.loads(row[0])
         elif cmd == "recall":
+            # 检索
             require(re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]*", args.campaign_id), "invalid id")
             store = Store(root / args.campaign_id)
             try:
@@ -45,6 +51,7 @@ def knowledge_command(args) -> int:
             finally:
                 store.db.close()
         elif cmd == "validate-skill":
+            # 验证skill
             result = validate(root, memory, args.skill_id, args.version, TaskSpec.load(args.config))
         else:
             op = {"activate": library.activate, "organize": library.organize,
@@ -141,6 +148,7 @@ def entry() -> int:
         return 130
     except Exception as exc:
         message = str(exc)
+        # API Key 检测
         key = os.getenv("MLE_REC_API_KEY")
         if key and key in message:
             message = "error details withheld (credential detected)"
