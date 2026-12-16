@@ -1,0 +1,210 @@
+{
+  "config": {
+    "batch_size": 512,
+    "device": "cpu",
+    "embedding_dim": 16,
+    "epochs": 1,
+    "l2_weight": 0.0001,
+    "lr": 0.05,
+    "n_items": 1682,
+    "n_train": 80808,
+    "n_users": 943,
+    "optimizer": "sgd",
+    "sampler": "bootstrap_uniform_with_replacement",
+    "steps_per_epoch": 80808
+  },
+  "original_loss": 0.6934999228940012,
+  "protocol": {
+    "candidates": "full_sort",
+    "k": 10,
+    "mask": "train",
+    "n_items": 1682,
+    "n_valid": 9596,
+    "split": "validation",
+    "ties": "item_id_asc"
+  },
+  "runs": [
+    {
+      "calls": 0,
+      "checkpoint_hashes": [
+        "975629d387a8ecdae1f06c3487e31ada72199abd244ea16094c28d722c660279",
+        "43bf547c4a5b907efff8e716b7d4422ecf40c287e78b0610fdacd901cee32655"
+      ],
+      "commit": "e55d9859bb9756fba293610fdffbeadeab743b4f",
+      "environment_sha256": "31557e80560d4cfd0dd7462d05c78afba4efd25c7e4dde7d27a0c005da091b83",
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "PASS"
+      },
+      "manifest": {
+        "bpr_model.py": "4c7dc7b05140bd7c0ae96a9ab4cf93429956725662e55c828f0f5b22fa036df3",
+        "bridge.py": "e1a9e6e3b0ed4760f2206c4b896c4d6ddb84a1533bc18690199542bb3709d544",
+        "evaluate.py": "6059065b1ec231eeb4efe995488278972c8859199b860fc57624640e60e1af5a",
+        "negative_sampling.py": "fb951f1ddf9a6e81375163bc2cb6437802d421425609bad70b426790f959abfc",
+        "settings.py": "81f70c29232e74f0bcec9b3ac38391155527d0810121fd1f30bef3f44ada800d",
+        "train.py": "684e5eb0f4384b68ceb2e385bdb591ccd884d67aac071b12de22b905ef127d49"
+      },
+      "parameters": 42000,
+      "protocol_hash": "8e09894b443bd8e970ee93c29ba1631ea5c9dfd2e0b778e5789f48ed04a432d8",
+      "seconds": 6.638167799999792,
+      "seeds": [
+        20261020,
+        20261021
+      ],
+      "task_sha256": "32dff59ae7f1ee58a6a18a00f797c4559a6b84a37aa41a4acc306c5d2101567c",
+      "trials": [
+        {
+          "epoch": {
+            "bpr_loss": 0.693451315456659,
+            "final": "d44572e8f6aed4a1a964ca21bc056d80f8abf5beb850d8453865b4390a7dd949",
+            "initial": "7b2bf74a3c503ac2055375eb30bde118ad125fd3360afcf1c940afdc764b752e",
+            "loss": 0.6934999228940012,
+            "num_triplets": 80808,
+            "num_unique_triplets": 80784,
+            "pairwise_acc": 0.5031927531927531,
+            "sample_sha256": "409e0202df61d415589874036ee69a4a0e6a9fa4544063226bc2929d1d835707"
+          },
+          "metrics": {
+            "Hit@10": 0.051961823966065745,
+            "NDCG@10": 0.006795652536228032,
+            "Recall@10": 0.004752505393588493
+          },
+          "ranking": {
+            "Hit@K": 0.051961823966065745,
+            "K": 10,
+            "NDCG@K": 0.006795652536228032,
+            "Recall@K": 0.004752505393588493,
+            "candidate_mode": "full_sort",
+            "n_eval_users": 943
+          },
+          "seed": 20261020
+        },
+        {
+          "epoch": {
+            "bpr_loss": 0.6936365186772764,
+            "final": "b0df0e68fbdc9a5927f9f70143ed74bbc3c7f7c1efb03dbffc2d5adb14dde20d",
+            "initial": "c2273ca97a59928b57f06e8e1d2ae2dab08ce19f41fa7d71facec2436e730451",
+            "loss": 0.6936854371492515,
+            "num_triplets": 80808,
+            "num_unique_triplets": 80782,
+            "pairwise_acc": 0.49922037422037424,
+            "sample_sha256": "e75842f3f5a735b03b47b5aa2cebcc7b2c8df3144562e144d6072f09545b147e"
+          },
+          "metrics": {
+            "Hit@10": 0.05938494167550371,
+            "NDCG@10": 0.0074307295980170825,
+            "Recall@10": 0.005380421857476367
+          },
+          "ranking": {
+            "Hit@K": 0.05938494167550371,
+            "K": 10,
+            "NDCG@K": 0.0074307295980170825,
+            "Recall@K": 0.005380421857476367,
+            "candidate_mode": "full_sort",
+            "n_eval_users": 943
+          },
+          "seed": 20261021
+        }
+      ]
+    },
+    {
+      "calls": 0,
+      "checkpoint_hashes": [
+        "975629d387a8ecdae1f06c3487e31ada72199abd244ea16094c28d722c660279",
+        "43bf547c4a5b907efff8e716b7d4422ecf40c287e78b0610fdacd901cee32655"
+      ],
+      "commit": "66a07f5709d8f5a7fa7dbcee4f3a955fbf72ffd6",
+      "environment_sha256": "31557e80560d4cfd0dd7462d05c78afba4efd25c7e4dde7d27a0c005da091b83",
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "PASS"
+      },
+      "manifest": {
+        "bpr_model.py": "4c7dc7b05140bd7c0ae96a9ab4cf93429956725662e55c828f0f5b22fa036df3",
+        "bridge.py": "e1a9e6e3b0ed4760f2206c4b896c4d6ddb84a1533bc18690199542bb3709d544",
+        "evaluate.py": "6059065b1ec231eeb4efe995488278972c8859199b860fc57624640e60e1af5a",
+        "negative_sampling.py": "fb951f1ddf9a6e81375163bc2cb6437802d421425609bad70b426790f959abfc",
+        "settings.py": "81f70c29232e74f0bcec9b3ac38391155527d0810121fd1f30bef3f44ada800d",
+        "train.py": "684e5eb0f4384b68ceb2e385bdb591ccd884d67aac071b12de22b905ef127d49"
+      },
+      "parameters": 42000,
+      "protocol_hash": "8e09894b443bd8e970ee93c29ba1631ea5c9dfd2e0b778e5789f48ed04a432d8",
+      "seconds": 6.7538687999986,
+      "seeds": [
+        20261020,
+        20261021
+      ],
+      "task_sha256": "32dff59ae7f1ee58a6a18a00f797c4559a6b84a37aa41a4acc306c5d2101567c",
+      "trials": [
+        {
+          "epoch": {
+            "bpr_loss": 0.693451315456659,
+            "final": "d44572e8f6aed4a1a964ca21bc056d80f8abf5beb850d8453865b4390a7dd949",
+            "initial": "7b2bf74a3c503ac2055375eb30bde118ad125fd3360afcf1c940afdc764b752e",
+            "loss": 0.6934999228940012,
+            "num_triplets": 80808,
+            "num_unique_triplets": 80784,
+            "pairwise_acc": 0.5031927531927531,
+            "sample_sha256": "409e0202df61d415589874036ee69a4a0e6a9fa4544063226bc2929d1d835707"
+          },
+          "metrics": {
+            "Hit@10": 0.051961823966065745,
+            "NDCG@10": 0.006795652536228032,
+            "Recall@10": 0.004752505393588493
+          },
+          "ranking": {
+            "Hit@K": 0.051961823966065745,
+            "K": 10,
+            "NDCG@K": 0.006795652536228032,
+            "Recall@K": 0.004752505393588493,
+            "candidate_mode": "full_sort",
+            "n_eval_users": 943
+          },
+          "seed": 20261020
+        },
+        {
+          "epoch": {
+            "bpr_loss": 0.6936365186772764,
+            "final": "b0df0e68fbdc9a5927f9f70143ed74bbc3c7f7c1efb03dbffc2d5adb14dde20d",
+            "initial": "c2273ca97a59928b57f06e8e1d2ae2dab08ce19f41fa7d71facec2436e730451",
+            "loss": 0.6936854371492515,
+            "num_triplets": 80808,
+            "num_unique_triplets": 80782,
+            "pairwise_acc": 0.49922037422037424,
+            "sample_sha256": "e75842f3f5a735b03b47b5aa2cebcc7b2c8df3144562e144d6072f09545b147e"
+          },
+          "metrics": {
+            "Hit@10": 0.05938494167550371,
+            "NDCG@10": 0.0074307295980170825,
+            "Recall@10": 0.005380421857476367
+          },
+          "ranking": {
+            "Hit@K": 0.05938494167550371,
+            "K": 10,
+            "NDCG@K": 0.0074307295980170825,
+            "Recall@K": 0.005380421857476367,
+            "candidate_mode": "full_sort",
+            "n_eval_users": 943
+          },
+          "seed": 20261021
+        }
+      ]
+    }
+  ],
+  "source_hashes": {
+    "bpr_model.py": "4c7dc7b05140bd7c0ae96a9ab4cf93429956725662e55c828f0f5b22fa036df3",
+    "evaluate.py": "6059065b1ec231eeb4efe995488278972c8859199b860fc57624640e60e1af5a",
+    "negative_sampling.py": "fb951f1ddf9a6e81375163bc2cb6437802d421425609bad70b426790f959abfc",
+    "train.py": "684e5eb0f4384b68ceb2e385bdb591ccd884d67aac071b12de22b905ef127d49",
+    "train_pairs.tsv": "b38427e9570c870b2c2da8b670aa04e92f0c33cceecc4b3d5c77f6e3bdf6943b",
+    "valid_pairs.tsv": "62b675495cbfdd0eae029b4db1ac837dec9e67d29998cd756d5247b48fe6ed4f"
+  },
+  "status": "PASS",
+  "validation_pairs": 9596
+}

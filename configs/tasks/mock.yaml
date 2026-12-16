@@ -1,4 +1,6 @@
 campaign_id: demo
+memory_context_bytes: 16384
+distill_interval: 5
 task_name: Offline harness acceptance
 task_type: mock
 adapter: mock

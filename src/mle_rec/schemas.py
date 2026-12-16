@@ -74,10 +74,18 @@ class TaskSpec:
     training_config: Record = field(default_factory=dict)
     peak_gpu_limit_mb: float | None = None
     max_parameters: int | None = None
+    memory_context_bytes: int = 16384
+    distill_interval: int = 5
 
     @classmethod
     def load(cls, path: Path) -> TaskSpec:
-        raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+        try:
+            raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+        except yaml.YAMLError as exc:
+            # PyYAML includes source lines in its exception, even for secret fields.
+            mark = getattr(exc, "problem_mark", None)
+            location = f" at line {mark.line + 1}, column {mark.column + 1}" if mark else ""
+            raise ValueError("invalid task YAML" + location) from None
         require(isinstance(raw, dict), "expected a YAML mapping")
         for key in ("source_dir", "train_entrypoint", "evaluation_entrypoint",
                     "dataset_path", "validation_path", "confirmation_path"):
@@ -107,7 +115,9 @@ class TaskSpec:
             isinstance(m, str) and m.strip() for m in metrics), "invalid metrics")
         require(self.random_seeds and all(type(s) is int and 0 <= s < 2**32
                                           for s in self.random_seeds), "invalid seeds")
-        for n in (self.max_iterations, self.min_seed_wins, self.llm_call_budget):
+        require(type(self.memory_context_bytes) is int and self.memory_context_bytes >= 512,
+                "memory context must be at least 512 bytes")
+        for n in (self.max_iterations, self.min_seed_wins, self.llm_call_budget, self.distill_interval):
             require(type(n) is int and n > 0, "expected positive integer limit")
         require(type(self.max_repairs) is int and self.max_repairs >= 0, "invalid repair limit")
         require(self.min_seed_wins <= len(self.random_seeds), "insufficient seeds")

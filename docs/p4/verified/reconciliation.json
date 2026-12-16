@@ -1,0 +1,61 @@
+{
+  "main": {
+    "records": 6,
+    "receipts": 16,
+    "resumes": 1,
+    "checkpoints": [
+      "0b632d071f56037c79ffc5b9d6ca5f2f37f1b1521dc91ef7e8a4361eb5ae8c6f",
+      "0b632d071f56037c79ffc5b9d6ca5f2f37f1b1521dc91ef7e8a4361eb5ae8c6f",
+      "0a7131c8a4cf0edfae3ede1e92b66eef19d0e51f796b78497daaee339a44b11e",
+      "0a7131c8a4cf0edfae3ede1e92b66eef19d0e51f796b78497daaee339a44b11e",
+      "dcdc50f7d0445a370ad2f6e82931de5d09c8a8011231f75d0dea887f92fac4b8"
+    ],
+    "task_sha256": "d32b142db663ed0a5939b5a7bddecacc3c438fc7998e776bdc43c6463ed4f985"
+  },
+  "A": {
+    "records": 4,
+    "receipts": 13,
+    "resumes": 0,
+    "checkpoints": [
+      "0b632d071f56037c79ffc5b9d6ca5f2f37f1b1521dc91ef7e8a4361eb5ae8c6f",
+      "0b632d071f56037c79ffc5b9d6ca5f2f37f1b1521dc91ef7e8a4361eb5ae8c6f",
+      "0a7131c8a4cf0edfae3ede1e92b66eef19d0e51f796b78497daaee339a44b11e",
+      "0a7131c8a4cf0edfae3ede1e92b66eef19d0e51f796b78497daaee339a44b11e",
+      "dcdc50f7d0445a370ad2f6e82931de5d09c8a8011231f75d0dea887f92fac4b8"
+    ],
+    "task_sha256": "fe5a378d9c8fc4b375870ef14c3afa8e51c32f10aa5f1374586aa09402286146"
+  },
+  "B": {
+    "records": 4,
+    "receipts": 13,
+    "resumes": 0,
+    "checkpoints": [
+      "0b632d071f56037c79ffc5b9d6ca5f2f37f1b1521dc91ef7e8a4361eb5ae8c6f",
+      "0b632d071f56037c79ffc5b9d6ca5f2f37f1b1521dc91ef7e8a4361eb5ae8c6f",
+      "0a7131c8a4cf0edfae3ede1e92b66eef19d0e51f796b78497daaee339a44b11e",
+      "0a7131c8a4cf0edfae3ede1e92b66eef19d0e51f796b78497daaee339a44b11e",
+      "dcdc50f7d0445a370ad2f6e82931de5d09c8a8011231f75d0dea887f92fac4b8"
+    ],
+    "task_sha256": "caeaa0ae6e6c4018331b9916d886f97657a844f67c519d2171ade3da05845529"
+  },
+  "first": {
+    "records": 1,
+    "receipts": 5,
+    "resumes": 0,
+    "checkpoints": [
+      "975629d387a8ecdae1f06c3487e31ada72199abd244ea16094c28d722c660279",
+      "43bf547c4a5b907efff8e716b7d4422ecf40c287e78b0610fdacd901cee32655"
+    ],
+    "task_sha256": "32dff59ae7f1ee58a6a18a00f797c4559a6b84a37aa41a4acc306c5d2101567c"
+  },
+  "replay": {
+    "records": 1,
+    "receipts": 5,
+    "resumes": 0,
+    "checkpoints": [
+      "975629d387a8ecdae1f06c3487e31ada72199abd244ea16094c28d722c660279",
+      "43bf547c4a5b907efff8e716b7d4422ecf40c287e78b0610fdacd901cee32655"
+    ],
+    "task_sha256": "32dff59ae7f1ee58a6a18a00f797c4559a6b84a37aa41a4acc306c5d2101567c"
+  }
+}

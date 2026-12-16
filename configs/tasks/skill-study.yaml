@@ -1,0 +1,35 @@
+# Fresh seeds for the two future validation campaigns. Same model and protocol as mock.yaml.
+campaign_id: skill-study
+task_name: Offline harness acceptance
+task_type: mock
+adapter: mock
+provider: mock
+backbone_name: mock_scalar
+source_dir: ../../tests/fixtures/source
+dataset_name: none
+dataset_path: ""
+train_entrypoint: ../../tests/fixtures/train.py
+evaluation_entrypoint: ../../tests/fixtures/validate.py
+primary_metric: mock_score
+metric_direction: maximize
+secondary_metrics: [mock_error]
+random_seeds: [103, 104]
+training_config:
+  steps: 1
+protocol:
+  split: validation
+  version: mock-v1
+gpu_budget:
+  experiment_seconds: 60
+  campaign_seconds: 240
+max_iterations: 3
+experiment_timeout: 15
+llm_call_budget: 10
+max_repairs: 1
+allowed_modifications:
+  model.py: [STEP_SIZE]
+module_bindings:
+  model.py:STEP_SIZE: STEP_SIZE
+protected_files: [constants.py]
+min_delta: 0.01
+min_seed_wins: 1

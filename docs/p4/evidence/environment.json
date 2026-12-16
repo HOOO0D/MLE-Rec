@@ -1,0 +1,42 @@
+{
+  "harness": {
+    "__init__.py": "d555ae0be5471244b217bbbe0842dae03e384ac5bbc52e881ce801506d3d3b69",
+    "adapters.py": "9f08f081f46eb5487453624c3c82875a60686e6f70b9f23bdf13c27ab2d636ac",
+    "agent.py": "e8838c7507efdb03afdf00e253c8ebbd928918fb32d5b8367f15c00f3f367f54",
+    "cli.py": "db947e1affec58e551e3aa02d09381b7ce7a0dc7eb9b67193a0a4d685bf688e2",
+    "feedback.py": "45837895158859c1e7e1ca41a7d9858eda3bf95a4a278c737bc820308d64680f",
+    "harness.py": "55db8a0bddff664b32c99a20838270061382b96fb132631a18806b906c0e3c5c",
+    "memory.py": "2b753b10cc93741ca7a475b77748202ee68de879fa774a32a8392d4348000d3e",
+    "memory.sql": "c8006a824e05833611b6b296423ac7d9c16b72994d5a12998d1bbef59b070451",
+    "policy.py": "5514f1b6d5953b64863be21610e74e0d0ac40426321473b49a5737694f1dcbd0",
+    "probe.py": "3c6169f0376765f8b5d56d4325ce16e96218684d0034f01a74908b5a17a92f1b",
+    "reporting.py": "18c5c90b4982bb270baec1f279c16a7429665531ae6a0f1417795b82de35881e",
+    "schemas.py": "54704908cb8771257db0cf79939596a97ce7fcc01a144aa50e83d38c9ba4d2a8",
+    "skills.py": "842c49e5ff699869a08aae9718e4c138f8a22aaa431ad96eeaa81dc976dedd66",
+    "storage.py": "783edf2ea29d45cfefd1b347a6f97e41e0a142ed9a4058a9e98f9997dcfff140",
+    "study.py": "e87b949e24835b6a29183a35aab7d1630c9d9f84cae6ac0309aa47f2513306b7",
+    "supervisor.py": "b52b590dea8e11d8ed8cba12dd1258af739e2bf8b6784ee264ce15a2a1382371",
+    "verification.py": "33de020877ad4255108b4a05a5cca18eb7ff1ac78f7a57d1274ee6159297cbcd",
+    "worker.py": "7f44583d8f01b33c38dfdb264f362fb73f24f10353bd824f8b5126e6f04ddadb",
+    "workspace.py": "5f73155c6498d51f53c383c51c1ee0549b1305173ac63ea6784aba0fec137c9f"
+  },
+  "packages": {
+    "PyYAML": "6.0.3",
+    "filelock": "3.32.3",
+    "numpy": "2.4.6",
+    "torch": "2.14.1+cu126"
+  },
+  "platform": "Windows-10-10.0.22631-SP0",
+  "python": "3.11.17 | packaged by Anaconda, Inc. | (main, Oct  1 2026, 20:16:54) [MSC v.1942 64 bit (AMD64)]",
+  "acceptance": {
+    "acceptance\\bpr_smoke.py": "f6cb4afcb9c0082eeef56b399189da4f3fadb1325b3b86b6ae46d4ca3a0df496",
+    "acceptance\\scenarios.py": "357a15f86e76698ff5f8dac228bfb1e3899bae566b7df4bdc9922ba8c4e9db87",
+    "acceptance\\bpr\\bridge.py": "e1a9e6e3b0ed4760f2206c4b896c4d6ddb84a1533bc18690199542bb3709d544",
+    "acceptance\\bpr\\evaluator.py": "1a4de0d0f374dd7643978f39977dfeffde0fc308f62761f3ff385f39662223be",
+    "acceptance\\bpr\\trainer.py": "e3f2c935bb2623696ef27867c68a6cbdf9d8c372bf2c7447beb034f1f64c7c6e",
+    "acceptance\\ranking\\eval_entry.py": "0b5292295a2d7f0cb42e7deaa67d32fe75b3c36818446ba5b850b3d321826db1",
+    "acceptance\\ranking\\model.py": "c9d8365d2609a4ff0170cc2ff45b0c1001fce33538a8bad686162089dcc2c5b0",
+    "acceptance\\ranking\\train_entry.py": "7f38476ad67a83443f4adb11f627a6e47f99ccd99c381fc535e713312b9a1b96",
+    "tests\\test_acceptance.py": "c429a95f33be07bd5e12906184261d2117f868c25cfacc7ea170debfe934151c"
+  }
+}

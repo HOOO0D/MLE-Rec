@@ -1,14 +1,57 @@
 from __future__ import annotations
 
 import argparse
+import json
+import os
 import re
+import sqlite3
 import sys
+from contextlib import closing
 from pathlib import Path
 
+from filelock import FileLock
+
 from .harness import Harness
+from .memory import Memory
 from .reporting import export
 from .schemas import TaskSpec, dump, require
 from .storage import Store
+from .study import validate
+
+
+def knowledge_command(args) -> int:
+    root = args.root.resolve()
+    require((root / "knowledge.sqlite3").is_file(), "run a baseline in this root first")
+    with FileLock(root / ".runner.lock", timeout=0), closing(sqlite3.connect(":memory:")) as db:
+        memory = Memory(root, db)
+        library = memory.skills
+        cmd = args.command
+        if cmd == "skills":
+            result = library.list(status=args.status)
+        elif cmd == "episode":
+            result = memory.episode(args.experiment_id)
+        elif cmd == "study":
+            row = db.execute("SELECT report FROM mem.studies WHERE id=?", (args.study_id,)).fetchone()
+            require(row, "unknown study")
+            result = json.loads(row[0])
+        elif cmd == "recall":
+            require(re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]*", args.campaign_id), "invalid id")
+            store = Store(root / args.campaign_id)
+            try:
+                t, state = store.load()
+                result = memory.retrieve(t, state, args.query)
+            finally:
+                store.db.close()
+        elif cmd == "validate-skill":
+            result = validate(root, memory, args.skill_id, args.version, TaskSpec.load(args.config))
+        else:
+            op = {"activate": library.activate, "organize": library.organize,
+                  "counter": library.counter, "revise": library.revise,
+                  "deprecate": library.deprecate}[cmd]
+            with db:
+                result = op(args.skill_id, args.version, *([args.value] if hasattr(args, "value") else []))
+        print(dump(result))
+        return 0
 
 
 def main() -> int:
@@ -16,6 +59,21 @@ def main() -> int:
     parser.add_argument("--root", type=Path, default=Path("runs"))
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("init").add_argument("config", type=Path)
+    commands.add_parser("skills").add_argument("--status")
+    commands.add_parser("episode").add_argument("experiment_id")
+    commands.add_parser("study").add_argument("study_id")
+    recall = commands.add_parser("recall")
+    recall.add_argument("campaign_id")
+    recall.add_argument("query")
+    actions = ("validate-skill", "activate", "organize", "deprecate", "counter", "revise")
+    for action in actions:
+        command = commands.add_parser(action)
+        command.add_argument("skill_id")
+        command.add_argument("version", type=int)
+        if action == "validate-skill":
+            command.add_argument("config", type=Path)
+        if action in ("counter", "revise"):
+            command.add_argument("value", help="experiment ID or new procedure")
     for name in ("baseline", "step", "run", "pause", "resume", "champion", "history", "report",
                  "status"):
         p = commands.add_parser(name)
@@ -24,6 +82,8 @@ def main() -> int:
             p.add_argument("-n", "--count", type=int, required=True)
     args = parser.parse_args()
     cmd = args.command
+    if cmd in (*actions, "skills", "episode", "study", "recall"):
+        return knowledge_command(args)
     if cmd == "init":
         h = Harness.initialize(args.root, TaskSpec.load(args.config))
         print(h.root)
@@ -64,5 +124,9 @@ def entry() -> int:
         print("Interrupted. Use resume to reconcile the active job.", file=sys.stderr)
         return 130
     except Exception as exc:
-        print(f"{type(exc).__name__}: {exc}", file=sys.stderr)
+        message = str(exc)
+        key = os.getenv("MLE_REC_API_KEY")
+        if key and key in message:
+            message = "error details withheld (credential detected)"
+        print(f"{type(exc).__name__}: {message}", file=sys.stderr)
         return 1

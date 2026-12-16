@@ -1,4 +1,16 @@
-# MLE-Rec V1 · Verification Cascade
+# MLE-Rec V1 · Verification, Memory & Skill Evolution
+
+P4 [集成验收报告](docs/p4/README.md) 收录 A–H 闭环、真实 BPR-MF 双次复跑及安全边界。按[用户手册](docs/p4/manual.md)可在新目录复跑。
+
+P3 加入跨 Campaign 的 SQLite 记忆库和版本化 Skill。详见 [完整 Schema、检索流程与 A/B 验证](docs/memory-and-skills.md)。同一 `--root` 下的 Campaign 共享经验。新版本需新建 Campaign。旧实验保持原样。
+
+```powershell
+python mle.py episode demo-0001
+python mle.py recall demo "validation error"
+python mle.py skills --status CANDIDATE
+```
+
+以上命令用于查看下方离线实验完成后的产物。验证只产生 VALIDATED 或拒绝结果，正式启用需要显式 activate。
 
 固定 Harness 控制 G0 到 G4，Agent 不能返回验证结论。详见 [验证协议、PyTorch 探针和失败处置](docs/verification.md)。V0 实验可以继续查看历史，V1 需要新建 Campaign，旧任务的环境指纹和探针接口与新版本不同。
 
@@ -62,9 +74,9 @@ python -m pytest -q --basetemp="runs/test-$(New-Guid)"
 - `smoke_test(model, config)` 运行原有基础测试，失败时抛异常。
 - `train(model, train_path: Path, config: dict, seed: int)` 原位训练传入模型，返回前恢复所需权重。Harness 在独立进程保存 state_dict。现有训练器需遵守固定训练协议。
 - `evaluate(model, validation_path: Path, protocol: dict, seed: int) -> dict[str, float]` 在独立进程中严格加载权重后，以 eval 和 inference_mode 执行。由可信验证脚本负责指标计算。模型只应接收推理所需的特征。
-- 运行环境变量 `MLE_REC_ENDPOINT` 指向受信任的完整 HTTPS Chat Completions 地址，`MLE_REC_MODEL` 指定模型，`MLE_REC_API_KEY` 通过环境注入。无需将它们写入 YAML。真实 Provider 会发送允许编辑的源代码和最近五轮摘要，请先确认代码可发送至指定服务。固定入口和数据路径、原始日志、验证和测试标签不会进入构造的 Agent 上下文。
+- 运行环境变量 `MLE_REC_ENDPOINT` 指向受信任的完整 HTTPS Chat Completions 地址，`MLE_REC_MODEL` 指定模型，`MLE_REC_API_KEY` 通过环境注入。无需将它们写入 YAML。真实 Provider 会发送允许编辑的源代码、近期摘要及同一根目录内检索到的经验、参考资料和 Skill。请先确认这些内容可发送至指定服务。不要把敏感信息放入指导文本或引用摘要。
 - `tests/test_torch_contract.py` 使用无数据集的 CPU 单参数模型演示入口与权重回读契约。
 
 ## 边界
 
-V1 仅支持受信任的本地模型和训练、验证脚本。文件白名单、AST 数值替换和独立子进程限制了自动修改范围，未提供操作系统级只读挂载、网络隔离或对任意恶意 Python 的沙箱。模型、配置和可信入口均不得包含密钥。真实指标定义与数据划分需要在接入时单独核验。多 Agent、Skill 演化和自动最终 Test 均不在本阶段范围内。
+V1 仅支持受信任的本地模型和训练、验证脚本。文件白名单、AST 数值替换和独立子进程限制了自动修改范围，未提供操作系统级只读挂载、网络隔离或对任意恶意 Python 的沙箱。模型、配置和可信入口均不得包含密钥。真实指标定义与数据划分需要在接入时单独核验。多 Agent 和自动最终 Test 均不在本阶段范围内。

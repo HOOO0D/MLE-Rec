@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -25,6 +26,8 @@ EDGES = {
 
 class Store:
     def __init__(self, root: Path, create: bool = False):
+        self.memory = None
+        self.root = root
         path = root / "harness.sqlite3"
         require(create or path.is_file(), "unknown campaign")
         self.db = sqlite3.connect(path)
@@ -59,7 +62,28 @@ class Store:
                         (datetime.now(timezone.utc).isoformat(), eid, phase, action, dump(details)))
 
     def save(self, state: Record, record: Record | None, action: str, **details) -> None:
+        # Windows can briefly open an existing DB read-only. Retry only the
+        # rolled-back transaction, never the agent, supervisor or training job.
+        for attempt in range(4):
+            try:
+                self._persist(state, record, action, **details)
+                return
+            except sqlite3.OperationalError as exc:
+                if (getattr(exc, "sqlite_errorcode", None) != sqlite3.SQLITE_READONLY
+                        or attempt == 3 or self.db.in_transaction):
+                    raise
+                self.db.close()
+                time.sleep(0.1 * 2**attempt)
+                self.db = sqlite3.connect((self.root / "harness.sqlite3").resolve().as_uri()
+                                          + "?mode=rw", uri=True)
+                if self.memory is not None:
+                    self.memory.bind(self.root.parent, self.db)
+
+    def _persist(self, state: Record, record: Record | None, action: str, **details) -> None:
         with self.db:
+            if self.memory and record and record["phase"] == "COMPLETED":
+                task, _ = self.load()
+                self.memory.archive(task, state, record)
             self.db.execute("UPDATE campaign SET state=? WHERE id=1", (dump(state),))
             if record is not None:
                 self.db.execute("INSERT OR REPLACE INTO experiments VALUES (?,?)",

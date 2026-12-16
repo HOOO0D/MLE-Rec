@@ -22,6 +22,11 @@ def export(root: Path, t: TaskSpec, state: Record, records: list[Record]) -> Pat
                 "", r["reflection"], "", "~~~diff", r["code_diff"], "~~~",
                 "", "~~~json", dump({k: v for k, v in r.items() if k != "code_diff"}), "~~~"]
         write(folder / "record.json", dump(r))
+        if "duplicate" in r:
+            used = [f"{sid} v{v}" for sid, v in r.get("skills_used", [])]
+            body[2:2] = ["### Memory", "", f"Duplicate check · {r['duplicate']['status']}",
+                         f"Related experiment · {r['duplicate']['related'] or 'none'}",
+                         f"Skills supplied · {', '.join(used) or 'none'}", ""]
         if "verification" in r:
             write(folder / "verification.json", dump(r["verification"]))
             gates = ["### Verification", "", "| Gate | Status | Seconds | Failures | Unverified |",

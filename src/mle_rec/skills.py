@@ -1,0 +1,149 @@
+"""Versioned research methods. All transitions run inside a caller-owned transaction."""
+from __future__ import annotations
+
+import hashlib
+import json
+import sqlite3
+from datetime import datetime, timezone
+
+from .schemas import Record, dump, require
+
+
+def now() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def digest(data) -> str:
+    return hashlib.sha256(dump(data).encode()).hexdigest()
+
+
+# These are compiler templates, not pre-approved skills.
+METHODS = {
+    "DIAGNOSIS": ("Trace recurring failures",
+                  "Compare the first failing checks on two attempts. Separate an execution fault "
+                  "from a failed validation hypothesis.", "Identify a testable failure mechanism."),
+    "RESEARCH": ("Contrast supported and unsupported directions",
+                 "Compare validation changes against the immediate parent. Predict a direction "
+                 "and state which observation would disprove it.", "A falsifiable hypothesis."),
+    "MODIFICATION": ("Check the effect of one edit",
+                     "Trace the chosen assignment to the bound module attribute before changing it. "
+                     "Keep unrelated settings fixed.", "One interpretable model change."),
+    "EXPERIMENT_DESIGN": ("Avoid repeated unsuccessful edits",
+                          "Compare the proposed assignment with prior rejections on this parent. "
+                          "Choose an untried value if it repeats.", "Fewer duplicate experiments."),
+    "REFLECTION": ("Separate evidence from interpretation",
+                   "Report measured validation change, failed gates and available seed evidence. "
+                   "List a competing explanation before drawing a conclusion.", "Calibrated reflection."),
+}
+
+
+class SkillLibrary:
+    def __init__(self, db: sqlite3.Connection):
+        self.db = db
+
+    def list(self, scope: str | None = None, status: str | None = None) -> list[Record]:
+        rows = self.db.execute("""SELECT data FROM mem.skills WHERE
+            (? IS NULL OR scope=?) AND (? IS NULL OR status=?) ORDER BY rowid""",
+            (scope, scope, status, status))
+        return [json.loads(row[0]) for row in rows]
+
+    def get(self, sid: str, version: int) -> Record:
+        row = self.db.execute("SELECT data FROM mem.skills WHERE id=? AND version=?",
+                              (sid, version)).fetchone()
+        require(row, "unknown skill version")
+        return json.loads(row[0])
+
+    def _save(self, skill: Record, status: str, event: str) -> Record:
+        sid, v = skill["skill_id"], skill["version"]
+        previous = self.db.execute("SELECT status FROM mem.skills WHERE id=? AND version=?",
+                                   (sid, v)).fetchone()
+        edges = {None: {"PROPOSED"}, "PROPOSED": {"CANDIDATE"},
+                 "CANDIDATE": {"VALIDATED", "DEPRECATED"},
+                 "VALIDATED": {"ACTIVE", "DEPRECATED"}, "ACTIVE": {"ACTIVE", "DEPRECATED"}}
+        require(status in edges.get(previous[0] if previous else None, ()), "invalid skill transition")
+        skill.update(validation_status=status, updated_at=now())
+        data = dump(skill)
+        self.db.execute("""INSERT INTO mem.skills VALUES(?,?,?,?,?)
+            ON CONFLICT(id,version) DO UPDATE SET status=excluded.status,data=excluded.data""",
+            (sid, v, skill["scope"], status, data))
+        self.db.execute("INSERT INTO mem.skill_events VALUES(?,?,?,?,?,?)",
+                        (sid, v, skill["updated_at"], status, event, data))
+        return skill
+
+    def propose(self, scope: str, task: Record, category: str, evidence: list[str],
+                finding: str, procedure: str | None = None) -> Record:
+        name, template, outcome = METHODS[category]
+        sid = category.lower() + "-" + scope[:12]
+        version = self.db.execute("SELECT coalesce(max(version),0)+1 FROM mem.skills WHERE id=?",
+                                  (sid,)).fetchone()[0]
+        skill = dict(skill_id=sid, version=version, name=name, category=category,
+                     description=finding, scope=scope, applicable_backbones=[task["backbone"]],
+                     applicable_tasks=[task["task"]], applicable_datasets=[task["dataset"]],
+                     preconditions=["same model, data and validation contract", finding],
+                     procedure=procedure or template, expected_outcome=outcome,
+                     supporting_experiments=list(dict.fromkeys(evidence)), counter_evidence=[],
+                     confidence=0.0, created_at=now(), validation_ids=[])
+        return self._save(skill, "PROPOSED", "draft")
+
+    def organize(self, sid: str, v: int) -> Record:
+        skill = self.get(sid, v)
+        evidence = skill["supporting_experiments"]
+        require(len(set(evidence)) >= 2, "two distinct experiments required")
+        for eid in evidence:
+            require(self.db.execute("""SELECT 1 FROM mem.episodes WHERE id=? AND scope=?
+                AND iteration>0""", (eid, skill["scope"])).fetchone(), "invalid skill evidence")
+        skill["confidence"] = 0.25
+        return self._save(skill, "CANDIDATE", "evidence checked")
+
+    def revise(self, sid: str, v: int, procedure: str) -> Record:
+        old = self.get(sid, v)
+        require(0 < len(procedure.strip()) <= 1000 and procedure != old["procedure"],
+                "provide a changed procedure of 1 to 1000 characters")
+        context = dict(backbone=old["applicable_backbones"][0], task=old["applicable_tasks"][0],
+                       dataset=old["applicable_datasets"][0])
+        return self.propose(old["scope"], context, old["category"], old["supporting_experiments"],
+                            old["description"], procedure)
+
+    def record_study(self, report: Record) -> None:
+        skill = self.get(report["skill_id"], report["version"])
+        require(skill["validation_status"] == "CANDIDATE", "not a candidate")
+        self.db.execute("INSERT INTO mem.studies VALUES(?,?,?,?)",
+                        (report["study_id"], skill["skill_id"], skill["version"], dump(report)))
+        skill["validation_ids"].append(report["study_id"])
+        if report["decision"] == "VALIDATED":
+            skill["confidence"] = 0.75
+            self._save(skill, "VALIDATED", "paired study passed")
+        else:
+            skill["confidence"] = 0.0
+            skill["counter_evidence"].append(report["study_id"])
+            self._save(skill, "DEPRECATED", "paired study rejected")
+
+    def activate(self, sid: str, version: int) -> Record:
+        skill = self.get(sid, version)
+        require(skill["validation_status"] == "VALIDATED" and skill["validation_ids"],
+                "independent validation required")
+        for old in self.list(skill["scope"], "ACTIVE"):
+            if old["skill_id"] == sid:
+                require(old["version"] < version, "cannot roll back via activation")
+                self._save(old, "DEPRECATED", "superseded by validated revision")
+        return self._save(skill, "ACTIVE", "operator activation")
+
+    def counter(self, sid: str, version: int, eid: str) -> Record:
+        skill = self.get(sid, version)
+        row = self.db.execute("SELECT facts FROM mem.episodes WHERE id=? AND scope=?",
+                              (eid, skill["scope"])).fetchone()
+        facts = json.loads(row[0]) if row else {}
+        require(skill["validation_status"] == "ACTIVE" and eid not in skill["counter_evidence"]
+                and [sid, version] in facts.get("skills_used", []) and facts.get("failure_type"),
+                "expected a new failed experiment using this active skill")
+        skill["counter_evidence"].append(eid)
+        skill["confidence"] = max(0, skill["confidence"] - 0.25)
+        return self._save(skill, "ACTIVE" if skill["confidence"] else "DEPRECATED", "counterexample")
+
+    def deprecate(self, sid: str, version: int) -> Record:
+        return self._save(self.get(sid, version), "DEPRECATED", "operator retirement")
+
+    @staticmethod
+    def advice(skill: Record) -> Record:
+        return {k: skill[k] for k in ("skill_id", "version", "category", "procedure",
+                                       "preconditions", "expected_outcome", "confidence")}

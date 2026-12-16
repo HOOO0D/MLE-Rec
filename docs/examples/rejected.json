@@ -1,0 +1,103 @@
+{
+  "arms": {
+    "A": {
+      "agent_fingerprint": "318879ac1587cc11bf704aecb94590b20765eda7d3cf6915a2da82b5c4b59e93",
+      "baseline": 0.25,
+      "campaign": "v8910437923b74551A",
+      "charged_seconds": 1.4329057999984798,
+      "duplicate_experiment_rate": 0.3333333333333333,
+      "execution_success_rate": 0.6666666666666666,
+      "experiment_success_rate": 0.3333333333333333,
+      "experiments": [
+        "v8910437923b74551A-0001",
+        "v8910437923b74551A-0002",
+        "v8910437923b74551A-0003"
+      ],
+      "hypothesis_quality": 0.6666666666666666,
+      "improvement_per_gpu_hour": 1256.1886482711632,
+      "net_validation_gain": 0.5,
+      "provider_calls": 6,
+      "skills_per_iteration": [
+        [],
+        [],
+        []
+      ],
+      "total_calls": 6,
+      "total_charged_seconds": 2.3262900999998237
+    },
+    "B": {
+      "agent_fingerprint": "318879ac1587cc11bf704aecb94590b20765eda7d3cf6915a2da82b5c4b59e93",
+      "baseline": 0.25,
+      "campaign": "v8910437923b74551B",
+      "charged_seconds": 1.3733393999991677,
+      "duplicate_experiment_rate": 0.3333333333333333,
+      "execution_success_rate": 0.6666666666666666,
+      "experiment_success_rate": 0.3333333333333333,
+      "experiments": [
+        "v8910437923b74551B-0001",
+        "v8910437923b74551B-0002",
+        "v8910437923b74551B-0003"
+      ],
+      "hypothesis_quality": 0.6666666666666666,
+      "improvement_per_gpu_hour": 1310.6738217814845,
+      "net_validation_gain": 0.5,
+      "provider_calls": 6,
+      "skills_per_iteration": [
+        [
+          [
+            "diagnosis-1c8b13112336",
+            1
+          ]
+        ],
+        [
+          [
+            "diagnosis-1c8b13112336",
+            1
+          ]
+        ],
+        [
+          [
+            "diagnosis-1c8b13112336",
+            1
+          ]
+        ]
+      ],
+      "total_calls": 6,
+      "total_charged_seconds": 2.236207900001318
+    }
+  },
+  "budgets": {
+    "calls": 10,
+    "gpu": {
+      "campaign_seconds": 240,
+      "experiment_seconds": 60
+    },
+    "iterations": 3,
+    "repairs": 1,
+    "timeout": 15
+  },
+  "created_at": "2026-12-15T06:51:08.637994+00:00",
+  "decision": "REJECTED",
+  "evidence": [
+    "demo-0003",
+    "demo-0002"
+  ],
+  "held_out_seeds": true,
+  "model": "mock-scalar-v1",
+  "protocol": "fa37db48c6998b3ce85accfad462e6a20959181f0a808dd0ac6f310abdfb5816",
+  "provider": "mock",
+  "qualification": "subsequent campaigns, no claim of independent task generalization",
+  "quality_measure": "structured hypothesis proxy",
+  "reason": "no joint success and gain improvement, or a guardrail regressed",
+  "resource_measure": "single-device worker wall time, simulated for mock",
+  "scope": "1c8b13112336374567afad579b42ca2468b370679b29ea89ea560f72f46be4fe",
+  "seeds": [
+    103,
+    104
+  ],
+  "skill_id": "diagnosis-1c8b13112336",
+  "study_id": "8910437923b74551",
+  "task": "Offline harness acceptance",
+  "task_fingerprint": "776400b45dcb90151cf47f57b80e6517d5303fcf5dc494e184ee12cb854c118b",
+  "version": 1
+}

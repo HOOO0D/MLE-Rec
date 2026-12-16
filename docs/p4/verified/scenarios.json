@@ -1,0 +1,394 @@
+{
+  "campaign": "COMPLETED",
+  "candidates": [
+    {
+      "applicable_backbones": [
+        "four_item_mock"
+      ],
+      "applicable_datasets": [
+        "fixture"
+      ],
+      "applicable_tasks": [
+        "implicit_ranking"
+      ],
+      "category": "EXPERIMENT_DESIGN",
+      "confidence": 0.25,
+      "counter_evidence": [],
+      "created_at": "2026-12-15T10:49:09.661242+00:00",
+      "description": "four_item_mock / fixture, EXPERIMENT_DESIGN, 3 scoped observations, 1 promotions, 1 duplicate proposals.",
+      "expected_outcome": "Fewer duplicate experiments.",
+      "name": "Avoid repeated unsuccessful edits",
+      "preconditions": [
+        "same model, data and validation contract",
+        "four_item_mock / fixture, EXPERIMENT_DESIGN, 3 scoped observations, 1 promotions, 1 duplicate proposals."
+      ],
+      "procedure": "Compare the proposed assignment with prior rejections on this parent. Choose an untried value if it repeats. Start with model.py / STEP_SIZE when relevant (3 prior proposals). Recheck repeated_direction (1 prior flags) before interpreting the result.",
+      "scope": "152a20223a2dbb8a787f3cdcce69f087f12020ea5daa832c9f72316becd3a862",
+      "skill_id": "experiment_design-152a20223a2d",
+      "supporting_experiments": [
+        "rec-0004",
+        "rec-0002",
+        "rec-0001"
+      ],
+      "updated_at": "2026-12-15T10:49:09.661242+00:00",
+      "validation_ids": [],
+      "validation_status": "CANDIDATE",
+      "version": 1
+    },
+    {
+      "applicable_backbones": [
+        "four_item_mock"
+      ],
+      "applicable_datasets": [
+        "fixture"
+      ],
+      "applicable_tasks": [
+        "implicit_ranking"
+      ],
+      "category": "REFLECTION",
+      "confidence": 0.25,
+      "counter_evidence": [],
+      "created_at": "2026-12-15T10:49:11.400076+00:00",
+      "description": "four_item_mock / fixture, REFLECTION, 5 scoped observations, 1 promotions, 1 duplicate proposals.",
+      "expected_outcome": "Calibrated reflection.",
+      "name": "Separate evidence from interpretation",
+      "preconditions": [
+        "same model, data and validation contract",
+        "four_item_mock / fixture, REFLECTION, 5 scoped observations, 1 promotions, 1 duplicate proposals."
+      ],
+      "procedure": "Report measured validation change, failed gates and available seed evidence. List a competing explanation before drawing a conclusion. Start with model.py / STEP_SIZE when relevant (3 prior proposals). Recheck smoke_training (1 prior flags) before interpreting the result.",
+      "scope": "152a20223a2dbb8a787f3cdcce69f087f12020ea5daa832c9f72316becd3a862",
+      "skill_id": "reflection-152a20223a2d",
+      "supporting_experiments": [
+        "rec-0005",
+        "rec-0004",
+        "rec-0003",
+        "rec-0002",
+        "rec-0001"
+      ],
+      "updated_at": "2026-12-15T10:49:11.400076+00:00",
+      "validation_ids": [],
+      "validation_status": "CANDIDATE",
+      "version": 1
+    }
+  ],
+  "champion": "rec-0001",
+  "charged_seconds": 6.279740899994067,
+  "credential_canary_found": false,
+  "failures": [
+    [
+      "rec-0002",
+      "PERFORMANCE_FAILURE"
+    ],
+    [
+      "rec-0003",
+      "RESOURCE_FAILURE"
+    ],
+    [
+      "rec-0004",
+      "PERFORMANCE_FAILURE"
+    ],
+    [
+      "rec-0005",
+      "EXECUTION_FAILURE"
+    ]
+  ],
+  "interrupted_phase": "TRAINING",
+  "memory_counts": {
+    "episodes": 6,
+    "failures": 4,
+    "semantic": 1,
+    "skills": 2,
+    "studies": 1
+  },
+  "mock_protocol": {
+    "k": 2,
+    "split": "validation"
+  },
+  "provider_calls": 10,
+  "repeated_warning": {
+    "failed_checks": [
+      "repeated_direction"
+    ],
+    "status": "FAIL",
+    "unverified": []
+  },
+  "resumed_seeds": [
+    42,
+    43
+  ],
+  "rows": [
+    {
+      "commit": "d42789bc2c58b7fa5e8795aaf11c8e0bdd4ddaf0",
+      "decision": "BASELINE",
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "PASS"
+      },
+      "id": "rec-0000",
+      "parent": null,
+      "primary": 0.0,
+      "reason": "original baseline",
+      "secondary": {
+        "Hit@2": 0.0
+      },
+      "stages": [
+        "verify",
+        "train",
+        "evaluate",
+        "train",
+        "evaluate"
+      ]
+    },
+    {
+      "commit": "b7e047dedaa36a13da2111fb9eec20c00d5590c4",
+      "decision": "PROMOTED",
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "PASS"
+      },
+      "id": "rec-0001",
+      "parent": "d42789bc2c58b7fa5e8795aaf11c8e0bdd4ddaf0",
+      "primary": 1.0,
+      "reason": "passed configured threshold on 2 seed(s)",
+      "secondary": {
+        "Hit@2": 1.0
+      },
+      "stages": [
+        "verify",
+        "train",
+        "evaluate",
+        "train",
+        "evaluate"
+      ]
+    },
+    {
+      "commit": "074f69e0d194927ebd3e98b5c01151bb21e025fe",
+      "decision": "REJECTED",
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "FAIL",
+        "G4": "NOT_VERIFIABLE"
+      },
+      "id": "rec-0002",
+      "parent": "b7e047dedaa36a13da2111fb9eec20c00d5590c4",
+      "primary": 0.6309297535714575,
+      "reason": "first-seed delta -0.36907 insufficient",
+      "secondary": {
+        "Hit@2": 1.0
+      },
+      "stages": [
+        "verify",
+        "train",
+        "evaluate"
+      ]
+    },
+    {
+      "commit": "e20676105b50c5954ab9647b442e92b551f759ce",
+      "decision": "FAILED",
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "FAIL",
+        "G4": "NOT_VERIFIABLE"
+      },
+      "id": "rec-0003",
+      "parent": "b7e047dedaa36a13da2111fb9eec20c00d5590c4",
+      "primary": null,
+      "reason": "train FAILED MemoryError: Injected OOM in training, no GPU allocation",
+      "secondary": {},
+      "stages": [
+        "verify",
+        "train"
+      ]
+    },
+    {
+      "commit": "489ca6880d00d63fc660e3b1361a90879f0338c1",
+      "decision": "REJECTED",
+      "gates": {
+        "G0": "PASS",
+        "G1": "FAIL",
+        "G2": "NOT_VERIFIABLE",
+        "G3": "NOT_VERIFIABLE",
+        "G4": "NOT_VERIFIABLE"
+      },
+      "id": "rec-0004",
+      "parent": "b7e047dedaa36a13da2111fb9eec20c00d5590c4",
+      "primary": null,
+      "reason": "same failed change on the same Champion and task",
+      "secondary": {},
+      "stages": []
+    },
+    {
+      "commit": "0720e2450e7c4a890fcabd99f6f7107bc85f107a",
+      "decision": "FAILED",
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "FAIL",
+        "G3": "NOT_VERIFIABLE",
+        "G4": "NOT_VERIFIABLE"
+      },
+      "id": "rec-0005",
+      "parent": "b7e047dedaa36a13da2111fb9eec20c00d5590c4",
+      "primary": null,
+      "reason": "ValueError: score dimension expected 4, observed 3",
+      "secondary": {},
+      "stages": [
+        "verify"
+      ]
+    }
+  ],
+  "skill_events": [
+    [
+      "experiment_design-152a20223a2d",
+      1,
+      "PROPOSED"
+    ],
+    [
+      "experiment_design-152a20223a2d",
+      1,
+      "CANDIDATE"
+    ],
+    [
+      "reflection-152a20223a2d",
+      1,
+      "PROPOSED"
+    ],
+    [
+      "reflection-152a20223a2d",
+      1,
+      "CANDIDATE"
+    ],
+    [
+      "reflection-152a20223a2d",
+      1,
+      "DEPRECATED"
+    ]
+  ],
+  "status": {
+    "A": "PASS",
+    "B": "PASS",
+    "C": "PASS",
+    "D": "PASS",
+    "E": "PASS",
+    "F": "PASS",
+    "G": "PASS",
+    "H": "PASS"
+  },
+  "study": {
+    "arms": {
+      "A": {
+        "agent_fingerprint": "3554f21698a8aea0285dcbc18e3b8ec74575cfc1948705054bffc5058969d7c0",
+        "baseline": 0.0,
+        "campaign": "vb3ed20748ae740e6A",
+        "charged_seconds": 3.0257487000017136,
+        "duplicate_experiment_rate": 0.3333333333333333,
+        "execution_success_rate": 0.6666666666666666,
+        "experiment_success_rate": 0.3333333333333333,
+        "experiments": [
+          "vb3ed20748ae740e6A-0001",
+          "vb3ed20748ae740e6A-0002",
+          "vb3ed20748ae740e6A-0003"
+        ],
+        "hypothesis_quality": 0.6666666666666666,
+        "improvement_per_gpu_hour": 1189.788167139578,
+        "net_validation_gain": 1.0,
+        "provider_calls": 6,
+        "skills_per_iteration": [
+          [],
+          [],
+          []
+        ],
+        "total_calls": 6,
+        "total_charged_seconds": 4.266861100000824
+      },
+      "B": {
+        "agent_fingerprint": "3554f21698a8aea0285dcbc18e3b8ec74575cfc1948705054bffc5058969d7c0",
+        "baseline": 0.0,
+        "campaign": "vb3ed20748ae740e6B",
+        "charged_seconds": 1.5247417999962636,
+        "duplicate_experiment_rate": 0.3333333333333333,
+        "execution_success_rate": 0.6666666666666666,
+        "experiment_success_rate": 0.3333333333333333,
+        "experiments": [
+          "vb3ed20748ae740e6B-0001",
+          "vb3ed20748ae740e6B-0002",
+          "vb3ed20748ae740e6B-0003"
+        ],
+        "hypothesis_quality": 0.6666666666666666,
+        "improvement_per_gpu_hour": 2361.055491499493,
+        "net_validation_gain": 1.0,
+        "provider_calls": 6,
+        "skills_per_iteration": [
+          [
+            [
+              "reflection-152a20223a2d",
+              1
+            ]
+          ],
+          [
+            [
+              "reflection-152a20223a2d",
+              1
+            ]
+          ],
+          [
+            [
+              "reflection-152a20223a2d",
+              1
+            ]
+          ]
+        ],
+        "total_calls": 6,
+        "total_charged_seconds": 2.4317615999971167
+      }
+    },
+    "budgets": {
+      "calls": 10,
+      "gpu": {
+        "campaign_seconds": 240,
+        "experiment_seconds": 60
+      },
+      "iterations": 3,
+      "repairs": 0,
+      "timeout": 15
+    },
+    "created_at": "2026-12-15T10:49:11.493237+00:00",
+    "decision": "REJECTED",
+    "evidence": [
+      "rec-0005",
+      "rec-0004",
+      "rec-0003",
+      "rec-0002",
+      "rec-0001"
+    ],
+    "held_out_seeds": true,
+    "model": "mock-scalar-v1",
+    "protocol": "8f03b8554246a28794bd50d8d5a37a829f796b23aaee747ed02d23a079afa01a",
+    "provider": "mock",
+    "qualification": "subsequent campaigns, no claim of independent task generalization",
+    "quality_measure": "structured hypothesis proxy",
+    "reason": "no joint success and gain improvement, or a guardrail regressed",
+    "resource_measure": "single-device worker wall time, simulated for mock",
+    "scope": "152a20223a2dbb8a787f3cdcce69f087f12020ea5daa832c9f72316becd3a862",
+    "seeds": [
+      103,
+      104
+    ],
+    "skill_id": "reflection-152a20223a2d",
+    "study_id": "b3ed20748ae740e6",
+    "task": "Mock Top-2 recommendation",
+    "task_fingerprint": "29636a8d4778d91a0d89ad37f3d126a0eddd13344b87fba667b158f4437e693f",
+    "version": 1
+  }
+}

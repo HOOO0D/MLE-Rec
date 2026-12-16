@@ -16,6 +16,7 @@ from filelock import FileLock
 from . import feedback, verification as V
 from .adapters import BackboneAdapter, EvaluationAdapter, MockAdapter, PyTorchAdapter
 from .agent import MockProvider, OpenAICompatible, ResearchAgent
+from .memory import Memory, size
 from .policy import BudgetManager, PromotionPolicy
 from .reporting import export
 from .schemas import Record, TaskSpec, dump, fingerprint, require, write
@@ -32,7 +33,7 @@ def environment() -> Record:
             pass
     return dict(python=sys.version, executable=sys.executable, platform=platform.platform(),
                 packages=packages, harness={p.name: fingerprint(p) for p in
-                                            Path(__file__).parent.glob("*.py")})
+                    Path(__file__).parent.iterdir() if p.suffix in (".py", ".sql")})
 
 
 def adapter_for(t: TaskSpec, workspace: Workspace) -> BackboneAdapter:
@@ -43,6 +44,7 @@ class ExperimentManager:
     def __init__(self, root: Path, db: Store):
         self.root, self.db = root, db
         self.task, self.state = db.load()
+        self.memory = db.memory = Memory(root.parent, db.db)
         t = self.task
         self.workspace = Workspace(root, t)
         self.adapter = adapter_for(t, self.workspace)
@@ -199,8 +201,13 @@ class ExperimentManager:
         elif phase == "PROPOSAL":
             self.check_inputs(parent)
             structure = self.adapter.structure(Path(parent["source"]))
+            query = r.get("hypothesis") or parent["hypothesis"] + " " + t.task_name
+            context = self.memory.retrieve(t, s, query)
+            r["skills_used"] = [[x["skill_id"], x["version"]] for x in context["skills"]]
+            r["memory_retrieval"] = dict(bytes=size(context), references=[
+                x["id"] for x in context["experiments"]])
             self.charge_call(r)
-            r.update(self.agent.propose(t, parent, self.db.history()[:-1], structure,
+            r.update(self.agent.propose(t, parent, context, structure,
                                         self.budget.remaining(), r.get("repair_reason")))
             self.transition(r, "CANDIDATE")
         elif phase == "CANDIDATE":
@@ -252,8 +259,9 @@ class ExperimentManager:
                 r["reflection"] = "Baseline recorded." if s["baseline"] else "Baseline failed."
             else:
                 try:
+                    context = self.memory.retrieve(t, s, r["hypothesis"], exclude=r["experiment_id"])
                     self.charge_call(r)
-                    r["reflection"] = self.agent.reflect(r)
+                    r["reflection"] = self.agent.reflect(r, context)
                 except (ValueError, RuntimeError, TypeError, KeyError, AttributeError):
                     r["reflection"] = f"Fallback. {r['promotion_status']} · {r['reason']}"
             self.transition(r, "MEMORY_UPDATE")
@@ -341,20 +349,25 @@ class Harness:
         self.lock = FileLock(self.root.parent / ".runner.lock", timeout=0)
 
     @classmethod
-    def initialize(cls, base: Path, t: TaskSpec) -> Harness:
+    def initialize(cls, base: Path, t: TaskSpec, *, study: Record | None = None) -> Harness:
         root = (base / t.campaign_id).resolve()
         workspace = Workspace(root, t)
         adapter_for(t, workspace).check()
         inputs = t.inputs()
         env = environment()
         contract = dump([inputs, asdict(t), env])
-        state = dict(status="CREATED", champion=None, baseline=None, active=None, iterations=0,
+        state = dict(status="CREATED", champion=None, baseline=None, active=None, iterations=0, study=study,
                      calls=0, seconds=0.0, reason=None, inputs=inputs, environment=env,
+                     train_bytes=Path(t.dataset_path).stat().st_size if t.adapter == "torch" else None,
                      original=workspace.manifest(Path(t.source_dir)),
                      protocol_hash=hashlib.sha256(contract.encode()).hexdigest())
         root.mkdir(parents=True, exist_ok=False)
         db = Store(root, create=True)
         try:
+            if (root.parent / "knowledge.sqlite3").exists():
+                Memory(root.parent, db.db)
+                require(not db.db.execute("SELECT 1 FROM mem.episodes WHERE campaign=?",
+                                          (t.campaign_id,)).fetchone(), "campaign ID already archived")
             db.initialize(asdict(t), state)
             write(root / "task.resolved.json", dump(asdict(t)))
             write(root / "environment.json", dump(env))
