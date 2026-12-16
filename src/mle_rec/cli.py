@@ -11,7 +11,9 @@ from pathlib import Path
 
 from filelock import FileLock
 
+from .agent import OpenAICompatible
 from .harness import Harness
+from .llm import load_settings_file, settings
 from .memory import Memory
 from .reporting import export
 from .schemas import TaskSpec, dump, require
@@ -57,7 +59,11 @@ def knowledge_command(args) -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Serial validation-only AutoResearch")
     parser.add_argument("--root", type=Path, default=Path("runs"))
+    parser.add_argument("--env-file", type=Path, help="explicit local MLE_REC_ settings file")
     commands = parser.add_subparsers(dest="command", required=True)
+    check = commands.add_parser("llm-check", help="validate provider configuration offline")
+    check.add_argument("--live", action="store_true",
+                       help="send one billable JSON probe with no campaign data")
     commands.add_parser("init").add_argument("config", type=Path)
     commands.add_parser("skills").add_argument("--status")
     commands.add_parser("episode").add_argument("experiment_id")
@@ -82,6 +88,16 @@ def main() -> int:
             p.add_argument("-n", "--count", type=int, required=True)
     args = parser.parse_args()
     cmd = args.command
+    if args.env_file:
+        load_settings_file(args.env_file)
+    if cmd == "llm-check":
+        if args.live:
+            provider = OpenAICompatible()
+            provider.complete("check", {})
+            print(dump(dict(requests=1, **provider.receipt)))
+        else:
+            print(dump(dict(status="CONFIG_OK", requests=0, **settings())))
+        return 0
     if cmd in (*actions, "skills", "episode", "study", "recall"):
         return knowledge_command(args)
     if cmd == "init":

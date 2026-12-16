@@ -15,7 +15,8 @@ from filelock import FileLock
 
 from . import feedback, verification as V
 from .adapters import BackboneAdapter, EvaluationAdapter, MockAdapter, PyTorchAdapter
-from .agent import MockProvider, OpenAICompatible, ResearchAgent
+from .agent import MockProvider, OpenAICompatible, ProviderUnavailable, ResearchAgent
+from .llm import settings
 from .memory import Memory, size
 from .policy import BudgetManager, PromotionPolicy
 from .reporting import export
@@ -87,8 +88,15 @@ class ExperimentManager:
         r["phase"] = phase
         self.db.save(self.state, r, "transition", previous=previous)
 
-    def charge_call(self, r: Record) -> None:
+    def charge_call(self, r: Record, operation: str) -> None:
         require(self.budget.remaining()["calls"] > 0, "provider budget exhausted")
+        provider = self.agent.provider
+        if isinstance(provider, OpenAICompatible):
+            # Persist the reservation before the network call. The next state
+            # transition commits the updated receipt even for a rejected reply.
+            receipt = provider.reserve(operation)
+            r.setdefault("llm_calls", []).append(receipt)
+            self.state.setdefault("llm", settings())
         self.state["calls"] += 1
         r["provider_calls"] += 1
         self.db.save(self.state, r, "provider_call", number=self.state["calls"])
@@ -206,7 +214,7 @@ class ExperimentManager:
             r["skills_used"] = [[x["skill_id"], x["version"]] for x in context["skills"]]
             r["memory_retrieval"] = dict(bytes=size(context), references=[
                 x["id"] for x in context["experiments"]])
-            self.charge_call(r)
+            self.charge_call(r, "plan")
             r.update(self.agent.propose(t, parent, context, structure,
                                         self.budget.remaining(), r.get("repair_reason")))
             self.transition(r, "CANDIDATE")
@@ -257,11 +265,17 @@ class ExperimentManager:
         elif phase == "REFLECTION":
             if not r["iteration"]:
                 r["reflection"] = "Baseline recorded." if s["baseline"] else "Baseline failed."
+            elif r.get("failed_stage") == "PROPOSAL" and r.get("failure_type") == V.INFRA:
+                r["reflection"] = "Fallback. Provider unavailable before proposal."
             else:
                 try:
                     context = self.memory.retrieve(t, s, r["hypothesis"], exclude=r["experiment_id"])
-                    self.charge_call(r)
+                    self.charge_call(r, "reflect")
                     r["reflection"] = self.agent.reflect(r, context)
+                except ProviderUnavailable:
+                    if self.budget.remaining()["calls"] > 0:
+                        raise
+                    r["reflection"] = "Fallback. Provider unavailable and call budget exhausted."
                 except (ValueError, RuntimeError, TypeError, KeyError, AttributeError):
                     r["reflection"] = f"Fallback. {r['promotion_status']} · {r['reason']}"
             self.transition(r, "MEMORY_UPDATE")
@@ -280,6 +294,12 @@ class ExperimentManager:
 
     def handle_error(self, r: Record, error: Exception) -> None:
         phase = r["phase"]
+        if isinstance(error, ProviderUnavailable):
+            needed = 2 if phase == "PROPOSAL" else 1
+            if self.budget.remaining()["calls"] >= needed:
+                self.state.update(status="PAUSED", provider_error=str(error))
+                self.db.save(self.state, r, "provider_unavailable", diagnostic=str(error))
+                raise error
         if phase not in ("PROPOSAL", "CANDIDATE", "VERIFICATION", "TRAINING",
                          "EVALUATION", "CONFIRMATION", "PROMOTION"):
             raise error
@@ -288,7 +308,7 @@ class ExperimentManager:
         reason = str(error)[:400] or type(error).__name__
         if not isinstance(error, V.GateError):
             kind = V.classify(gate, reason)
-            if isinstance(error, (OSError, subprocess.SubprocessError)):
+            if isinstance(error, (OSError, subprocess.SubprocessError, ProviderUnavailable)):
                 kind = V.INFRA
             if any(word in reason for word in ("integrity", "source changed", "checkpoint changed",
                                                 "spec changed", "incomparable", "forbidden")):
@@ -402,6 +422,13 @@ class Harness:
                 if s["status"] in ("COMPLETED", "FAILED"):
                     export(self.root, manager.task, s, db.history())
                     return s
+                if (manager.task.provider == "openai_compatible" and
+                        ((command == "run" and s["baseline"] and not manager.budget.exhausted())
+                         or (command == "resume" and s["active"]))):
+                    current = settings()
+                    require(s.get("llm", current) == current,
+                            "provider model, endpoint, prompt or pricing changed. Use a new campaign")
+                    s.pop("provider_error", None)
                 if command == "resume":
                     self.pause_flag.unlink(missing_ok=True)
                     if s["status"] == "PAUSED" and s["active"] is None:

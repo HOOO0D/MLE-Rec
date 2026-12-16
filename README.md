@@ -1,5 +1,17 @@
 # MLE-Rec V1 · Verification, Memory & Skill Evolution
 
+P6.1 [真实 API 连接与 SASRec 第一轮](docs/p61/README.md) 支持显式加载本地 `.env`、离线配置检查、单次连通性测试和逐请求用量报告。新检出可复制 [.env.example](.env.example) 到 `.env`，已有文件请直接编辑。执行 `python mle.py --env-file .env llm-check` 只校验本地配置。真实请求需要执行 `llm-check --live` 或启动真实 Provider 实验。
+
+P5 [Amazon 实验手册与离线验收](docs/p5/README.md) 提供 `backbone/` 下的 SASRec 和 BPR-MF。每个 Campaign 固定一个模型，使用真实 PyTorch 训练、独立验证和双种子确认。可先跑无需 API 的 Baseline，再按需连接真实 LLM。
+
+```powershell
+python -m backbone.prepare --model sasrec --output data/amazon-sasrec --device cuda
+python mle.py --root runs/amazon init data/amazon-sasrec/task.yaml
+python mle.py --root runs/amazon baseline amazon-sasrec
+```
+
+默认读取相邻项目 `../rec-learning/SASRec/data/Sports_and_Outdoors.csv` 的前 10,000 位用户。可用 `--csv` 指定文件，CPU 环境使用 `--device cpu`。选择 BPR-MF 时使用 `--model bpr-mf`、新目录和对应的 `amazon-bpr-mf` Campaign。
+
 P4 [集成验收报告](docs/p4/README.md) 收录 A–H 闭环、真实 BPR-MF 双次复跑及安全边界。按[用户手册](docs/p4/manual.md)可在新目录复跑。
 
 P3 加入跨 Campaign 的 SQLite 记忆库和版本化 Skill。详见 [完整 Schema、检索流程与 A/B 验证](docs/memory-and-skills.md)。同一 `--root` 下的 Campaign 共享经验。新版本需新建 Campaign。旧实验保持原样。

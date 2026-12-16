@@ -1,0 +1,171 @@
+{
+  "backbone": "BPR-MF",
+  "champion": 1,
+  "inputs": {
+    "evaluate.py": "54993ed1deb4254bdef063f68a90b91815975453a9aa4f5c71fc1e3214642462",
+    "train.py": "6a033a665c70ffc9c323c410bd3c17f338900345e8c70b53f75c4703bf9ef6ec",
+    "train.tsv": "22ffaebaf6da5ba80e0a60920c0584c46f6db7b4b9ba76a3439c382ee79bcfc4",
+    "validation.tsv": "e5f540fd048674fa02c7b42ffbf60e84456b9b4dcb7e8f98c511cb93d491de26"
+  },
+  "mode": "offline scripted HTTP replies, real PyTorch workers",
+  "protocol": {
+    "cold_targets": 3631,
+    "csv_sha256": "572b2046ec1c67f9b9d041fae36256e20da6785e0e79fc688d7a81b11667b3e8",
+    "insufficient_negatives": 0,
+    "items": 45912,
+    "k": 10,
+    "negatives": 100,
+    "prepare_sha256": "b90040bb26fef453831e8b130bf71c5433f4a07257c09fb80b2b2c4e3797af35",
+    "ranking": "fixed_unique_train_catalog",
+    "sampling_seed": 1729,
+    "split": "validation",
+    "split_rule": "chronological_first_occurrence_penultimate",
+    "tie_break": "item_id",
+    "train_events": 87589,
+    "train_sha256": "22ffaebaf6da5ba80e0a60920c0584c46f6db7b4b9ba76a3439c382ee79bcfc4",
+    "user_limit": 10000,
+    "users": 10000,
+    "validation_sha256": "e5f540fd048674fa02c7b42ffbf60e84456b9b4dcb7e8f98c511cb93d491de26",
+    "validation_users": 6369
+  },
+  "results": [
+    {
+      "change": null,
+      "experiment_id": "offline-p5-bpr-mf-0000",
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "PASS"
+      },
+      "git_commit": "e55ede2f3cb5330d6e45914e492c90f025596103",
+      "manifest": {
+        "amazon.py": "76945c59e23d86f38dc61fe7bff94b15f7553c26940b95b5df95005adb804ca6",
+        "bpr_mf.py": "c3574449c78b7622d2f538d9dc62872584377e8cfced3baafa3c0a4b39b88bdd"
+      },
+      "parameters": 1789216,
+      "parent_experiment_id": null,
+      "peak_gpu_memory": 34.15625,
+      "promotion_status": "BASELINE",
+      "reason": "original baseline",
+      "training_time": 4.370325999999977,
+      "trials": [
+        {
+          "checkpoint_hash": "79dcd370adc35eb1cf32fd2d9d391aee3014289f0101b51aa3a9beb08954802f",
+          "metrics": {
+            "Hit@10": 0.14162348877374784,
+            "NDCG@10": 0.07289413245808979
+          },
+          "seed": 42
+        },
+        {
+          "checkpoint_hash": "6475a399977bbf0e67f5748ac38b0eae4a6403b0cdde61ff8cc37e84e62cccab",
+          "metrics": {
+            "Hit@10": 0.14021039409640446,
+            "NDCG@10": 0.07624065775597404
+          },
+          "seed": 43
+        }
+      ]
+    },
+    {
+      "change": {
+        "file": "bpr_mf.py",
+        "value": 0.03,
+        "variable": "INIT_STD"
+      },
+      "experiment_id": "offline-p5-bpr-mf-0001",
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "PASS"
+      },
+      "git_commit": "97bebbef23a8b777b38c40fd46a854d45722108b",
+      "manifest": {
+        "amazon.py": "76945c59e23d86f38dc61fe7bff94b15f7553c26940b95b5df95005adb804ca6",
+        "bpr_mf.py": "c751ea79adfb650197e21fa07c18ee6defada91158d62a252fa0cac9103a9d3b"
+      },
+      "parameters": 1789216,
+      "parent_experiment_id": "offline-p5-bpr-mf-0000",
+      "peak_gpu_memory": 34.15625,
+      "promotion_status": "PROMOTED",
+      "reason": "passed configured threshold on 2 seed(s)",
+      "training_time": 4.579445100000157,
+      "trials": [
+        {
+          "checkpoint_hash": "99815cea85fbf1922cdeb69cc7520c9ed9a4ce9238339cea2560f94c0f0b375f",
+          "metrics": {
+            "Hit@10": 0.15653948814570576,
+            "NDCG@10": 0.08601996239311258
+          },
+          "seed": 42
+        },
+        {
+          "checkpoint_hash": "255adca7b66de088f6cb7edf7a2d6b3ca320eda981080e73fdaf269fd210f640",
+          "metrics": {
+            "Hit@10": 0.1645470246506516,
+            "NDCG@10": 0.09601914794702886
+          },
+          "seed": 43
+        }
+      ]
+    },
+    {
+      "change": {
+        "file": "bpr_mf.py",
+        "value": 64,
+        "variable": "DIM"
+      },
+      "experiment_id": "offline-p5-bpr-mf-0002",
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "FAIL"
+      },
+      "git_commit": "a1ced999332f5b1d8132706bb54d902e26ca8379",
+      "manifest": {
+        "amazon.py": "76945c59e23d86f38dc61fe7bff94b15f7553c26940b95b5df95005adb804ca6",
+        "bpr_mf.py": "320e569ef01e675105036166062fba0a8b5b99c982ea39637f6710f6b5e02bf7"
+      },
+      "parameters": 3578432,
+      "parent_experiment_id": "offline-p5-bpr-mf-0001",
+      "peak_gpu_memory": 71.4443359375,
+      "promotion_status": "REJECTED",
+      "reason": "insufficient replication [-0.0004279596065069752]",
+      "training_time": 5.0552277000001595,
+      "trials": [
+        {
+          "checkpoint_hash": "584f11e05215d4f7015ad0ae8eb1bed97b7b56e7a22f2fc362c8bb1a1149f353",
+          "metrics": {
+            "Hit@10": 0.16596011932799498,
+            "NDCG@10": 0.09379381846536089
+          },
+          "seed": 42
+        },
+        {
+          "checkpoint_hash": "6a6b0f7cb59c024d28278e78e68789e1dd6958037a28997aea1ef3efaa0fa3d3",
+          "metrics": {
+            "Hit@10": 0.1716124980373685,
+            "NDCG@10": 0.09559118834052188
+          },
+          "seed": 43
+        }
+      ]
+    }
+  ],
+  "training": {
+    "batch_size": 1024,
+    "device": "cuda",
+    "epochs": 3,
+    "lr": 0.01,
+    "max_len": 50,
+    "model": "bpr-mf",
+    "n_items": 45912,
+    "n_users": 10000
+  }
+}

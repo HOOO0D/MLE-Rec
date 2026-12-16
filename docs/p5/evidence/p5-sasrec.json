@@ -1,0 +1,155 @@
+{
+  "backbone": "SASRec",
+  "champion": 0,
+  "inputs": {
+    "evaluate.py": "54993ed1deb4254bdef063f68a90b91815975453a9aa4f5c71fc1e3214642462",
+    "train.py": "6a033a665c70ffc9c323c410bd3c17f338900345e8c70b53f75c4703bf9ef6ec",
+    "train.tsv": "22ffaebaf6da5ba80e0a60920c0584c46f6db7b4b9ba76a3439c382ee79bcfc4",
+    "validation.tsv": "e5f540fd048674fa02c7b42ffbf60e84456b9b4dcb7e8f98c511cb93d491de26"
+  },
+  "mode": "offline scripted HTTP replies, real PyTorch workers",
+  "protocol": {
+    "cold_targets": 3631,
+    "csv_sha256": "572b2046ec1c67f9b9d041fae36256e20da6785e0e79fc688d7a81b11667b3e8",
+    "insufficient_negatives": 0,
+    "items": 45912,
+    "k": 10,
+    "negatives": 100,
+    "prepare_sha256": "b90040bb26fef453831e8b130bf71c5433f4a07257c09fb80b2b2c4e3797af35",
+    "ranking": "fixed_unique_train_catalog",
+    "sampling_seed": 1729,
+    "split": "validation",
+    "split_rule": "chronological_first_occurrence_penultimate",
+    "tie_break": "item_id",
+    "train_events": 87589,
+    "train_sha256": "22ffaebaf6da5ba80e0a60920c0584c46f6db7b4b9ba76a3439c382ee79bcfc4",
+    "user_limit": 10000,
+    "users": 10000,
+    "validation_sha256": "e5f540fd048674fa02c7b42ffbf60e84456b9b4dcb7e8f98c511cb93d491de26",
+    "validation_users": 6369
+  },
+  "results": [
+    {
+      "change": null,
+      "experiment_id": "offline-p5-sasrec-0000",
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "PASS"
+      },
+      "git_commit": "f360e6c3f7b7102bde5adff5ca2b7e0630845f4b",
+      "manifest": {
+        "amazon.py": "76945c59e23d86f38dc61fe7bff94b15f7553c26940b95b5df95005adb804ca6",
+        "sasrec.py": "f157d3c4b46d0958ec69ba41df0963698d4402a539fc458714518b99802baab6"
+      },
+      "parameters": 2323850,
+      "parent_experiment_id": null,
+      "peak_gpu_memory": 90.91796875,
+      "promotion_status": "BASELINE",
+      "reason": "original baseline",
+      "training_time": 7.482560799999874,
+      "trials": [
+        {
+          "checkpoint_hash": "f7688d85cf9891d39dd1ea8f5007cc32f809143b498e2402142b2b7bc1bb65e5",
+          "metrics": {
+            "Hit@10": 0.1009577641701994,
+            "NDCG@10": 0.04566464870559556
+          },
+          "seed": 42
+        },
+        {
+          "checkpoint_hash": "c2edae92c56ea257bcdf15bd9e76499e305e3df45aa9d502d3a3606f7ad646cc",
+          "metrics": {
+            "Hit@10": 0.09530538546082587,
+            "NDCG@10": 0.043128921064228394
+          },
+          "seed": 43
+        }
+      ]
+    },
+    {
+      "change": {
+        "file": "sasrec.py",
+        "value": 0.2,
+        "variable": "DROPOUT"
+      },
+      "experiment_id": "offline-p5-sasrec-0001",
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "FAIL",
+        "G4": "NOT_VERIFIABLE"
+      },
+      "git_commit": "20d6ee280af1d8e12a7b72f0550bd8618917b98a",
+      "manifest": {
+        "amazon.py": "76945c59e23d86f38dc61fe7bff94b15f7553c26940b95b5df95005adb804ca6",
+        "sasrec.py": "ab1d7059bfb1f260fbd6533686aa1de0779f61a01ff6b7d25d11f5614674933c"
+      },
+      "parameters": 2323850,
+      "parent_experiment_id": "offline-p5-sasrec-0000",
+      "peak_gpu_memory": 90.89990234375,
+      "promotion_status": "REJECTED",
+      "reason": "first-seed delta 0.000324614 insufficient",
+      "training_time": 3.5992985000000317,
+      "trials": [
+        {
+          "checkpoint_hash": "e363c6cb631f6a1a2828e7795d1afcb291cef8d31f29bc56b2622b2c27d9e650",
+          "metrics": {
+            "Hit@10": 0.1017428167687235,
+            "NDCG@10": 0.045989263114996126
+          },
+          "seed": 42
+        }
+      ]
+    },
+    {
+      "change": {
+        "file": "sasrec.py",
+        "value": 32,
+        "variable": "DIM"
+      },
+      "experiment_id": "offline-p5-sasrec-0002",
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "FAIL",
+        "G4": "NOT_VERIFIABLE"
+      },
+      "git_commit": "38e3c893067ee104570712278943e591151c97d9",
+      "manifest": {
+        "amazon.py": "76945c59e23d86f38dc61fe7bff94b15f7553c26940b95b5df95005adb804ca6",
+        "sasrec.py": "f03e8bb31fa68c888c5c0ed83f6df824e116ac7979cf752c7e06c70287c13810"
+      },
+      "parameters": 1481504,
+      "parent_experiment_id": "offline-p5-sasrec-0000",
+      "peak_gpu_memory": 66.955078125,
+      "promotion_status": "REJECTED",
+      "reason": "first-seed delta -0.00361911 insufficient",
+      "training_time": 3.7867913000000044,
+      "trials": [
+        {
+          "checkpoint_hash": "4d4f97220d3ba49395b13a0128f91e8d2a17c7ad37ba89fd5f412f6e0be85ecb",
+          "metrics": {
+            "Hit@10": 0.09514837494112105,
+            "NDCG@10": 0.042045537255252376
+          },
+          "seed": 42
+        }
+      ]
+    }
+  ],
+  "training": {
+    "batch_size": 128,
+    "device": "cuda",
+    "epochs": 3,
+    "lr": 0.001,
+    "max_len": 50,
+    "model": "sasrec",
+    "n_items": 45912,
+    "n_users": 10000
+  }
+}
