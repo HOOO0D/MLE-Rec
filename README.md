@@ -1,5 +1,9 @@
 # MLE-Rec V1 · Verification, Memory & Skill Evolution
 
+P6.7 [Real Research Agent Pilot 准入审查](docs/p67/README.md) 已完成离线 dry-run、资源估算和单批次研究行为审计工具。P6.6 尚未证明基线稳定学习，真实 G0/G1/G2 实验未启动。
+
+P6.6 [推荐基准校准与可靠性审计](docs/p66/README.md) 对照历史与独立开发分区，提供覆盖率、四种基线、五种子离线曲线和晋升敏感性分析。当前建议暂缓真实 Agent Pilot。
+
 P6.5 [科研对照实验与复现](docs/p65/README.md) 提供七组对照、时间划分、独立终测、技能验证和迁移配置。当前为离线工程验收，详见[研究报告](docs/p65/scientific_report.md)。
 
 P6.4 [长程自主实验手册](docs/p64/README.md) 与 [验收记录](docs/p64/evidence/README.md) 提供单轮复验、五轮 Pilot、Full 准入、预算和恢复流程。真实实验只使用 Validation。

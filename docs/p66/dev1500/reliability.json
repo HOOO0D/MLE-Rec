@@ -1,0 +1,848 @@
+{
+  "summary": [
+    {
+      "method": "mostpop",
+      "epoch": 0,
+      "stage": "search",
+      "n": 1,
+      "mean": 0.18750186610497818,
+      "sd": null,
+      "variance": null,
+      "minimum": 0.18750186610497818,
+      "maximum": 0.18750186610497818,
+      "wins_random": 1,
+      "wins_mostpop": 0
+    },
+    {
+      "method": "mostpop",
+      "epoch": 0,
+      "stage": "confirmation",
+      "n": 1,
+      "mean": 0.21869325346082552,
+      "sd": null,
+      "variance": null,
+      "minimum": 0.21869325346082552,
+      "maximum": 0.21869325346082552,
+      "wins_random": 1,
+      "wins_mostpop": 0
+    },
+    {
+      "method": "random",
+      "epoch": 0,
+      "stage": "search",
+      "n": 5,
+      "mean": 0.039418161093109305,
+      "sd": 0.007905001211019336,
+      "variance": 6.248904414621718e-05,
+      "minimum": 0.028120801344841823,
+      "maximum": 0.04707554912363966,
+      "wins_random": 2,
+      "wins_mostpop": 0
+    },
+    {
+      "method": "random",
+      "epoch": 0,
+      "stage": "confirmation",
+      "n": 5,
+      "mean": 0.042170178188632376,
+      "sd": 0.005187795262988854,
+      "variance": 2.6913219690689595e-05,
+      "minimum": 0.03426817660593936,
+      "maximum": 0.04708966085473435,
+      "wins_random": 2,
+      "wins_mostpop": 0
+    },
+    {
+      "method": "bpr-mf",
+      "epoch": 1,
+      "stage": "search",
+      "n": 5,
+      "mean": 0.04412367116751414,
+      "sd": 0.010459669819258369,
+      "variance": 0.00010940469272790442,
+      "minimum": 0.03333467005806789,
+      "maximum": 0.06068300804550109,
+      "wins_random": 2,
+      "wins_mostpop": 0
+    },
+    {
+      "method": "bpr-mf",
+      "epoch": 1,
+      "stage": "confirmation",
+      "n": 5,
+      "mean": 0.03810599128660817,
+      "sd": 0.008833332378644823,
+      "variance": 7.8027760911615e-05,
+      "minimum": 0.02594708606233537,
+      "maximum": 0.049492162793192386,
+      "wins_random": 1,
+      "wins_mostpop": 0
+    },
+    {
+      "method": "bpr-mf",
+      "epoch": 3,
+      "stage": "search",
+      "n": 5,
+      "mean": 0.044848172599329064,
+      "sd": 0.01044337535596175,
+      "variance": 0.0001090640888255092,
+      "minimum": 0.0312631190658397,
+      "maximum": 0.05915279987194162,
+      "wins_random": 2,
+      "wins_mostpop": 0
+    },
+    {
+      "method": "bpr-mf",
+      "epoch": 3,
+      "stage": "confirmation",
+      "n": 5,
+      "mean": 0.040042076408312824,
+      "sd": 0.004728457614862938,
+      "variance": 2.23583114155553e-05,
+      "minimum": 0.03401113510137958,
+      "maximum": 0.04565471812116198,
+      "wins_random": 1,
+      "wins_mostpop": 0
+    },
+    {
+      "method": "bpr-mf",
+      "epoch": 5,
+      "stage": "search",
+      "n": 5,
+      "mean": 0.04562581072975572,
+      "sd": 0.012246840423294665,
+      "variance": 0.00014998510035364428,
+      "minimum": 0.026212915739906032,
+      "maximum": 0.05733961301144122,
+      "wins_random": 3,
+      "wins_mostpop": 0
+    },
+    {
+      "method": "bpr-mf",
+      "epoch": 5,
+      "stage": "confirmation",
+      "n": 5,
+      "mean": 0.04662111970613916,
+      "sd": 0.003911829706088544,
+      "variance": 1.5302411649436784e-05,
+      "minimum": 0.04355422988540323,
+      "maximum": 0.053125350235691926,
+      "wins_random": 3,
+      "wins_mostpop": 0
+    },
+    {
+      "method": "bpr-mf",
+      "epoch": 10,
+      "stage": "search",
+      "n": 5,
+      "mean": 0.048701671006445145,
+      "sd": 0.008803955481808718,
+      "variance": 7.75096321256698e-05,
+      "minimum": 0.03566767496106083,
+      "maximum": 0.058464815021095615,
+      "wins_random": 4,
+      "wins_mostpop": 0
+    },
+    {
+      "method": "bpr-mf",
+      "epoch": 10,
+      "stage": "confirmation",
+      "n": 5,
+      "mean": 0.053713935281336424,
+      "sd": 0.007593864538902797,
+      "variance": 5.766677863520539e-05,
+      "minimum": 0.04405981040413811,
+      "maximum": 0.06250784384952139,
+      "wins_random": 4,
+      "wins_mostpop": 0
+    },
+    {
+      "method": "bpr-mf",
+      "epoch": 20,
+      "stage": "search",
+      "n": 5,
+      "mean": 0.0518255225720113,
+      "sd": 0.011571587180053664,
+      "variance": 0.0001339016298655823,
+      "minimum": 0.03876795632293803,
+      "maximum": 0.06897468923382108,
+      "wins_random": 4,
+      "wins_mostpop": 0
+    },
+    {
+      "method": "bpr-mf",
+      "epoch": 20,
+      "stage": "confirmation",
+      "n": 5,
+      "mean": 0.05731929546375231,
+      "sd": 0.00727134955050379,
+      "variance": 5.287252428561167e-05,
+      "minimum": 0.04688022065188909,
+      "maximum": 0.06503536848031799,
+      "wins_random": 5,
+      "wins_mostpop": 0
+    },
+    {
+      "method": "sasrec",
+      "epoch": 1,
+      "stage": "search",
+      "n": 5,
+      "mean": 0.04584118260173593,
+      "sd": 0.005677123118608924,
+      "variance": 3.222972690384391e-05,
+      "minimum": 0.04134861052652994,
+      "maximum": 0.05576844660490275,
+      "wins_random": 1,
+      "wins_mostpop": 0
+    },
+    {
+      "method": "sasrec",
+      "epoch": 1,
+      "stage": "confirmation",
+      "n": 5,
+      "mean": 0.046785668384028686,
+      "sd": 0.009959287888915888,
+      "variance": 9.918741525430669e-05,
+      "minimum": 0.03607163560036373,
+      "maximum": 0.05843694143188316,
+      "wins_random": 3,
+      "wins_mostpop": 0
+    },
+    {
+      "method": "sasrec",
+      "epoch": 3,
+      "stage": "search",
+      "n": 5,
+      "mean": 0.04534526238161968,
+      "sd": 0.0061320560371348354,
+      "variance": 3.760211124256178e-05,
+      "minimum": 0.041340350620925746,
+      "maximum": 0.056186064903989294,
+      "wins_random": 1,
+      "wins_mostpop": 0
+    },
+    {
+      "method": "sasrec",
+      "epoch": 3,
+      "stage": "confirmation",
+      "n": 5,
+      "mean": 0.04646613630873246,
+      "sd": 0.009858188612434654,
+      "variance": 9.718388271833627e-05,
+      "minimum": 0.0350208607320571,
+      "maximum": 0.058733810061566895,
+      "wins_random": 3,
+      "wins_mostpop": 0
+    },
+    {
+      "method": "sasrec",
+      "epoch": 5,
+      "stage": "search",
+      "n": 5,
+      "mean": 0.044909626295596514,
+      "sd": 0.00596655616778155,
+      "variance": 3.559979250329206e-05,
+      "minimum": 0.040279344819358014,
+      "maximum": 0.05537434119152238,
+      "wins_random": 1,
+      "wins_mostpop": 0
+    },
+    {
+      "method": "sasrec",
+      "epoch": 5,
+      "stage": "confirmation",
+      "n": 5,
+      "mean": 0.04679870699520228,
+      "sd": 0.009462339768671607,
+      "variance": 8.953587389778424e-05,
+      "minimum": 0.035083337156071905,
+      "maximum": 0.058685532867179785,
+      "wins_random": 3,
+      "wins_mostpop": 0
+    },
+    {
+      "method": "sasrec",
+      "epoch": 10,
+      "stage": "search",
+      "n": 5,
+      "mean": 0.045821253677281605,
+      "sd": 0.006099807428180845,
+      "variance": 3.720765066089021e-05,
+      "minimum": 0.041110820226163275,
+      "maximum": 0.056478730355046226,
+      "wins_random": 1,
+      "wins_mostpop": 0
+    },
+    {
+      "method": "sasrec",
+      "epoch": 10,
+      "stage": "confirmation",
+      "n": 5,
+      "mean": 0.047769398933033634,
+      "sd": 0.009909985328107704,
+      "variance": 9.820780920330995e-05,
+      "minimum": 0.03632303116604649,
+      "maximum": 0.059505449856268176,
+      "wins_random": 3,
+      "wins_mostpop": 0
+    },
+    {
+      "method": "sasrec",
+      "epoch": 20,
+      "stage": "search",
+      "n": 5,
+      "mean": 0.04632142137986338,
+      "sd": 0.005757034358755483,
+      "variance": 3.314344460789115e-05,
+      "minimum": 0.04217642928936383,
+      "maximum": 0.05616261360371027,
+      "wins_random": 2,
+      "wins_mostpop": 0
+    },
+    {
+      "method": "sasrec",
+      "epoch": 20,
+      "stage": "confirmation",
+      "n": 5,
+      "mean": 0.0468487978979949,
+      "sd": 0.01102601998112115,
+      "variance": 0.00012157311662408282,
+      "minimum": 0.034602712015100755,
+      "maximum": 0.057304329211631304,
+      "wins_random": 3,
+      "wins_mostpop": 0
+    },
+    {
+      "method": "weak_position",
+      "epoch": 1,
+      "stage": "search",
+      "n": 5,
+      "mean": 0.04570442810910699,
+      "sd": 0.005988550294384358,
+      "variance": 3.5862734628370976e-05,
+      "minimum": 0.04037053961390519,
+      "maximum": 0.05592617645936655,
+      "wins_random": 1,
+      "wins_mostpop": 0
+    },
+    {
+      "method": "weak_position",
+      "epoch": 1,
+      "stage": "confirmation",
+      "n": 5,
+      "mean": 0.04816082264886653,
+      "sd": 0.009448516374919055,
+      "variance": 8.927446168711352e-05,
+      "minimum": 0.03682857012323495,
+      "maximum": 0.05815160413319396,
+      "wins_random": 3,
+      "wins_mostpop": 0
+    },
+    {
+      "method": "weak_position",
+      "epoch": 3,
+      "stage": "search",
+      "n": 5,
+      "mean": 0.045447357091672705,
+      "sd": 0.005946820376368052,
+      "variance": 3.536467258878626e-05,
+      "minimum": 0.04091092547911582,
+      "maximum": 0.05569958241212447,
+      "wins_random": 1,
+      "wins_mostpop": 0
+    },
+    {
+      "method": "weak_position",
+      "epoch": 3,
+      "stage": "confirmation",
+      "n": 5,
+      "mean": 0.048487324806990625,
+      "sd": 0.009806010710105346,
+      "variance": 9.615784604670075e-05,
+      "minimum": 0.03614192629959102,
+      "maximum": 0.05851869954417719,
+      "wins_random": 3,
+      "wins_mostpop": 0
+    },
+    {
+      "method": "weak_position",
+      "epoch": 5,
+      "stage": "search",
+      "n": 5,
+      "mean": 0.04503615678278494,
+      "sd": 0.005263825987053284,
+      "variance": 2.7707864021977487e-05,
+      "minimum": 0.040599387613745264,
+      "maximum": 0.05402012719543718,
+      "wins_random": 1,
+      "wins_mostpop": 0
+    },
+    {
+      "method": "weak_position",
+      "epoch": 5,
+      "stage": "confirmation",
+      "n": 5,
+      "mean": 0.047922378885471406,
+      "sd": 0.00979150993613312,
+      "variance": 9.58736668293936e-05,
+      "minimum": 0.03582112529033907,
+      "maximum": 0.05848221564976718,
+      "wins_random": 3,
+      "wins_mostpop": 0
+    },
+    {
+      "method": "weak_position",
+      "epoch": 10,
+      "stage": "search",
+      "n": 5,
+      "mean": 0.046380529534611775,
+      "sd": 0.004926677281666773,
+      "variance": 2.4272149037691508e-05,
+      "minimum": 0.042532931602493676,
+      "maximum": 0.05489025637042637,
+      "wins_random": 2,
+      "wins_mostpop": 0
+    },
+    {
+      "method": "weak_position",
+      "epoch": 10,
+      "stage": "confirmation",
+      "n": 5,
+      "mean": 0.04837819302477116,
+      "sd": 0.00959871754834867,
+      "variance": 9.21353785729767e-05,
+      "minimum": 0.03583260882019143,
+      "maximum": 0.05904339870090865,
+      "wins_random": 3,
+      "wins_mostpop": 0
+    },
+    {
+      "method": "weak_position",
+      "epoch": 20,
+      "stage": "search",
+      "n": 5,
+      "mean": 0.04633341051084226,
+      "sd": 0.0045506260088497025,
+      "variance": 2.0708197072419373e-05,
+      "minimum": 0.043543318758543295,
+      "maximum": 0.054390048962010856,
+      "wins_random": 2,
+      "wins_mostpop": 0
+    },
+    {
+      "method": "weak_position",
+      "epoch": 20,
+      "stage": "confirmation",
+      "n": 5,
+      "mean": 0.048858228495601744,
+      "sd": 0.009493432415637576,
+      "variance": 9.01252590302783e-05,
+      "minimum": 0.036469327734662355,
+      "maximum": 0.05929977910367253,
+      "wins_random": 3,
+      "wins_mostpop": 0
+    }
+  ],
+  "paired": [
+    {
+      "epoch": 1,
+      "deltas": {
+        "search": {
+          "42": 0.00045034100212875544,
+          "43": 0.0013309298842205664,
+          "44": -0.0016447022913330736,
+          "45": 0.0001577298544638006,
+          "46": -0.000978070912624751
+        },
+        "confirmation": {
+          "42": -0.00028533729868920193,
+          "43": 0.0007569345228712193,
+          "44": 0.0021690842436121946,
+          "45": 0.0026679885432393455,
+          "46": 0.0015671013131556555
+        }
+      },
+      "pairs": 10,
+      "search": {
+        "n": 5,
+        "mean": -0.00013675449262894046,
+        "sd": 0.0011797477975044872,
+        "variance": 1.3918048657166887e-06,
+        "minimum": -0.0016447022913330736,
+        "maximum": 0.0013309298842205664
+      },
+      "confirmation": {
+        "n": 5,
+        "mean": 0.0013751542648378426,
+        "sd": 0.0011702581802604784,
+        "variance": 1.3695042084665665e-06,
+        "minimum": -0.00028533729868920193,
+        "maximum": 0.0026679885432393455
+      },
+      "positive_search": 3,
+      "positive_both": 2,
+      "sensitivity": [
+        {
+          "threshold": 0,
+          "first_seed_passes": 3,
+          "both_search": 3,
+          "all_gates": 1,
+          "passing_pairs": [
+            [
+              43,
+              45
+            ]
+          ]
+        },
+        {
+          "threshold": 0.0005,
+          "first_seed_passes": 1,
+          "both_search": 0,
+          "all_gates": 0,
+          "passing_pairs": []
+        },
+        {
+          "threshold": 0.001,
+          "first_seed_passes": 1,
+          "both_search": 0,
+          "all_gates": 0,
+          "passing_pairs": []
+        },
+        {
+          "threshold": 0.002,
+          "first_seed_passes": 0,
+          "both_search": 0,
+          "all_gates": 0,
+          "passing_pairs": []
+        },
+        {
+          "threshold": 0.005,
+          "first_seed_passes": 0,
+          "both_search": 0,
+          "all_gates": 0,
+          "passing_pairs": []
+        }
+      ]
+    },
+    {
+      "epoch": 3,
+      "deltas": {
+        "search": {
+          "42": 0.0013558809101976155,
+          "43": 0.0022632370545225128,
+          "44": -0.002192736780780226,
+          "45": -0.00048648249186482306,
+          "46": -0.000429425141809929
+        },
+        "confirmation": {
+          "42": -0.000215110517389705,
+          "43": 0.0011210655675339201,
+          "44": 0.0016634587380833926,
+          "45": 0.0027980364605889874,
+          "46": 0.004738492242474225
+        }
+      },
+      "pairs": 10,
+      "search": {
+        "n": 5,
+        "mean": 0.00010209471005303006,
+        "sd": 0.0017419603982003944,
+        "variance": 3.0344260288984763e-06,
+        "minimum": -0.002192736780780226,
+        "maximum": 0.0022632370545225128
+      },
+      "confirmation": {
+        "n": 5,
+        "mean": 0.002021188498258164,
+        "sd": 0.001865908461984812,
+        "variance": 3.4816143885065265e-06,
+        "minimum": -0.000215110517389705,
+        "maximum": 0.004738492242474225
+      },
+      "positive_search": 2,
+      "positive_both": 1,
+      "sensitivity": [
+        {
+          "threshold": 0,
+          "first_seed_passes": 2,
+          "both_search": 1,
+          "all_gates": 0,
+          "passing_pairs": []
+        },
+        {
+          "threshold": 0.0005,
+          "first_seed_passes": 2,
+          "both_search": 1,
+          "all_gates": 0,
+          "passing_pairs": []
+        },
+        {
+          "threshold": 0.001,
+          "first_seed_passes": 2,
+          "both_search": 1,
+          "all_gates": 0,
+          "passing_pairs": []
+        },
+        {
+          "threshold": 0.002,
+          "first_seed_passes": 1,
+          "both_search": 0,
+          "all_gates": 0,
+          "passing_pairs": []
+        },
+        {
+          "threshold": 0.005,
+          "first_seed_passes": 0,
+          "both_search": 0,
+          "all_gates": 0,
+          "passing_pairs": []
+        }
+      ]
+    },
+    {
+      "epoch": 5,
+      "deltas": {
+        "search": {
+          "42": 0.0014184682582201735,
+          "43": 0.0012312871708733408,
+          "44": -0.000982931791453416,
+          "45": -0.0013542139960852004,
+          "46": 0.00032004279438725
+        },
+        "confirmation": {
+          "42": -0.00020331721741260328,
+          "43": 0.000737788134267163,
+          "44": 0.0025537295492646522,
+          "45": -0.00017052080012237847,
+          "46": 0.0027006797853488113
+        }
+      },
+      "pairs": 10,
+      "search": {
+        "n": 5,
+        "mean": 0.00012653048718842957,
+        "sd": 0.0012600147141875774,
+        "variance": 1.5876370799692026e-06,
+        "minimum": -0.0013542139960852004,
+        "maximum": 0.0014184682582201735
+      },
+      "confirmation": {
+        "n": 5,
+        "mean": 0.001123671890269129,
+        "sd": 0.0014244963929500101,
+        "variance": 2.02918997352759e-06,
+        "minimum": -0.00020331721741260328,
+        "maximum": 0.0027006797853488113
+      },
+      "positive_search": 3,
+      "positive_both": 2,
+      "sensitivity": [
+        {
+          "threshold": 0,
+          "first_seed_passes": 3,
+          "both_search": 3,
+          "all_gates": 1,
+          "passing_pairs": [
+            [
+              43,
+              46
+            ]
+          ]
+        },
+        {
+          "threshold": 0.0005,
+          "first_seed_passes": 2,
+          "both_search": 1,
+          "all_gates": 0,
+          "passing_pairs": []
+        },
+        {
+          "threshold": 0.001,
+          "first_seed_passes": 2,
+          "both_search": 1,
+          "all_gates": 0,
+          "passing_pairs": []
+        },
+        {
+          "threshold": 0.002,
+          "first_seed_passes": 0,
+          "both_search": 0,
+          "all_gates": 0,
+          "passing_pairs": []
+        },
+        {
+          "threshold": 0.005,
+          "first_seed_passes": 0,
+          "both_search": 0,
+          "all_gates": 0,
+          "passing_pairs": []
+        }
+      ]
+    },
+    {
+      "epoch": 10,
+      "deltas": {
+        "search": {
+          "42": 0.0012402879742861792,
+          "43": 0.001711044105049818,
+          "44": 1.1409815604337958e-05,
+          "45": -0.0015884739846198578,
+          "46": 0.001422111376330401
+        },
+        "confirmation": {
+          "42": -0.00046205115535952884,
+          "43": -0.0004904223458550572,
+          "44": 0.0008882331545416525,
+          "45": 0.0024187273236888143,
+          "46": 0.0006894834816717071
+        }
+      },
+      "pairs": 10,
+      "search": {
+        "n": 5,
+        "mean": 0.0005592758573301756,
+        "sd": 0.0013645346565786807,
+        "variance": 1.8619548290042981e-06,
+        "minimum": -0.0015884739846198578,
+        "maximum": 0.001711044105049818
+      },
+      "confirmation": {
+        "n": 5,
+        "mean": 0.0006087940917375176,
+        "sd": 0.0011953494877539493,
+        "variance": 1.4288603978736292e-06,
+        "minimum": -0.0004904223458550572,
+        "maximum": 0.0024187273236888143
+      },
+      "positive_search": 4,
+      "positive_both": 2,
+      "sensitivity": [
+        {
+          "threshold": 0,
+          "first_seed_passes": 4,
+          "both_search": 6,
+          "all_gates": 1,
+          "passing_pairs": [
+            [
+              44,
+              46
+            ]
+          ]
+        },
+        {
+          "threshold": 0.0005,
+          "first_seed_passes": 3,
+          "both_search": 3,
+          "all_gates": 0,
+          "passing_pairs": []
+        },
+        {
+          "threshold": 0.001,
+          "first_seed_passes": 3,
+          "both_search": 3,
+          "all_gates": 0,
+          "passing_pairs": []
+        },
+        {
+          "threshold": 0.002,
+          "first_seed_passes": 0,
+          "both_search": 0,
+          "all_gates": 0,
+          "passing_pairs": []
+        },
+        {
+          "threshold": 0.005,
+          "first_seed_passes": 0,
+          "both_search": 0,
+          "all_gates": 0,
+          "passing_pairs": []
+        }
+      ]
+    },
+    {
+      "epoch": 20,
+      "deltas": {
+        "search": {
+          "42": 0.0011576988649572018,
+          "43": 0.0005718720884471881,
+          "44": -0.0015621813441949947,
+          "45": -0.0017725646416994131,
+          "46": 0.0016651206873844193
+        },
+        "confirmation": {
+          "42": 0.001995449892041229,
+          "43": 0.0018666157195615998,
+          "44": 0.0015086816161182307,
+          "45": 0.006067180447597305,
+          "46": -0.0013907746872841506
+        }
+      },
+      "pairs": 10,
+      "search": {
+        "n": 5,
+        "mean": 1.1989130978880268e-05,
+        "sd": 0.0015828462114075871,
+        "variance": 2.505402128967352e-06,
+        "minimum": -0.0017725646416994131,
+        "maximum": 0.0016651206873844193
+      },
+      "confirmation": {
+        "n": 5,
+        "mean": 0.002009430597606843,
+        "sd": 0.002659796557844196,
+        "variance": 7.074517729119833e-06,
+        "minimum": -0.0013907746872841506,
+        "maximum": 0.006067180447597305
+      },
+      "positive_search": 3,
+      "positive_both": 2,
+      "sensitivity": [
+        {
+          "threshold": 0,
+          "first_seed_passes": 3,
+          "both_search": 3,
+          "all_gates": 1,
+          "passing_pairs": [
+            [
+              42,
+              43
+            ]
+          ]
+        },
+        {
+          "threshold": 0.0005,
+          "first_seed_passes": 3,
+          "both_search": 3,
+          "all_gates": 1,
+          "passing_pairs": [
+            [
+              42,
+              43
+            ]
+          ]
+        },
+        {
+          "threshold": 0.001,
+          "first_seed_passes": 2,
+          "both_search": 1,
+          "all_gates": 0,
+          "passing_pairs": []
+        },
+        {
+          "threshold": 0.002,
+          "first_seed_passes": 0,
+          "both_search": 0,
+          "all_gates": 0,
+          "passing_pairs": []
+        },
+        {
+          "threshold": 0.005,
+          "first_seed_passes": 0,
+          "both_search": 0,
+          "all_gates": 0,
+          "passing_pairs": []
+        }
+      ]
+    }
+  ]
+}

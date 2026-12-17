@@ -1,0 +1,137 @@
+{
+  "p64": {
+    "full": {
+      "ledger_sha256": "3af354dc87f2f116b4c6f9e80b0be8f5ed113038449fb9e8ea8b8bff5b9edf41",
+      "operations": {
+        "generate_patch": {
+          "input": 18102,
+          "max_input": 1612,
+          "n": 12,
+          "output": 923,
+          "seconds": 24.9901
+        },
+        "plan_architecture": {
+          "input": 102866,
+          "max_input": 9609,
+          "n": 11,
+          "output": 6910,
+          "seconds": 53.86092
+        },
+        "reflect_enhanced": {
+          "input": 88970,
+          "max_input": 9583,
+          "n": 10,
+          "output": 1989,
+          "seconds": 29.696849999999998
+        }
+      }
+    },
+    "pilot": {
+      "ledger_sha256": "1cc8ba50c7defe1cc34621329ed754f20af5a5246697a8c06f9f5ee81e8bfa6a",
+      "operations": {
+        "generate_patch": {
+          "input": 7625,
+          "max_input": 1635,
+          "n": 5,
+          "output": 288,
+          "seconds": 10.16962
+        },
+        "plan_architecture": {
+          "input": 38973,
+          "max_input": 8725,
+          "n": 5,
+          "output": 3192,
+          "seconds": 22.665020000000002
+        },
+        "reflect_enhanced": {
+          "input": 38977,
+          "max_input": 9649,
+          "n": 5,
+          "output": 789,
+          "seconds": 15.38931
+        }
+      }
+    }
+  },
+  "p65": {
+    "batch": "268cfff409ab9c1c9556f378b1acafb33ce07233a94de9a7b79bb26294cf88f6",
+    "context_bytes": {
+      "G0": [
+        18313,
+        18603
+      ],
+      "G1": [
+        18312,
+        18616
+      ],
+      "G2": [
+        18505,
+        20135
+      ]
+    },
+    "cpu_seconds": {
+      "confirm": 3.2025540099999996,
+      "evaluate": 3.1249840576923074,
+      "train": 3.022827202999998,
+      "train_body": 1.2269512276111105,
+      "verify": 2.7426437483333355
+    },
+    "non_device_per_experiment": 3.041452851339818,
+    "reference": {
+      "backbone_name": "SASRec",
+      "collect_diagnostics": true,
+      "context_bytes": 32768,
+      "context_mode": "ENHANCED_CONTEXT",
+      "evaluation": {
+        "confirmation_seed": 1730,
+        "k": 10,
+        "negatives": 100,
+        "ranking": "fixed_unique_train_catalog",
+        "sampling_seed": 1729,
+        "split_rule": "amazon-user-time-distinct-4way-v1",
+        "tie_break": "item_id"
+      },
+      "experiment_timeout": 300,
+      "gpu_budget": {
+        "campaign_seconds": 3600,
+        "experiment_seconds": 900
+      },
+      "llm_call_budget": 30,
+      "max_parameters": 50000000,
+      "memory_context_bytes": 16384,
+      "metric_direction": "maximize",
+      "min_delta": 0.001,
+      "min_seed_wins": 2,
+      "model": {
+        "batch_size": 128,
+        "lr": 0.001,
+        "max_len": 50,
+        "modular": true
+      },
+      "mutation_policy": {
+        "level": "L1"
+      },
+      "peak_gpu_limit_mb": 6144,
+      "primary_metric": "NDCG@10",
+      "random_seeds": [
+        42,
+        43
+      ],
+      "sampling": {
+        "max_tokens": 2048,
+        "remote_seed": null,
+        "temperature": 0.5
+      },
+      "secondary_metrics": [
+        "Hit@10"
+      ],
+      "termination": {
+        "invalid": 2,
+        "max_failures": 3,
+        "review_after": 3,
+        "uninformative": 3
+      },
+      "wall": 3600
+    }
+  }
+}

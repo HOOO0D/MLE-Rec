@@ -1,0 +1,352 @@
+{
+  "actual": {
+    "api_usd": 0,
+    "device_seconds": 0,
+    "requests": 0,
+    "tokens": 0,
+    "training_jobs": 0
+  },
+  "authorization": false,
+  "blockers": [
+    "LEARNING_UNPROVEN",
+    "LOW_COVERAGE",
+    "PAIRED_NOISE",
+    "UNFROZEN_TASK",
+    "NO_BUDGET_APPROVAL"
+  ],
+  "calibration_sha256": {
+    "audit/audit.json": "a5799363d743b4fdb8dd8f0d015d255c8bb7e2abec59031308c50d48a57fea0e",
+    "calibration_report.md": "0acb304923ec0686aaffd57567a7f1d9966db7d9d24d1634b26a8366f648eee9",
+    "dev1500/manifest.json": "355dbc2afc136fd9ae4a65bc22765f67e003e1861feeb504a6ff2b5a3f5736c4",
+    "dev1500/measurements.csv": "d19263184db7e5dbb4200cfef35ec5842954ffe28398d73409f28b51ed0210fc",
+    "dev1500/reliability.json": "85f4cc11a056f7dc6c6722e5c59876cabd67b0ada4f534aae4f5f4382638f350",
+    "recommended_protocol.md": "7f1bf8ce60919a3f009c42ddf28d58969ae62c5f64caa6a3961ee8c2294655bc"
+  },
+  "campaign_count": 0,
+  "evidence": {
+    "eligible": 1500,
+    "epoch": 20,
+    "mostpop": 0.18750186610497818,
+    "ndcg": 0.04632142137986338,
+    "paired_sd": 0.0015828462114075871,
+    "random": 0.044985736020676695,
+    "scored": 299,
+    "sd": 0.005757034358755483,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "wins_mostpop": 0,
+    "wins_random": 2
+  },
+  "fixed_parent_only": {
+    "10": {
+      "draws": [
+        {
+          "change": {
+            "file": "components.py",
+            "value": "bounded",
+            "variable": "attention"
+          },
+          "iteration": 1,
+          "remaining_unseen": 6
+        },
+        {
+          "change": {
+            "file": "components.py",
+            "value": "weak_position",
+            "variable": "embedding"
+          },
+          "iteration": 2,
+          "remaining_unseen": 5
+        },
+        {
+          "change": {
+            "file": "components.py",
+            "value": "gelu",
+            "variable": "ffn"
+          },
+          "iteration": 3,
+          "remaining_unseen": 4
+        },
+        {
+          "change": {
+            "file": "components.py",
+            "value": "temperature",
+            "variable": "attention"
+          },
+          "iteration": 4,
+          "remaining_unseen": 3
+        },
+        {
+          "change": {
+            "file": "components.py",
+            "value": "weak_position",
+            "variable": "embedding"
+          },
+          "iteration": 5,
+          "remaining_unseen": 3
+        },
+        {
+          "change": {
+            "file": "components.py",
+            "value": "weak_position",
+            "variable": "embedding"
+          },
+          "iteration": 6,
+          "remaining_unseen": 3
+        },
+        {
+          "change": {
+            "file": "components.py",
+            "value": "bounded",
+            "variable": "attention"
+          },
+          "iteration": 7,
+          "remaining_unseen": 3
+        },
+        {
+          "change": {
+            "file": "components.py",
+            "value": "weak_position",
+            "variable": "embedding"
+          },
+          "iteration": 8,
+          "remaining_unseen": 3
+        },
+        {
+          "change": {
+            "file": "components.py",
+            "value": "gelu",
+            "variable": "ffn"
+          },
+          "iteration": 9,
+          "remaining_unseen": 3
+        },
+        {
+          "change": {
+            "file": "components.py",
+            "value": "gelu",
+            "variable": "ffn"
+          },
+          "iteration": 10,
+          "remaining_unseen": 3
+        }
+      ],
+      "expected_unique": 5.501591790790845,
+      "menu": [
+        {
+          "file": "components.py",
+          "value": "temperature",
+          "variable": "attention"
+        },
+        {
+          "file": "components.py",
+          "value": "bounded",
+          "variable": "attention"
+        },
+        {
+          "file": "components.py",
+          "value": "gelu",
+          "variable": "ffn"
+        },
+        {
+          "file": "components.py",
+          "value": "silu",
+          "variable": "ffn"
+        },
+        {
+          "file": "components.py",
+          "value": "weak_position",
+          "variable": "embedding"
+        },
+        {
+          "file": "components.py",
+          "value": "scaled",
+          "variable": "residual"
+        },
+        {
+          "file": "components.py",
+          "value": "bounded",
+          "variable": "normalization"
+        }
+      ]
+    },
+    "5": {
+      "draws": [
+        {
+          "change": {
+            "file": "components.py",
+            "value": "bounded",
+            "variable": "attention"
+          },
+          "iteration": 1,
+          "remaining_unseen": 6
+        },
+        {
+          "change": {
+            "file": "components.py",
+            "value": "weak_position",
+            "variable": "embedding"
+          },
+          "iteration": 2,
+          "remaining_unseen": 5
+        },
+        {
+          "change": {
+            "file": "components.py",
+            "value": "gelu",
+            "variable": "ffn"
+          },
+          "iteration": 3,
+          "remaining_unseen": 4
+        },
+        {
+          "change": {
+            "file": "components.py",
+            "value": "temperature",
+            "variable": "attention"
+          },
+          "iteration": 4,
+          "remaining_unseen": 3
+        },
+        {
+          "change": {
+            "file": "components.py",
+            "value": "weak_position",
+            "variable": "embedding"
+          },
+          "iteration": 5,
+          "remaining_unseen": 3
+        }
+      ],
+      "expected_unique": 3.761349437734276,
+      "menu": [
+        {
+          "file": "components.py",
+          "value": "temperature",
+          "variable": "attention"
+        },
+        {
+          "file": "components.py",
+          "value": "bounded",
+          "variable": "attention"
+        },
+        {
+          "file": "components.py",
+          "value": "gelu",
+          "variable": "ffn"
+        },
+        {
+          "file": "components.py",
+          "value": "silu",
+          "variable": "ffn"
+        },
+        {
+          "file": "components.py",
+          "value": "weak_position",
+          "variable": "embedding"
+        },
+        {
+          "file": "components.py",
+          "value": "scaled",
+          "variable": "residual"
+        },
+        {
+          "file": "components.py",
+          "value": "bounded",
+          "variable": "normalization"
+        }
+      ]
+    }
+  },
+  "live": false,
+  "official_dataset": null,
+  "official_epochs": null,
+  "price_per_million": null,
+  "proposed_block": {
+    "G0": {
+      "distill": "STATIC",
+      "memory": false,
+      "policy": "uniform",
+      "static": false,
+      "status": "NOT_RUN"
+    },
+    "G1": {
+      "distill": "STATIC",
+      "memory": false,
+      "policy": "agent",
+      "static": false,
+      "status": "NOT_RUN"
+    },
+    "G2": {
+      "distill": "STATIC",
+      "memory": true,
+      "policy": "agent",
+      "static": false,
+      "status": "NOT_RUN"
+    }
+  },
+  "search_seed_reference": 1101,
+  "shared_reference_only": {
+    "backbone_name": "SASRec",
+    "collect_diagnostics": true,
+    "context_bytes": 32768,
+    "context_mode": "ENHANCED_CONTEXT",
+    "evaluation": {
+      "confirmation_seed": 1730,
+      "k": 10,
+      "negatives": 100,
+      "ranking": "fixed_unique_train_catalog",
+      "sampling_seed": 1729,
+      "split_rule": "amazon-user-time-distinct-4way-v1",
+      "tie_break": "item_id"
+    },
+    "experiment_timeout": 300,
+    "gpu_budget": {
+      "campaign_seconds": 3600,
+      "experiment_seconds": 900
+    },
+    "llm_call_budget": 30,
+    "max_parameters": 50000000,
+    "memory_context_bytes": 16384,
+    "metric_direction": "maximize",
+    "min_delta": 0.001,
+    "min_seed_wins": 2,
+    "model": {
+      "batch_size": 128,
+      "lr": 0.001,
+      "max_len": 50,
+      "modular": true
+    },
+    "mutation_policy": {
+      "level": "L1"
+    },
+    "peak_gpu_limit_mb": 6144,
+    "primary_metric": "NDCG@10",
+    "random_seeds": [
+      42,
+      43
+    ],
+    "sampling": {
+      "max_tokens": 2048,
+      "remote_seed": null,
+      "temperature": 0.5
+    },
+    "secondary_metrics": [
+      "Hit@10"
+    ],
+    "termination": {
+      "invalid": 2,
+      "max_failures": 3,
+      "review_after": 3,
+      "uninformative": 3
+    },
+    "wall": 3600
+  },
+  "status": "BLOCKED",
+  "task": null
+}

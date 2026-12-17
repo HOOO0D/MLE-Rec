@@ -1,0 +1,31 @@
+{
+  "legacy": {
+    "matched": {
+      "train": "18249c0976470e346a10b424bdff1051e1617cb69fb24823072375760c82820f",
+      "search": "6a18cd13e9fa29a3601bd5691f43a0fb0320bafe051c123432d860c2cda333c3",
+      "confirmation": "0e2b6416054a2056d2a2a7993dd1a3de719d3fd2e9e2993691bd874777839334"
+    }
+  },
+  "dev": {
+    "matched": {
+      "train": "ea62c0f2628021961382a5b89d15eefccd8a479f170cb8e08e0b8d9b5571dd1e",
+      "search": "7bcd3966d4a14cf2c135da471fc94facbc17c8521c7c32d65a5f397d156586a0",
+      "confirmation": "482eec7557743a4a3ed87337789fd339960785b86c10703a94e7972df5375257"
+    },
+    "singleton_items": 6687,
+    "search": {
+      "users": 299,
+      "targets_tied": 276,
+      "mean_tied_negatives": 56.98327759197324,
+      "ndcg": 0.18750186610497818,
+      "hit": 0.3511705685618729
+    },
+    "confirmation": {
+      "users": 299,
+      "targets_tied": 261,
+      "mean_tied_negatives": 57.92307692307692,
+      "ndcg": 0.21869325346082552,
+      "hit": 0.3745819397993311
+    }
+  }
+}

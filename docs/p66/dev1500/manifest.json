@@ -1,0 +1,94 @@
+{
+  "csv_sha256": "572b2046ec1c67f9b9d041fae36256e20da6785e0e79fc688d7a81b11667b3e8",
+  "split_rule": "amazon-user-time-distinct-4way-v1",
+  "sampling_seed": 66,
+  "excluded_first": 10000,
+  "dev_pool": 318753,
+  "outside_dev": 81019,
+  "selected": 1500,
+  "short": 0,
+  "ties": 0,
+  "eligible": 1500,
+  "train_items": 7389,
+  "train_events": 8344,
+  "selection_sha256": "075e7b08d59c062e86308cda7caa22320263199e36a4cf7d1ea9be95292413cc",
+  "protocols": {
+    "search": {
+      "split": "validation",
+      "ranking": "fixed_unique_train_catalog",
+      "k": 10,
+      "negatives": 100,
+      "tie_break": "item_id",
+      "sampling_seed": 1729,
+      "users": 1500,
+      "items": 7389,
+      "validation_users": 299,
+      "sha256": "7bcd3966d4a14cf2c135da471fc94facbc17c8521c7c32d65a5f397d156586a0"
+    },
+    "confirmation": {
+      "split": "validation",
+      "ranking": "fixed_unique_train_catalog",
+      "k": 10,
+      "negatives": 100,
+      "tie_break": "item_id",
+      "sampling_seed": 1730,
+      "users": 1500,
+      "items": 7389,
+      "validation_users": 299,
+      "sha256": "482eec7557743a4a3ed87337789fd339960785b86c10703a94e7972df5375257"
+    }
+  },
+  "train_sha256": "ea62c0f2628021961382a5b89d15eefccd8a479f170cb8e08e0b8d9b5571dd1e",
+  "random_theory": {
+    "search": {
+      "NDCG@10": 0.044985736020676695,
+      "Hit@10": 0.09900990099009901,
+      "Recall@10": 0.09900990099009901,
+      "random_mean_sd": 0.008709020451127283
+    },
+    "confirmation": {
+      "NDCG@10": 0.044985736020676695,
+      "Hit@10": 0.09900990099009901,
+      "Recall@10": 0.09900990099009901,
+      "random_mean_sd": 0.008709020451127283
+    }
+  },
+  "epochs": [
+    1,
+    3,
+    5,
+    10,
+    20
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "paired": true,
+  "device": "cuda",
+  "python": "3.11.17",
+  "torch": "2.14.1+cu126",
+  "numpy": "2.4.6",
+  "cpu_threads": 16,
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "cuda": "12.6",
+  "source": {
+    "backbone/amazon.py": "854513fce3c584a656bb6d3efd6a783f6d7bb5bba1b322cb740e2b08f0628ae9",
+    "backbone/benchmark.py": "e867d51fee9eb228f571d1c7b5ef1a13bbb9378f451b50b8cc8fc442b3ae2269",
+    "backbone/bpr_mf.py": "c3574449c78b7622d2f538d9dc62872584377e8cfced3baafa3c0a4b39b88bdd",
+    "backbone/components.py": "00c814aa453cb5606adb6736e13ca61c2b978eae839ff033fdbeada914dee2e6",
+    "backbone/evaluate.py": "74988a8f022e3bbf3488b308c1f34a8cb6e1a9d7594b9ca320d78d7f0d9c57a2",
+    "backbone/modular.py": "09eb506faa20c9e2a12a7e5fd8bfb8034b030bd04456e965086bbe5ed47fc555",
+    "backbone/prepare.py": "5b96d9c93c9383d897a3136b14cad5b8cc0b3b02ed172e2e08a69a3ee024bdeb",
+    "backbone/sasrec.py": "f157d3c4b46d0958ec69ba41df0963698d4402a539fc458714518b99802baab6",
+    "backbone/train.py": "b48107a71910bfbb08cc2e6f2b5c101bf6634b8f958a03d0be54138619800665",
+    "calibration/__init__.py": "5d14e9b6a71f55199e835c01166f0aeecf69fa44e1899fae12b510d333898514",
+    "calibration/audit.py": "54b83f4a0e2ff5c9991c1ae6b81ffe3501f15731522efd95c3ff5cf04f453ac3",
+    "calibration/curves.py": "ba302a203275d454c407364f6e16b260e3716118c434e889950f6ecc88e40855",
+    "calibration/reliability.py": "7f3ff2955c51ba832f3965d1dfe83e0d6c1ff25d5566fc5095683349d26f515e"
+  },
+  "elapsed_seconds": 38.34634649999998
+}
