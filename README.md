@@ -1,5 +1,7 @@
 # MLE-Rec V1 · Verification, Memory & Skill Evolution
 
+P6.8 [训练动力学诊断与初始化校准](docs/p68/README.md) 在 1,500 人开发分区完成五种初始化、五种子和 50 Epoch 对照。较小的物品初始化改善了采样排名，所有方案仍低于 MostPop。
+
 P6.7 [Real Research Agent Pilot 准入审查](docs/p67/README.md) 已完成离线 dry-run、资源估算和单批次研究行为审计工具。P6.6 尚未证明基线稳定学习，真实 G0/G1/G2 实验未启动。
 
 P6.6 [推荐基准校准与可靠性审计](docs/p66/README.md) 对照历史与独立开发分区，提供覆盖率、四种基线、五种子离线曲线和晋升敏感性分析。当前建议暂缓真实 Agent Pilot。

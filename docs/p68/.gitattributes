@@ -1,0 +1,3 @@
+# Preserve byte-level evidence hashes on Windows checkouts.
+*.csv text eol=lf
+*.json text eol=lf

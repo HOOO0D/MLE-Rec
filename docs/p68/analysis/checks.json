@@ -1,0 +1,15 @@
+{
+  "p66_rows": 112,
+  "max_metric_error": 0.0,
+  "checks": 30,
+  "seed_streams_matched": true,
+  "inputs": {
+    "dynamics.csv": "fe12ddcfe52e239e7e60b011dda408d0c51ba949eaf24c30ed9593417719e566",
+    "epochs.csv": "9c0aaa8d7d9724fd663713fb6d16f7f131e7e80e0b65f04e7c35b57af56035e7",
+    "histograms.json": "c37b8f792629f634040eb47a85c41d485e3111a35423256679a466b4d86c0d7b",
+    "manifest.json": "79574264887b5765327b3717c1f717723a1af96f8342fe8cc15491073a833207",
+    "modules.csv": "eb950ececc3cbe8f3c15542c54e2063311dad20a3efbf4e505229eeec8de2b05",
+    "strata.csv": "87e24795a85a9168e3c43344f31488ba067b761fc3f9dfd6a74fd36eb8351319",
+    "validation.csv": "935caad5cbb0d8b0d4a3efee9bfcfd2168c9707193443badb0826e02f5fce209"
+  }
+}

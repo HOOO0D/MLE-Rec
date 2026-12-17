@@ -1,0 +1,2 @@
+# Keep the diagnostic sources consistent with the recorded hashes.
+*.py text eol=lf
