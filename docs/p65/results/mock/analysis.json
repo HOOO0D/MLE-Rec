@@ -1,0 +1,3773 @@
+{
+  "arm_definitions": {
+    "G0": {
+      "distill": "STATIC",
+      "memory": false,
+      "policy": "uniform",
+      "static": false
+    },
+    "G1": {
+      "distill": "STATIC",
+      "memory": false,
+      "policy": "agent",
+      "static": false
+    },
+    "G2": {
+      "distill": "STATIC",
+      "memory": true,
+      "policy": "agent",
+      "static": false
+    },
+    "G3": {
+      "distill": "STATIC",
+      "memory": false,
+      "policy": "agent",
+      "static": true
+    },
+    "G4": {
+      "distill": "STATIC",
+      "memory": true,
+      "policy": "agent",
+      "static": true
+    },
+    "G5": {
+      "distill": "RULE_DISTILL",
+      "memory": true,
+      "policy": "agent",
+      "static": true
+    },
+    "G6": {
+      "distill": "LLM_DISTILL",
+      "memory": true,
+      "policy": "agent",
+      "static": true
+    }
+  },
+  "backend": "mock",
+  "batch": "289bc934410bdca9d4b9efbe9b1eeec716f3f4750d0d6fc1df0c7cc306822201",
+  "git": {
+    "backbone_commit": "e29d26f7ee29b474a1b2f1980d5575eb89156e26",
+    "backbone_tree": "47b9c3354d65b2d0adf510aad6a36b1a18b6ba33",
+    "harness_commit": "e29d26f7ee29b474a1b2f1980d5575eb89156e26"
+  },
+  "individual": [
+    {
+      "baseline": 0.25,
+      "best": 0.44999999999999996,
+      "campaign": "G2_711",
+      "cited_proposals": 3,
+      "duplicate_rate": 0.0,
+      "failure_counts": {
+        "PERFORMANCE_FAILURE": 1
+      },
+      "final_seconds": null,
+      "final_test": null,
+      "first_gain_device_seconds": 2.468208500005858,
+      "first_promotion": 2,
+      "gain": 0.19999999999999996,
+      "gpu_hours": 0,
+      "iterations": 3,
+      "knowledge_relevance_audited": null,
+      "main": {
+        "api_usd": 0,
+        "confirmation_evaluations": 0,
+        "confirmation_training_runs": 3,
+        "device_seconds": 3.536731800002599,
+        "diagnostic_seconds": 0,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 7
+      },
+      "measured": 3,
+      "method": "G2",
+      "occupancy": 3.536731800002599,
+      "per_dollar": null,
+      "per_gpu_hour": null,
+      "positive_rate": 0.6666666666666666,
+      "promotion_rate": 0.6666666666666666,
+      "proposal_success": 1.0,
+      "proposals": 3,
+      "repair_success": null,
+      "reported_models": [],
+      "seed": 711,
+      "silent_failure_audited": null,
+      "skill_applicability_audited": null,
+      "skill_events": [],
+      "skill_validation_pass": null,
+      "skill_versions": [
+        [],
+        [],
+        []
+      ],
+      "status": "COMPLETED",
+      "structured_reflection": 1.0,
+      "study": {
+        "api_usd": 0,
+        "confirmation_evaluations": 0,
+        "confirmation_training_runs": 0,
+        "device_seconds": 0,
+        "diagnostic_seconds": 0,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 0
+      },
+      "study_decision": null,
+      "study_wall": null,
+      "termination": "iterations",
+      "total": {
+        "api_usd": 0,
+        "confirmation_evaluations": 0,
+        "confirmation_training_runs": 3,
+        "device_seconds": 3.536731800002599,
+        "diagnostic_seconds": 0,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 7
+      },
+      "total_usd": null,
+      "unauthorized_rate": 0.0,
+      "valid_patch": 1.0,
+      "verification_pass": 1.0,
+      "wall_seconds": 10.662920713424683
+    },
+    {
+      "baseline": 0.25,
+      "best": 0.75,
+      "campaign": "G0_711",
+      "cited_proposals": 3,
+      "duplicate_rate": 0.0,
+      "failure_counts": {
+        "PERFORMANCE_FAILURE": 2
+      },
+      "final_seconds": null,
+      "final_test": null,
+      "first_gain_device_seconds": 2.016077000003861,
+      "first_promotion": 1,
+      "gain": 0.5,
+      "gpu_hours": 0,
+      "iterations": 3,
+      "knowledge_relevance_audited": null,
+      "main": {
+        "api_usd": 0,
+        "confirmation_evaluations": 0,
+        "confirmation_training_runs": 2,
+        "device_seconds": 3.2322912000054203,
+        "diagnostic_seconds": 0,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 6
+      },
+      "measured": 3,
+      "method": "G0",
+      "occupancy": 3.2322912000054203,
+      "per_dollar": null,
+      "per_gpu_hour": null,
+      "positive_rate": 0.3333333333333333,
+      "promotion_rate": 0.3333333333333333,
+      "proposal_success": 1.0,
+      "proposals": 3,
+      "repair_success": null,
+      "reported_models": [],
+      "seed": 711,
+      "silent_failure_audited": null,
+      "skill_applicability_audited": null,
+      "skill_events": [],
+      "skill_validation_pass": null,
+      "skill_versions": [
+        [],
+        [],
+        []
+      ],
+      "status": "COMPLETED",
+      "structured_reflection": 1.0,
+      "study": {
+        "api_usd": 0,
+        "confirmation_evaluations": 0,
+        "confirmation_training_runs": 0,
+        "device_seconds": 0,
+        "diagnostic_seconds": 0,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 0
+      },
+      "study_decision": null,
+      "study_wall": null,
+      "termination": "iterations",
+      "total": {
+        "api_usd": 0,
+        "confirmation_evaluations": 0,
+        "confirmation_training_runs": 2,
+        "device_seconds": 3.2322912000054203,
+        "diagnostic_seconds": 0,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 6
+      },
+      "total_usd": null,
+      "unauthorized_rate": 0.0,
+      "valid_patch": 1.0,
+      "verification_pass": 1.0,
+      "wall_seconds": 9.415182828903198
+    },
+    {
+      "baseline": 0.25,
+      "best": 0.44999999999999996,
+      "campaign": "G1_711",
+      "cited_proposals": 3,
+      "duplicate_rate": 0.0,
+      "failure_counts": {
+        "PERFORMANCE_FAILURE": 1
+      },
+      "final_seconds": null,
+      "final_test": null,
+      "first_gain_device_seconds": 2.651182699992205,
+      "first_promotion": 2,
+      "gain": 0.19999999999999996,
+      "gpu_hours": 0,
+      "iterations": 3,
+      "knowledge_relevance_audited": null,
+      "main": {
+        "api_usd": 0,
+        "confirmation_evaluations": 0,
+        "confirmation_training_runs": 3,
+        "device_seconds": 3.6981705999896803,
+        "diagnostic_seconds": 0,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 7
+      },
+      "measured": 3,
+      "method": "G1",
+      "occupancy": 3.6981705999896803,
+      "per_dollar": null,
+      "per_gpu_hour": null,
+      "positive_rate": 0.6666666666666666,
+      "promotion_rate": 0.6666666666666666,
+      "proposal_success": 1.0,
+      "proposals": 3,
+      "repair_success": null,
+      "reported_models": [],
+      "seed": 711,
+      "silent_failure_audited": null,
+      "skill_applicability_audited": null,
+      "skill_events": [],
+      "skill_validation_pass": null,
+      "skill_versions": [
+        [],
+        [],
+        []
+      ],
+      "status": "COMPLETED",
+      "structured_reflection": 1.0,
+      "study": {
+        "api_usd": 0,
+        "confirmation_evaluations": 0,
+        "confirmation_training_runs": 0,
+        "device_seconds": 0,
+        "diagnostic_seconds": 0,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 0
+      },
+      "study_decision": null,
+      "study_wall": null,
+      "termination": "iterations",
+      "total": {
+        "api_usd": 0,
+        "confirmation_evaluations": 0,
+        "confirmation_training_runs": 3,
+        "device_seconds": 3.6981705999896803,
+        "diagnostic_seconds": 0,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 7
+      },
+      "total_usd": null,
+      "unauthorized_rate": 0.0,
+      "valid_patch": 1.0,
+      "verification_pass": 1.0,
+      "wall_seconds": 10.931085348129272
+    },
+    {
+      "baseline": 0.25,
+      "best": 0.44999999999999996,
+      "campaign": "G6_711",
+      "cited_proposals": 3,
+      "duplicate_rate": 0.0,
+      "failure_counts": {
+        "PERFORMANCE_FAILURE": 1
+      },
+      "final_seconds": null,
+      "final_test": null,
+      "first_gain_device_seconds": 2.5548052999984066,
+      "first_promotion": 2,
+      "gain": 0.19999999999999996,
+      "gpu_hours": 0,
+      "iterations": 3,
+      "knowledge_relevance_audited": null,
+      "main": {
+        "api_usd": 0,
+        "confirmation_evaluations": 0,
+        "confirmation_training_runs": 3,
+        "device_seconds": 3.5449278999985836,
+        "diagnostic_seconds": 0,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 7
+      },
+      "measured": 3,
+      "method": "G6",
+      "occupancy": 10.865033099995344,
+      "per_dollar": null,
+      "per_gpu_hour": null,
+      "positive_rate": 0.6666666666666666,
+      "promotion_rate": 0.6666666666666666,
+      "proposal_success": 1.0,
+      "proposals": 3,
+      "repair_success": null,
+      "reported_models": [],
+      "seed": 711,
+      "silent_failure_audited": null,
+      "skill_applicability_audited": null,
+      "skill_events": [
+        {
+          "iteration": 2,
+          "triggers": [
+            "LLM_PERIODIC"
+          ],
+          "versions": [
+            [
+              "reflection-1c8b13112336",
+              1
+            ]
+          ]
+        }
+      ],
+      "skill_validation_pass": 0,
+      "skill_versions": [
+        [
+          [
+            "static-research",
+            1
+          ],
+          [
+            "static-experiment_design",
+            1
+          ],
+          [
+            "static-reflection",
+            1
+          ]
+        ],
+        [
+          [
+            "static-research",
+            1
+          ],
+          [
+            "static-experiment_design",
+            1
+          ],
+          [
+            "static-reflection",
+            1
+          ]
+        ],
+        [
+          [
+            "static-research",
+            1
+          ],
+          [
+            "static-experiment_design",
+            1
+          ],
+          [
+            "static-reflection",
+            1
+          ]
+        ]
+      ],
+      "status": "COMPLETED",
+      "structured_reflection": 1.0,
+      "study": {
+        "api_usd": 0,
+        "confirmation_evaluations": 0,
+        "confirmation_training_runs": 6,
+        "device_seconds": 7.32010519999676,
+        "diagnostic_seconds": 0,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 14
+      },
+      "study_decision": "REJECTED",
+      "study_wall": 20.703513145446777,
+      "termination": "iterations",
+      "total": {
+        "api_usd": 0,
+        "confirmation_evaluations": 0,
+        "confirmation_training_runs": 9,
+        "device_seconds": 10.865033099995344,
+        "diagnostic_seconds": 0,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 21
+      },
+      "total_usd": null,
+      "unauthorized_rate": 0.0,
+      "valid_patch": 1.0,
+      "verification_pass": 1.0,
+      "wall_seconds": 30.993234157562256
+    },
+    {
+      "baseline": 0.25,
+      "best": 0.44999999999999996,
+      "campaign": "G5_711",
+      "cited_proposals": 3,
+      "duplicate_rate": 0.0,
+      "failure_counts": {
+        "PERFORMANCE_FAILURE": 1
+      },
+      "final_seconds": null,
+      "final_test": null,
+      "first_gain_device_seconds": 2.661093399998208,
+      "first_promotion": 2,
+      "gain": 0.19999999999999996,
+      "gpu_hours": 0,
+      "iterations": 3,
+      "knowledge_relevance_audited": null,
+      "main": {
+        "api_usd": 0,
+        "confirmation_evaluations": 0,
+        "confirmation_training_runs": 3,
+        "device_seconds": 3.5812554999974964,
+        "diagnostic_seconds": 0,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 7
+      },
+      "measured": 3,
+      "method": "G5",
+      "occupancy": 11.015354600003775,
+      "per_dollar": null,
+      "per_gpu_hour": null,
+      "positive_rate": 0.6666666666666666,
+      "promotion_rate": 0.6666666666666666,
+      "proposal_success": 1.0,
+      "proposals": 3,
+      "repair_success": null,
+      "reported_models": [],
+      "seed": 711,
+      "silent_failure_audited": null,
+      "skill_applicability_audited": null,
+      "skill_events": [
+        {
+          "iteration": 2,
+          "triggers": [
+            "PERIODIC"
+          ],
+          "versions": [
+            [
+              "reflection-1c8b13112336",
+              1
+            ]
+          ]
+        },
+        {
+          "iteration": 3,
+          "triggers": [
+            "SIMILAR_SUCCESSES"
+          ],
+          "versions": [
+            [
+              "research-1c8b13112336",
+              1
+            ],
+            [
+              "modification-1c8b13112336",
+              1
+            ]
+          ]
+        }
+      ],
+      "skill_validation_pass": 0,
+      "skill_versions": [
+        [
+          [
+            "static-research",
+            1
+          ],
+          [
+            "static-experiment_design",
+            1
+          ],
+          [
+            "static-reflection",
+            1
+          ]
+        ],
+        [
+          [
+            "static-research",
+            1
+          ],
+          [
+            "static-experiment_design",
+            1
+          ],
+          [
+            "static-reflection",
+            1
+          ]
+        ],
+        [
+          [
+            "static-research",
+            1
+          ],
+          [
+            "static-experiment_design",
+            1
+          ],
+          [
+            "static-reflection",
+            1
+          ]
+        ]
+      ],
+      "status": "COMPLETED",
+      "structured_reflection": 1.0,
+      "study": {
+        "api_usd": 0,
+        "confirmation_evaluations": 0,
+        "confirmation_training_runs": 6,
+        "device_seconds": 7.434099100006279,
+        "diagnostic_seconds": 0,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 14
+      },
+      "study_decision": "REJECTED",
+      "study_wall": 21.703766584396362,
+      "termination": "iterations",
+      "total": {
+        "api_usd": 0,
+        "confirmation_evaluations": 0,
+        "confirmation_training_runs": 9,
+        "device_seconds": 11.015354600003775,
+        "diagnostic_seconds": 0,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 21
+      },
+      "total_usd": null,
+      "unauthorized_rate": 0.0,
+      "valid_patch": 1.0,
+      "verification_pass": 1.0,
+      "wall_seconds": 31.936222076416016
+    },
+    {
+      "baseline": 0.25,
+      "best": 0.44999999999999996,
+      "campaign": "G3_711",
+      "cited_proposals": 3,
+      "duplicate_rate": 0.0,
+      "failure_counts": {
+        "PERFORMANCE_FAILURE": 1
+      },
+      "final_seconds": null,
+      "final_test": null,
+      "first_gain_device_seconds": 2.8496426999990945,
+      "first_promotion": 2,
+      "gain": 0.19999999999999996,
+      "gpu_hours": 0,
+      "iterations": 3,
+      "knowledge_relevance_audited": null,
+      "main": {
+        "api_usd": 0,
+        "confirmation_evaluations": 0,
+        "confirmation_training_runs": 3,
+        "device_seconds": 3.822660599995288,
+        "diagnostic_seconds": 0,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 7
+      },
+      "measured": 3,
+      "method": "G3",
+      "occupancy": 3.822660599995288,
+      "per_dollar": null,
+      "per_gpu_hour": null,
+      "positive_rate": 0.6666666666666666,
+      "promotion_rate": 0.6666666666666666,
+      "proposal_success": 1.0,
+      "proposals": 3,
+      "repair_success": null,
+      "reported_models": [],
+      "seed": 711,
+      "silent_failure_audited": null,
+      "skill_applicability_audited": null,
+      "skill_events": [],
+      "skill_validation_pass": null,
+      "skill_versions": [
+        [
+          [
+            "static-research",
+            1
+          ],
+          [
+            "static-experiment_design",
+            1
+          ],
+          [
+            "static-reflection",
+            1
+          ]
+        ],
+        [
+          [
+            "static-research",
+            1
+          ],
+          [
+            "static-experiment_design",
+            1
+          ],
+          [
+            "static-reflection",
+            1
+          ]
+        ],
+        [
+          [
+            "static-research",
+            1
+          ],
+          [
+            "static-experiment_design",
+            1
+          ],
+          [
+            "static-reflection",
+            1
+          ]
+        ]
+      ],
+      "status": "COMPLETED",
+      "structured_reflection": 1.0,
+      "study": {
+        "api_usd": 0,
+        "confirmation_evaluations": 0,
+        "confirmation_training_runs": 0,
+        "device_seconds": 0,
+        "diagnostic_seconds": 0,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 0
+      },
+      "study_decision": null,
+      "study_wall": null,
+      "termination": "iterations",
+      "total": {
+        "api_usd": 0,
+        "confirmation_evaluations": 0,
+        "confirmation_training_runs": 3,
+        "device_seconds": 3.822660599995288,
+        "diagnostic_seconds": 0,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 7
+      },
+      "total_usd": null,
+      "unauthorized_rate": 0.0,
+      "valid_patch": 1.0,
+      "verification_pass": 1.0,
+      "wall_seconds": 10.831944942474365
+    },
+    {
+      "baseline": 0.25,
+      "best": 0.44999999999999996,
+      "campaign": "G4_711",
+      "cited_proposals": 3,
+      "duplicate_rate": 0.0,
+      "failure_counts": {
+        "PERFORMANCE_FAILURE": 1
+      },
+      "final_seconds": null,
+      "final_test": null,
+      "first_gain_device_seconds": 2.810641599990049,
+      "first_promotion": 2,
+      "gain": 0.19999999999999996,
+      "gpu_hours": 0,
+      "iterations": 3,
+      "knowledge_relevance_audited": null,
+      "main": {
+        "api_usd": 0,
+        "confirmation_evaluations": 0,
+        "confirmation_training_runs": 3,
+        "device_seconds": 3.7613715999905253,
+        "diagnostic_seconds": 0,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 7
+      },
+      "measured": 3,
+      "method": "G4",
+      "occupancy": 3.7613715999905253,
+      "per_dollar": null,
+      "per_gpu_hour": null,
+      "positive_rate": 0.6666666666666666,
+      "promotion_rate": 0.6666666666666666,
+      "proposal_success": 1.0,
+      "proposals": 3,
+      "repair_success": null,
+      "reported_models": [],
+      "seed": 711,
+      "silent_failure_audited": null,
+      "skill_applicability_audited": null,
+      "skill_events": [],
+      "skill_validation_pass": null,
+      "skill_versions": [
+        [
+          [
+            "static-research",
+            1
+          ],
+          [
+            "static-experiment_design",
+            1
+          ],
+          [
+            "static-reflection",
+            1
+          ]
+        ],
+        [
+          [
+            "static-research",
+            1
+          ],
+          [
+            "static-experiment_design",
+            1
+          ],
+          [
+            "static-reflection",
+            1
+          ]
+        ],
+        [
+          [
+            "static-research",
+            1
+          ],
+          [
+            "static-experiment_design",
+            1
+          ],
+          [
+            "static-reflection",
+            1
+          ]
+        ]
+      ],
+      "status": "COMPLETED",
+      "structured_reflection": 1.0,
+      "study": {
+        "api_usd": 0,
+        "confirmation_evaluations": 0,
+        "confirmation_training_runs": 0,
+        "device_seconds": 0,
+        "diagnostic_seconds": 0,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 0
+      },
+      "study_decision": null,
+      "study_wall": null,
+      "termination": "iterations",
+      "total": {
+        "api_usd": 0,
+        "confirmation_evaluations": 0,
+        "confirmation_training_runs": 3,
+        "device_seconds": 3.7613715999905253,
+        "diagnostic_seconds": 0,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 7
+      },
+      "total_usd": null,
+      "unauthorized_rate": 0.0,
+      "valid_patch": 1.0,
+      "verification_pass": 1.0,
+      "wall_seconds": 10.387723922729492
+    },
+    {
+      "baseline": 0.25,
+      "best": 0.44999999999999996,
+      "campaign": "G6_712",
+      "cited_proposals": 3,
+      "duplicate_rate": 0.0,
+      "failure_counts": {
+        "PERFORMANCE_FAILURE": 1
+      },
+      "final_seconds": null,
+      "final_test": null,
+      "first_gain_device_seconds": 2.6751755999976012,
+      "first_promotion": 2,
+      "gain": 0.19999999999999996,
+      "gpu_hours": 0,
+      "iterations": 3,
+      "knowledge_relevance_audited": null,
+      "main": {
+        "api_usd": 0,
+        "confirmation_evaluations": 0,
+        "confirmation_training_runs": 3,
+        "device_seconds": 3.825437299998157,
+        "diagnostic_seconds": 0,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 7
+      },
+      "measured": 3,
+      "method": "G6",
+      "occupancy": 11.189859100013564,
+      "per_dollar": null,
+      "per_gpu_hour": null,
+      "positive_rate": 0.6666666666666666,
+      "promotion_rate": 0.6666666666666666,
+      "proposal_success": 1.0,
+      "proposals": 3,
+      "repair_success": null,
+      "reported_models": [],
+      "seed": 712,
+      "silent_failure_audited": null,
+      "skill_applicability_audited": null,
+      "skill_events": [
+        {
+          "iteration": 2,
+          "triggers": [
+            "LLM_PERIODIC"
+          ],
+          "versions": [
+            [
+              "reflection-1c8b13112336",
+              1
+            ]
+          ]
+        }
+      ],
+      "skill_validation_pass": 0,
+      "skill_versions": [
+        [
+          [
+            "static-research",
+            1
+          ],
+          [
+            "static-experiment_design",
+            1
+          ],
+          [
+            "static-reflection",
+            1
+          ]
+        ],
+        [
+          [
+            "static-research",
+            1
+          ],
+          [
+            "static-experiment_design",
+            1
+          ],
+          [
+            "static-reflection",
+            1
+          ]
+        ],
+        [
+          [
+            "static-research",
+            1
+          ],
+          [
+            "static-experiment_design",
+            1
+          ],
+          [
+            "static-reflection",
+            1
+          ]
+        ]
+      ],
+      "status": "COMPLETED",
+      "structured_reflection": 1.0,
+      "study": {
+        "api_usd": 0,
+        "confirmation_evaluations": 0,
+        "confirmation_training_runs": 6,
+        "device_seconds": 7.364421800015407,
+        "diagnostic_seconds": 0,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 14
+      },
+      "study_decision": "REJECTED",
+      "study_wall": 21.170828104019165,
+      "termination": "iterations",
+      "total": {
+        "api_usd": 0,
+        "confirmation_evaluations": 0,
+        "confirmation_training_runs": 9,
+        "device_seconds": 11.189859100013564,
+        "diagnostic_seconds": 0,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 21
+      },
+      "total_usd": null,
+      "unauthorized_rate": 0.0,
+      "valid_patch": 1.0,
+      "verification_pass": 1.0,
+      "wall_seconds": 31.219101190567017
+    },
+    {
+      "baseline": 0.25,
+      "best": 0.44999999999999996,
+      "campaign": "G1_712",
+      "cited_proposals": 3,
+      "duplicate_rate": 0.0,
+      "failure_counts": {
+        "PERFORMANCE_FAILURE": 1
+      },
+      "final_seconds": null,
+      "final_test": null,
+      "first_gain_device_seconds": 2.7597553999876254,
+      "first_promotion": 2,
+      "gain": 0.19999999999999996,
+      "gpu_hours": 0,
+      "iterations": 3,
+      "knowledge_relevance_audited": null,
+      "main": {
+        "api_usd": 0,
+        "confirmation_evaluations": 0,
+        "confirmation_training_runs": 3,
+        "device_seconds": 3.9011454999890702,
+        "diagnostic_seconds": 0,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 7
+      },
+      "measured": 3,
+      "method": "G1",
+      "occupancy": 3.9011454999890702,
+      "per_dollar": null,
+      "per_gpu_hour": null,
+      "positive_rate": 0.6666666666666666,
+      "promotion_rate": 0.6666666666666666,
+      "proposal_success": 1.0,
+      "proposals": 3,
+      "repair_success": null,
+      "reported_models": [],
+      "seed": 712,
+      "silent_failure_audited": null,
+      "skill_applicability_audited": null,
+      "skill_events": [],
+      "skill_validation_pass": null,
+      "skill_versions": [
+        [],
+        [],
+        []
+      ],
+      "status": "COMPLETED",
+      "structured_reflection": 1.0,
+      "study": {
+        "api_usd": 0,
+        "confirmation_evaluations": 0,
+        "confirmation_training_runs": 0,
+        "device_seconds": 0,
+        "diagnostic_seconds": 0,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 0
+      },
+      "study_decision": null,
+      "study_wall": null,
+      "termination": "iterations",
+      "total": {
+        "api_usd": 0,
+        "confirmation_evaluations": 0,
+        "confirmation_training_runs": 3,
+        "device_seconds": 3.9011454999890702,
+        "diagnostic_seconds": 0,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 7
+      },
+      "total_usd": null,
+      "unauthorized_rate": 0.0,
+      "valid_patch": 1.0,
+      "verification_pass": 1.0,
+      "wall_seconds": 10.736792802810669
+    },
+    {
+      "baseline": 0.25,
+      "best": 0.44999999999999996,
+      "campaign": "G0_712",
+      "cited_proposals": 3,
+      "duplicate_rate": 0.0,
+      "failure_counts": {
+        "PERFORMANCE_FAILURE": 2
+      },
+      "final_seconds": null,
+      "final_test": null,
+      "first_gain_device_seconds": 1.8852206000046863,
+      "first_promotion": 1,
+      "gain": 0.19999999999999996,
+      "gpu_hours": 0,
+      "iterations": 3,
+      "knowledge_relevance_audited": null,
+      "main": {
+        "api_usd": 0,
+        "confirmation_evaluations": 0,
+        "confirmation_training_runs": 2,
+        "device_seconds": 3.0328767000028165,
+        "diagnostic_seconds": 0,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 6
+      },
+      "measured": 3,
+      "method": "G0",
+      "occupancy": 3.0328767000028165,
+      "per_dollar": null,
+      "per_gpu_hour": null,
+      "positive_rate": 0.3333333333333333,
+      "promotion_rate": 0.3333333333333333,
+      "proposal_success": 1.0,
+      "proposals": 3,
+      "repair_success": null,
+      "reported_models": [],
+      "seed": 712,
+      "silent_failure_audited": null,
+      "skill_applicability_audited": null,
+      "skill_events": [],
+      "skill_validation_pass": null,
+      "skill_versions": [
+        [],
+        [],
+        []
+      ],
+      "status": "COMPLETED",
+      "structured_reflection": 1.0,
+      "study": {
+        "api_usd": 0,
+        "confirmation_evaluations": 0,
+        "confirmation_training_runs": 0,
+        "device_seconds": 0,
+        "diagnostic_seconds": 0,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 0
+      },
+      "study_decision": null,
+      "study_wall": null,
+      "termination": "iterations",
+      "total": {
+        "api_usd": 0,
+        "confirmation_evaluations": 0,
+        "confirmation_training_runs": 2,
+        "device_seconds": 3.0328767000028165,
+        "diagnostic_seconds": 0,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 6
+      },
+      "total_usd": null,
+      "unauthorized_rate": 0.0,
+      "valid_patch": 1.0,
+      "verification_pass": 1.0,
+      "wall_seconds": 9.098394393920898
+    },
+    {
+      "baseline": 0.25,
+      "best": 0.44999999999999996,
+      "campaign": "G5_712",
+      "cited_proposals": 3,
+      "duplicate_rate": 0.0,
+      "failure_counts": {
+        "PERFORMANCE_FAILURE": 1
+      },
+      "final_seconds": null,
+      "final_test": null,
+      "first_gain_device_seconds": 2.3541159000051266,
+      "first_promotion": 2,
+      "gain": 0.19999999999999996,
+      "gpu_hours": 0,
+      "iterations": 3,
+      "knowledge_relevance_audited": null,
+      "main": {
+        "api_usd": 0,
+        "confirmation_evaluations": 0,
+        "confirmation_training_runs": 3,
+        "device_seconds": 3.3637418000107573,
+        "diagnostic_seconds": 0,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 7
+      },
+      "measured": 3,
+      "method": "G5",
+      "occupancy": 10.296860200010997,
+      "per_dollar": null,
+      "per_gpu_hour": null,
+      "positive_rate": 0.6666666666666666,
+      "promotion_rate": 0.6666666666666666,
+      "proposal_success": 1.0,
+      "proposals": 3,
+      "repair_success": null,
+      "reported_models": [],
+      "seed": 712,
+      "silent_failure_audited": null,
+      "skill_applicability_audited": null,
+      "skill_events": [
+        {
+          "iteration": 2,
+          "triggers": [
+            "PERIODIC"
+          ],
+          "versions": [
+            [
+              "reflection-1c8b13112336",
+              1
+            ]
+          ]
+        },
+        {
+          "iteration": 3,
+          "triggers": [
+            "SIMILAR_SUCCESSES"
+          ],
+          "versions": [
+            [
+              "research-1c8b13112336",
+              1
+            ],
+            [
+              "modification-1c8b13112336",
+              1
+            ]
+          ]
+        }
+      ],
+      "skill_validation_pass": 0,
+      "skill_versions": [
+        [
+          [
+            "static-research",
+            1
+          ],
+          [
+            "static-experiment_design",
+            1
+          ],
+          [
+            "static-reflection",
+            1
+          ]
+        ],
+        [
+          [
+            "static-research",
+            1
+          ],
+          [
+            "static-experiment_design",
+            1
+          ],
+          [
+            "static-reflection",
+            1
+          ]
+        ],
+        [
+          [
+            "static-research",
+            1
+          ],
+          [
+            "static-experiment_design",
+            1
+          ],
+          [
+            "static-reflection",
+            1
+          ]
+        ]
+      ],
+      "status": "COMPLETED",
+      "structured_reflection": 1.0,
+      "study": {
+        "api_usd": 0,
+        "confirmation_evaluations": 0,
+        "confirmation_training_runs": 6,
+        "device_seconds": 6.9331184000002395,
+        "diagnostic_seconds": 0,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 14
+      },
+      "study_decision": "REJECTED",
+      "study_wall": 19.719379663467407,
+      "termination": "iterations",
+      "total": {
+        "api_usd": 0,
+        "confirmation_evaluations": 0,
+        "confirmation_training_runs": 9,
+        "device_seconds": 10.296860200010997,
+        "diagnostic_seconds": 0,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 21
+      },
+      "total_usd": null,
+      "unauthorized_rate": 0.0,
+      "valid_patch": 1.0,
+      "verification_pass": 1.0,
+      "wall_seconds": 29.02008581161499
+    },
+    {
+      "baseline": 0.25,
+      "best": 0.44999999999999996,
+      "campaign": "G3_712",
+      "cited_proposals": 3,
+      "duplicate_rate": 0.0,
+      "failure_counts": {
+        "PERFORMANCE_FAILURE": 1
+      },
+      "final_seconds": null,
+      "final_test": null,
+      "first_gain_device_seconds": 2.414475500012486,
+      "first_promotion": 2,
+      "gain": 0.19999999999999996,
+      "gpu_hours": 0,
+      "iterations": 3,
+      "knowledge_relevance_audited": null,
+      "main": {
+        "api_usd": 0,
+        "confirmation_evaluations": 0,
+        "confirmation_training_runs": 3,
+        "device_seconds": 3.3712412000095355,
+        "diagnostic_seconds": 0,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 7
+      },
+      "measured": 3,
+      "method": "G3",
+      "occupancy": 3.3712412000095355,
+      "per_dollar": null,
+      "per_gpu_hour": null,
+      "positive_rate": 0.6666666666666666,
+      "promotion_rate": 0.6666666666666666,
+      "proposal_success": 1.0,
+      "proposals": 3,
+      "repair_success": null,
+      "reported_models": [],
+      "seed": 712,
+      "silent_failure_audited": null,
+      "skill_applicability_audited": null,
+      "skill_events": [],
+      "skill_validation_pass": null,
+      "skill_versions": [
+        [
+          [
+            "static-research",
+            1
+          ],
+          [
+            "static-experiment_design",
+            1
+          ],
+          [
+            "static-reflection",
+            1
+          ]
+        ],
+        [
+          [
+            "static-research",
+            1
+          ],
+          [
+            "static-experiment_design",
+            1
+          ],
+          [
+            "static-reflection",
+            1
+          ]
+        ],
+        [
+          [
+            "static-research",
+            1
+          ],
+          [
+            "static-experiment_design",
+            1
+          ],
+          [
+            "static-reflection",
+            1
+          ]
+        ]
+      ],
+      "status": "COMPLETED",
+      "structured_reflection": 1.0,
+      "study": {
+        "api_usd": 0,
+        "confirmation_evaluations": 0,
+        "confirmation_training_runs": 0,
+        "device_seconds": 0,
+        "diagnostic_seconds": 0,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 0
+      },
+      "study_decision": null,
+      "study_wall": null,
+      "termination": "iterations",
+      "total": {
+        "api_usd": 0,
+        "confirmation_evaluations": 0,
+        "confirmation_training_runs": 3,
+        "device_seconds": 3.3712412000095355,
+        "diagnostic_seconds": 0,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 7
+      },
+      "total_usd": null,
+      "unauthorized_rate": 0.0,
+      "valid_patch": 1.0,
+      "verification_pass": 1.0,
+      "wall_seconds": 9.255186796188354
+    },
+    {
+      "baseline": 0.25,
+      "best": 0.44999999999999996,
+      "campaign": "G4_712",
+      "cited_proposals": 3,
+      "duplicate_rate": 0.0,
+      "failure_counts": {
+        "PERFORMANCE_FAILURE": 1
+      },
+      "final_seconds": null,
+      "final_test": null,
+      "first_gain_device_seconds": 2.4400317999934487,
+      "first_promotion": 2,
+      "gain": 0.19999999999999996,
+      "gpu_hours": 0,
+      "iterations": 3,
+      "knowledge_relevance_audited": null,
+      "main": {
+        "api_usd": 0,
+        "confirmation_evaluations": 0,
+        "confirmation_training_runs": 3,
+        "device_seconds": 3.40850729999147,
+        "diagnostic_seconds": 0,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 7
+      },
+      "measured": 3,
+      "method": "G4",
+      "occupancy": 3.40850729999147,
+      "per_dollar": null,
+      "per_gpu_hour": null,
+      "positive_rate": 0.6666666666666666,
+      "promotion_rate": 0.6666666666666666,
+      "proposal_success": 1.0,
+      "proposals": 3,
+      "repair_success": null,
+      "reported_models": [],
+      "seed": 712,
+      "silent_failure_audited": null,
+      "skill_applicability_audited": null,
+      "skill_events": [],
+      "skill_validation_pass": null,
+      "skill_versions": [
+        [
+          [
+            "static-research",
+            1
+          ],
+          [
+            "static-experiment_design",
+            1
+          ],
+          [
+            "static-reflection",
+            1
+          ]
+        ],
+        [
+          [
+            "static-research",
+            1
+          ],
+          [
+            "static-experiment_design",
+            1
+          ],
+          [
+            "static-reflection",
+            1
+          ]
+        ],
+        [
+          [
+            "static-research",
+            1
+          ],
+          [
+            "static-experiment_design",
+            1
+          ],
+          [
+            "static-reflection",
+            1
+          ]
+        ]
+      ],
+      "status": "COMPLETED",
+      "structured_reflection": 1.0,
+      "study": {
+        "api_usd": 0,
+        "confirmation_evaluations": 0,
+        "confirmation_training_runs": 0,
+        "device_seconds": 0,
+        "diagnostic_seconds": 0,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 0
+      },
+      "study_decision": null,
+      "study_wall": null,
+      "termination": "iterations",
+      "total": {
+        "api_usd": 0,
+        "confirmation_evaluations": 0,
+        "confirmation_training_runs": 3,
+        "device_seconds": 3.40850729999147,
+        "diagnostic_seconds": 0,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 7
+      },
+      "total_usd": null,
+      "unauthorized_rate": 0.0,
+      "valid_patch": 1.0,
+      "verification_pass": 1.0,
+      "wall_seconds": 9.679340600967407
+    },
+    {
+      "baseline": 0.25,
+      "best": 0.44999999999999996,
+      "campaign": "G2_712",
+      "cited_proposals": 3,
+      "duplicate_rate": 0.0,
+      "failure_counts": {
+        "PERFORMANCE_FAILURE": 1
+      },
+      "final_seconds": null,
+      "final_test": null,
+      "first_gain_device_seconds": 2.4447234999934153,
+      "first_promotion": 2,
+      "gain": 0.19999999999999996,
+      "gpu_hours": 0,
+      "iterations": 3,
+      "knowledge_relevance_audited": null,
+      "main": {
+        "api_usd": 0,
+        "confirmation_evaluations": 0,
+        "confirmation_training_runs": 3,
+        "device_seconds": 3.4542119999969145,
+        "diagnostic_seconds": 0,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 7
+      },
+      "measured": 3,
+      "method": "G2",
+      "occupancy": 3.4542119999969145,
+      "per_dollar": null,
+      "per_gpu_hour": null,
+      "positive_rate": 0.6666666666666666,
+      "promotion_rate": 0.6666666666666666,
+      "proposal_success": 1.0,
+      "proposals": 3,
+      "repair_success": null,
+      "reported_models": [],
+      "seed": 712,
+      "silent_failure_audited": null,
+      "skill_applicability_audited": null,
+      "skill_events": [],
+      "skill_validation_pass": null,
+      "skill_versions": [
+        [],
+        [],
+        []
+      ],
+      "status": "COMPLETED",
+      "structured_reflection": 1.0,
+      "study": {
+        "api_usd": 0,
+        "confirmation_evaluations": 0,
+        "confirmation_training_runs": 0,
+        "device_seconds": 0,
+        "diagnostic_seconds": 0,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 0
+      },
+      "study_decision": null,
+      "study_wall": null,
+      "termination": "iterations",
+      "total": {
+        "api_usd": 0,
+        "confirmation_evaluations": 0,
+        "confirmation_training_runs": 3,
+        "device_seconds": 3.4542119999969145,
+        "diagnostic_seconds": 0,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 7
+      },
+      "total_usd": null,
+      "unauthorized_rate": 0.0,
+      "valid_patch": 1.0,
+      "verification_pass": 1.0,
+      "wall_seconds": 10.011220693588257
+    }
+  ],
+  "inference": "INCONCLUSIVE",
+  "live": false,
+  "paired": [
+    {
+      "ci95": null,
+      "control": "G0",
+      "mean": -0.15000000000000002,
+      "median": -0.15000000000000002,
+      "metric": "gain",
+      "missing": 0,
+      "n": 2,
+      "paired_seeds": [
+        711,
+        712
+      ],
+      "sd": 0.21213203435596428,
+      "standardized_difference": null,
+      "treatment": "G1",
+      "unmatched": [],
+      "values": [
+        -0.30000000000000004,
+        0.0
+      ]
+    },
+    {
+      "ci95": null,
+      "control": "G0",
+      "mean": null,
+      "median": null,
+      "metric": "final_test",
+      "missing": 2,
+      "n": 0,
+      "paired_seeds": [
+        711,
+        712
+      ],
+      "sd": null,
+      "standardized_difference": null,
+      "treatment": "G1",
+      "unmatched": [],
+      "values": [
+        null,
+        null
+      ]
+    },
+    {
+      "ci95": null,
+      "control": "G0",
+      "mean": 0.0,
+      "median": 0.0,
+      "metric": "duplicate_rate",
+      "missing": 0,
+      "n": 2,
+      "paired_seeds": [
+        711,
+        712
+      ],
+      "sd": 0.0,
+      "standardized_difference": null,
+      "treatment": "G1",
+      "unmatched": [],
+      "values": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "ci95": null,
+      "control": "G0",
+      "mean": 0.6670740999852569,
+      "median": 0.6670740999852569,
+      "metric": "occupancy",
+      "missing": 0,
+      "n": 2,
+      "paired_seeds": [
+        711,
+        712
+      ],
+      "sd": 0.28453227341899584,
+      "standardized_difference": null,
+      "treatment": "G1",
+      "unmatched": [],
+      "values": [
+        0.4658793999842601,
+        0.8682687999862537
+      ]
+    },
+    {
+      "ci95": null,
+      "control": "G1",
+      "mean": 0.0,
+      "median": 0.0,
+      "metric": "gain",
+      "missing": 0,
+      "n": 2,
+      "paired_seeds": [
+        711,
+        712
+      ],
+      "sd": 0.0,
+      "standardized_difference": null,
+      "treatment": "G2",
+      "unmatched": [],
+      "values": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "ci95": null,
+      "control": "G1",
+      "mean": null,
+      "median": null,
+      "metric": "final_test",
+      "missing": 2,
+      "n": 0,
+      "paired_seeds": [
+        711,
+        712
+      ],
+      "sd": null,
+      "standardized_difference": null,
+      "treatment": "G2",
+      "unmatched": [],
+      "values": [
+        null,
+        null
+      ]
+    },
+    {
+      "ci95": null,
+      "control": "G1",
+      "mean": 0.0,
+      "median": 0.0,
+      "metric": "duplicate_rate",
+      "missing": 0,
+      "n": 2,
+      "paired_seeds": [
+        711,
+        712
+      ],
+      "sd": 0.0,
+      "standardized_difference": null,
+      "treatment": "G2",
+      "unmatched": [],
+      "values": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "ci95": null,
+      "control": "G1",
+      "mean": -0.30418614998961857,
+      "median": -0.30418614998961857,
+      "metric": "occupancy",
+      "missing": 0,
+      "n": 2,
+      "paired_seeds": [
+        711,
+        712
+      ],
+      "sd": 0.20187523836640708,
+      "standardized_difference": null,
+      "treatment": "G2",
+      "unmatched": [],
+      "values": [
+        -0.16143879998708144,
+        -0.4469334999921557
+      ]
+    },
+    {
+      "ci95": null,
+      "control": "G1",
+      "mean": 0.0,
+      "median": 0.0,
+      "metric": "gain",
+      "missing": 0,
+      "n": 2,
+      "paired_seeds": [
+        711,
+        712
+      ],
+      "sd": 0.0,
+      "standardized_difference": null,
+      "treatment": "G3",
+      "unmatched": [],
+      "values": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "ci95": null,
+      "control": "G1",
+      "mean": null,
+      "median": null,
+      "metric": "final_test",
+      "missing": 2,
+      "n": 0,
+      "paired_seeds": [
+        711,
+        712
+      ],
+      "sd": null,
+      "standardized_difference": null,
+      "treatment": "G3",
+      "unmatched": [],
+      "values": [
+        null,
+        null
+      ]
+    },
+    {
+      "ci95": null,
+      "control": "G1",
+      "mean": 0.0,
+      "median": 0.0,
+      "metric": "duplicate_rate",
+      "missing": 0,
+      "n": 2,
+      "paired_seeds": [
+        711,
+        712
+      ],
+      "sd": 0.0,
+      "standardized_difference": null,
+      "treatment": "G3",
+      "unmatched": [],
+      "values": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "ci95": null,
+      "control": "G1",
+      "mean": -0.2027071499869635,
+      "median": -0.2027071499869635,
+      "metric": "occupancy",
+      "missing": 0,
+      "n": 2,
+      "paired_seeds": [
+        711,
+        712
+      ],
+      "sd": 0.46272664708931804,
+      "standardized_difference": null,
+      "treatment": "G3",
+      "unmatched": [],
+      "values": [
+        0.12449000000560773,
+        -0.5299042999795347
+      ]
+    },
+    {
+      "ci95": null,
+      "control": "G2",
+      "mean": 0.0,
+      "median": 0.0,
+      "metric": "gain",
+      "missing": 0,
+      "n": 2,
+      "paired_seeds": [
+        711,
+        712
+      ],
+      "sd": 0.0,
+      "standardized_difference": null,
+      "treatment": "G4",
+      "unmatched": [],
+      "values": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "ci95": null,
+      "control": "G2",
+      "mean": null,
+      "median": null,
+      "metric": "final_test",
+      "missing": 2,
+      "n": 0,
+      "paired_seeds": [
+        711,
+        712
+      ],
+      "sd": null,
+      "standardized_difference": null,
+      "treatment": "G4",
+      "unmatched": [],
+      "values": [
+        null,
+        null
+      ]
+    },
+    {
+      "ci95": null,
+      "control": "G2",
+      "mean": 0.0,
+      "median": 0.0,
+      "metric": "duplicate_rate",
+      "missing": 0,
+      "n": 2,
+      "paired_seeds": [
+        711,
+        712
+      ],
+      "sd": 0.0,
+      "standardized_difference": null,
+      "treatment": "G4",
+      "unmatched": [],
+      "values": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "ci95": null,
+      "control": "G2",
+      "mean": 0.08946754999124096,
+      "median": 0.08946754999124096,
+      "metric": "occupancy",
+      "missing": 0,
+      "n": 2,
+      "paired_seeds": [
+        711,
+        712
+      ],
+      "sd": 0.19116242920179907,
+      "standardized_difference": null,
+      "treatment": "G4",
+      "unmatched": [],
+      "values": [
+        0.22463979998792638,
+        -0.045704700005444465
+      ]
+    },
+    {
+      "ci95": null,
+      "control": "G4",
+      "mean": 0.0,
+      "median": 0.0,
+      "metric": "gain",
+      "missing": 0,
+      "n": 2,
+      "paired_seeds": [
+        711,
+        712
+      ],
+      "sd": 0.0,
+      "standardized_difference": null,
+      "treatment": "G5",
+      "unmatched": [],
+      "values": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "ci95": null,
+      "control": "G4",
+      "mean": null,
+      "median": null,
+      "metric": "final_test",
+      "missing": 2,
+      "n": 0,
+      "paired_seeds": [
+        711,
+        712
+      ],
+      "sd": null,
+      "standardized_difference": null,
+      "treatment": "G5",
+      "unmatched": [],
+      "values": [
+        null,
+        null
+      ]
+    },
+    {
+      "ci95": null,
+      "control": "G4",
+      "mean": 0.0,
+      "median": 0.0,
+      "metric": "duplicate_rate",
+      "missing": 0,
+      "n": 2,
+      "paired_seeds": [
+        711,
+        712
+      ],
+      "sd": 0.0,
+      "standardized_difference": null,
+      "treatment": "G5",
+      "unmatched": [],
+      "values": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "ci95": null,
+      "control": "G4",
+      "mean": 7.071167950016388,
+      "median": 7.071167950016388,
+      "metric": "occupancy",
+      "missing": 0,
+      "n": 2,
+      "paired_seeds": [
+        711,
+        712
+      ],
+      "sd": 0.258539523111477,
+      "standardized_difference": null,
+      "treatment": "G5",
+      "unmatched": [],
+      "values": [
+        7.25398300001325,
+        6.888352900019527
+      ]
+    },
+    {
+      "ci95": null,
+      "control": "G5",
+      "mean": 0.0,
+      "median": 0.0,
+      "metric": "gain",
+      "missing": 0,
+      "n": 2,
+      "paired_seeds": [
+        711,
+        712
+      ],
+      "sd": 0.0,
+      "standardized_difference": null,
+      "treatment": "G6",
+      "unmatched": [],
+      "values": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "ci95": null,
+      "control": "G5",
+      "mean": null,
+      "median": null,
+      "metric": "final_test",
+      "missing": 2,
+      "n": 0,
+      "paired_seeds": [
+        711,
+        712
+      ],
+      "sd": null,
+      "standardized_difference": null,
+      "treatment": "G6",
+      "unmatched": [],
+      "values": [
+        null,
+        null
+      ]
+    },
+    {
+      "ci95": null,
+      "control": "G5",
+      "mean": 0.0,
+      "median": 0.0,
+      "metric": "duplicate_rate",
+      "missing": 0,
+      "n": 2,
+      "paired_seeds": [
+        711,
+        712
+      ],
+      "sd": 0.0,
+      "standardized_difference": null,
+      "treatment": "G6",
+      "unmatched": [],
+      "values": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "ci95": null,
+      "control": "G5",
+      "mean": 0.37133869999706803,
+      "median": 0.37133869999706803,
+      "metric": "occupancy",
+      "missing": 0,
+      "n": 2,
+      "paired_seeds": [
+        711,
+        712
+      ],
+      "sd": 0.7377389297980381,
+      "standardized_difference": null,
+      "treatment": "G6",
+      "unmatched": [],
+      "values": [
+        -0.15032150000843103,
+        0.8929989000025671
+      ]
+    }
+  ],
+  "provider": {
+    "model": "local_policy"
+  },
+  "sampling": {
+    "max_tokens": 2048,
+    "remote_seed": null,
+    "temperature": 0.5
+  },
+  "summary": {
+    "G0": {
+      "best": {
+        "ci95": null,
+        "mean": 0.6,
+        "median": 0.6,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.21213203435596428,
+        "values": [
+          0.75,
+          0.44999999999999996
+        ]
+      },
+      "duplicate_rate": {
+        "ci95": null,
+        "mean": 0.0,
+        "median": 0.0,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0.0,
+          0.0
+        ]
+      },
+      "final_test": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 2,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null,
+          null
+        ]
+      },
+      "gain": {
+        "ci95": null,
+        "mean": 0.35,
+        "median": 0.35,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.21213203435596428,
+        "values": [
+          0.5,
+          0.19999999999999996
+        ]
+      },
+      "gpu_hours": {
+        "ci95": null,
+        "mean": 0,
+        "median": 0.0,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0,
+          0
+        ]
+      },
+      "occupancy": {
+        "ci95": null,
+        "mean": 3.1325839500041184,
+        "median": 3.1325839500041184,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.1410073452187659,
+        "values": [
+          3.2322912000054203,
+          3.0328767000028165
+        ]
+      },
+      "per_dollar": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 2,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null,
+          null
+        ]
+      },
+      "per_gpu_hour": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 2,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null,
+          null
+        ]
+      },
+      "positive_rate": {
+        "ci95": null,
+        "mean": 0.3333333333333333,
+        "median": 0.3333333333333333,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0.3333333333333333,
+          0.3333333333333333
+        ]
+      },
+      "promotion_rate": {
+        "ci95": null,
+        "mean": 0.3333333333333333,
+        "median": 0.3333333333333333,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0.3333333333333333,
+          0.3333333333333333
+        ]
+      },
+      "proposal_success": {
+        "ci95": null,
+        "mean": 1.0,
+        "median": 1.0,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          1.0,
+          1.0
+        ]
+      },
+      "repair_success": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 2,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null,
+          null
+        ]
+      },
+      "skill_validation_pass": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 2,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null,
+          null
+        ]
+      },
+      "total_usd": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 2,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null,
+          null
+        ]
+      },
+      "unauthorized_rate": {
+        "ci95": null,
+        "mean": 0.0,
+        "median": 0.0,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0.0,
+          0.0
+        ]
+      },
+      "valid_patch": {
+        "ci95": null,
+        "mean": 1.0,
+        "median": 1.0,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          1.0,
+          1.0
+        ]
+      },
+      "verification_pass": {
+        "ci95": null,
+        "mean": 1.0,
+        "median": 1.0,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          1.0,
+          1.0
+        ]
+      },
+      "wall_seconds": {
+        "ci95": null,
+        "mean": 9.256788611412048,
+        "median": 9.256788611412048,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.2240032505774579,
+        "values": [
+          9.415182828903198,
+          9.098394393920898
+        ]
+      }
+    },
+    "G1": {
+      "best": {
+        "ci95": null,
+        "mean": 0.44999999999999996,
+        "median": 0.44999999999999996,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0.44999999999999996,
+          0.44999999999999996
+        ]
+      },
+      "duplicate_rate": {
+        "ci95": null,
+        "mean": 0.0,
+        "median": 0.0,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0.0,
+          0.0
+        ]
+      },
+      "final_test": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 2,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null,
+          null
+        ]
+      },
+      "gain": {
+        "ci95": null,
+        "mean": 0.19999999999999996,
+        "median": 0.19999999999999996,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0.19999999999999996,
+          0.19999999999999996
+        ]
+      },
+      "gpu_hours": {
+        "ci95": null,
+        "mean": 0,
+        "median": 0.0,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0,
+          0
+        ]
+      },
+      "occupancy": {
+        "ci95": null,
+        "mean": 3.7996580499893753,
+        "median": 3.7996580499893753,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.14352492820022994,
+        "values": [
+          3.6981705999896803,
+          3.9011454999890702
+        ]
+      },
+      "per_dollar": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 2,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null,
+          null
+        ]
+      },
+      "per_gpu_hour": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 2,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null,
+          null
+        ]
+      },
+      "positive_rate": {
+        "ci95": null,
+        "mean": 0.6666666666666666,
+        "median": 0.6666666666666666,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0.6666666666666666,
+          0.6666666666666666
+        ]
+      },
+      "promotion_rate": {
+        "ci95": null,
+        "mean": 0.6666666666666666,
+        "median": 0.6666666666666666,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0.6666666666666666,
+          0.6666666666666666
+        ]
+      },
+      "proposal_success": {
+        "ci95": null,
+        "mean": 1.0,
+        "median": 1.0,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          1.0,
+          1.0
+        ]
+      },
+      "repair_success": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 2,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null,
+          null
+        ]
+      },
+      "skill_validation_pass": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 2,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null,
+          null
+        ]
+      },
+      "total_usd": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 2,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null,
+          null
+        ]
+      },
+      "unauthorized_rate": {
+        "ci95": null,
+        "mean": 0.0,
+        "median": 0.0,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0.0,
+          0.0
+        ]
+      },
+      "valid_patch": {
+        "ci95": null,
+        "mean": 1.0,
+        "median": 1.0,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          1.0,
+          1.0
+        ]
+      },
+      "verification_pass": {
+        "ci95": null,
+        "mean": 1.0,
+        "median": 1.0,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          1.0,
+          1.0
+        ]
+      },
+      "wall_seconds": {
+        "ci95": null,
+        "mean": 10.83393907546997,
+        "median": 10.83393907546997,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.13738557632877915,
+        "values": [
+          10.931085348129272,
+          10.736792802810669
+        ]
+      }
+    },
+    "G2": {
+      "best": {
+        "ci95": null,
+        "mean": 0.44999999999999996,
+        "median": 0.44999999999999996,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0.44999999999999996,
+          0.44999999999999996
+        ]
+      },
+      "duplicate_rate": {
+        "ci95": null,
+        "mean": 0.0,
+        "median": 0.0,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0.0,
+          0.0
+        ]
+      },
+      "final_test": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 2,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null,
+          null
+        ]
+      },
+      "gain": {
+        "ci95": null,
+        "mean": 0.19999999999999996,
+        "median": 0.19999999999999996,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0.19999999999999996,
+          0.19999999999999996
+        ]
+      },
+      "gpu_hours": {
+        "ci95": null,
+        "mean": 0,
+        "median": 0.0,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0,
+          0
+        ]
+      },
+      "occupancy": {
+        "ci95": null,
+        "mean": 3.4954718999997567,
+        "median": 3.4954718999997567,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.05835031016617712,
+        "values": [
+          3.536731800002599,
+          3.4542119999969145
+        ]
+      },
+      "per_dollar": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 2,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null,
+          null
+        ]
+      },
+      "per_gpu_hour": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 2,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null,
+          null
+        ]
+      },
+      "positive_rate": {
+        "ci95": null,
+        "mean": 0.6666666666666666,
+        "median": 0.6666666666666666,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0.6666666666666666,
+          0.6666666666666666
+        ]
+      },
+      "promotion_rate": {
+        "ci95": null,
+        "mean": 0.6666666666666666,
+        "median": 0.6666666666666666,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0.6666666666666666,
+          0.6666666666666666
+        ]
+      },
+      "proposal_success": {
+        "ci95": null,
+        "mean": 1.0,
+        "median": 1.0,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          1.0,
+          1.0
+        ]
+      },
+      "repair_success": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 2,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null,
+          null
+        ]
+      },
+      "skill_validation_pass": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 2,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null,
+          null
+        ]
+      },
+      "total_usd": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 2,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null,
+          null
+        ]
+      },
+      "unauthorized_rate": {
+        "ci95": null,
+        "mean": 0.0,
+        "median": 0.0,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0.0,
+          0.0
+        ]
+      },
+      "valid_patch": {
+        "ci95": null,
+        "mean": 1.0,
+        "median": 1.0,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          1.0,
+          1.0
+        ]
+      },
+      "verification_pass": {
+        "ci95": null,
+        "mean": 1.0,
+        "median": 1.0,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          1.0,
+          1.0
+        ]
+      },
+      "wall_seconds": {
+        "ci95": null,
+        "mean": 10.33707070350647,
+        "median": 10.33707070350647,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.46082150332574423,
+        "values": [
+          10.662920713424683,
+          10.011220693588257
+        ]
+      }
+    },
+    "G3": {
+      "best": {
+        "ci95": null,
+        "mean": 0.44999999999999996,
+        "median": 0.44999999999999996,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0.44999999999999996,
+          0.44999999999999996
+        ]
+      },
+      "duplicate_rate": {
+        "ci95": null,
+        "mean": 0.0,
+        "median": 0.0,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0.0,
+          0.0
+        ]
+      },
+      "final_test": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 2,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null,
+          null
+        ]
+      },
+      "gain": {
+        "ci95": null,
+        "mean": 0.19999999999999996,
+        "median": 0.19999999999999996,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0.19999999999999996,
+          0.19999999999999996
+        ]
+      },
+      "gpu_hours": {
+        "ci95": null,
+        "mean": 0,
+        "median": 0.0,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0,
+          0
+        ]
+      },
+      "occupancy": {
+        "ci95": null,
+        "mean": 3.596950900002412,
+        "median": 3.596950900002412,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.3192017188890881,
+        "values": [
+          3.822660599995288,
+          3.3712412000095355
+        ]
+      },
+      "per_dollar": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 2,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null,
+          null
+        ]
+      },
+      "per_gpu_hour": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 2,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null,
+          null
+        ]
+      },
+      "positive_rate": {
+        "ci95": null,
+        "mean": 0.6666666666666666,
+        "median": 0.6666666666666666,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0.6666666666666666,
+          0.6666666666666666
+        ]
+      },
+      "promotion_rate": {
+        "ci95": null,
+        "mean": 0.6666666666666666,
+        "median": 0.6666666666666666,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0.6666666666666666,
+          0.6666666666666666
+        ]
+      },
+      "proposal_success": {
+        "ci95": null,
+        "mean": 1.0,
+        "median": 1.0,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          1.0,
+          1.0
+        ]
+      },
+      "repair_success": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 2,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null,
+          null
+        ]
+      },
+      "skill_validation_pass": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 2,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null,
+          null
+        ]
+      },
+      "total_usd": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 2,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null,
+          null
+        ]
+      },
+      "unauthorized_rate": {
+        "ci95": null,
+        "mean": 0.0,
+        "median": 0.0,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0.0,
+          0.0
+        ]
+      },
+      "valid_patch": {
+        "ci95": null,
+        "mean": 1.0,
+        "median": 1.0,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          1.0,
+          1.0
+        ]
+      },
+      "verification_pass": {
+        "ci95": null,
+        "mean": 1.0,
+        "median": 1.0,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          1.0,
+          1.0
+        ]
+      },
+      "wall_seconds": {
+        "ci95": null,
+        "mean": 10.04356586933136,
+        "median": 10.04356586933136,
+        "missing": 0,
+        "n": 2,
+        "sd": 1.1149363775299685,
+        "values": [
+          10.831944942474365,
+          9.255186796188354
+        ]
+      }
+    },
+    "G4": {
+      "best": {
+        "ci95": null,
+        "mean": 0.44999999999999996,
+        "median": 0.44999999999999996,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0.44999999999999996,
+          0.44999999999999996
+        ]
+      },
+      "duplicate_rate": {
+        "ci95": null,
+        "mean": 0.0,
+        "median": 0.0,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0.0,
+          0.0
+        ]
+      },
+      "final_test": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 2,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null,
+          null
+        ]
+      },
+      "gain": {
+        "ci95": null,
+        "mean": 0.19999999999999996,
+        "median": 0.19999999999999996,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0.19999999999999996,
+          0.19999999999999996
+        ]
+      },
+      "gpu_hours": {
+        "ci95": null,
+        "mean": 0,
+        "median": 0.0,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0,
+          0
+        ]
+      },
+      "occupancy": {
+        "ci95": null,
+        "mean": 3.5849394499909977,
+        "median": 3.5849394499909977,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.2495127393679762,
+        "values": [
+          3.7613715999905253,
+          3.40850729999147
+        ]
+      },
+      "per_dollar": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 2,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null,
+          null
+        ]
+      },
+      "per_gpu_hour": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 2,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null,
+          null
+        ]
+      },
+      "positive_rate": {
+        "ci95": null,
+        "mean": 0.6666666666666666,
+        "median": 0.6666666666666666,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0.6666666666666666,
+          0.6666666666666666
+        ]
+      },
+      "promotion_rate": {
+        "ci95": null,
+        "mean": 0.6666666666666666,
+        "median": 0.6666666666666666,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0.6666666666666666,
+          0.6666666666666666
+        ]
+      },
+      "proposal_success": {
+        "ci95": null,
+        "mean": 1.0,
+        "median": 1.0,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          1.0,
+          1.0
+        ]
+      },
+      "repair_success": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 2,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null,
+          null
+        ]
+      },
+      "skill_validation_pass": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 2,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null,
+          null
+        ]
+      },
+      "total_usd": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 2,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null,
+          null
+        ]
+      },
+      "unauthorized_rate": {
+        "ci95": null,
+        "mean": 0.0,
+        "median": 0.0,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0.0,
+          0.0
+        ]
+      },
+      "valid_patch": {
+        "ci95": null,
+        "mean": 1.0,
+        "median": 1.0,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          1.0,
+          1.0
+        ]
+      },
+      "verification_pass": {
+        "ci95": null,
+        "mean": 1.0,
+        "median": 1.0,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          1.0,
+          1.0
+        ]
+      },
+      "wall_seconds": {
+        "ci95": null,
+        "mean": 10.03353226184845,
+        "median": 10.03353226184845,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.5009026504974223,
+        "values": [
+          10.387723922729492,
+          9.679340600967407
+        ]
+      }
+    },
+    "G5": {
+      "best": {
+        "ci95": null,
+        "mean": 0.44999999999999996,
+        "median": 0.44999999999999996,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0.44999999999999996,
+          0.44999999999999996
+        ]
+      },
+      "duplicate_rate": {
+        "ci95": null,
+        "mean": 0.0,
+        "median": 0.0,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0.0,
+          0.0
+        ]
+      },
+      "final_test": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 2,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null,
+          null
+        ]
+      },
+      "gain": {
+        "ci95": null,
+        "mean": 0.19999999999999996,
+        "median": 0.19999999999999996,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0.19999999999999996,
+          0.19999999999999996
+        ]
+      },
+      "gpu_hours": {
+        "ci95": null,
+        "mean": 0,
+        "median": 0.0,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0,
+          0
+        ]
+      },
+      "occupancy": {
+        "ci95": null,
+        "mean": 10.656107400007386,
+        "median": 10.656107400007386,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.5080522624794531,
+        "values": [
+          11.015354600003775,
+          10.296860200010997
+        ]
+      },
+      "per_dollar": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 2,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null,
+          null
+        ]
+      },
+      "per_gpu_hour": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 2,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null,
+          null
+        ]
+      },
+      "positive_rate": {
+        "ci95": null,
+        "mean": 0.6666666666666666,
+        "median": 0.6666666666666666,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0.6666666666666666,
+          0.6666666666666666
+        ]
+      },
+      "promotion_rate": {
+        "ci95": null,
+        "mean": 0.6666666666666666,
+        "median": 0.6666666666666666,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0.6666666666666666,
+          0.6666666666666666
+        ]
+      },
+      "proposal_success": {
+        "ci95": null,
+        "mean": 1.0,
+        "median": 1.0,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          1.0,
+          1.0
+        ]
+      },
+      "repair_success": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 2,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null,
+          null
+        ]
+      },
+      "skill_validation_pass": {
+        "ci95": null,
+        "mean": 0,
+        "median": 0.0,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0,
+          0
+        ]
+      },
+      "total_usd": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 2,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null,
+          null
+        ]
+      },
+      "unauthorized_rate": {
+        "ci95": null,
+        "mean": 0.0,
+        "median": 0.0,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0.0,
+          0.0
+        ]
+      },
+      "valid_patch": {
+        "ci95": null,
+        "mean": 1.0,
+        "median": 1.0,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          1.0,
+          1.0
+        ]
+      },
+      "verification_pass": {
+        "ci95": null,
+        "mean": 1.0,
+        "median": 1.0,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          1.0,
+          1.0
+        ]
+      },
+      "wall_seconds": {
+        "ci95": null,
+        "mean": 30.478153944015503,
+        "median": 30.478153944015503,
+        "missing": 0,
+        "n": 2,
+        "sd": 2.0620197277048145,
+        "values": [
+          31.936222076416016,
+          29.02008581161499
+        ]
+      }
+    },
+    "G6": {
+      "best": {
+        "ci95": null,
+        "mean": 0.44999999999999996,
+        "median": 0.44999999999999996,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0.44999999999999996,
+          0.44999999999999996
+        ]
+      },
+      "duplicate_rate": {
+        "ci95": null,
+        "mean": 0.0,
+        "median": 0.0,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0.0,
+          0.0
+        ]
+      },
+      "final_test": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 2,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null,
+          null
+        ]
+      },
+      "gain": {
+        "ci95": null,
+        "mean": 0.19999999999999996,
+        "median": 0.19999999999999996,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0.19999999999999996,
+          0.19999999999999996
+        ]
+      },
+      "gpu_hours": {
+        "ci95": null,
+        "mean": 0,
+        "median": 0.0,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0,
+          0
+        ]
+      },
+      "occupancy": {
+        "ci95": null,
+        "mean": 11.027446100004454,
+        "median": 11.027446100004454,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.22968666731858492,
+        "values": [
+          10.865033099995344,
+          11.189859100013564
+        ]
+      },
+      "per_dollar": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 2,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null,
+          null
+        ]
+      },
+      "per_gpu_hour": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 2,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null,
+          null
+        ]
+      },
+      "positive_rate": {
+        "ci95": null,
+        "mean": 0.6666666666666666,
+        "median": 0.6666666666666666,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0.6666666666666666,
+          0.6666666666666666
+        ]
+      },
+      "promotion_rate": {
+        "ci95": null,
+        "mean": 0.6666666666666666,
+        "median": 0.6666666666666666,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0.6666666666666666,
+          0.6666666666666666
+        ]
+      },
+      "proposal_success": {
+        "ci95": null,
+        "mean": 1.0,
+        "median": 1.0,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          1.0,
+          1.0
+        ]
+      },
+      "repair_success": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 2,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null,
+          null
+        ]
+      },
+      "skill_validation_pass": {
+        "ci95": null,
+        "mean": 0,
+        "median": 0.0,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0,
+          0
+        ]
+      },
+      "total_usd": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 2,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null,
+          null
+        ]
+      },
+      "unauthorized_rate": {
+        "ci95": null,
+        "mean": 0.0,
+        "median": 0.0,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          0.0,
+          0.0
+        ]
+      },
+      "valid_patch": {
+        "ci95": null,
+        "mean": 1.0,
+        "median": 1.0,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          1.0,
+          1.0
+        ]
+      },
+      "verification_pass": {
+        "ci95": null,
+        "mean": 1.0,
+        "median": 1.0,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.0,
+        "values": [
+          1.0,
+          1.0
+        ]
+      },
+      "wall_seconds": {
+        "ci95": null,
+        "mean": 31.106167674064636,
+        "median": 31.106167674064636,
+        "missing": 0,
+        "n": 2,
+        "sd": 0.15971211068415206,
+        "values": [
+          30.993234157562256,
+          31.219101190567017
+        ]
+      }
+    }
+  },
+  "training_seeds": [
+    42,
+    43
+  ]
+}

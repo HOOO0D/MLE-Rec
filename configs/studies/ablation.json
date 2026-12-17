@@ -1,0 +1,9 @@
+{
+  "G0": {"policy":"uniform", "memory":false, "static":false, "distill":"STATIC"},
+  "G1": {"policy":"agent", "memory":false, "static":false, "distill":"STATIC"},
+  "G2": {"policy":"agent", "memory":true,  "static":false, "distill":"STATIC"},
+  "G3": {"policy":"agent", "memory":false, "static":true,  "distill":"STATIC"},
+  "G4": {"policy":"agent", "memory":true,  "static":true,  "distill":"STATIC"},
+  "G5": {"policy":"agent", "memory":true,  "static":true,  "distill":"RULE_DISTILL"},
+  "G6": {"policy":"agent", "memory":true,  "static":true,  "distill":"LLM_DISTILL"}
+}

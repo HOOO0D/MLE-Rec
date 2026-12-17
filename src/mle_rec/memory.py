@@ -133,7 +133,7 @@ class Memory:
                            else f"{eid}/verification")
             self.db.execute("INSERT INTO mem.failures VALUES(?,?,?,?,?)",
                             (eid, attempt, scope, pattern["failure_type"], dump(failure)))
-        if i and not s.get("study") and r.get("proposal_status", "PROPOSED") == "PROPOSED":
+        if i and (not s.get("study") or s["study"].get("comparison")) and r.get("proposal_status", "PROPOSED") == "PROPOSED":
             self.distill(t, scope, r, parent, subject, s)
         if s.get("campaign"):
             from .distillation import persist
@@ -256,6 +256,13 @@ class Memory:
         else:
             for skill in self.skills.list(scope, "ACTIVE"):
                 append("skills", self.skills.advice(skill))
+        comparison=(state.get("study") or {}).get("comparison")
+        if comparison:
+            for item in comparison.get("references",[]):
+                if not append("experiments",item):
+                    break
+            if not comparison["memory"]:
+                return result
         recent = self.db.execute("""SELECT projection FROM mem.episodes WHERE campaign=? AND id!=?
                                   ORDER BY iteration DESC LIMIT 5""", (t.campaign_id, exclude))
         for p, in recent:

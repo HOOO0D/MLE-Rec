@@ -116,7 +116,7 @@ class TaskSpec:
         require(re.fullmatch(r"[A-Za-z0-9][a-zA-Z0-9_-]{0,79}", self.campaign_id),
                 "invalid campaign_id")
         require(self.adapter in ("torch", "mock"), "unknown adapter")
-        require(self.provider in ("mock", "openai_compatible"), "unknown provider")
+        require(self.provider in ("mock", "openai_compatible", "local_policy"), "unknown provider")
         require(self.metric_direction in ("maximize", "minimize"), "invalid direction")
         for names in (self.secondary_metrics, self.protected_files, self.random_seeds):
             require(isinstance(names, list) and len(set(names)) == len(names), "expected unique list")

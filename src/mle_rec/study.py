@@ -55,7 +55,9 @@ def passes(a: Record, b: Record) -> bool:
                                           "improvement_per_gpu_hour")))
 
 
-def validate(base: Path, memory: Memory, sid: str, version: int, task: TaskSpec) -> Record:
+def validate(base: Path, memory: Memory, sid: str, version: int, task: TaskSpec, *,
+             comparison: Record | None = None, initial: list | None = None,
+             batch: str | None = None) -> Record:
     library = memory.skills
     candidate = library.get(sid, version)
     require(candidate["validation_status"] == "CANDIDATE", "expected a candidate skill")
@@ -67,9 +69,11 @@ def validate(base: Path, memory: Memory, sid: str, version: int, task: TaskSpec)
     scope = scope_of(task, frozen)
     require(candidate["scope"] == scope, "validation scope differs from evidence")
     active = [library.advice(s) for s in library.list(scope, "ACTIVE")]
+    if comparison is not None:
+        active=list(initial or [])
     treatment = [library.advice(candidate)] + [s for s in active if s["skill_id"] != sid]
-    model = os.getenv("MLE_REC_MODEL") if task.provider != "mock" else "mock-scalar-v1"
-    if task.provider != "mock":
+    model = os.getenv("MLE_REC_MODEL") if task.provider=="openai_compatible" else task.provider
+    if task.provider=="openai_compatible":
         require(model and os.getenv("MLE_REC_API_KEY") and
                 os.getenv("MLE_REC_ENDPOINT", "").startswith("https://"), "provider settings required")
     study_id = uuid4().hex[:16]
@@ -93,12 +97,17 @@ def validate(base: Path, memory: Memory, sid: str, version: int, task: TaskSpec)
         for arm, advice in (("A", active), ("B", treatment)):
             # New root per arm, no imports from distillation or the other arm.
             spec = replace(task, campaign_id=f"v{study_id}{arm}")
-            h = Harness.initialize(folder / arm, spec, study=dict(skills=advice))
+            if comparison is not None:
+                from .campaign import CampaignSpec
+                config=CampaignSpec("Independent paired study",3600,stage="BENCHMARK",skill_mode="STATIC")
+                h=Harness.initialize(folder/arm,spec,study=dict(skills=advice,comparison=comparison,batch=batch),config=config)
+            else:
+                h = Harness.initialize(folder / arm, spec, study=dict(skills=advice))
             state = h.run("baseline")
             require(state["status"] == "READY" and state["original"] == frozen["original"]
                     and state["inputs"] == frozen["inputs"], "baseline mismatch")
             state = h.run("run", task.max_iterations)
-            if task.provider != "mock":
+            if task.provider=="openai_compatible":
                 require(os.getenv("MLE_REC_MODEL") == model, "provider model changed")
             store = Store(h.root)
             try:

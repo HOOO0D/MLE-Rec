@@ -1,0 +1,126 @@
+{
+  "batch": "3e59d47f776715f07ad59cb9925138fc7d50ba0fe78e06f9e7167c4186266144",
+  "baseline_fingerprint": "d342f6b23724508a7dac75bd4bcf0d6a4d5a5b0cac6a3074cdb56e14c9f16b9a",
+  "git": {
+    "backbone_commit": "55a417bef315615be53c13de1774b147682181b2",
+    "backbone_tree": "47b9c3354d65b2d0adf510aad6a36b1a18b6ba33",
+    "harness_commit": "55a417bef315615be53c13de1774b147682181b2"
+  },
+  "cells": [
+    {
+      "campaign": "G1_208_initial",
+      "episodes": 2,
+      "skills": [],
+      "views": [
+        {
+          "iteration": 1,
+          "recent": 0,
+          "retrieved": [],
+          "references": [],
+          "skills": [],
+          "legal_count": 6,
+          "choice": {
+            "file": "bpr_mf.py",
+            "value": 16,
+            "variable": "DIM"
+          },
+          "source": "910e28d5541c90ea0a32c3bd08fb251172546b34",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "FAIL",
+            "G4": "NOT_VERIFIABLE"
+          },
+          "trial_metrics": [
+            {
+              "Hit@10": 0.08943089430894309,
+              "NDCG@10": 0.037889906717667024
+            }
+          ],
+          "decision": "REJECTED"
+        }
+      ],
+      "study": null,
+      "study_runs": 0
+    },
+    {
+      "campaign": "G1_208_memory",
+      "episodes": 2,
+      "skills": [],
+      "views": [
+        {
+          "iteration": 1,
+          "recent": 0,
+          "retrieved": [
+            "experiments"
+          ],
+          "references": [
+            "G2_107-0001",
+            "G2_107-0002"
+          ],
+          "skills": [],
+          "legal_count": 6,
+          "choice": {
+            "file": "bpr_mf.py",
+            "value": 16,
+            "variable": "DIM"
+          },
+          "source": "cbb9639e99aa1126e9e73f77be9971a238792fb9",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "FAIL",
+            "G4": "NOT_VERIFIABLE"
+          },
+          "trial_metrics": [
+            {
+              "Hit@10": 0.08943089430894309,
+              "NDCG@10": 0.037889906717667024
+            }
+          ],
+          "decision": "REJECTED"
+        }
+      ],
+      "study": null,
+      "study_runs": 0
+    }
+  ],
+  "scoring": "offline engineering checks",
+  "training_seeds": [
+    42,
+    43
+  ],
+  "protocol": {
+    "cold_targets": 1008,
+    "confirmation_seed": 1730,
+    "confirmation_sha256": "0e2b6416054a2056d2a2a7993dd1a3de719d3fd2e9e2993691bd874777839334",
+    "confirmation_users": 473,
+    "csv_sha256": "572b2046ec1c67f9b9d041fae36256e20da6785e0e79fc688d7a81b11667b3e8",
+    "insufficient_negatives": 0,
+    "items": 13162,
+    "k": 10,
+    "negatives": 100,
+    "prepare_sha256": "e867d51fee9eb228f571d1c7b5ef1a13bbb9378f451b50b8cc8fc442b3ae2269",
+    "ranking": "fixed_unique_train_catalog",
+    "sampling_seed": 1729,
+    "split": "validation",
+    "split_rule": "amazon-user-time-distinct-4way-v1",
+    "tie_break": "item_id",
+    "train_events": 17402,
+    "train_sha256": "18249c0976470e346a10b424bdff1051e1617cb69fb24823072375760c82820f",
+    "users": 1500,
+    "validation_sha256": "6a18cd13e9fa29a3601bd5691f43a0fb0320bafe051c123432d860c2cda333c3",
+    "validation_users": 492
+  },
+  "sampling": {
+    "max_tokens": 2048,
+    "remote_seed": null,
+    "temperature": 0.5
+  },
+  "hidden": {
+    "manifest": "153fad5d0249f2c12fcbeb12e405af85a237fe8ad5d728f96bef3a94b02660bc",
+    "protocol": "amazon-user-time-distinct-4way-v1"
+  }
+}

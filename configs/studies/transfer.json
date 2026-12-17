@@ -1,0 +1,6 @@
+{
+  "initial": {"memory":false,"skills":false},
+  "memory": {"memory":true,"skills":false},
+  "skills": {"memory":false,"skills":true},
+  "both": {"memory":true,"skills":true}
+}

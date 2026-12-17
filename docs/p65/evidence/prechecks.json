@@ -1,0 +1,38 @@
+{
+  "excluded_from_analysis": [
+    {
+      "probe": "p65-probe-05e555",
+      "campaign": "G5_41",
+      "calls": 0,
+      "decisions": [
+        "BASELINE",
+        "REJECTED",
+        "PROMOTED",
+        "PROMOTED"
+      ],
+      "main_trials": 7
+    },
+    {
+      "probe": "p65-probe-05e555",
+      "campaign": "G6_41",
+      "calls": 0,
+      "decisions": [
+        "BASELINE",
+        "REJECTED",
+        "PROMOTED",
+        "PROMOTED"
+      ],
+      "main_trials": 7
+    },
+    {
+      "probe": "p65-sanity",
+      "campaign": "G0_106",
+      "calls": 0,
+      "decisions": [
+        "BASELINE",
+        "REJECTED"
+      ],
+      "main_trials": 4
+    }
+  ]
+}

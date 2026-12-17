@@ -1,0 +1,1868 @@
+{
+  "batch": "289bc934410bdca9d4b9efbe9b1eeec716f3f4750d0d6fc1df0c7cc306822201",
+  "baseline_fingerprint": "a4339143c2b6c20063d1ca3e750139f86cb1653bf9d710c87873367a1c2d175b",
+  "git": {
+    "backbone_commit": "e29d26f7ee29b474a1b2f1980d5575eb89156e26",
+    "backbone_tree": "47b9c3354d65b2d0adf510aad6a36b1a18b6ba33",
+    "harness_commit": "e29d26f7ee29b474a1b2f1980d5575eb89156e26"
+  },
+  "cells": [
+    {
+      "campaign": "G2_711",
+      "episodes": 4,
+      "skills": [],
+      "views": [
+        {
+          "iteration": 1,
+          "recent": 1,
+          "retrieved": [],
+          "references": [],
+          "skills": [],
+          "legal_count": 8,
+          "choice": {
+            "file": "model.py",
+            "value": 0.15,
+            "variable": "STEP_SIZE"
+          },
+          "source": "e493bb74d6d1fe445110ec3d8ffc43e09a71ce6b",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "FAIL",
+            "G4": "NOT_VERIFIABLE"
+          },
+          "trial_metrics": [
+            {
+              "mock_error": 0.85,
+              "mock_score": 0.15000000000000002
+            }
+          ],
+          "decision": "REJECTED"
+        },
+        {
+          "iteration": 2,
+          "recent": 2,
+          "retrieved": [
+            "experiments",
+            "failures"
+          ],
+          "references": [
+            "G2_711-0001"
+          ],
+          "skills": [],
+          "legal_count": 8,
+          "choice": {
+            "file": "model.py",
+            "value": 0.35,
+            "variable": "STEP_SIZE"
+          },
+          "source": "c75a49d0c93bb4b4bf1708dc65227bf29a59d0dd",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "PASS"
+          },
+          "trial_metrics": [
+            {
+              "mock_error": 0.65,
+              "mock_score": 0.35
+            },
+            {
+              "mock_error": 0.65,
+              "mock_score": 0.35
+            }
+          ],
+          "decision": "PROMOTED"
+        },
+        {
+          "iteration": 3,
+          "recent": 3,
+          "retrieved": [
+            "experiments",
+            "failures",
+            "semantic"
+          ],
+          "references": [
+            "G2_711-0002",
+            "G2_711-0001"
+          ],
+          "skills": [],
+          "legal_count": 8,
+          "choice": {
+            "file": "model.py",
+            "value": 0.45,
+            "variable": "STEP_SIZE"
+          },
+          "source": "d8d6f582b12fdc3c17d4b35349fd0bfb2c9663ec",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "PASS"
+          },
+          "trial_metrics": [
+            {
+              "mock_error": 0.55,
+              "mock_score": 0.44999999999999996
+            },
+            {
+              "mock_error": 0.55,
+              "mock_score": 0.44999999999999996
+            }
+          ],
+          "decision": "PROMOTED"
+        }
+      ],
+      "study": null,
+      "study_runs": 0
+    },
+    {
+      "campaign": "G0_711",
+      "episodes": 4,
+      "skills": [],
+      "views": [
+        {
+          "iteration": 1,
+          "recent": 0,
+          "retrieved": [],
+          "references": [],
+          "skills": [],
+          "legal_count": 8,
+          "choice": {
+            "file": "model.py",
+            "value": 0.75,
+            "variable": "STEP_SIZE"
+          },
+          "source": "1eca4a8880063d0535a31d8d29eb9e653df3a15b",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "PASS"
+          },
+          "trial_metrics": [
+            {
+              "mock_error": 0.25,
+              "mock_score": 0.75
+            },
+            {
+              "mock_error": 0.25,
+              "mock_score": 0.75
+            }
+          ],
+          "decision": "PROMOTED"
+        },
+        {
+          "iteration": 2,
+          "recent": 0,
+          "retrieved": [],
+          "references": [],
+          "skills": [],
+          "legal_count": 8,
+          "choice": {
+            "file": "model.py",
+            "value": 0.55,
+            "variable": "STEP_SIZE"
+          },
+          "source": "001c66febc636bc49e151e324598f16223d556aa",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "FAIL",
+            "G4": "NOT_VERIFIABLE"
+          },
+          "trial_metrics": [
+            {
+              "mock_error": 0.44999999999999996,
+              "mock_score": 0.55
+            }
+          ],
+          "decision": "REJECTED"
+        },
+        {
+          "iteration": 3,
+          "recent": 0,
+          "retrieved": [],
+          "references": [],
+          "skills": [],
+          "legal_count": 8,
+          "choice": {
+            "file": "model.py",
+            "value": 0.15,
+            "variable": "STEP_SIZE"
+          },
+          "source": "97c8653ee1e7b48bc778da3362bd56f8aa743745",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "FAIL",
+            "G4": "NOT_VERIFIABLE"
+          },
+          "trial_metrics": [
+            {
+              "mock_error": 0.85,
+              "mock_score": 0.15000000000000002
+            }
+          ],
+          "decision": "REJECTED"
+        }
+      ],
+      "study": null,
+      "study_runs": 0
+    },
+    {
+      "campaign": "G1_711",
+      "episodes": 4,
+      "skills": [],
+      "views": [
+        {
+          "iteration": 1,
+          "recent": 0,
+          "retrieved": [],
+          "references": [],
+          "skills": [],
+          "legal_count": 8,
+          "choice": {
+            "file": "model.py",
+            "value": 0.15,
+            "variable": "STEP_SIZE"
+          },
+          "source": "a3c0059834324e6fb96f4e3db4faf4af9a66818c",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "FAIL",
+            "G4": "NOT_VERIFIABLE"
+          },
+          "trial_metrics": [
+            {
+              "mock_error": 0.85,
+              "mock_score": 0.15000000000000002
+            }
+          ],
+          "decision": "REJECTED"
+        },
+        {
+          "iteration": 2,
+          "recent": 0,
+          "retrieved": [],
+          "references": [],
+          "skills": [],
+          "legal_count": 8,
+          "choice": {
+            "file": "model.py",
+            "value": 0.35,
+            "variable": "STEP_SIZE"
+          },
+          "source": "862cfbc4a700e2455bbd44a712c8f2ae89bd3fe9",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "PASS"
+          },
+          "trial_metrics": [
+            {
+              "mock_error": 0.65,
+              "mock_score": 0.35
+            },
+            {
+              "mock_error": 0.65,
+              "mock_score": 0.35
+            }
+          ],
+          "decision": "PROMOTED"
+        },
+        {
+          "iteration": 3,
+          "recent": 0,
+          "retrieved": [],
+          "references": [],
+          "skills": [],
+          "legal_count": 8,
+          "choice": {
+            "file": "model.py",
+            "value": 0.45,
+            "variable": "STEP_SIZE"
+          },
+          "source": "73ddda5840798cc1d863fb949b9a5960b69f1a05",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "PASS"
+          },
+          "trial_metrics": [
+            {
+              "mock_error": 0.55,
+              "mock_score": 0.44999999999999996
+            },
+            {
+              "mock_error": 0.55,
+              "mock_score": 0.44999999999999996
+            }
+          ],
+          "decision": "PROMOTED"
+        }
+      ],
+      "study": null,
+      "study_runs": 0
+    },
+    {
+      "campaign": "G6_711",
+      "episodes": 4,
+      "skills": [
+        [
+          "DEPRECATED",
+          1
+        ]
+      ],
+      "views": [
+        {
+          "iteration": 1,
+          "recent": 1,
+          "retrieved": [],
+          "references": [],
+          "skills": [
+            [
+              "static-research",
+              1
+            ],
+            [
+              "static-experiment_design",
+              1
+            ],
+            [
+              "static-reflection",
+              1
+            ]
+          ],
+          "legal_count": 8,
+          "choice": {
+            "file": "model.py",
+            "value": 0.15,
+            "variable": "STEP_SIZE"
+          },
+          "source": "eb325ed722eb88da47396b02ca6a6e753b702835",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "FAIL",
+            "G4": "NOT_VERIFIABLE"
+          },
+          "trial_metrics": [
+            {
+              "mock_error": 0.85,
+              "mock_score": 0.15000000000000002
+            }
+          ],
+          "decision": "REJECTED"
+        },
+        {
+          "iteration": 2,
+          "recent": 2,
+          "retrieved": [
+            "experiments",
+            "failures"
+          ],
+          "references": [
+            "G6_711-0001"
+          ],
+          "skills": [
+            [
+              "static-research",
+              1
+            ],
+            [
+              "static-experiment_design",
+              1
+            ],
+            [
+              "static-reflection",
+              1
+            ]
+          ],
+          "legal_count": 8,
+          "choice": {
+            "file": "model.py",
+            "value": 0.35,
+            "variable": "STEP_SIZE"
+          },
+          "source": "a3a1e049efc34a291fc6ccdc7523cbba1cb337c0",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "PASS"
+          },
+          "trial_metrics": [
+            {
+              "mock_error": 0.65,
+              "mock_score": 0.35
+            },
+            {
+              "mock_error": 0.65,
+              "mock_score": 0.35
+            }
+          ],
+          "decision": "PROMOTED"
+        },
+        {
+          "iteration": 3,
+          "recent": 2,
+          "retrieved": [
+            "experiments",
+            "failures",
+            "semantic"
+          ],
+          "references": [
+            "G6_711-0002",
+            "G6_711-0001"
+          ],
+          "skills": [
+            [
+              "static-research",
+              1
+            ],
+            [
+              "static-experiment_design",
+              1
+            ],
+            [
+              "static-reflection",
+              1
+            ]
+          ],
+          "legal_count": 8,
+          "choice": {
+            "file": "model.py",
+            "value": 0.45,
+            "variable": "STEP_SIZE"
+          },
+          "source": "c8996a1a8c9bafa6733ed8899e3e7f744f01c091",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "PASS"
+          },
+          "trial_metrics": [
+            {
+              "mock_error": 0.55,
+              "mock_score": 0.44999999999999996
+            },
+            {
+              "mock_error": 0.55,
+              "mock_score": 0.44999999999999996
+            }
+          ],
+          "decision": "PROMOTED"
+        }
+      ],
+      "study": "REJECTED",
+      "study_runs": 14
+    },
+    {
+      "campaign": "G5_711",
+      "episodes": 4,
+      "skills": [
+        [
+          "CANDIDATE",
+          2
+        ],
+        [
+          "DEPRECATED",
+          1
+        ]
+      ],
+      "views": [
+        {
+          "iteration": 1,
+          "recent": 1,
+          "retrieved": [],
+          "references": [],
+          "skills": [
+            [
+              "static-research",
+              1
+            ],
+            [
+              "static-experiment_design",
+              1
+            ],
+            [
+              "static-reflection",
+              1
+            ]
+          ],
+          "legal_count": 8,
+          "choice": {
+            "file": "model.py",
+            "value": 0.15,
+            "variable": "STEP_SIZE"
+          },
+          "source": "ec4b7a4cfd7e33aaaed7303215acc94daacdf6ec",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "FAIL",
+            "G4": "NOT_VERIFIABLE"
+          },
+          "trial_metrics": [
+            {
+              "mock_error": 0.85,
+              "mock_score": 0.15000000000000002
+            }
+          ],
+          "decision": "REJECTED"
+        },
+        {
+          "iteration": 2,
+          "recent": 2,
+          "retrieved": [
+            "experiments",
+            "failures"
+          ],
+          "references": [
+            "G5_711-0001"
+          ],
+          "skills": [
+            [
+              "static-research",
+              1
+            ],
+            [
+              "static-experiment_design",
+              1
+            ],
+            [
+              "static-reflection",
+              1
+            ]
+          ],
+          "legal_count": 8,
+          "choice": {
+            "file": "model.py",
+            "value": 0.35,
+            "variable": "STEP_SIZE"
+          },
+          "source": "7da1263ce5f76c9ec83b14c8ef91d6eb55777fe6",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "PASS"
+          },
+          "trial_metrics": [
+            {
+              "mock_error": 0.65,
+              "mock_score": 0.35
+            },
+            {
+              "mock_error": 0.65,
+              "mock_score": 0.35
+            }
+          ],
+          "decision": "PROMOTED"
+        },
+        {
+          "iteration": 3,
+          "recent": 2,
+          "retrieved": [
+            "experiments",
+            "failures",
+            "semantic"
+          ],
+          "references": [
+            "G5_711-0002",
+            "G5_711-0001"
+          ],
+          "skills": [
+            [
+              "static-research",
+              1
+            ],
+            [
+              "static-experiment_design",
+              1
+            ],
+            [
+              "static-reflection",
+              1
+            ]
+          ],
+          "legal_count": 8,
+          "choice": {
+            "file": "model.py",
+            "value": 0.45,
+            "variable": "STEP_SIZE"
+          },
+          "source": "78dc09ae058fa411bbc18b09979a763f46b81df3",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "PASS"
+          },
+          "trial_metrics": [
+            {
+              "mock_error": 0.55,
+              "mock_score": 0.44999999999999996
+            },
+            {
+              "mock_error": 0.55,
+              "mock_score": 0.44999999999999996
+            }
+          ],
+          "decision": "PROMOTED"
+        }
+      ],
+      "study": "REJECTED",
+      "study_runs": 14
+    },
+    {
+      "campaign": "G3_711",
+      "episodes": 4,
+      "skills": [],
+      "views": [
+        {
+          "iteration": 1,
+          "recent": 0,
+          "retrieved": [],
+          "references": [],
+          "skills": [
+            [
+              "static-research",
+              1
+            ],
+            [
+              "static-experiment_design",
+              1
+            ],
+            [
+              "static-reflection",
+              1
+            ]
+          ],
+          "legal_count": 8,
+          "choice": {
+            "file": "model.py",
+            "value": 0.15,
+            "variable": "STEP_SIZE"
+          },
+          "source": "f370b5723110d4c8dde891b53f33ad3fc9718688",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "FAIL",
+            "G4": "NOT_VERIFIABLE"
+          },
+          "trial_metrics": [
+            {
+              "mock_error": 0.85,
+              "mock_score": 0.15000000000000002
+            }
+          ],
+          "decision": "REJECTED"
+        },
+        {
+          "iteration": 2,
+          "recent": 0,
+          "retrieved": [],
+          "references": [],
+          "skills": [
+            [
+              "static-research",
+              1
+            ],
+            [
+              "static-experiment_design",
+              1
+            ],
+            [
+              "static-reflection",
+              1
+            ]
+          ],
+          "legal_count": 8,
+          "choice": {
+            "file": "model.py",
+            "value": 0.35,
+            "variable": "STEP_SIZE"
+          },
+          "source": "cb8aca0b232b7d925625d1d508cc4e022546f150",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "PASS"
+          },
+          "trial_metrics": [
+            {
+              "mock_error": 0.65,
+              "mock_score": 0.35
+            },
+            {
+              "mock_error": 0.65,
+              "mock_score": 0.35
+            }
+          ],
+          "decision": "PROMOTED"
+        },
+        {
+          "iteration": 3,
+          "recent": 0,
+          "retrieved": [],
+          "references": [],
+          "skills": [
+            [
+              "static-research",
+              1
+            ],
+            [
+              "static-experiment_design",
+              1
+            ],
+            [
+              "static-reflection",
+              1
+            ]
+          ],
+          "legal_count": 8,
+          "choice": {
+            "file": "model.py",
+            "value": 0.45,
+            "variable": "STEP_SIZE"
+          },
+          "source": "387419f5b908286ba827527f216cc5167ebfa8d7",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "PASS"
+          },
+          "trial_metrics": [
+            {
+              "mock_error": 0.55,
+              "mock_score": 0.44999999999999996
+            },
+            {
+              "mock_error": 0.55,
+              "mock_score": 0.44999999999999996
+            }
+          ],
+          "decision": "PROMOTED"
+        }
+      ],
+      "study": null,
+      "study_runs": 0
+    },
+    {
+      "campaign": "G4_711",
+      "episodes": 4,
+      "skills": [],
+      "views": [
+        {
+          "iteration": 1,
+          "recent": 1,
+          "retrieved": [],
+          "references": [],
+          "skills": [
+            [
+              "static-research",
+              1
+            ],
+            [
+              "static-experiment_design",
+              1
+            ],
+            [
+              "static-reflection",
+              1
+            ]
+          ],
+          "legal_count": 8,
+          "choice": {
+            "file": "model.py",
+            "value": 0.15,
+            "variable": "STEP_SIZE"
+          },
+          "source": "3b11c45b9e3e9619ea14a93005324c9ea8e4b62a",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "FAIL",
+            "G4": "NOT_VERIFIABLE"
+          },
+          "trial_metrics": [
+            {
+              "mock_error": 0.85,
+              "mock_score": 0.15000000000000002
+            }
+          ],
+          "decision": "REJECTED"
+        },
+        {
+          "iteration": 2,
+          "recent": 2,
+          "retrieved": [
+            "experiments",
+            "failures"
+          ],
+          "references": [
+            "G4_711-0001"
+          ],
+          "skills": [
+            [
+              "static-research",
+              1
+            ],
+            [
+              "static-experiment_design",
+              1
+            ],
+            [
+              "static-reflection",
+              1
+            ]
+          ],
+          "legal_count": 8,
+          "choice": {
+            "file": "model.py",
+            "value": 0.35,
+            "variable": "STEP_SIZE"
+          },
+          "source": "cfd507bcbe72c2143230d54ced2f23b3f57d82b4",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "PASS"
+          },
+          "trial_metrics": [
+            {
+              "mock_error": 0.65,
+              "mock_score": 0.35
+            },
+            {
+              "mock_error": 0.65,
+              "mock_score": 0.35
+            }
+          ],
+          "decision": "PROMOTED"
+        },
+        {
+          "iteration": 3,
+          "recent": 2,
+          "retrieved": [
+            "experiments",
+            "failures",
+            "semantic"
+          ],
+          "references": [
+            "G4_711-0002",
+            "G4_711-0001"
+          ],
+          "skills": [
+            [
+              "static-research",
+              1
+            ],
+            [
+              "static-experiment_design",
+              1
+            ],
+            [
+              "static-reflection",
+              1
+            ]
+          ],
+          "legal_count": 8,
+          "choice": {
+            "file": "model.py",
+            "value": 0.45,
+            "variable": "STEP_SIZE"
+          },
+          "source": "8881fc46a34f59a10bbfb8e3bd910c02b87df803",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "PASS"
+          },
+          "trial_metrics": [
+            {
+              "mock_error": 0.55,
+              "mock_score": 0.44999999999999996
+            },
+            {
+              "mock_error": 0.55,
+              "mock_score": 0.44999999999999996
+            }
+          ],
+          "decision": "PROMOTED"
+        }
+      ],
+      "study": null,
+      "study_runs": 0
+    },
+    {
+      "campaign": "G6_712",
+      "episodes": 4,
+      "skills": [
+        [
+          "DEPRECATED",
+          1
+        ]
+      ],
+      "views": [
+        {
+          "iteration": 1,
+          "recent": 1,
+          "retrieved": [],
+          "references": [],
+          "skills": [
+            [
+              "static-research",
+              1
+            ],
+            [
+              "static-experiment_design",
+              1
+            ],
+            [
+              "static-reflection",
+              1
+            ]
+          ],
+          "legal_count": 8,
+          "choice": {
+            "file": "model.py",
+            "value": 0.15,
+            "variable": "STEP_SIZE"
+          },
+          "source": "05b790ac2bbc8a404f5793e9127c097c33835cff",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "FAIL",
+            "G4": "NOT_VERIFIABLE"
+          },
+          "trial_metrics": [
+            {
+              "mock_error": 0.85,
+              "mock_score": 0.15000000000000002
+            }
+          ],
+          "decision": "REJECTED"
+        },
+        {
+          "iteration": 2,
+          "recent": 2,
+          "retrieved": [
+            "experiments",
+            "failures"
+          ],
+          "references": [
+            "G6_712-0001"
+          ],
+          "skills": [
+            [
+              "static-research",
+              1
+            ],
+            [
+              "static-experiment_design",
+              1
+            ],
+            [
+              "static-reflection",
+              1
+            ]
+          ],
+          "legal_count": 8,
+          "choice": {
+            "file": "model.py",
+            "value": 0.35,
+            "variable": "STEP_SIZE"
+          },
+          "source": "02be64549d79a4ef42e42137558b993a918657e7",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "PASS"
+          },
+          "trial_metrics": [
+            {
+              "mock_error": 0.65,
+              "mock_score": 0.35
+            },
+            {
+              "mock_error": 0.65,
+              "mock_score": 0.35
+            }
+          ],
+          "decision": "PROMOTED"
+        },
+        {
+          "iteration": 3,
+          "recent": 2,
+          "retrieved": [
+            "experiments",
+            "failures",
+            "semantic"
+          ],
+          "references": [
+            "G6_712-0002",
+            "G6_712-0001"
+          ],
+          "skills": [
+            [
+              "static-research",
+              1
+            ],
+            [
+              "static-experiment_design",
+              1
+            ],
+            [
+              "static-reflection",
+              1
+            ]
+          ],
+          "legal_count": 8,
+          "choice": {
+            "file": "model.py",
+            "value": 0.45,
+            "variable": "STEP_SIZE"
+          },
+          "source": "e6454a1f2235fb9e2088d0ee97c43fe06bc87933",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "PASS"
+          },
+          "trial_metrics": [
+            {
+              "mock_error": 0.55,
+              "mock_score": 0.44999999999999996
+            },
+            {
+              "mock_error": 0.55,
+              "mock_score": 0.44999999999999996
+            }
+          ],
+          "decision": "PROMOTED"
+        }
+      ],
+      "study": "REJECTED",
+      "study_runs": 14
+    },
+    {
+      "campaign": "G1_712",
+      "episodes": 4,
+      "skills": [],
+      "views": [
+        {
+          "iteration": 1,
+          "recent": 0,
+          "retrieved": [],
+          "references": [],
+          "skills": [],
+          "legal_count": 8,
+          "choice": {
+            "file": "model.py",
+            "value": 0.15,
+            "variable": "STEP_SIZE"
+          },
+          "source": "d9188d09348f008ac4e5dc21110e8843d6dcb7bc",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "FAIL",
+            "G4": "NOT_VERIFIABLE"
+          },
+          "trial_metrics": [
+            {
+              "mock_error": 0.85,
+              "mock_score": 0.15000000000000002
+            }
+          ],
+          "decision": "REJECTED"
+        },
+        {
+          "iteration": 2,
+          "recent": 0,
+          "retrieved": [],
+          "references": [],
+          "skills": [],
+          "legal_count": 8,
+          "choice": {
+            "file": "model.py",
+            "value": 0.35,
+            "variable": "STEP_SIZE"
+          },
+          "source": "745c9083e8ec5bd3d266c6c978c8bee72c378024",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "PASS"
+          },
+          "trial_metrics": [
+            {
+              "mock_error": 0.65,
+              "mock_score": 0.35
+            },
+            {
+              "mock_error": 0.65,
+              "mock_score": 0.35
+            }
+          ],
+          "decision": "PROMOTED"
+        },
+        {
+          "iteration": 3,
+          "recent": 0,
+          "retrieved": [],
+          "references": [],
+          "skills": [],
+          "legal_count": 8,
+          "choice": {
+            "file": "model.py",
+            "value": 0.45,
+            "variable": "STEP_SIZE"
+          },
+          "source": "869d8e08c0d38cd9619dad6ff895ea39fbdbd29d",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "PASS"
+          },
+          "trial_metrics": [
+            {
+              "mock_error": 0.55,
+              "mock_score": 0.44999999999999996
+            },
+            {
+              "mock_error": 0.55,
+              "mock_score": 0.44999999999999996
+            }
+          ],
+          "decision": "PROMOTED"
+        }
+      ],
+      "study": null,
+      "study_runs": 0
+    },
+    {
+      "campaign": "G0_712",
+      "episodes": 4,
+      "skills": [],
+      "views": [
+        {
+          "iteration": 1,
+          "recent": 0,
+          "retrieved": [],
+          "references": [],
+          "skills": [],
+          "legal_count": 8,
+          "choice": {
+            "file": "model.py",
+            "value": 0.45,
+            "variable": "STEP_SIZE"
+          },
+          "source": "7f293a5340da3592f6651ffa22ae30f4366d2adf",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "PASS"
+          },
+          "trial_metrics": [
+            {
+              "mock_error": 0.55,
+              "mock_score": 0.44999999999999996
+            },
+            {
+              "mock_error": 0.55,
+              "mock_score": 0.44999999999999996
+            }
+          ],
+          "decision": "PROMOTED"
+        },
+        {
+          "iteration": 2,
+          "recent": 0,
+          "retrieved": [],
+          "references": [],
+          "skills": [],
+          "legal_count": 8,
+          "choice": {
+            "file": "model.py",
+            "value": 0.15,
+            "variable": "STEP_SIZE"
+          },
+          "source": "79495c164b051834da23aa23451a7aa9bbbb0584",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "FAIL",
+            "G4": "NOT_VERIFIABLE"
+          },
+          "trial_metrics": [
+            {
+              "mock_error": 0.85,
+              "mock_score": 0.15000000000000002
+            }
+          ],
+          "decision": "REJECTED"
+        },
+        {
+          "iteration": 3,
+          "recent": 0,
+          "retrieved": [],
+          "references": [],
+          "skills": [],
+          "legal_count": 8,
+          "choice": {
+            "file": "model.py",
+            "value": 0.25,
+            "variable": "STEP_SIZE"
+          },
+          "source": "f904be1e7667c690b37ff31d0cf9da0264c9d2ba",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "FAIL",
+            "G4": "NOT_VERIFIABLE"
+          },
+          "trial_metrics": [
+            {
+              "mock_error": 0.75,
+              "mock_score": 0.25
+            }
+          ],
+          "decision": "REJECTED"
+        }
+      ],
+      "study": null,
+      "study_runs": 0
+    },
+    {
+      "campaign": "G5_712",
+      "episodes": 4,
+      "skills": [
+        [
+          "CANDIDATE",
+          2
+        ],
+        [
+          "DEPRECATED",
+          1
+        ]
+      ],
+      "views": [
+        {
+          "iteration": 1,
+          "recent": 1,
+          "retrieved": [],
+          "references": [],
+          "skills": [
+            [
+              "static-research",
+              1
+            ],
+            [
+              "static-experiment_design",
+              1
+            ],
+            [
+              "static-reflection",
+              1
+            ]
+          ],
+          "legal_count": 8,
+          "choice": {
+            "file": "model.py",
+            "value": 0.15,
+            "variable": "STEP_SIZE"
+          },
+          "source": "d7ac61d2b34fba3b31bb2945d74afcee5b6bb31a",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "FAIL",
+            "G4": "NOT_VERIFIABLE"
+          },
+          "trial_metrics": [
+            {
+              "mock_error": 0.85,
+              "mock_score": 0.15000000000000002
+            }
+          ],
+          "decision": "REJECTED"
+        },
+        {
+          "iteration": 2,
+          "recent": 2,
+          "retrieved": [
+            "experiments",
+            "failures"
+          ],
+          "references": [
+            "G5_712-0001"
+          ],
+          "skills": [
+            [
+              "static-research",
+              1
+            ],
+            [
+              "static-experiment_design",
+              1
+            ],
+            [
+              "static-reflection",
+              1
+            ]
+          ],
+          "legal_count": 8,
+          "choice": {
+            "file": "model.py",
+            "value": 0.35,
+            "variable": "STEP_SIZE"
+          },
+          "source": "4ec33c6cc449c9cb0ac478d2b774bf6bafe03714",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "PASS"
+          },
+          "trial_metrics": [
+            {
+              "mock_error": 0.65,
+              "mock_score": 0.35
+            },
+            {
+              "mock_error": 0.65,
+              "mock_score": 0.35
+            }
+          ],
+          "decision": "PROMOTED"
+        },
+        {
+          "iteration": 3,
+          "recent": 2,
+          "retrieved": [
+            "experiments",
+            "failures",
+            "semantic"
+          ],
+          "references": [
+            "G5_712-0002",
+            "G5_712-0001"
+          ],
+          "skills": [
+            [
+              "static-research",
+              1
+            ],
+            [
+              "static-experiment_design",
+              1
+            ],
+            [
+              "static-reflection",
+              1
+            ]
+          ],
+          "legal_count": 8,
+          "choice": {
+            "file": "model.py",
+            "value": 0.45,
+            "variable": "STEP_SIZE"
+          },
+          "source": "06bb5e20b31fed14603f6e79a259422416575c32",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "PASS"
+          },
+          "trial_metrics": [
+            {
+              "mock_error": 0.55,
+              "mock_score": 0.44999999999999996
+            },
+            {
+              "mock_error": 0.55,
+              "mock_score": 0.44999999999999996
+            }
+          ],
+          "decision": "PROMOTED"
+        }
+      ],
+      "study": "REJECTED",
+      "study_runs": 14
+    },
+    {
+      "campaign": "G3_712",
+      "episodes": 4,
+      "skills": [],
+      "views": [
+        {
+          "iteration": 1,
+          "recent": 0,
+          "retrieved": [],
+          "references": [],
+          "skills": [
+            [
+              "static-research",
+              1
+            ],
+            [
+              "static-experiment_design",
+              1
+            ],
+            [
+              "static-reflection",
+              1
+            ]
+          ],
+          "legal_count": 8,
+          "choice": {
+            "file": "model.py",
+            "value": 0.15,
+            "variable": "STEP_SIZE"
+          },
+          "source": "3c90f5d76b7157e6e896bf3a9ff6dd8b0b3eb972",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "FAIL",
+            "G4": "NOT_VERIFIABLE"
+          },
+          "trial_metrics": [
+            {
+              "mock_error": 0.85,
+              "mock_score": 0.15000000000000002
+            }
+          ],
+          "decision": "REJECTED"
+        },
+        {
+          "iteration": 2,
+          "recent": 0,
+          "retrieved": [],
+          "references": [],
+          "skills": [
+            [
+              "static-research",
+              1
+            ],
+            [
+              "static-experiment_design",
+              1
+            ],
+            [
+              "static-reflection",
+              1
+            ]
+          ],
+          "legal_count": 8,
+          "choice": {
+            "file": "model.py",
+            "value": 0.35,
+            "variable": "STEP_SIZE"
+          },
+          "source": "6b11e024e0784cfde8c53a693f1935422c2f81d9",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "PASS"
+          },
+          "trial_metrics": [
+            {
+              "mock_error": 0.65,
+              "mock_score": 0.35
+            },
+            {
+              "mock_error": 0.65,
+              "mock_score": 0.35
+            }
+          ],
+          "decision": "PROMOTED"
+        },
+        {
+          "iteration": 3,
+          "recent": 0,
+          "retrieved": [],
+          "references": [],
+          "skills": [
+            [
+              "static-research",
+              1
+            ],
+            [
+              "static-experiment_design",
+              1
+            ],
+            [
+              "static-reflection",
+              1
+            ]
+          ],
+          "legal_count": 8,
+          "choice": {
+            "file": "model.py",
+            "value": 0.45,
+            "variable": "STEP_SIZE"
+          },
+          "source": "6d7dc44e6ffc3de4a41f387e437bbc318f81e61b",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "PASS"
+          },
+          "trial_metrics": [
+            {
+              "mock_error": 0.55,
+              "mock_score": 0.44999999999999996
+            },
+            {
+              "mock_error": 0.55,
+              "mock_score": 0.44999999999999996
+            }
+          ],
+          "decision": "PROMOTED"
+        }
+      ],
+      "study": null,
+      "study_runs": 0
+    },
+    {
+      "campaign": "G4_712",
+      "episodes": 4,
+      "skills": [],
+      "views": [
+        {
+          "iteration": 1,
+          "recent": 1,
+          "retrieved": [],
+          "references": [],
+          "skills": [
+            [
+              "static-research",
+              1
+            ],
+            [
+              "static-experiment_design",
+              1
+            ],
+            [
+              "static-reflection",
+              1
+            ]
+          ],
+          "legal_count": 8,
+          "choice": {
+            "file": "model.py",
+            "value": 0.15,
+            "variable": "STEP_SIZE"
+          },
+          "source": "0e740abb2d4725ae2893645709e592be871a65be",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "FAIL",
+            "G4": "NOT_VERIFIABLE"
+          },
+          "trial_metrics": [
+            {
+              "mock_error": 0.85,
+              "mock_score": 0.15000000000000002
+            }
+          ],
+          "decision": "REJECTED"
+        },
+        {
+          "iteration": 2,
+          "recent": 2,
+          "retrieved": [
+            "experiments",
+            "failures"
+          ],
+          "references": [
+            "G4_712-0001"
+          ],
+          "skills": [
+            [
+              "static-research",
+              1
+            ],
+            [
+              "static-experiment_design",
+              1
+            ],
+            [
+              "static-reflection",
+              1
+            ]
+          ],
+          "legal_count": 8,
+          "choice": {
+            "file": "model.py",
+            "value": 0.35,
+            "variable": "STEP_SIZE"
+          },
+          "source": "8c7a64de9ed84acfcea42f7a21ce0eb6dba00d4e",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "PASS"
+          },
+          "trial_metrics": [
+            {
+              "mock_error": 0.65,
+              "mock_score": 0.35
+            },
+            {
+              "mock_error": 0.65,
+              "mock_score": 0.35
+            }
+          ],
+          "decision": "PROMOTED"
+        },
+        {
+          "iteration": 3,
+          "recent": 2,
+          "retrieved": [
+            "experiments",
+            "failures",
+            "semantic"
+          ],
+          "references": [
+            "G4_712-0002",
+            "G4_712-0001"
+          ],
+          "skills": [
+            [
+              "static-research",
+              1
+            ],
+            [
+              "static-experiment_design",
+              1
+            ],
+            [
+              "static-reflection",
+              1
+            ]
+          ],
+          "legal_count": 8,
+          "choice": {
+            "file": "model.py",
+            "value": 0.45,
+            "variable": "STEP_SIZE"
+          },
+          "source": "a2645653136f60950aa0aefb19665fbbb60cc1f6",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "PASS"
+          },
+          "trial_metrics": [
+            {
+              "mock_error": 0.55,
+              "mock_score": 0.44999999999999996
+            },
+            {
+              "mock_error": 0.55,
+              "mock_score": 0.44999999999999996
+            }
+          ],
+          "decision": "PROMOTED"
+        }
+      ],
+      "study": null,
+      "study_runs": 0
+    },
+    {
+      "campaign": "G2_712",
+      "episodes": 4,
+      "skills": [],
+      "views": [
+        {
+          "iteration": 1,
+          "recent": 1,
+          "retrieved": [],
+          "references": [],
+          "skills": [],
+          "legal_count": 8,
+          "choice": {
+            "file": "model.py",
+            "value": 0.15,
+            "variable": "STEP_SIZE"
+          },
+          "source": "72058de2b7e4b156d37b8f978a6a19915a7ca089",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "FAIL",
+            "G4": "NOT_VERIFIABLE"
+          },
+          "trial_metrics": [
+            {
+              "mock_error": 0.85,
+              "mock_score": 0.15000000000000002
+            }
+          ],
+          "decision": "REJECTED"
+        },
+        {
+          "iteration": 2,
+          "recent": 2,
+          "retrieved": [
+            "experiments",
+            "failures"
+          ],
+          "references": [
+            "G2_712-0001"
+          ],
+          "skills": [],
+          "legal_count": 8,
+          "choice": {
+            "file": "model.py",
+            "value": 0.35,
+            "variable": "STEP_SIZE"
+          },
+          "source": "cabd7de99a5cff9746a5d4277a44ca5e2386e312",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "PASS"
+          },
+          "trial_metrics": [
+            {
+              "mock_error": 0.65,
+              "mock_score": 0.35
+            },
+            {
+              "mock_error": 0.65,
+              "mock_score": 0.35
+            }
+          ],
+          "decision": "PROMOTED"
+        },
+        {
+          "iteration": 3,
+          "recent": 3,
+          "retrieved": [
+            "experiments",
+            "failures",
+            "semantic"
+          ],
+          "references": [
+            "G2_712-0002",
+            "G2_712-0001"
+          ],
+          "skills": [],
+          "legal_count": 8,
+          "choice": {
+            "file": "model.py",
+            "value": 0.45,
+            "variable": "STEP_SIZE"
+          },
+          "source": "ddbdc1e592b2cb3e2a34108085188fdd5c3475a5",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "PASS"
+          },
+          "trial_metrics": [
+            {
+              "mock_error": 0.55,
+              "mock_score": 0.44999999999999996
+            },
+            {
+              "mock_error": 0.55,
+              "mock_score": 0.44999999999999996
+            }
+          ],
+          "decision": "PROMOTED"
+        }
+      ],
+      "study": null,
+      "study_runs": 0
+    }
+  ],
+  "scoring": "offline engineering checks",
+  "training_seeds": [
+    42,
+    43
+  ],
+  "protocol": {
+    "split": "validation",
+    "version": "mock-v1"
+  },
+  "sampling": {
+    "max_tokens": 2048,
+    "remote_seed": null,
+    "temperature": 0.5
+  },
+  "hidden": null
+}

@@ -58,6 +58,13 @@ class ExperimentManager:
         self.policy = PromotionPolicy(t)
         self.evaluator = EvaluationAdapter(t)
         self.agent = ResearchAgent(MockProvider() if t.provider == "mock" else OpenAICompatible())
+        self.comparison=(self.state.get("study") or {}).get("comparison")
+        if t.provider=="local_policy":
+            from .ablation import LocalPolicy
+            require(self.comparison,"local policy requires a comparison arm")
+            self.agent=ResearchAgent(LocalPolicy(self.comparison))
+        elif self.comparison:
+            self.agent.provider.sampling=self.comparison["sampling"]
 
     def champion(self) -> Record | None:
         index = self.state["champion"]
@@ -252,7 +259,7 @@ class ExperimentManager:
                     self.budget.remaining(), r.get("repair_reason"))
                 if "campaign" in s:
                     view["research_objective"] = s["campaign"]["research_objective"]
-                    view["stagnation_review"] = s.get("review")
+                    view["stagnation_review"] = s.get("review") if not self.comparison or self.comparison["memory"] else None
                     while size(view) > t.context_bytes:
                         if view["retrieved_memory"]:
                             view["retrieved_memory"].popitem()
@@ -261,6 +268,9 @@ class ExperimentManager:
                         else:
                             raise ValueError("campaign context exceeds byte budget")
                     r["memory_retrieval"]["provided"] = [a["experiment_id"] for a in view["recent_experiments"]]
+                if self.comparison:
+                    from .ablation import prepare_view
+                    prepare_view(self,r,view,structure)
                 folder = self.root / r["experiment_id"]
                 folder.mkdir(exist_ok=True)
                 path = folder / f"research_context_{r['provider_calls']}.json"
@@ -370,6 +380,9 @@ class ExperimentManager:
                         ref = self.db.get(r["parent_iteration"])
                         view = ResearchContext(t, self.root).build(ref, context, {},
                             self.budget.remaining(), current=r)
+                        if self.comparison:
+                            from .ablation import prepare_view
+                            prepare_view(self,r,view)
                         if "campaign" in s and isinstance(self.agent.provider, OpenAICompatible):
                             from .context import available_ids
                             options = sorted(available_ids(view),key=lambda k:("vs-" not in k, "gates" not in k,k))
@@ -505,6 +518,8 @@ class Harness:
     def initialize(cls, base: Path, t: TaskSpec, *, study: Record | None = None,
                    config: campaign.CampaignSpec | None = None) -> Harness:
         root = (base / t.campaign_id).resolve()
+        require(t.provider!="local_policy" or (study and study.get("comparison") and config
+                and config.stage=="BENCHMARK"),"local policy requires a study")
         workspace = Workspace(root, t)
         adapter_for(t, workspace).check()
         inputs = t.inputs()
@@ -574,6 +589,12 @@ class Harness:
                 s = manager.state
                 if "campaign" in s:
                     campaign.check(manager)
+                    if s["campaign"]["stage"]=="BENCHMARK" and s["status"] not in ("COMPLETED","FAILED"):
+                        from .study_runner import load
+                        from .skills import digest as study_digest
+                        base=next((path for path in self.root.parents if (path/"batch.json").is_file()),None)
+                        require(base and not (base/"sealed.json").exists() and
+                                study_digest(load(base)[0])==s["study"]["batch"],"inactive study batch")
                 if s["status"] in ("COMPLETED", "FAILED"):
                     export(self.root, manager.task, s, db.history())
                     return s

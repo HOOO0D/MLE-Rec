@@ -1,0 +1,251 @@
+{
+  "batch": "268cfff409ab9c1c9556f378b1acafb33ce07233a94de9a7b79bb26294cf88f6",
+  "baseline_fingerprint": "7557d35805439aa170e27f0ef43a9a5e8604fea7060680aa769939cf7e5ccb03",
+  "git": {
+    "backbone_commit": "8ee0a6a6ebbec8f8a634f20f9bdf3f8fa2332f26",
+    "backbone_tree": "47b9c3354d65b2d0adf510aad6a36b1a18b6ba33",
+    "harness_commit": "8ee0a6a6ebbec8f8a634f20f9bdf3f8fa2332f26"
+  },
+  "cells": [
+    {
+      "campaign": "G2_107",
+      "episodes": 3,
+      "skills": [],
+      "views": [
+        {
+          "iteration": 1,
+          "recent": 1,
+          "retrieved": [],
+          "references": [],
+          "skills": [],
+          "legal_count": 7,
+          "choice": {
+            "file": "components.py",
+            "value": "temperature",
+            "variable": "attention"
+          },
+          "source": "9c274331b52a693c618d8f477d070b2a98328f73",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "FAIL",
+            "G4": "NOT_VERIFIABLE"
+          },
+          "trial_metrics": [
+            {
+              "Hit@10": 0.09349593495934959,
+              "NDCG@10": 0.039228614487429855
+            }
+          ],
+          "decision": "REJECTED"
+        },
+        {
+          "iteration": 2,
+          "recent": 2,
+          "retrieved": [
+            "experiments",
+            "failures"
+          ],
+          "references": [
+            "G2_107-0001"
+          ],
+          "skills": [],
+          "legal_count": 7,
+          "choice": {
+            "file": "components.py",
+            "value": "bounded",
+            "variable": "attention"
+          },
+          "source": "8dffbef99b4dc5fa2e34ac6a65f2f75e2d2a2e22",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "FAIL",
+            "G4": "NOT_VERIFIABLE"
+          },
+          "trial_metrics": [
+            {
+              "Hit@10": 0.09349593495934959,
+              "NDCG@10": 0.039228614487429855
+            }
+          ],
+          "decision": "REJECTED"
+        }
+      ],
+      "study": null,
+      "study_runs": 0
+    },
+    {
+      "campaign": "G1_107",
+      "episodes": 3,
+      "skills": [],
+      "views": [
+        {
+          "iteration": 1,
+          "recent": 0,
+          "retrieved": [],
+          "references": [],
+          "skills": [],
+          "legal_count": 7,
+          "choice": {
+            "file": "components.py",
+            "value": "temperature",
+            "variable": "attention"
+          },
+          "source": "c913644dd04c9b2f41abe2b5359fc5f28bbeb9ab",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "FAIL",
+            "G4": "NOT_VERIFIABLE"
+          },
+          "trial_metrics": [
+            {
+              "Hit@10": 0.09349593495934959,
+              "NDCG@10": 0.039228614487429855
+            }
+          ],
+          "decision": "REJECTED"
+        },
+        {
+          "iteration": 2,
+          "recent": 0,
+          "retrieved": [],
+          "references": [],
+          "skills": [],
+          "legal_count": 7,
+          "choice": {
+            "file": "components.py",
+            "value": "bounded",
+            "variable": "attention"
+          },
+          "source": "211a05b8d01383d82b0e909a917fd88c5b450b7f",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "FAIL",
+            "G4": "NOT_VERIFIABLE"
+          },
+          "trial_metrics": [
+            {
+              "Hit@10": 0.09349593495934959,
+              "NDCG@10": 0.039228614487429855
+            }
+          ],
+          "decision": "REJECTED"
+        }
+      ],
+      "study": null,
+      "study_runs": 0
+    },
+    {
+      "campaign": "G0_107",
+      "episodes": 3,
+      "skills": [],
+      "views": [
+        {
+          "iteration": 1,
+          "recent": 0,
+          "retrieved": [],
+          "references": [],
+          "skills": [],
+          "legal_count": 7,
+          "choice": {
+            "file": "components.py",
+            "value": "gelu",
+            "variable": "ffn"
+          },
+          "source": "c12e97be7c59f8d1c9461e15b18d2d432226a5b9",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "FAIL",
+            "G4": "NOT_VERIFIABLE"
+          },
+          "trial_metrics": [
+            {
+              "Hit@10": 0.09552845528455285,
+              "NDCG@10": 0.03964744347408084
+            }
+          ],
+          "decision": "REJECTED"
+        },
+        {
+          "iteration": 2,
+          "recent": 0,
+          "retrieved": [],
+          "references": [],
+          "skills": [],
+          "legal_count": 7,
+          "choice": {
+            "file": "components.py",
+            "value": "weak_position",
+            "variable": "embedding"
+          },
+          "source": "5fb387df7b65c26ed420e45d9bddd2a5cae6b832",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "FAIL"
+          },
+          "trial_metrics": [
+            {
+              "Hit@10": 0.0975609756097561,
+              "NDCG@10": 0.04128444788828242
+            },
+            {
+              "Hit@10": 0.10975609756097561,
+              "NDCG@10": 0.05280232767365793
+            }
+          ],
+          "decision": "REJECTED"
+        }
+      ],
+      "study": null,
+      "study_runs": 0
+    }
+  ],
+  "scoring": "offline engineering checks",
+  "training_seeds": [
+    42,
+    43
+  ],
+  "protocol": {
+    "cold_targets": 1008,
+    "confirmation_seed": 1730,
+    "confirmation_sha256": "0e2b6416054a2056d2a2a7993dd1a3de719d3fd2e9e2993691bd874777839334",
+    "confirmation_users": 473,
+    "csv_sha256": "572b2046ec1c67f9b9d041fae36256e20da6785e0e79fc688d7a81b11667b3e8",
+    "insufficient_negatives": 0,
+    "items": 13162,
+    "k": 10,
+    "negatives": 100,
+    "prepare_sha256": "e867d51fee9eb228f571d1c7b5ef1a13bbb9378f451b50b8cc8fc442b3ae2269",
+    "ranking": "fixed_unique_train_catalog",
+    "sampling_seed": 1729,
+    "split": "validation",
+    "split_rule": "amazon-user-time-distinct-4way-v1",
+    "tie_break": "item_id",
+    "train_events": 17402,
+    "train_sha256": "18249c0976470e346a10b424bdff1051e1617cb69fb24823072375760c82820f",
+    "users": 1500,
+    "validation_sha256": "6a18cd13e9fa29a3601bd5691f43a0fb0320bafe051c123432d860c2cda333c3",
+    "validation_users": 492
+  },
+  "sampling": {
+    "max_tokens": 2048,
+    "remote_seed": null,
+    "temperature": 0.5
+  },
+  "hidden": {
+    "manifest": "153fad5d0249f2c12fcbeb12e405af85a237fe8ad5d728f96bef3a94b02660bc",
+    "protocol": "amazon-user-time-distinct-4way-v1"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "first": {
+    "tests": 144,
+    "errors": 0,
+    "failures": 1,
+    "skipped": 0,
+    "passed": 143,
+    "failed_tests": [
+      "test_four_arms_injection_and_freeze"
+    ],
+    "duration_seconds": 309.491,
+    "scientific_tests": [
+      "test_temporal_partitions_and_no_future_vocabulary",
+      "test_four_arms_injection_and_freeze",
+      "test_no_unfrozen_or_partial_batch",
+      "test_uniform_draw_is_reproducible_and_finite",
+      "test_transfer_requires_new_target_and_scoped_advice",
+      "test_analysis_pairs_campaigns_not_candidates"
+    ]
+  },
+  "final": {
+    "tests": 144,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "passed": 144,
+    "failed_tests": [],
+    "duration_seconds": 330.697,
+    "scientific_tests": [
+      "test_temporal_partitions_and_no_future_vocabulary",
+      "test_four_arms_injection_and_freeze",
+      "test_no_unfrozen_or_partial_batch",
+      "test_uniform_draw_is_reproducible_and_finite",
+      "test_transfer_requires_new_target_and_scoped_advice",
+      "test_analysis_pairs_campaigns_not_candidates"
+    ]
+  }
+}

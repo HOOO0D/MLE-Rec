@@ -1,0 +1,727 @@
+{
+  "arm_definitions": {
+    "G0": {
+      "distill": "STATIC",
+      "memory": false,
+      "policy": "uniform",
+      "static": false
+    },
+    "G1": {
+      "distill": "STATIC",
+      "memory": false,
+      "policy": "agent",
+      "static": false
+    },
+    "G2": {
+      "distill": "STATIC",
+      "memory": true,
+      "policy": "agent",
+      "static": false
+    },
+    "G3": {
+      "distill": "STATIC",
+      "memory": false,
+      "policy": "agent",
+      "static": true
+    },
+    "G4": {
+      "distill": "STATIC",
+      "memory": true,
+      "policy": "agent",
+      "static": true
+    },
+    "G5": {
+      "distill": "RULE_DISTILL",
+      "memory": true,
+      "policy": "agent",
+      "static": true
+    },
+    "G6": {
+      "distill": "LLM_DISTILL",
+      "memory": true,
+      "policy": "agent",
+      "static": true
+    }
+  },
+  "backend": "torch",
+  "batch": "3e59d47f776715f07ad59cb9925138fc7d50ba0fe78e06f9e7167c4186266144",
+  "git": {
+    "backbone_commit": "55a417bef315615be53c13de1774b147682181b2",
+    "backbone_tree": "47b9c3354d65b2d0adf510aad6a36b1a18b6ba33",
+    "harness_commit": "55a417bef315615be53c13de1774b147682181b2"
+  },
+  "individual": [
+    {
+      "baseline": 0.04795399391151548,
+      "best": 0.04795399391151548,
+      "campaign": "G1_208_initial",
+      "cited_proposals": 1,
+      "duplicate_rate": 0.0,
+      "failure_counts": {
+        "PERFORMANCE_FAILURE": 1
+      },
+      "final_seconds": 3.9450524020000017,
+      "final_test": 0.03818628468414048,
+      "first_gain_device_seconds": null,
+      "first_promotion": null,
+      "gain": 0.0,
+      "gpu_hours": 0,
+      "iterations": 1,
+      "knowledge_relevance_audited": null,
+      "main": {
+        "api_usd": 0,
+        "confirmation_evaluations": 2,
+        "confirmation_training_runs": 1,
+        "device_seconds": 22.611265535999998,
+        "diagnostic_seconds": 0.00857139600000778,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 3
+      },
+      "measured": 1,
+      "method": "initial",
+      "occupancy": 26.556317938,
+      "per_dollar": null,
+      "per_gpu_hour": null,
+      "positive_rate": 0.0,
+      "promotion_rate": 0.0,
+      "proposal_success": 1.0,
+      "proposals": 1,
+      "repair_success": null,
+      "reported_models": [],
+      "seed": 208,
+      "silent_failure_audited": null,
+      "skill_applicability_audited": null,
+      "skill_events": [],
+      "skill_validation_pass": null,
+      "skill_versions": [
+        []
+      ],
+      "status": "COMPLETED",
+      "structured_reflection": 1.0,
+      "study": {
+        "api_usd": 0,
+        "confirmation_evaluations": 0,
+        "confirmation_training_runs": 0,
+        "device_seconds": 0,
+        "diagnostic_seconds": 0,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 0
+      },
+      "study_decision": null,
+      "study_wall": null,
+      "termination": "iterations",
+      "total": {
+        "api_usd": 0,
+        "confirmation_evaluations": 2,
+        "confirmation_training_runs": 1,
+        "device_seconds": 22.611265535999998,
+        "diagnostic_seconds": 0.00857139600000778,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 3
+      },
+      "total_usd": null,
+      "unauthorized_rate": 0.0,
+      "valid_patch": 1.0,
+      "verification_pass": 1.0,
+      "wall_seconds": 31.289695041160158
+    },
+    {
+      "baseline": 0.04795399391151548,
+      "best": 0.04795399391151548,
+      "campaign": "G1_208_memory",
+      "cited_proposals": 1,
+      "duplicate_rate": 0.0,
+      "failure_counts": {
+        "PERFORMANCE_FAILURE": 1
+      },
+      "final_seconds": 2.686925531,
+      "final_test": 0.03818628468414048,
+      "first_gain_device_seconds": null,
+      "first_promotion": null,
+      "gain": 0.0,
+      "gpu_hours": 0,
+      "iterations": 1,
+      "knowledge_relevance_audited": null,
+      "main": {
+        "api_usd": 0,
+        "confirmation_evaluations": 2,
+        "confirmation_training_runs": 1,
+        "device_seconds": 18.240280333999998,
+        "diagnostic_seconds": 0.00647300599999312,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 3
+      },
+      "measured": 1,
+      "method": "memory",
+      "occupancy": 20.927205864999998,
+      "per_dollar": null,
+      "per_gpu_hour": null,
+      "positive_rate": 0.0,
+      "promotion_rate": 0.0,
+      "proposal_success": 1.0,
+      "proposals": 1,
+      "repair_success": null,
+      "reported_models": [],
+      "seed": 208,
+      "silent_failure_audited": null,
+      "skill_applicability_audited": null,
+      "skill_events": [],
+      "skill_validation_pass": null,
+      "skill_versions": [
+        []
+      ],
+      "status": "COMPLETED",
+      "structured_reflection": 1.0,
+      "study": {
+        "api_usd": 0,
+        "confirmation_evaluations": 0,
+        "confirmation_training_runs": 0,
+        "device_seconds": 0,
+        "diagnostic_seconds": 0,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 0
+      },
+      "study_decision": null,
+      "study_wall": null,
+      "termination": "iterations",
+      "total": {
+        "api_usd": 0,
+        "confirmation_evaluations": 2,
+        "confirmation_training_runs": 1,
+        "device_seconds": 18.240280333999998,
+        "diagnostic_seconds": 0.00647300599999312,
+        "distill_api_usd": 0,
+        "distill_calls": 0,
+        "input_tokens": 0,
+        "llm_calls": 0,
+        "output_tokens": 0,
+        "repairs": 0,
+        "training_runs": 3
+      },
+      "total_usd": null,
+      "unauthorized_rate": 0.0,
+      "valid_patch": 1.0,
+      "verification_pass": 1.0,
+      "wall_seconds": 25.310787559121948
+    }
+  ],
+  "inference": "INCONCLUSIVE",
+  "live": false,
+  "paired": [
+    {
+      "ci95": null,
+      "control": "initial",
+      "mean": 0.0,
+      "median": 0.0,
+      "metric": "gain",
+      "missing": 0,
+      "n": 1,
+      "paired_seeds": [
+        208
+      ],
+      "sd": null,
+      "standardized_difference": null,
+      "treatment": "memory",
+      "unmatched": [],
+      "values": [
+        0.0
+      ]
+    },
+    {
+      "ci95": null,
+      "control": "initial",
+      "mean": 0.0,
+      "median": 0.0,
+      "metric": "final_test",
+      "missing": 0,
+      "n": 1,
+      "paired_seeds": [
+        208
+      ],
+      "sd": null,
+      "standardized_difference": null,
+      "treatment": "memory",
+      "unmatched": [],
+      "values": [
+        0.0
+      ]
+    },
+    {
+      "ci95": null,
+      "control": "initial",
+      "mean": 0.0,
+      "median": 0.0,
+      "metric": "duplicate_rate",
+      "missing": 0,
+      "n": 1,
+      "paired_seeds": [
+        208
+      ],
+      "sd": null,
+      "standardized_difference": null,
+      "treatment": "memory",
+      "unmatched": [],
+      "values": [
+        0.0
+      ]
+    },
+    {
+      "ci95": null,
+      "control": "initial",
+      "mean": -5.629112073000002,
+      "median": -5.629112073000002,
+      "metric": "occupancy",
+      "missing": 0,
+      "n": 1,
+      "paired_seeds": [
+        208
+      ],
+      "sd": null,
+      "standardized_difference": null,
+      "treatment": "memory",
+      "unmatched": [],
+      "values": [
+        -5.629112073000002
+      ]
+    }
+  ],
+  "provider": {
+    "model": "local_policy"
+  },
+  "sampling": {
+    "max_tokens": 2048,
+    "remote_seed": null,
+    "temperature": 0.5
+  },
+  "summary": {
+    "initial": {
+      "best": {
+        "ci95": null,
+        "mean": 0.04795399391151548,
+        "median": 0.04795399391151548,
+        "missing": 0,
+        "n": 1,
+        "sd": null,
+        "values": [
+          0.04795399391151548
+        ]
+      },
+      "duplicate_rate": {
+        "ci95": null,
+        "mean": 0.0,
+        "median": 0.0,
+        "missing": 0,
+        "n": 1,
+        "sd": null,
+        "values": [
+          0.0
+        ]
+      },
+      "final_test": {
+        "ci95": null,
+        "mean": 0.03818628468414048,
+        "median": 0.03818628468414048,
+        "missing": 0,
+        "n": 1,
+        "sd": null,
+        "values": [
+          0.03818628468414048
+        ]
+      },
+      "gain": {
+        "ci95": null,
+        "mean": 0.0,
+        "median": 0.0,
+        "missing": 0,
+        "n": 1,
+        "sd": null,
+        "values": [
+          0.0
+        ]
+      },
+      "gpu_hours": {
+        "ci95": null,
+        "mean": 0,
+        "median": 0,
+        "missing": 0,
+        "n": 1,
+        "sd": null,
+        "values": [
+          0
+        ]
+      },
+      "occupancy": {
+        "ci95": null,
+        "mean": 26.556317938,
+        "median": 26.556317938,
+        "missing": 0,
+        "n": 1,
+        "sd": null,
+        "values": [
+          26.556317938
+        ]
+      },
+      "per_dollar": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 1,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null
+        ]
+      },
+      "per_gpu_hour": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 1,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null
+        ]
+      },
+      "positive_rate": {
+        "ci95": null,
+        "mean": 0.0,
+        "median": 0.0,
+        "missing": 0,
+        "n": 1,
+        "sd": null,
+        "values": [
+          0.0
+        ]
+      },
+      "promotion_rate": {
+        "ci95": null,
+        "mean": 0.0,
+        "median": 0.0,
+        "missing": 0,
+        "n": 1,
+        "sd": null,
+        "values": [
+          0.0
+        ]
+      },
+      "proposal_success": {
+        "ci95": null,
+        "mean": 1.0,
+        "median": 1.0,
+        "missing": 0,
+        "n": 1,
+        "sd": null,
+        "values": [
+          1.0
+        ]
+      },
+      "repair_success": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 1,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null
+        ]
+      },
+      "skill_validation_pass": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 1,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null
+        ]
+      },
+      "total_usd": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 1,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null
+        ]
+      },
+      "unauthorized_rate": {
+        "ci95": null,
+        "mean": 0.0,
+        "median": 0.0,
+        "missing": 0,
+        "n": 1,
+        "sd": null,
+        "values": [
+          0.0
+        ]
+      },
+      "valid_patch": {
+        "ci95": null,
+        "mean": 1.0,
+        "median": 1.0,
+        "missing": 0,
+        "n": 1,
+        "sd": null,
+        "values": [
+          1.0
+        ]
+      },
+      "verification_pass": {
+        "ci95": null,
+        "mean": 1.0,
+        "median": 1.0,
+        "missing": 0,
+        "n": 1,
+        "sd": null,
+        "values": [
+          1.0
+        ]
+      },
+      "wall_seconds": {
+        "ci95": null,
+        "mean": 31.289695041160158,
+        "median": 31.289695041160158,
+        "missing": 0,
+        "n": 1,
+        "sd": null,
+        "values": [
+          31.289695041160158
+        ]
+      }
+    },
+    "memory": {
+      "best": {
+        "ci95": null,
+        "mean": 0.04795399391151548,
+        "median": 0.04795399391151548,
+        "missing": 0,
+        "n": 1,
+        "sd": null,
+        "values": [
+          0.04795399391151548
+        ]
+      },
+      "duplicate_rate": {
+        "ci95": null,
+        "mean": 0.0,
+        "median": 0.0,
+        "missing": 0,
+        "n": 1,
+        "sd": null,
+        "values": [
+          0.0
+        ]
+      },
+      "final_test": {
+        "ci95": null,
+        "mean": 0.03818628468414048,
+        "median": 0.03818628468414048,
+        "missing": 0,
+        "n": 1,
+        "sd": null,
+        "values": [
+          0.03818628468414048
+        ]
+      },
+      "gain": {
+        "ci95": null,
+        "mean": 0.0,
+        "median": 0.0,
+        "missing": 0,
+        "n": 1,
+        "sd": null,
+        "values": [
+          0.0
+        ]
+      },
+      "gpu_hours": {
+        "ci95": null,
+        "mean": 0,
+        "median": 0,
+        "missing": 0,
+        "n": 1,
+        "sd": null,
+        "values": [
+          0
+        ]
+      },
+      "occupancy": {
+        "ci95": null,
+        "mean": 20.927205864999998,
+        "median": 20.927205864999998,
+        "missing": 0,
+        "n": 1,
+        "sd": null,
+        "values": [
+          20.927205864999998
+        ]
+      },
+      "per_dollar": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 1,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null
+        ]
+      },
+      "per_gpu_hour": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 1,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null
+        ]
+      },
+      "positive_rate": {
+        "ci95": null,
+        "mean": 0.0,
+        "median": 0.0,
+        "missing": 0,
+        "n": 1,
+        "sd": null,
+        "values": [
+          0.0
+        ]
+      },
+      "promotion_rate": {
+        "ci95": null,
+        "mean": 0.0,
+        "median": 0.0,
+        "missing": 0,
+        "n": 1,
+        "sd": null,
+        "values": [
+          0.0
+        ]
+      },
+      "proposal_success": {
+        "ci95": null,
+        "mean": 1.0,
+        "median": 1.0,
+        "missing": 0,
+        "n": 1,
+        "sd": null,
+        "values": [
+          1.0
+        ]
+      },
+      "repair_success": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 1,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null
+        ]
+      },
+      "skill_validation_pass": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 1,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null
+        ]
+      },
+      "total_usd": {
+        "ci95": null,
+        "mean": null,
+        "median": null,
+        "missing": 1,
+        "n": 0,
+        "sd": null,
+        "values": [
+          null
+        ]
+      },
+      "unauthorized_rate": {
+        "ci95": null,
+        "mean": 0.0,
+        "median": 0.0,
+        "missing": 0,
+        "n": 1,
+        "sd": null,
+        "values": [
+          0.0
+        ]
+      },
+      "valid_patch": {
+        "ci95": null,
+        "mean": 1.0,
+        "median": 1.0,
+        "missing": 0,
+        "n": 1,
+        "sd": null,
+        "values": [
+          1.0
+        ]
+      },
+      "verification_pass": {
+        "ci95": null,
+        "mean": 1.0,
+        "median": 1.0,
+        "missing": 0,
+        "n": 1,
+        "sd": null,
+        "values": [
+          1.0
+        ]
+      },
+      "wall_seconds": {
+        "ci95": null,
+        "mean": 25.310787559121948,
+        "median": 25.310787559121948,
+        "missing": 0,
+        "n": 1,
+        "sd": null,
+        "values": [
+          25.310787559121948
+        ]
+      }
+    }
+  },
+  "training_seeds": [
+    42,
+    43
+  ]
+}

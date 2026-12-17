@@ -21,9 +21,17 @@ def validate(ctx, reply):
             require(isinstance(item,dict) and item.get("category") in METHODS, "invalid skill category")
             method = ctx["methods"][item["category"]]
             ids, counters = item.get("supporting_experiment_ids"),item.get("counter_evidence")
+            expected=dict(method,supporting_experiment_ids=ids,counter_evidence=counters)
+            if ctx.get("compose") and key in ("revision_candidates","merge_candidates"):
+                parents=item.get("parent_skill_ids")
+                active={s["skill_id"]:s for s in ctx["current_skills"]}
+                count=1 if key=="revision_candidates" else 2
+                require(isinstance(parents,list) and len(set(parents))==len(parents)==count
+                        and set(parents)<=active.keys(),"invalid skill ancestry")
+                expected["parent_skill_ids"]=parents
             require(isinstance(ids,list) and isinstance(counters,list) and
                     len(set(ids))>=2 and set(ids+counters)<=known and not set(ids)&set(counters)
-                    and item==dict(method,supporting_experiment_ids=ids,counter_evidence=counters),
+                    and item==expected,
                     "unauthorized skill or unsupported evidence")
     return reply
 
@@ -55,12 +63,26 @@ def prepare(manager, row):
         schema=dict.fromkeys(GROUPS,[]), instruction="Return schema plus evidence_summary string. "
         "Copy a method exactly and add supporting_experiment_ids (>=2) and counter_evidence (IDs). "
         "Revisions, merges and deprecations are for human review only. Empty arrays allowed.")
+    if (state.get("study") or {}).get("comparison"):
+        ctx.update(compose=True,instruction="Return schema plus evidence_summary string. Copy one method "
+            "per candidate exactly and add supporting_experiment_ids (>=2) and counter_evidence (IDs). "
+            "For revision_candidates add parent_skill_ids with one current skill to augment. For "
+            "merge_candidates use two distinct current skill IDs in execution order. Deprecation is review only.")
     if size(ctx)>t.context_bytes:
         row["distillation_skip"]="context cap"
         return
     try:
         row["skill_proposals"]=campaign.invoke(manager,row,"distill_skill",
             lambda: manager.agent.distill_skill(ctx))
+        if ctx.get("compose"):
+            active={s["skill_id"]:s for s in ctx["current_skills"]}
+            row["compiled_skills"]=[]
+            for key in ("revision_candidates","merge_candidates"):
+                for item in row["skill_proposals"][key]:
+                    parents=[active[k] for k in item["parent_skill_ids"]]
+                    steps=list(dict.fromkeys([s["procedure"] for s in parents]+[item["procedure"]]))
+                    if len(steps)>1:
+                        row["compiled_skills"].append(dict(item,procedure=" ".join(steps)))
     except (RuntimeError, ValueError):
         row["distillation_skip"]="provider, response or budget failure"
 
@@ -70,7 +92,7 @@ def persist(memory, scope, subject, row):
     db = memory.db
     if "skill_proposals" in row:
         versions = []
-        for item in row["skill_proposals"]["new_skill_candidates"]:
+        for item in row["skill_proposals"]["new_skill_candidates"]+row.get("compiled_skills",[]):
             draft = memory.skills.propose(scope,subject,item["category"],item["supporting_experiment_ids"],
                     item["uncertainty"],item["procedure"])
             sid,v = draft["skill_id"],draft["version"]

@@ -21,7 +21,8 @@ def ranks(scores: torch.Tensor, items: torch.Tensor) -> torch.Tensor:
     return better.sum(dim=1) + 1
 
 
-def evaluate(model, validation_path: Path, protocol: dict, seed: int, *, observer=None, predictions=None) -> dict:
+def evaluate(model, validation_path: Path, protocol: dict, seed: int, *, observer=None, predictions=None,
+             persist: bool = True) -> dict:
     if model is not None:
         from amazon import left_pad
     if ((model is not None and model.training) or protocol["split"] != "validation" or protocol["k"] != 10
@@ -59,5 +60,6 @@ def evaluate(model, validation_path: Path, protocol: dict, seed: int, *, observe
     if count != protocol["validation_users"] or not count:
         raise ValueError("invalid validation population")
     metrics = {"NDCG@10": ndcg / count, "Hit@10": hits / count}
-    Path("ranking.json").write_text(json.dumps(dict(users=count, **metrics)), encoding="utf-8")
+    if persist:
+        Path("ranking.json").write_text(json.dumps(dict(users=count, **metrics)), encoding="utf-8")
     return metrics

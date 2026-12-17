@@ -1,5 +1,7 @@
 # MLE-Rec V1 · Verification, Memory & Skill Evolution
 
+P6.5 [科研对照实验与复现](docs/p65/README.md) 提供七组对照、时间划分、独立终测、技能验证和迁移配置。当前为离线工程验收，详见[研究报告](docs/p65/scientific_report.md)。
+
 P6.4 [长程自主实验手册](docs/p64/README.md) 与 [验收记录](docs/p64/evidence/README.md) 提供单轮复验、五轮 Pilot、Full 准入、预算和恢复流程。真实实验只使用 Validation。
 
 P6.3 [SASRec 受控代码演化与验收记录](docs/p63/README.md) 支持 L1 注册变体和 L2 单函数补丁。默认仍为 L0 数值编辑。L2 仅在通过隔离自检的 Linux CPU 环境执行。

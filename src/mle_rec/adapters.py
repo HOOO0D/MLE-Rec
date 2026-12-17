@@ -96,6 +96,8 @@ class PyTorchAdapter:
             request.update(entry=self.task.evaluation_entrypoint, protocol=self.task.protocol,
                            validation_path=(self.task.confirmation_path if job["stage"] == "confirm"
                                             else self.task.validation_path))
+            if job["stage"]=="confirm" and "confirmation_users" in self.task.protocol:
+                request["protocol"]=dict(self.task.protocol,validation_users=self.task.protocol["confirmation_users"])
         elif job["stage"] == "train":
             request["dataset_path"] = self.task.dataset_path
         path = directory / "request.json"

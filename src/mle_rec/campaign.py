@@ -45,7 +45,7 @@ class CampaignSpec:
     predecessor: str | None = None
 
     def resolve(self, task: TaskSpec, state: Record, snapshot: list) -> Record:
-        require(self.stage in ("OFFLINE", "PREFLIGHT", "PILOT", "FULL"), "invalid stage")
+        require(self.stage in ("OFFLINE", "PREFLIGHT", "PILOT", "FULL", "BENCHMARK"), "invalid stage")
         require(self.research_objective.strip() and self.skill_mode in
                 ("STATIC", "RULE_DISTILL", "LLM_DISTILL", "VALIDATED_EVOLUTION"), "invalid campaign")
         for limit in (self.max_wall_seconds, self.max_consecutive_failures, self.max_uninformative,
@@ -61,8 +61,9 @@ class CampaignSpec:
                     "independent study budget and boundaries required")
         else:
             require(not self.activation_boundaries and not self.study_budget, "frozen skills required")
-        require((self.stage == "OFFLINE") == (task.provider == "mock"), "provider/stage mismatch")
-        provider = settings() if task.provider != "mock" else dict(model="mock")
+        if self.stage!="BENCHMARK":
+            require((self.stage == "OFFLINE") == (task.provider == "mock"), "provider/stage mismatch")
+        provider = settings() if task.provider=="openai_compatible" else dict(model=task.provider)
         require(self.max_api_estimated_cost is None or provider.get("usd_per_million"),
                 "local cost cap requires explicit provider prices")
         return dict(**asdict(self), campaign_id=task.campaign_id, backbone=task.backbone_name,
@@ -84,7 +85,10 @@ class CampaignSpec:
 
 
 def initialize(root, db, task, state, config):
-    if config.stage != "OFFLINE":
+    if config.stage=="BENCHMARK":
+        require((state.get("study") or {}).get("comparison") and task.context_mode=="ENHANCED_CONTEXT"
+                and task.mutation_policy.get("level","L0") in ("L0","L1"),"expected frozen finite study")
+    elif config.stage != "OFFLINE":
         require(task.adapter=="torch" and task.mutation_policy.get("level")=="L2"
                 and state.get("isolation_proof",{}).get("blocked") and task.collect_diagnostics
                 and task.protocol["split"]=="validation" and len(task.random_seeds)>=2,
@@ -123,7 +127,12 @@ def initialize(root, db, task, state, config):
                 previous.db.close()
     memory = Memory(root.parent, db.db)
     snapshot = [memory.skills.advice(x) for x in memory.skills.list(scope_of(task, state), "ACTIVE")]
+    if config.stage=="BENCHMARK":
+        snapshot=state["study"]["skills"]
     spec = config.resolve(task, state, snapshot)
+    if config.stage=="BENCHMARK":
+        from .ablation import PROMPT
+        spec.update(comparison_hash=digest(state["study"]),prompt_version=PROMPT)
     state.update(campaign=spec, campaign_hash=digest(spec), skill_snapshot=snapshot,
                  started_at=time.time(), counters={}, interventions=[], used_studies=[])
     write(root/"campaign_spec.json", dump(spec))
@@ -134,7 +143,9 @@ def check(manager):
     spec = s["campaign"]
     require(digest(spec) == s["campaign_hash"] == digest(json.loads(
         (manager.root/"campaign_spec.json").read_text(encoding="utf-8"))), "campaign spec changed")
-    if manager.task.provider != "mock":
+    if spec["stage"]=="BENCHMARK":
+        require(spec["comparison_hash"]==digest(s["study"]), "study policy changed")
+    if manager.task.provider == "openai_compatible":
         require(digest(settings()) == spec["provider_fingerprint"], "provider fingerprint changed")
 
 
@@ -183,6 +194,10 @@ def invoke(manager, row, op, action):
         manager.charge_call(row, op)
         return action()
     spec, db = s["campaign"], manager.db
+    if manager.task.provider=="local_policy":
+        manager.agent.provider.draw=row["iteration"]-1
+        row.setdefault("local_operations",[]).append(op)
+        return action()
     key = f"{row['phase']}/{row['repairs']}/{op}"
     cached = row.get("operation_results", {})
     if key in cached:
@@ -242,14 +257,16 @@ def invoke(manager, row, op, action):
 def boundary(manager, iteration):
     s = manager.state
     spec = s["campaign"]
-    if iteration not in spec["activation_boundaries"]:
+    benchmark = (spec["stage"]=="BENCHMARK" and spec["skill_mode"]!="STATIC"
+                 and iteration==spec["skill_distill_interval"]+1)
+    if not benchmark and iteration not in spec["activation_boundaries"]:
         return
     library = manager.memory.skills
     scope = scope_of(manager.task, s)
     old = {a["skill_id"]: a for a in s["skill_snapshot"]}
     for skill in library.list(scope, "ACTIVE"):
         studies = skill["validation_ids"]
-        if not studies or len(s["used_studies"]) >= spec["study_budget"]:
+        if not studies or len(s["used_studies"]) >= (1 if benchmark else spec["study_budget"]):
             continue
         if old.get(skill["skill_id"], {}).get("version", 0) >= skill["version"]:
             continue

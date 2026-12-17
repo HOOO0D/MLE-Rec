@@ -1,0 +1,43 @@
+{
+  "source": "cpu",
+  "counts": {
+    "scanned_users": 1500,
+    "short_history": 0,
+    "boundary_ties": 0
+  },
+  "splits": {
+    "search": {
+      "count": 492,
+      "cold": 1008,
+      "sparse": 0
+    },
+    "confirmation": {
+      "count": 473,
+      "cold": 1027,
+      "sparse": 0
+    },
+    "final": {
+      "count": 429,
+      "cold": 1071,
+      "sparse": 0
+    }
+  },
+  "validation_checkpoints": [
+    {
+      "checkpoint_hash": "1d513a6450ddbc56dd98dd67eabb906e296396d5a8e453f6f93dac2437be2a0e",
+      "metrics": {
+        "Hit@10": 0.09349593495934959,
+        "NDCG@10": 0.039166326641644246
+      },
+      "seed": 42
+    },
+    {
+      "checkpoint_hash": "b5f97045db07009b1387cbf832192b63119a9a8d9a291a789bd96247a3fde2f4",
+      "metrics": {
+        "Hit@10": 0.11788617886178862,
+        "NDCG@10": 0.05716093250788651
+      },
+      "seed": 43
+    }
+  ]
+}
