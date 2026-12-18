@@ -1,0 +1,862 @@
+{
+  "cell": {
+    "group": "G4",
+    "id": "G4_801",
+    "seed": 801,
+    "variant": null
+  },
+  "driver": "d8406a110aec371487eb0341bb81a6a9e3c51f9091eaba75d67a85e463ad9b83",
+  "evaluation": "validation only",
+  "ledger": {
+    "accounting": "local estimates, no provider account cap",
+    "device_seconds": 177.11296810000067,
+    "entries": [],
+    "limits": {
+      "max_api_calls": 30,
+      "max_api_estimated_cost": null,
+      "max_api_tokens_if_supported": null,
+      "max_consecutive_failures": 3,
+      "max_gpu_seconds": 3600,
+      "max_invalid": 2,
+      "max_iterations": 5,
+      "max_repair_attempts": 1,
+      "max_uninformative": 3,
+      "max_wall_seconds": 3600
+    },
+    "totals": {
+      "calls": 0,
+      "estimated_usd": 0,
+      "missing_cost": 0,
+      "missing_tokens": 0,
+      "tokens": 0
+    },
+    "wall_seconds": 271.8255591392517
+  },
+  "manifest": "e03053b12313352ffbac5617b4c31823f5a3c661339f8067ec6aeefe77627abd",
+  "offline_limits": {
+    "api_calls": 0,
+    "gpu_seconds": 0,
+    "tokens": 0,
+    "usd": 0
+  },
+  "protocol_hash": "0be449d93aa5d27f25ba7399593210258a23e947209cd2434ce8abf626ba6f86",
+  "provider": {
+    "model": "local_policy"
+  },
+  "rounds": [
+    {
+      "champion_after": "G4_801-0000",
+      "change": null,
+      "confirmation": [
+        {
+          "metrics": {
+            "Hit@10": 0.1921443736730361,
+            "NDCG@10": 0.06245727366741741,
+            "Recall@10": 0.10973949381592694
+          },
+          "seed": 42
+        },
+        {
+          "metrics": {
+            "Hit@10": 0.18046709129511676,
+            "NDCG@10": 0.06345567758631462,
+            "Recall@10": 0.10137203855356722
+          },
+          "seed": 43
+        },
+        {
+          "metrics": {
+            "Hit@10": 0.1740976645435244,
+            "NDCG@10": 0.05700981674498523,
+            "Recall@10": 0.09707056920432716
+          },
+          "seed": 44
+        }
+      ],
+      "delta": null,
+      "execution_status": "SUCCESS",
+      "experiment_id": "G4_801-0000",
+      "failure_type": null,
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "PASS"
+      },
+      "git_commit": "02a10a47b10887fa24ccd55d3e5aeb089413218e",
+      "hypothesis": "Original baseline",
+      "local_operations": null,
+      "memory_retrieval": null,
+      "new_memory_items": {
+        "episode": "G4_801-0000",
+        "failures": [],
+        "semantic": []
+      },
+      "parent_commit": null,
+      "parent_experiment_id": null,
+      "promotion_status": "BASELINE",
+      "provider_calls": 0,
+      "reason": "original baseline",
+      "repairs": 0,
+      "seconds_by_stage": {
+        "confirm": 6.962829600000532,
+        "evaluate": 7.1947715999995125,
+        "train": 33.336334900000566,
+        "verify": 3.7032725000003666
+      },
+      "structured_reflection": null,
+      "training_time": 26.509079699999802,
+      "trials": [
+        {
+          "checkpoint_hash": "5a856500ab11dcf390a1e05dc6d1d1e0b5907c1a20b23d642eff07780aa1942e",
+          "metrics": {
+            "Hit@10": 0.18404255319148935,
+            "NDCG@10": 0.06473944873295089,
+            "Recall@10": 0.10637453562985479
+          },
+          "seed": 42
+        },
+        {
+          "checkpoint_hash": "920dd86b41be6d71566d51ee9791d0e5bf602baf2bb56b1cae64cbc4bfc60be6",
+          "metrics": {
+            "Hit@10": 0.18617021276595744,
+            "NDCG@10": 0.06585280584305142,
+            "Recall@10": 0.10635891590678825
+          },
+          "seed": 43
+        },
+        {
+          "checkpoint_hash": "ad8bf6447a188f9e50812d086e9e7c7583a141a813462ea2a17c0e9b68e46034",
+          "metrics": {
+            "Hit@10": 0.18723404255319148,
+            "NDCG@10": 0.0636817587455196,
+            "Recall@10": 0.11047239108409321
+          },
+          "seed": 44
+        }
+      ],
+      "worker_seconds": 51.19720860000098
+    },
+    {
+      "champion_after": "G4_801-0000",
+      "change": {
+        "file": "bpr_mf.py",
+        "value": 16,
+        "variable": "DIM"
+      },
+      "confirmation": [],
+      "contexts": [
+        {
+          "failures": [],
+          "legal_changes": [
+            {
+              "file": "bpr_mf.py",
+              "value": 16,
+              "variable": "DIM"
+            },
+            {
+              "file": "bpr_mf.py",
+              "value": 64,
+              "variable": "DIM"
+            },
+            {
+              "file": "bpr_mf.py",
+              "value": 96,
+              "variable": "DIM"
+            },
+            {
+              "file": "bpr_mf.py",
+              "value": 0.01,
+              "variable": "INIT_STD"
+            },
+            {
+              "file": "bpr_mf.py",
+              "value": 0.03,
+              "variable": "INIT_STD"
+            },
+            {
+              "file": "bpr_mf.py",
+              "value": 0.05,
+              "variable": "INIT_STD"
+            }
+          ],
+          "sha256": "9928831c70d30b76183978849a47a8acf01587909ea0fe8078f713d7b4d6ce92",
+          "skills": [
+            [
+              "static-research",
+              1
+            ],
+            [
+              "static-experiment_design",
+              1
+            ],
+            [
+              "static-reflection",
+              1
+            ]
+          ]
+        }
+      ],
+      "delta": 0.0001794702133379733,
+      "execution_status": "SUCCESS",
+      "experiment_id": "G4_801-0001",
+      "failure_type": "PERFORMANCE_FAILURE",
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "FAIL",
+        "G4": "NOT_VERIFIABLE"
+      },
+      "git_commit": "7e9477b9a4dea7f768e50bba47d419761ad3c254",
+      "hypothesis": "Frozen parent Offline interface fixture",
+      "local_operations": [
+        "plan_enhanced",
+        "reflect_enhanced"
+      ],
+      "memory_retrieval": {
+        "bytes": 3030,
+        "provided": [
+          "G4_801-0000"
+        ],
+        "references": []
+      },
+      "new_memory_items": {
+        "episode": "G4_801-0001",
+        "failures": [
+          "8e98e8fb33fa52f34ca7"
+        ],
+        "semantic": []
+      },
+      "parent_commit": "02a10a47b10887fa24ccd55d3e5aeb089413218e",
+      "parent_experiment_id": "G4_801-0000",
+      "promotion_status": "REJECTED",
+      "provider_calls": 0,
+      "reason": "first-seed delta 0.00017947 insufficient",
+      "repairs": 0,
+      "seconds_by_stage": {
+        "evaluate": 2.3583064999997987,
+        "train": 11.384902400000101,
+        "verify": 3.702921999999944
+      },
+      "structured_reflection": {
+        "HYPOTHESIS": "None inferred.",
+        "INCONCLUSIVE": "No agent quality evaluation.",
+        "INTERPRETATION": "Local control.",
+        "OBSERVED_FACT": [
+          "EV:champion"
+        ]
+      },
+      "training_time": 8.943817099999706,
+      "trials": [
+        {
+          "checkpoint_hash": "21b55884d0fc8fd8d6cd48990a747ff53e8a6f9564643525a270979509ea1773",
+          "metrics": {
+            "Hit@10": 0.1946808510638298,
+            "NDCG@10": 0.06491891894628886,
+            "Recall@10": 0.11231340763255657
+          },
+          "seed": 42
+        }
+      ],
+      "worker_seconds": 17.446130899999844
+    },
+    {
+      "champion_after": "G4_801-0000",
+      "change": {
+        "file": "bpr_mf.py",
+        "value": 64,
+        "variable": "DIM"
+      },
+      "confirmation": [],
+      "contexts": [
+        {
+          "failures": [
+            "G4_801-0001"
+          ],
+          "legal_changes": [
+            {
+              "file": "bpr_mf.py",
+              "value": 16,
+              "variable": "DIM"
+            },
+            {
+              "file": "bpr_mf.py",
+              "value": 64,
+              "variable": "DIM"
+            },
+            {
+              "file": "bpr_mf.py",
+              "value": 96,
+              "variable": "DIM"
+            },
+            {
+              "file": "bpr_mf.py",
+              "value": 0.01,
+              "variable": "INIT_STD"
+            },
+            {
+              "file": "bpr_mf.py",
+              "value": 0.03,
+              "variable": "INIT_STD"
+            },
+            {
+              "file": "bpr_mf.py",
+              "value": 0.05,
+              "variable": "INIT_STD"
+            }
+          ],
+          "sha256": "4b55fca5a7461934b755a6d108b5c2ffa5405dd529292f0b90bd9fefb38364f8",
+          "skills": [
+            [
+              "static-research",
+              1
+            ],
+            [
+              "static-experiment_design",
+              1
+            ],
+            [
+              "static-reflection",
+              1
+            ]
+          ]
+        }
+      ],
+      "delta": -0.003387448185181885,
+      "execution_status": "SUCCESS",
+      "experiment_id": "G4_801-0002",
+      "failure_type": "PERFORMANCE_FAILURE",
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "FAIL",
+        "G4": "NOT_VERIFIABLE"
+      },
+      "git_commit": "9ef799274ea7bfdd0aafd74cb0f377b70d950076",
+      "hypothesis": "Frozen parent Offline interface fixture",
+      "local_operations": [
+        "plan_enhanced",
+        "reflect_enhanced"
+      ],
+      "memory_retrieval": {
+        "bytes": 7902,
+        "provided": [
+          "G4_801-0001",
+          "G4_801-0000"
+        ],
+        "references": [
+          "G4_801-0001"
+        ]
+      },
+      "new_memory_items": {
+        "episode": "G4_801-0002",
+        "failures": [
+          "24266ff424e734eb9be4"
+        ],
+        "semantic": [
+          "16646846d3f946bf31bc93aab93356ca57b954dbf7177d2f739178ad09940afa",
+          "baa7271d087532304a1734b7138b736878b034b75dc143d1813cabdf5b404b2c",
+          "ed661ae4c803ad1252a7820138d1f05e6044794d0c2405723d94ae20c35c6d65"
+        ]
+      },
+      "parent_commit": "02a10a47b10887fa24ccd55d3e5aeb089413218e",
+      "parent_experiment_id": "G4_801-0000",
+      "promotion_status": "REJECTED",
+      "provider_calls": 0,
+      "reason": "first-seed delta -0.00338745 insufficient",
+      "repairs": 0,
+      "seconds_by_stage": {
+        "evaluate": 2.4801563000000897,
+        "train": 11.565380999999888,
+        "verify": 3.8010497999998734
+      },
+      "structured_reflection": {
+        "HYPOTHESIS": "None inferred.",
+        "INCONCLUSIVE": "No agent quality evaluation.",
+        "INTERPRETATION": "Local control.",
+        "OBSERVED_FACT": [
+          "EV:champion"
+        ]
+      },
+      "training_time": 9.201371999999992,
+      "trials": [
+        {
+          "checkpoint_hash": "4d2d8c4d710c305bb601fe915fceae6870cdc0b79d89995657f5e19b7e730606",
+          "metrics": {
+            "Hit@10": 0.18829787234042553,
+            "NDCG@10": 0.061352000547769,
+            "Recall@10": 0.10670719351570415
+          },
+          "seed": 42
+        }
+      ],
+      "worker_seconds": 17.84658709999985
+    },
+    {
+      "champion_after": "G4_801-0000",
+      "change": {
+        "file": "bpr_mf.py",
+        "value": 96,
+        "variable": "DIM"
+      },
+      "confirmation": [],
+      "contexts": [
+        {
+          "failures": [
+            "G4_801-0002",
+            "G4_801-0001"
+          ],
+          "legal_changes": [
+            {
+              "file": "bpr_mf.py",
+              "value": 16,
+              "variable": "DIM"
+            },
+            {
+              "file": "bpr_mf.py",
+              "value": 64,
+              "variable": "DIM"
+            },
+            {
+              "file": "bpr_mf.py",
+              "value": 96,
+              "variable": "DIM"
+            },
+            {
+              "file": "bpr_mf.py",
+              "value": 0.01,
+              "variable": "INIT_STD"
+            },
+            {
+              "file": "bpr_mf.py",
+              "value": 0.03,
+              "variable": "INIT_STD"
+            },
+            {
+              "file": "bpr_mf.py",
+              "value": 0.05,
+              "variable": "INIT_STD"
+            }
+          ],
+          "sha256": "beb35a1499210f4029bc174ca08e04c3c88c8498ed91723f65568d6226d5a166",
+          "skills": [
+            [
+              "static-research",
+              1
+            ],
+            [
+              "static-experiment_design",
+              1
+            ],
+            [
+              "static-reflection",
+              1
+            ]
+          ]
+        }
+      ],
+      "delta": -0.0034565031006934185,
+      "execution_status": "SUCCESS",
+      "experiment_id": "G4_801-0003",
+      "failure_type": "PERFORMANCE_FAILURE",
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "FAIL",
+        "G4": "NOT_VERIFIABLE"
+      },
+      "git_commit": "c782c36a8adcf39a474dd69feea48936a37354e0",
+      "hypothesis": "Frozen parent Offline interface fixture",
+      "local_operations": [
+        "plan_enhanced",
+        "reflect_enhanced"
+      ],
+      "memory_retrieval": {
+        "bytes": 12363,
+        "provided": [
+          "G4_801-0002",
+          "G4_801-0001"
+        ],
+        "references": [
+          "G4_801-0002",
+          "G4_801-0001"
+        ]
+      },
+      "new_memory_items": {
+        "episode": "G4_801-0003",
+        "failures": [
+          "0314ad6f67956619fd67"
+        ],
+        "semantic": [
+          "16646846d3f946bf31bc93aab93356ca57b954dbf7177d2f739178ad09940afa",
+          "baa7271d087532304a1734b7138b736878b034b75dc143d1813cabdf5b404b2c",
+          "ed661ae4c803ad1252a7820138d1f05e6044794d0c2405723d94ae20c35c6d65"
+        ]
+      },
+      "parent_commit": "02a10a47b10887fa24ccd55d3e5aeb089413218e",
+      "parent_experiment_id": "G4_801-0000",
+      "promotion_status": "REJECTED",
+      "provider_calls": 0,
+      "reason": "first-seed delta -0.0034565 insufficient",
+      "repairs": 0,
+      "seconds_by_stage": {
+        "evaluate": 2.3938898999999765,
+        "train": 11.60605059999989,
+        "verify": 3.732925499999965
+      },
+      "structured_reflection": {
+        "HYPOTHESIS": "None inferred.",
+        "INCONCLUSIVE": "No agent quality evaluation.",
+        "INTERPRETATION": "Local control.",
+        "OBSERVED_FACT": [
+          "EV:champion"
+        ]
+      },
+      "training_time": 9.259935699999915,
+      "trials": [
+        {
+          "checkpoint_hash": "bf8d201640848fb9201e9f8fe48f62bbbc2a37fd8db67a5c4988d590433a6ec7",
+          "metrics": {
+            "Hit@10": 0.18085106382978725,
+            "NDCG@10": 0.06128294563225747,
+            "Recall@10": 0.10019883485309017
+          },
+          "seed": 42
+        }
+      ],
+      "worker_seconds": 17.73286599999983
+    },
+    {
+      "champion_after": "G4_801-0000",
+      "change": {
+        "file": "bpr_mf.py",
+        "value": 0.01,
+        "variable": "INIT_STD"
+      },
+      "confirmation": [
+        {
+          "metrics": {
+            "Hit@10": 0.18365180467091294,
+            "NDCG@10": 0.06344754913846806,
+            "Recall@10": 0.10192304451858593
+          },
+          "seed": 42
+        },
+        {
+          "metrics": {
+            "Hit@10": 0.19851380042462846,
+            "NDCG@10": 0.06749424662153981,
+            "Recall@10": 0.11250379132544737
+          },
+          "seed": 43
+        },
+        {
+          "metrics": {
+            "Hit@10": 0.16878980891719744,
+            "NDCG@10": 0.06031432698717304,
+            "Recall@10": 0.0941702052370842
+          },
+          "seed": 44
+        }
+      ],
+      "contexts": [
+        {
+          "failures": [
+            "G4_801-0003",
+            "G4_801-0002",
+            "G4_801-0001"
+          ],
+          "legal_changes": [
+            {
+              "file": "bpr_mf.py",
+              "value": 16,
+              "variable": "DIM"
+            },
+            {
+              "file": "bpr_mf.py",
+              "value": 64,
+              "variable": "DIM"
+            },
+            {
+              "file": "bpr_mf.py",
+              "value": 96,
+              "variable": "DIM"
+            },
+            {
+              "file": "bpr_mf.py",
+              "value": 0.01,
+              "variable": "INIT_STD"
+            },
+            {
+              "file": "bpr_mf.py",
+              "value": 0.03,
+              "variable": "INIT_STD"
+            },
+            {
+              "file": "bpr_mf.py",
+              "value": 0.05,
+              "variable": "INIT_STD"
+            }
+          ],
+          "sha256": "aa246e8ede8c00b52fb426f0197566a3faadafa1013967e67eb5bc27824b91d2",
+          "skills": [
+            [
+              "static-research",
+              1
+            ],
+            [
+              "static-experiment_design",
+              1
+            ],
+            [
+              "static-reflection",
+              1
+            ]
+          ]
+        }
+      ],
+      "delta": 0.0007076806317319051,
+      "execution_status": "SUCCESS",
+      "experiment_id": "G4_801-0004",
+      "failure_type": "PERFORMANCE_FAILURE",
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "FAIL"
+      },
+      "git_commit": "6d74017055c88abc7fba59d9f5f7214537068a8c",
+      "hypothesis": "Frozen parent Offline interface fixture",
+      "local_operations": [
+        "plan_enhanced",
+        "reflect_enhanced"
+      ],
+      "memory_retrieval": {
+        "bytes": 13581,
+        "provided": [
+          "G4_801-0003",
+          "G4_801-0002"
+        ],
+        "references": [
+          "G4_801-0003",
+          "G4_801-0002",
+          "G4_801-0001"
+        ]
+      },
+      "new_memory_items": {
+        "episode": "G4_801-0004",
+        "failures": [
+          "940cc73806c66dfd0759"
+        ],
+        "semantic": []
+      },
+      "parent_commit": "02a10a47b10887fa24ccd55d3e5aeb089413218e",
+      "parent_experiment_id": "G4_801-0000",
+      "promotion_status": "REJECTED",
+      "provider_calls": 0,
+      "reason": "insufficient replication [-0.0009133895485191751, 0.0010438315497549727]",
+      "repairs": 0,
+      "seconds_by_stage": {
+        "confirm": 7.733079900000121,
+        "evaluate": 7.474517099999957,
+        "train": 35.38847010000018,
+        "verify": 3.8370802999997977
+      },
+      "structured_reflection": {
+        "HYPOTHESIS": "None inferred.",
+        "INCONCLUSIVE": "No agent quality evaluation.",
+        "INTERPRETATION": "Local control.",
+        "OBSERVED_FACT": [
+          "EV:champion"
+        ]
+      },
+      "training_time": 27.874804499999755,
+      "trials": [
+        {
+          "checkpoint_hash": "99fb304e55f58d04747d27238beb1a979889d7f989f762f73b5268962e1b7d70",
+          "metrics": {
+            "Hit@10": 0.18617021276595744,
+            "NDCG@10": 0.0667320486269108,
+            "Recall@10": 0.10795423843296183
+          },
+          "seed": 42
+        },
+        {
+          "checkpoint_hash": "fab87eb5252883e2a1396357ae15ac12a388320b65768f22718c09a938b18540",
+          "metrics": {
+            "Hit@10": 0.18936170212765957,
+            "NDCG@10": 0.06493941629453225,
+            "Recall@10": 0.1088500506585613
+          },
+          "seed": 43
+        },
+        {
+          "checkpoint_hash": "6c7eb1a7ca989963265cd73fef536ba4042ba0c8cae6d00b14feca2ff417b2c6",
+          "metrics": {
+            "Hit@10": 0.19361702127659575,
+            "NDCG@10": 0.06472559029527457,
+            "Recall@10": 0.1099387875717663
+          },
+          "seed": 44
+        }
+      ],
+      "worker_seconds": 54.43314740000005
+    },
+    {
+      "champion_after": "G4_801-0000",
+      "change": {
+        "file": "bpr_mf.py",
+        "value": 0.03,
+        "variable": "INIT_STD"
+      },
+      "confirmation": [],
+      "contexts": [
+        {
+          "failures": [
+            "G4_801-0004",
+            "G4_801-0003",
+            "G4_801-0002"
+          ],
+          "legal_changes": [
+            {
+              "file": "bpr_mf.py",
+              "value": 16,
+              "variable": "DIM"
+            },
+            {
+              "file": "bpr_mf.py",
+              "value": 64,
+              "variable": "DIM"
+            },
+            {
+              "file": "bpr_mf.py",
+              "value": 96,
+              "variable": "DIM"
+            },
+            {
+              "file": "bpr_mf.py",
+              "value": 0.01,
+              "variable": "INIT_STD"
+            },
+            {
+              "file": "bpr_mf.py",
+              "value": 0.03,
+              "variable": "INIT_STD"
+            },
+            {
+              "file": "bpr_mf.py",
+              "value": 0.05,
+              "variable": "INIT_STD"
+            }
+          ],
+          "sha256": "34717aff26ea18d2085a94cd8dcdd066b2278569a80c163f553eb617cf6b0c75",
+          "skills": [
+            [
+              "static-research",
+              1
+            ],
+            [
+              "static-experiment_design",
+              1
+            ],
+            [
+              "static-reflection",
+              1
+            ]
+          ]
+        }
+      ],
+      "delta": 0.0008613054157184247,
+      "execution_status": "SUCCESS",
+      "experiment_id": "G4_801-0005",
+      "failure_type": "PERFORMANCE_FAILURE",
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "FAIL",
+        "G4": "NOT_VERIFIABLE"
+      },
+      "git_commit": "733527a24a0f460af26430171420c9f0e5a9f82f",
+      "hypothesis": "Frozen parent Offline interface fixture",
+      "local_operations": [
+        "plan_enhanced",
+        "reflect_enhanced"
+      ],
+      "memory_retrieval": {
+        "bytes": 14763,
+        "provided": [
+          "G4_801-0004",
+          "G4_801-0003"
+        ],
+        "references": [
+          "G4_801-0004",
+          "G4_801-0003",
+          "G4_801-0002",
+          "G4_801-0001"
+        ]
+      },
+      "new_memory_items": {
+        "episode": "G4_801-0005",
+        "failures": [
+          "b97824a98abaef07aa1f"
+        ],
+        "semantic": [
+          "80856809db8c77ec7c4eca44a489361201e7cb2ac0fc98b56d2096090319f0ac",
+          "2aa8ed2fbca5f1732d2e72848a1f1d6597b2924aa920343811fae31329852dd8",
+          "ed661ae4c803ad1252a7820138d1f05e6044794d0c2405723d94ae20c35c6d65"
+        ]
+      },
+      "parent_commit": "02a10a47b10887fa24ccd55d3e5aeb089413218e",
+      "parent_experiment_id": "G4_801-0000",
+      "promotion_status": "REJECTED",
+      "provider_calls": 0,
+      "reason": "first-seed delta 0.000861305 insufficient",
+      "repairs": 0,
+      "seconds_by_stage": {
+        "evaluate": 2.53590609999992,
+        "train": 11.811569899999995,
+        "verify": 4.109552100000201
+      },
+      "structured_reflection": {
+        "HYPOTHESIS": "None inferred.",
+        "INCONCLUSIVE": "No agent quality evaluation.",
+        "INTERPRETATION": "Local control.",
+        "OBSERVED_FACT": [
+          "EV:champion"
+        ]
+      },
+      "training_time": 9.311152299999776,
+      "trials": [
+        {
+          "checkpoint_hash": "6c1479222b9cb691c409a7381a12d2a9044d2f8bd88d8e068377b4ed379ad278",
+          "metrics": {
+            "Hit@10": 0.1946808510638298,
+            "NDCG@10": 0.06560075414866931,
+            "Recall@10": 0.11336457277946639
+          },
+          "seed": 42
+        }
+      ],
+      "worker_seconds": 18.457028100000116
+    }
+  ],
+  "seal": {
+    "batch": "0e8d62cb066a6d4d58dd483f56288d3364de5f9a7fb9e681759bc4db93aa30df",
+    "winners": {
+      "G4_801": {
+        "champion": "4ee086b4988b3b87ba08759f73767a78bbe2a144c07433c7cecedbe944ce1290",
+        "history": "111b5fbeb05dda6e7ddfd0c745f69176a6514ce00ab501e67e108eed9d9ba999",
+        "index": 0
+      }
+    }
+  },
+  "source": "6ac462a32167aad552fff6f621b96d46c89794980638436314c58950ef56898a",
+  "status": "COMPLETED",
+  "termination": "iterations"
+}

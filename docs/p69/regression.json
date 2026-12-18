@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-18",
+  "base_commit": "eaa67382f055f34df29139cc3ee29a7434b7eae6",
+  "platform": "win32",
+  "python": "3.11.17",
+  "packages": {
+    "torch": "2.14.1+cu126",
+    "numpy": "2.4.6",
+    "filelock": "3.32.3",
+    "PyYAML": "6.0.3",
+    "pytest": "9.1.1"
+  },
+  "mode": "Offline CPU. Synthetic datasets and local or intercepted provider responses.",
+  "live_requests": 0,
+  "initial_suite": {
+    "passed": 161,
+    "failed": 1,
+    "failing_test": "tests/test_context.py::test_legacy_task_readable",
+    "failure": "SQLITE_READONLY while the fixture tried to rewrite its temporary campaign spec",
+    "resolution": "Use a connection-local temporary table containing the legacy spec. Exercise Store.load without updating the baseline on disk."
+  },
+  "final_suite": {
+    "passed": 165,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 402.46,
+    "exit_code": 0
+  },
+  "source_check": {
+    "method": "mle_rec.skills.digest on local file hash maps. Diagnostic only, never used in place of campaign or batch hashes.",
+    "harness_files": 37,
+    "harness_digest": "31a84e144fb3e67a200ef8beb441ffdb971577f3fae1b6f8b52a77acfdfc436f",
+    "study_files": 49,
+    "study_digest": "6ac462a32167aad552fff6f621b96d46c89794980638436314c58950ef56898a",
+    "changed_study_sources": []
+  },
+  "acceptance_file_sha256": {
+    "acceptance/pipeline_replay.py": "72bf457889905730fac883a2322e5301132496ce09c4564450f73004b3071983",
+    "tests/test_pipeline_closure.py": "28ab988d85b6db9321302814a9fba6e99b73b18ead4de90d1737faf43d720734",
+    "tests/test_context.py": "f2406cbbcdd3d25e155d781e1a2a3ac249f531a3883466a09702453de08cd717",
+    "tests/test_torch_contract.py": "140b3da09a90d834b2bc70246dbc52f1b42c59ba0da03cfcf5a92e0fc377d804"
+  },
+  "item_bias": {
+    "adapter": "torch",
+    "policy": "MockProvider.complete substituted in test",
+    "metric": "mae",
+    "direction": "minimize",
+    "training_seeds": [
+      42
+    ],
+    "records": [
+      {
+        "primary_metric": 1.125,
+        "confirmation": [
+          {
+            "metrics": {
+              "mae": 1.625
+            },
+            "seed": 42
+          }
+        ],
+        "promotion_status": "BASELINE",
+        "change": null,
+        "changed_files": [],
+        "confirmation_scope": "separate confirmation validation",
+        "gates": {
+          "G0": "PASS",
+          "G1": "PASS",
+          "G2": "PASS",
+          "G3": "PASS",
+          "G4": "PASS"
+        }
+      },
+      {
+        "primary_metric": 0.75,
+        "confirmation": [
+          {
+            "metrics": {
+              "mae": 1.25
+            },
+            "seed": 42
+          }
+        ],
+        "promotion_status": "PROMOTED",
+        "change": {
+          "file": "bias.py",
+          "value": 0.5,
+          "variable": "RATE"
+        },
+        "changed_files": [
+          "bias.py"
+        ],
+        "confirmation_scope": "separate confirmation validation",
+        "gates": {
+          "G0": "PASS",
+          "G1": "PASS",
+          "G2": "PASS",
+          "G3": "PASS",
+          "G4": "PASS"
+        }
+      }
+    ]
+  }
+}

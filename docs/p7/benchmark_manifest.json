@@ -1,0 +1,510 @@
+{
+  "compatibility": {
+    "dataset": "Sports_and_Outdoors.csv",
+    "dataset_sha256": "572b2046ec1c67f9b9d041fae36256e20da6785e0e79fc688d7a81b11667b3e8",
+    "final": "NOT_RUN",
+    "id": "amazon-p66-dev1500-bpr20",
+    "items": 7389,
+    "model": "BPR-MF DIM=32 INIT_STD=0.1, Adam lr=0.01 batch=1024, epoch 20",
+    "protocol": "docs/p66/dev1500/manifest.json",
+    "protocol_sha256": "355dbc2afc136fd9ae4a65bc22765f67e003e1861feeb504a6ff2b5a3f5736c4",
+    "ranking": {
+      "confirmation": {
+        "items": 7389,
+        "k": 10,
+        "negatives": 100,
+        "ranking": "fixed_unique_train_catalog",
+        "sampling_seed": 1730,
+        "sha256": "482eec7557743a4a3ed87337789fd339960785b86c10703a94e7972df5375257",
+        "split": "validation",
+        "tie_break": "item_id",
+        "users": 1500,
+        "validation_users": 299
+      },
+      "search": {
+        "items": 7389,
+        "k": 10,
+        "negatives": 100,
+        "ranking": "fixed_unique_train_catalog",
+        "sampling_seed": 1729,
+        "sha256": "7bcd3966d4a14cf2c135da471fc94facbc17c8521c7c32d65a5f397d156586a0",
+        "split": "validation",
+        "tie_break": "item_id",
+        "users": 1500,
+        "validation_users": 299
+      }
+    },
+    "results_sha256": "d19263184db7e5dbb4200cfef35ec5842954ffe28398d73409f28b51ed0210fc",
+    "role": "Fixed 101-candidate regression only. Archived five-seed measurements, no P7 retraining.",
+    "sampling_seed": 66,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "train_events": 8344,
+    "users": 1500,
+    "verification": {
+      "confirmation": {
+        "hit": 0.3745819397993311,
+        "mean_tied_negatives": 57.92307692307692,
+        "ndcg": 0.21869325346082552,
+        "targets_tied": 261,
+        "users": 299
+      },
+      "matched": {
+        "confirmation": "482eec7557743a4a3ed87337789fd339960785b86c10703a94e7972df5375257",
+        "search": "7bcd3966d4a14cf2c135da471fc94facbc17c8521c7c32d65a5f397d156586a0",
+        "train": "ea62c0f2628021961382a5b89d15eefccd8a479f170cb8e08e0b8d9b5571dd1e"
+      },
+      "search": {
+        "hit": 0.3511705685618729,
+        "mean_tied_negatives": 56.98327759197324,
+        "ndcg": 0.18750186610497818,
+        "targets_tied": 276,
+        "users": 299
+      },
+      "singleton_items": 6687
+    }
+  },
+  "primary": {
+    "aggregation": "binary relevance, macro users then equally weighted training seeds",
+    "allowed_modifications": {
+      "bpr_mf.py": [
+        "DIM",
+        "INIT_STD"
+      ]
+    },
+    "arms": {
+      "ml100k": {
+        "checkpoints": [
+          "5a856500ab11dcf390a1e05dc6d1d1e0b5907c1a20b23d642eff07780aa1942e",
+          "920dd86b41be6d71566d51ee9791d0e5bf602baf2bb56b1cae64cbc4bfc60be6",
+          "ad8bf6447a188f9e50812d086e9e7c7583a141a813462ea2a17c0e9b68e46034"
+        ],
+        "first_last_loss": {
+          "42": [
+            0.6012907093638085,
+            0.10524008445748943
+          ],
+          "43": [
+            0.5934094254299502,
+            0.10534017395120125
+          ],
+          "44": [
+            0.5919743764578075,
+            0.10569750974012772
+          ]
+        },
+        "gates": {
+          "G0": "PASS",
+          "G1": "PASS",
+          "G2": "PASS",
+          "G3": "PASS",
+          "G4": "PASS"
+        },
+        "git_commit": "668a4418787fa4eae2a26394f5b31dd3d463b7c7",
+        "parameters": 83648,
+        "protocol_hash": "f8a0fe43214b4aa795fedcac73831bb5c7830eec5464d70290862e9f32335a37",
+        "screening": {
+          "epochs": 12,
+          "eval_seconds": 0.19090800000003583,
+          "metrics": {
+            "Hit@10": 0.18404255319148935,
+            "NDCG@10": 0.06473944873295089,
+            "Recall@10": 0.10637453562985479
+          },
+          "seed": 42,
+          "train_seconds": 7.579373800000212
+        },
+        "stage_seconds": {
+          "confirm": 6.736406399999851,
+          "evaluate": 6.889380399999936,
+          "train": 33.45935120000013,
+          "verify": 3.7353863000003003
+        }
+      },
+      "short": {
+        "checkpoints": [
+          "12d1aa1f263eb4f5336c68a96d4e15f4199fcb4d94b4c0ad4f77646e1a414eaf",
+          "62f1747a8061739b69f259a12de8eebe375cc9ac19190b78da1c032bde4f1bd7",
+          "f38cd2a855c82684ce64f2a1fe3535a1bc55dcce347552b3b573372ee9f8d6e7"
+        ],
+        "first_last_loss": {
+          "42": [
+            0.6012907093638085,
+            0.6012907093638085
+          ],
+          "43": [
+            0.5934094254299502,
+            0.5934094254299502
+          ],
+          "44": [
+            0.5919743764578075,
+            0.5919743764578075
+          ]
+        },
+        "gates": {
+          "G0": "PASS",
+          "G1": "PASS",
+          "G2": "PASS",
+          "G3": "PASS",
+          "G4": "PASS"
+        },
+        "git_commit": "a34f3b7f6022f3601ba14f5395d796fb57ef92f1",
+        "parameters": 83648,
+        "protocol_hash": "d37dc8d4d73d763f6de6f5852f7ce85d9862976be2f3099f3027a447d2c949e8",
+        "screening": {
+          "epochs": 1,
+          "eval_seconds": 0.18165259999977934,
+          "metrics": {
+            "Hit@10": 0.12659574468085105,
+            "NDCG@10": 0.039848022379516256,
+            "Recall@10": 0.06598488686254644
+          },
+          "seed": 42,
+          "train_seconds": 1.9028745000000526
+        },
+        "stage_seconds": {
+          "confirm": 7.136859799999911,
+          "evaluate": 6.699415400000362,
+          "train": 12.530434199999945,
+          "verify": 3.7500466000001325
+        }
+      }
+    },
+    "budget": {
+      "gpu_hours": 0,
+      "harness_fits": 6,
+      "live_calls": 0,
+      "screen_fits": 2
+    },
+    "checkpoint": "last fixed epoch, no early stopping",
+    "config": {
+      "acceptance": {
+        "coverage_min": 0.95,
+        "lift_over_random_min": 0.01,
+        "max_full_round_seconds": 300,
+        "min_paired_wins": 2,
+        "paired_gain_min": 0.005
+      },
+      "cost": {
+        "campaign_seconds": 3600,
+        "experiment_seconds": 600,
+        "experiment_timeout": 120,
+        "max_iterations": 10
+      },
+      "id": "ml100k-bpr-basket-v1",
+      "k": 10,
+      "min_delta": 0.001,
+      "min_seed_wins": 2,
+      "ranking": "full-unseen-train-catalog",
+      "ratings_sha256": "06416e597f82b7342361e41163890c81036900f418ad91315590814211dca490",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "short_epochs": 1,
+      "split_rule": "last-three-distinct-timestamps-per-user-v1",
+      "training": {
+        "batch_size": 1024,
+        "device": "cpu",
+        "epochs": 12,
+        "lr": 0.01,
+        "max_len": 1,
+        "model": "bpr-mf"
+      }
+    },
+    "dataset": "MovieLens 100K (1998-04), ml-100k/u.data",
+    "environment": {
+      "packages": {
+        "PyYAML": "6.0.3",
+        "filelock": "3.32.3",
+        "numpy": "2.4.6",
+        "torch": "2.14.1+cu126"
+      },
+      "platform": "Windows-10-10.0.22631-SP0",
+      "python": "3.11.17 | packaged by Anaconda, Inc. | (main, Oct  1 2026, 20:16:54) [MSC v.1942 64 bit (AMD64)]"
+    },
+    "final": {
+      "commitment": {
+        "labels_sha256": "1497ab1ecf10bca8843dae7345c9ca32138ffcb24b4fb2a1720649dda5ddcee8"
+      },
+      "status": "NOT_RUN"
+    },
+    "harness_digest": "31a84e144fb3e67a200ef8beb441ffdb971577f3fae1b6f8b52a77acfdfc436f",
+    "limitations": [
+      "Warm item activity, not rating preference",
+      "Per-user chronology, no global cutoff",
+      "Three optimization seeds, one population",
+      "L0 only. No final scorer in P7."
+    ],
+    "loss": "mean softplus(-margin)",
+    "metrics": [
+      "NDCG@10",
+      "Recall@10",
+      "Hit@10"
+    ],
+    "model": "backbone/bpr_mf.py BPRMF",
+    "numeric_settings": {
+      "bpr_mf.py": {
+        "DIM": 32,
+        "INIT_STD": 0.1
+      }
+    },
+    "optimizer": "Adam defaults with configured lr. One uniform unseen negative per positive per epoch.",
+    "origin": "https://grouplens.org/datasets/movielens/100k/",
+    "preprocessing": "All ratings implicit. At least two training items. Last three whole timestamps held out. Train-only vocabulary. Roll forward observed warm history, exclude it from ranking. Drop cold targets and empty baskets separately per split.",
+    "profile": {
+      "splits": {
+        "confirm": {
+          "coverage": 0.9989395546129375,
+          "head_share": 0.5822401614530777,
+          "sha256": "373eb868ac479a0fc4570bc3ae4fd1aa13900ac64e67a9b8f95d04f9a296b04d",
+          "users": 942,
+          "warm_targets": 1982
+        },
+        "search": {
+          "coverage": 0.9968186638388123,
+          "head_share": 0.5998940116587176,
+          "sha256": "55d3c13d390f121831b153c8dcb933b736c956f13b602e6d246d92183c327c9a",
+          "users": 940,
+          "warm_targets": 1887
+        }
+      },
+      "stats": {
+        "head_train_share": 0.6473317371641394,
+        "items": 1670,
+        "length_max": 722,
+        "length_mean": 99.65535524920466,
+        "length_median": 59,
+        "length_min": 5,
+        "raw_events": 100000,
+        "raw_items": 1682,
+        "raw_users": 943,
+        "train_events": 93975,
+        "train_sparsity": 0.9403261345813145,
+        "users": 943
+      }
+    },
+    "protocol": {
+      "config_sha256": "e050ac94018d7388752bac21bbd622c9424cefc104de0260770bb7dd853b018b",
+      "confirmation_sha256": "373eb868ac479a0fc4570bc3ae4fd1aa13900ac64e67a9b8f95d04f9a296b04d",
+      "confirmation_users": 942,
+      "items": 1670,
+      "k": 10,
+      "prepare_sha256": "dce99f7d02bb963a4248e97aafa1df9e0f16891962056da6c9068d7f5c9e8f21",
+      "ranking": "full-unseen-train-catalog",
+      "split": "validation",
+      "split_rule": "last-three-distinct-timestamps-per-user-v1",
+      "tie_break": "item_id",
+      "train_sha256": "34a545d96f31291ccfd05bcfdedb718be78e7e09e67f8027f130e701d48dd93e",
+      "users": 943,
+      "validation_sha256": "55d3c13d390f121831b153c8dcb933b736c956f13b602e6d246d92183c327c9a",
+      "validation_users": 940
+    },
+    "random": "NumPy default_rng: seed + (1000003 for confirm else 0)",
+    "reference": "group by user, equal weight across seeds, paired user bootstrap 2000 draws seed 700",
+    "source_sha256": {
+      "backbone/amazon.py": "854513fce3c584a656bb6d3efd6a783f6d7bb5bba1b322cb740e2b08f0628ae9",
+      "backbone/bpr_mf.py": "c3574449c78b7622d2f538d9dc62872584377e8cfced3baafa3c0a4b39b88bdd",
+      "backbone/train.py": "b48107a71910bfbb08cc2e6f2b5c101bf6634b8f958a03d0be54138619800665",
+      "benchmark_p7/__init__.py": "20cc87c275c983d61c576b9701c28e16c3f13723221ebb23d6a1dac29c7bceb6",
+      "benchmark_p7/calibrate.py": "6c64db95544003ea581f37930f6cbd9ea581987fcccaf18d51ba1b17c9e13638",
+      "benchmark_p7/check.py": "bd49352a38acb1ad71df30365208bb3d2ccd5c0657c56604a2a56ef7b59848af",
+      "benchmark_p7/evaluate.py": "07fc1e9df6dc1968f214eddc68a62e5cc252cbde6d59ff03236bebece14cbf60",
+      "benchmark_p7/prepare.py": "dce99f7d02bb963a4248e97aafa1df9e0f16891962056da6c9068d7f5c9e8f21",
+      "benchmark_p7/report.py": "e74c8b9196a846a353ffaea94413a0997b255bc90809594a27a150d036ab521b",
+      "configs/benchmarks/p7.json": "e050ac94018d7388752bac21bbd622c9424cefc104de0260770bb7dd853b018b"
+    },
+    "summary": {
+      "confirm": {
+        "means": {
+          "Init": {
+            "Hit@10": 0.012384996461429583,
+            "NDCG@10": 0.0030452151472519676,
+            "Recall@10": 0.005130365427605343,
+            "ndcg_seed_sd": 0.001684287835555824
+          },
+          "MostPop": {
+            "Hit@10": 0.14118895966029724,
+            "NDCG@10": 0.04632686682448017,
+            "Recall@10": 0.07689945404913558,
+            "ndcg_seed_sd": null
+          },
+          "Random": {
+            "Hit@10": 0.00778485491861288,
+            "NDCG@10": 0.0019180408857648946,
+            "Recall@10": 0.0031562082252103484,
+            "ndcg_seed_sd": 0.0005697173052193376
+          },
+          "ReversePop": {
+            "Hit@10": 0.0,
+            "NDCG@10": 0.0,
+            "Recall@10": 0.0,
+            "ndcg_seed_sd": null
+          },
+          "ml100k": {
+            "Hit@10": 0.18223637650389243,
+            "NDCG@10": 0.06097425599957242,
+            "Recall@10": 0.10272736719127377,
+            "ndcg_seed_sd": 0.00346940723305887
+          },
+          "short": {
+            "Hit@10": 0.12915782024062278,
+            "NDCG@10": 0.04164311194183289,
+            "Recall@10": 0.0678998303732911,
+            "ndcg_seed_sd": 0.0025519588515744065
+          }
+        },
+        "paired_ndcg": {
+          "Init": {
+            "gain": 0.05792904085232045,
+            "user_ci95": [
+              0.05019635409320858,
+              0.0662203236377813
+            ],
+            "wins": 3
+          },
+          "MostPop": {
+            "gain": 0.014647389175092246,
+            "user_ci95": [
+              0.004709480062397133,
+              0.023896476218161114
+            ],
+            "wins": 3
+          },
+          "Random": {
+            "gain": 0.05905621511380752,
+            "user_ci95": [
+              0.05125835501736735,
+              0.06771206850852282
+            ],
+            "wins": 3
+          },
+          "ReversePop": {
+            "gain": 0.060974255999572416,
+            "user_ci95": [
+              0.0532462879883131,
+              0.06928210117419495
+            ],
+            "wins": 3
+          },
+          "short": {
+            "gain": 0.01933114405773953,
+            "user_ci95": [
+              0.011661591886848961,
+              0.026816735147935575
+            ],
+            "wins": 3
+          }
+        }
+      },
+      "search": {
+        "means": {
+          "Init": {
+            "Hit@10": 0.013120567375886525,
+            "NDCG@10": 0.0037848708311660935,
+            "Recall@10": 0.0069050433412135535,
+            "ndcg_seed_sd": 0.0014861554534242904
+          },
+          "MostPop": {
+            "Hit@10": 0.1276595744680851,
+            "NDCG@10": 0.04036785487378346,
+            "Recall@10": 0.07176207362377575,
+            "ndcg_seed_sd": null
+          },
+          "Random": {
+            "Hit@10": 0.00673758865248227,
+            "NDCG@10": 0.0019350335003347151,
+            "Recall@10": 0.002562478892266126,
+            "ndcg_seed_sd": 0.0008420465241439852
+          },
+          "ReversePop": {
+            "Hit@10": 0.0010638297872340426,
+            "NDCG@10": 0.0006712018655015506,
+            "Recall@10": 0.0010638297872340426,
+            "ndcg_seed_sd": null
+          },
+          "ml100k": {
+            "Hit@10": 0.18581560283687942,
+            "NDCG@10": 0.0647580044405073,
+            "Recall@10": 0.10773528087357875,
+            "ndcg_seed_sd": 0.001085642487487262
+          },
+          "short": {
+            "Hit@10": 0.1347517730496454,
+            "NDCG@10": 0.04365913650651767,
+            "Recall@10": 0.07295283125070359,
+            "ndcg_seed_sd": 0.00343086737380691
+          }
+        },
+        "paired_ndcg": {
+          "Init": {
+            "gain": 0.06097313360934121,
+            "user_ci95": [
+              0.052851760602679466,
+              0.06934597590082676
+            ],
+            "wins": 3
+          },
+          "MostPop": {
+            "gain": 0.024390149566723845,
+            "user_ci95": [
+              0.014634728080241988,
+              0.03455878764429494
+            ],
+            "wins": 3
+          },
+          "Random": {
+            "gain": 0.06282297094017258,
+            "user_ci95": [
+              0.054578660930403776,
+              0.07119627355073363
+            ],
+            "wins": 3
+          },
+          "ReversePop": {
+            "gain": 0.06408680257500575,
+            "user_ci95": [
+              0.05582287000174384,
+              0.07270084328193452
+            ],
+            "wins": 3
+          },
+          "short": {
+            "gain": 0.021098867933989632,
+            "user_ci95": [
+              0.012507058393388103,
+              0.029452547342024796
+            ],
+            "wins": 3
+          }
+        }
+      }
+    },
+    "timing_seconds": {
+      "arms": {
+        "ml100k": {
+          "calls": 0,
+          "device": 50.820524300000216,
+          "replay_tensors": 2,
+          "wall": 53.62468129999979
+        },
+        "short": {
+          "calls": 0,
+          "device": 30.11675600000035,
+          "replay_tensors": 2,
+          "wall": 33.22218429999975
+        }
+      },
+      "wall": 98.70577390000017
+    },
+    "version": "p7-v1"
+  },
+  "results_sha256": "cd20b090037421a77541f2b434cb1c01731045fc3ed7837e6e3caa122fce1c99",
+  "status": "PASS"
+}

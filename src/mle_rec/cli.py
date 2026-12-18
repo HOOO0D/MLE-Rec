@@ -108,6 +108,7 @@ def main() -> int:
     if cmd in (*actions, "skills", "episode", "study", "recall"):
         return knowledge_command(args)
     if cmd == "init":
+        # 初始化Harness和任务
         h = Harness.initialize(args.root, TaskSpec.load(args.config))
         print(h.root)
         return 0

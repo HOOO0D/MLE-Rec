@@ -95,14 +95,18 @@ def test_enhanced_end_to_end_and_abstentions(task,tmp_path,monkeypatch):
 
 
 def test_legacy_task_readable(task,tmp_path):
-    h = Harness.initialize(tmp_path,replace(task,context_mode="BASIC_CONTEXT"))
+    h = Harness.initialize(tmp_path,task)
     h.run("baseline")
     db = Store(h.root)
+    assert db.load()[0].context_mode == "ENHANCED_CONTEXT"
     with db.db:
+        # Shadow only this connection's campaign row. Keep the on-disk baseline intact
+        # even when Windows reopens the newly created archive read-only.
+        db.db.execute("CREATE TEMP TABLE campaign AS SELECT * FROM main.campaign")
         spec = json.loads(db.db.execute("SELECT spec FROM campaign").fetchone()[0])
         for key in ("context_mode","context_bytes","collect_diagnostics"):
             del spec[key]
-        db.db.execute("UPDATE campaign SET spec=?", (json.dumps(spec),))
+        db.db.execute("UPDATE temp.campaign SET spec=?", (json.dumps(spec),))
     assert db.load()[0].context_mode == "BASIC_CONTEXT"
     assert db.get(0)["promotion_status"] == "BASELINE"
     db.db.close()
