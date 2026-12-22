@@ -1,0 +1,1007 @@
+{
+  "cases": {
+    "A": {
+      "calls": [
+        {
+          "estimated_usd": 0,
+          "id": 1,
+          "input_tokens": 0,
+          "key": "PROPOSAL/0/research_action_enhanced/05f5712dd46cc43cb914ec18",
+          "latency_ms": null,
+          "model": "offline_reply",
+          "operation": "research_action_enhanced",
+          "output_tokens": 0,
+          "prompt_version": "actions-v1",
+          "status": "LOCAL"
+        },
+        {
+          "estimated_usd": 0,
+          "id": 2,
+          "input_tokens": 0,
+          "key": "PROPOSAL/0/research_action_enhanced/e66b31782b6d7433b1abcf8f",
+          "latency_ms": null,
+          "model": "offline_reply",
+          "operation": "research_action_enhanced",
+          "output_tokens": 0,
+          "prompt_version": "actions-v1",
+          "status": "LOCAL"
+        },
+        {
+          "estimated_usd": 0,
+          "id": 3,
+          "input_tokens": 0,
+          "key": "REFLECTION/0/reflect_enhanced",
+          "latency_ms": null,
+          "model": "offline_reply",
+          "operation": "reflect_enhanced",
+          "output_tokens": 0,
+          "prompt_version": "bpr-score-v1",
+          "status": "LOCAL"
+        }
+      ],
+      "candidate": "1b1264b9d0fa3e93d831b6b64702e7dfaa4f6c75",
+      "decision": "REJECTED",
+      "experiment": "branch-0001",
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "FAIL",
+        "G4": "NOT_VERIFIABLE"
+      },
+      "parent": "46c32fbbf662a1c6cf5c25fd0d9cd53ece842ecd",
+      "score": 0.4005149978319906,
+      "seconds": 11.241004399998928,
+      "skill_event": null,
+      "source": null,
+      "steps": [
+        {
+          "available": [
+            "abstain",
+            "diagnose",
+            "inspect",
+            "memory",
+            "search",
+            "submit"
+          ],
+          "bill": {
+            "estimated_usd": 0,
+            "id": 1,
+            "input_tokens": 0,
+            "latency_ms": null,
+            "output_tokens": 0
+          },
+          "bytes": 0,
+          "cited": [
+            "EV:champion"
+          ],
+          "delivered": [
+            "EV:action:05f5712dd46cc43cb914ec18",
+            "EV:memory:e8318af9a2bfbd3b0b5d"
+          ],
+          "id": "05f5712dd46cc43cb914ec18",
+          "input": "f536cbf9ae8152cefc8e122a681c79f0fe1ebdfe4991642e99b2028d6d2078cf",
+          "input_bytes": 4031,
+          "name": "memory",
+          "observation": "a09d1603fb4802c70828b0f4f4e5ec0b1631c0fccf34a180f6e3df8b103cbeda",
+          "output": "efd208fb4c1885d2291330b58be587471eafbe68ab3d51be2bad64e85eb3d090",
+          "parameters_sha256": "0569d8c6be97878dc354189d31da96b8d7381e9a06a18f2938c81f36f1acbb6f",
+          "purpose": "Look for earlier item scale evidence",
+          "remaining": {
+            "calls": 16,
+            "context_bytes": 32768,
+            "decisions": 6,
+            "iterations": 3,
+            "result_bytes": 4096,
+            "seconds": 600.0,
+            "steps": 6,
+            "tools": 4
+          },
+          "requests": 0,
+          "seconds": 0.001080900001397822,
+          "status": "OK",
+          "visible": [
+            "EV:champion"
+          ]
+        },
+        {
+          "available": [
+            "abstain",
+            "compare",
+            "diagnose",
+            "history",
+            "inspect",
+            "memory",
+            "search",
+            "submit"
+          ],
+          "bill": {
+            "estimated_usd": 0,
+            "id": 2,
+            "input_tokens": 0,
+            "latency_ms": null,
+            "output_tokens": 0
+          },
+          "bytes": 0,
+          "cited": [
+            "EV:champion",
+            "EV:memory:e8318af9a2bfbd3b0b5d"
+          ],
+          "id": "e66b31782b6d7433b1abcf8f",
+          "input": "797321f85b4432fa7c0d0f778557995b853583ff3c05ecc36f67f8823da38341",
+          "input_bytes": 5155,
+          "name": "submit",
+          "output": "2e6bd34869f02d20934c45ec9d87cc99d595abd9cdda58c8b74d26e5ac4f539a",
+          "parameters_sha256": "50c5875e9ad9c1d1fb1664c89eb10f8982fc00fda7b8a0668994e7fd6e7a3a09",
+          "purpose": "Check ranking against this parent",
+          "remaining": {
+            "calls": 15,
+            "context_bytes": 32768,
+            "decisions": 5,
+            "iterations": 3,
+            "result_bytes": 4096,
+            "seconds": 599.9989190999986,
+            "steps": 5,
+            "tools": 3
+          },
+          "requests": 0,
+          "status": "SUBMITTED",
+          "visible": [
+            "EV:action:05f5712dd46cc43cb914ec18",
+            "EV:champion",
+            "EV:memory:e8318af9a2bfbd3b0b5d"
+          ]
+        }
+      ],
+      "submission": "5cfb12fefaed0137856aa44be4946b457b87424e4f583f581a9f9c76f9926c6b"
+    },
+    "B": {
+      "calls": [
+        {
+          "estimated_usd": 0,
+          "id": 1,
+          "input_tokens": 0,
+          "key": "PROPOSAL/0/research_action_enhanced/d65f87a58f6fc9ccfc5d17a5",
+          "latency_ms": null,
+          "model": "offline_reply",
+          "operation": "research_action_enhanced",
+          "output_tokens": 0,
+          "prompt_version": "actions-v1",
+          "status": "LOCAL"
+        },
+        {
+          "estimated_usd": 0,
+          "id": 2,
+          "input_tokens": 0,
+          "key": "PROPOSAL/0/research_action_enhanced/02c4ee05d57318a322e014ed",
+          "latency_ms": null,
+          "model": "offline_reply",
+          "operation": "research_action_enhanced",
+          "output_tokens": 0,
+          "prompt_version": "actions-v1",
+          "status": "LOCAL"
+        },
+        {
+          "estimated_usd": 0,
+          "id": 3,
+          "input_tokens": 0,
+          "key": "PROPOSAL/0/research_action_enhanced/ba35ef16e19276b67d3c476a",
+          "latency_ms": null,
+          "model": "offline_reply",
+          "operation": "research_action_enhanced",
+          "output_tokens": 0,
+          "prompt_version": "actions-v1",
+          "status": "LOCAL"
+        },
+        {
+          "estimated_usd": 0,
+          "id": 4,
+          "input_tokens": 0,
+          "key": "PROPOSAL/0/research_action_enhanced/5dd81d1585fa0b85590222e2",
+          "latency_ms": null,
+          "model": "offline_reply",
+          "operation": "research_action_enhanced",
+          "output_tokens": 0,
+          "prompt_version": "actions-v1",
+          "status": "LOCAL"
+        },
+        {
+          "estimated_usd": 0,
+          "id": 5,
+          "input_tokens": 0,
+          "key": "REFLECTION/0/reflect_enhanced",
+          "latency_ms": null,
+          "model": "offline_reply",
+          "operation": "reflect_enhanced",
+          "output_tokens": 0,
+          "prompt_version": "bpr-score-v1",
+          "status": "LOCAL"
+        }
+      ],
+      "candidate": "546159549b0bf16f3698c01ee4228b83d7e873ba",
+      "decision": "REJECTED",
+      "experiment": "branch-0001",
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "FAIL",
+        "G4": "NOT_VERIFIABLE"
+      },
+      "parent": "a4872ef5ff78a6ce90f50f86ca69c9a9b3b65c1f",
+      "score": 0.4005149978319906,
+      "seconds": 10.436079600003723,
+      "skill_event": null,
+      "source": {
+        "change": "81e84f464e867f137c282ee76e418dfa2eddb5c554152e5153c888be22f612a2",
+        "claim": "In this fixture tanh bounds each item coordinate but may attenuate gradients.",
+        "evidence_id": "EV:external:a2fae26f91c477153ee16a1b431e8206e7d2b01660d8de68cf54d1ee90483f2e",
+        "experiment": "branch-0001",
+        "hypothesis": "53ba6cf0df96907f5ba8b2fff0a66536c62b1db9dd245e6d8efbe0d2776dd4d4",
+        "parent": "a4872ef5ff78a6ce90f50f86ca69c9a9b3b65c1f",
+        "snapshot": "2e4df4a41441862f3ded09ca33334c17017a3787615e42a1587a55d30a3a6975",
+        "source_id": "SRC-2ee0e08c675965e8f22dcbad",
+        "version": "700b2db3fdf0832c9874bdcf65aaeadb405709ef51d3c71f9e5835a3dd5dc7de"
+      },
+      "steps": [
+        {
+          "available": [
+            "abstain",
+            "diagnose",
+            "inspect",
+            "memory",
+            "search",
+            "submit"
+          ],
+          "bill": {
+            "estimated_usd": 0,
+            "id": 1,
+            "input_tokens": 0,
+            "latency_ms": null,
+            "output_tokens": 0
+          },
+          "bytes": 0,
+          "cited": [
+            "EV:champion"
+          ],
+          "delivered": [
+            "EV:action:d65f87a58f6fc9ccfc5d17a5"
+          ],
+          "id": "d65f87a58f6fc9ccfc5d17a5",
+          "input": "f536cbf9ae8152cefc8e122a681c79f0fe1ebdfe4991642e99b2028d6d2078cf",
+          "input_bytes": 4031,
+          "name": "memory",
+          "observation": "cff022c3094fc0767efd4c2eadd20b7e25a2e23589ddfa9ee16be46edcc66ba0",
+          "output": "efd208fb4c1885d2291330b58be587471eafbe68ab3d51be2bad64e85eb3d090",
+          "parameters_sha256": "0569d8c6be97878dc354189d31da96b8d7381e9a06a18f2938c81f36f1acbb6f",
+          "purpose": "Look for earlier item scale evidence",
+          "remaining": {
+            "calls": 16,
+            "context_bytes": 32768,
+            "decisions": 6,
+            "iterations": 3,
+            "result_bytes": 4096,
+            "seconds": 600.0,
+            "steps": 6,
+            "tools": 4
+          },
+          "requests": 0,
+          "seconds": 0.0005942000025243033,
+          "status": "EMPTY",
+          "visible": [
+            "EV:champion"
+          ]
+        },
+        {
+          "available": [
+            "abstain",
+            "diagnose",
+            "inspect",
+            "memory",
+            "search",
+            "submit"
+          ],
+          "bill": {
+            "estimated_usd": 0,
+            "id": 2,
+            "input_tokens": 0,
+            "latency_ms": null,
+            "output_tokens": 0
+          },
+          "bytes": 0,
+          "cited": [
+            "EV:champion",
+            "EV:action:d65f87a58f6fc9ccfc5d17a5"
+          ],
+          "delivered": [
+            "EV:action:02c4ee05d57318a322e014ed"
+          ],
+          "id": "02c4ee05d57318a322e014ed",
+          "input": "83c758eba93061d75ed3863ec372f6c22146fec2775177fecdd3a165fb3c3224",
+          "input_bytes": 4299,
+          "name": "search",
+          "observation": "3a7d49afb5023318db45fa8616751625768584314087b801af55ffbe4c098300",
+          "output": "167b6c719af3c5f06e87f1694c0cb226ca6adbe0ae8029c0a552172d158c2d14",
+          "parameters_sha256": "7feed6a0c9bde531c04922f9ca6a94192b905659ab24559ba0310e4fb95835c8",
+          "purpose": "Find a bound on item coordinates",
+          "remaining": {
+            "calls": 15,
+            "context_bytes": 32768,
+            "decisions": 5,
+            "iterations": 3,
+            "result_bytes": 4096,
+            "seconds": 599.9994057999975,
+            "steps": 5,
+            "tools": 3
+          },
+          "requests": 0,
+          "seconds": 0.0002220999995188322,
+          "status": "OK",
+          "visible": [
+            "EV:action:d65f87a58f6fc9ccfc5d17a5",
+            "EV:champion"
+          ]
+        },
+        {
+          "available": [
+            "abstain",
+            "diagnose",
+            "inspect",
+            "memory",
+            "read",
+            "submit"
+          ],
+          "bill": {
+            "estimated_usd": 0,
+            "id": 3,
+            "input_tokens": 0,
+            "latency_ms": null,
+            "output_tokens": 0
+          },
+          "bytes": 0,
+          "cited": [
+            "EV:champion",
+            "EV:action:02c4ee05d57318a322e014ed"
+          ],
+          "delivered": [
+            "EV:action:ba35ef16e19276b67d3c476a",
+            "EV:external:a2fae26f91c477153ee16a1b431e8206e7d2b01660d8de68cf54d1ee90483f2e"
+          ],
+          "id": "ba35ef16e19276b67d3c476a",
+          "input": "838d8ec864b09eb13c1edfc947dcd506e8afa5aba455f1e536bbed296451936b",
+          "input_bytes": 3268,
+          "name": "read",
+          "observation": "df9d229a30c9b78c7c312c6236d3ab97c759a2425e23ec7a820f677fbdab7c92",
+          "output": "031950878f1483ac8f8b79c67a69563b42e62f8923ca8ffbe7cee5a359a41ce6",
+          "parameters_sha256": "e664caf1f735df7bc23a4023ae88494d2bf934412a5aa7c39032a1b64fd59848",
+          "purpose": "Check the reported coordinate bound",
+          "remaining": {
+            "calls": 14,
+            "context_bytes": 32768,
+            "decisions": 4,
+            "iterations": 3,
+            "result_bytes": 4096,
+            "seconds": 599.999183699998,
+            "steps": 4,
+            "tools": 2
+          },
+          "requests": 0,
+          "seconds": 0.00012110000170650892,
+          "status": "OK",
+          "visible": [
+            "EV:action:02c4ee05d57318a322e014ed",
+            "EV:action:d65f87a58f6fc9ccfc5d17a5",
+            "EV:champion"
+          ]
+        },
+        {
+          "available": [
+            "abstain",
+            "diagnose",
+            "inspect",
+            "memory",
+            "submit"
+          ],
+          "bill": {
+            "estimated_usd": 0,
+            "id": 4,
+            "input_tokens": 0,
+            "latency_ms": null,
+            "output_tokens": 0
+          },
+          "bytes": 0,
+          "cited": [
+            "EV:champion",
+            "EV:external:a2fae26f91c477153ee16a1b431e8206e7d2b01660d8de68cf54d1ee90483f2e"
+          ],
+          "id": "5dd81d1585fa0b85590222e2",
+          "input": "a055574eda7e8d548b5f7e218bda7ecf09d3a3c9eab860a6276874c37b14c723",
+          "input_bytes": 4253,
+          "name": "submit",
+          "output": "d2287803a53fafcada734a33aa7180a5341b740aa55e2b4b6026521dd8ce7e9a",
+          "parameters_sha256": "d1fae9784fb412c3094c9b9b463071e034c7ebff33e8b19d066334389c2b81d0",
+          "purpose": "Check ranking against this parent",
+          "remaining": {
+            "calls": 13,
+            "context_bytes": 32768,
+            "decisions": 3,
+            "iterations": 3,
+            "result_bytes": 4096,
+            "seconds": 599.9990625999963,
+            "steps": 3,
+            "tools": 1
+          },
+          "requests": 0,
+          "status": "SUBMITTED",
+          "visible": [
+            "EV:action:02c4ee05d57318a322e014ed",
+            "EV:action:ba35ef16e19276b67d3c476a",
+            "EV:action:d65f87a58f6fc9ccfc5d17a5",
+            "EV:champion",
+            "EV:external:a2fae26f91c477153ee16a1b431e8206e7d2b01660d8de68cf54d1ee90483f2e"
+          ]
+        }
+      ],
+      "submission": "f956979643e70dd2f3c9b719f7e5c9653fed37a10fd0d17115dbaa8402cddfe9"
+    },
+    "C": {
+      "calls": [
+        {
+          "estimated_usd": 0,
+          "id": 1,
+          "input_tokens": 0,
+          "key": "PROPOSAL/0/research_action_enhanced/aa81a7c0920dd4bc38598b35",
+          "latency_ms": null,
+          "model": "offline_reply",
+          "operation": "research_action_enhanced",
+          "output_tokens": 0,
+          "prompt_version": "actions-v1",
+          "status": "LOCAL"
+        },
+        {
+          "estimated_usd": 0,
+          "id": 2,
+          "input_tokens": 0,
+          "key": "PROPOSAL/0/research_action_enhanced/218e5edc146c6a0d54407d84",
+          "latency_ms": null,
+          "model": "offline_reply",
+          "operation": "research_action_enhanced",
+          "output_tokens": 0,
+          "prompt_version": "actions-v1",
+          "status": "LOCAL"
+        }
+      ],
+      "candidate": null,
+      "decision": "SKIPPED",
+      "experiment": "branch-0001",
+      "gates": {
+        "G0": "NOT_VERIFIABLE",
+        "G1": "NOT_VERIFIABLE",
+        "G2": "NOT_VERIFIABLE",
+        "G3": "NOT_VERIFIABLE",
+        "G4": "NOT_VERIFIABLE"
+      },
+      "parent": "463afee1b1f175a7bda49f29098d7a0c0e15261f",
+      "score": null,
+      "seconds": 0.0006775999972887803,
+      "skill_event": null,
+      "source": null,
+      "steps": [
+        {
+          "available": [
+            "abstain",
+            "diagnose",
+            "inspect",
+            "memory",
+            "search",
+            "submit"
+          ],
+          "bill": {
+            "estimated_usd": 0,
+            "id": 1,
+            "input_tokens": 0,
+            "latency_ms": null,
+            "output_tokens": 0
+          },
+          "bytes": 0,
+          "cited": [
+            "EV:champion"
+          ],
+          "delivered": [
+            "EV:action:aa81a7c0920dd4bc38598b35"
+          ],
+          "id": "aa81a7c0920dd4bc38598b35",
+          "input": "6d7abc820164c8edb0e048d77efadab8ae4757c42e89ee68866adc2c911d6d2f",
+          "input_bytes": 4031,
+          "name": "memory",
+          "observation": "bff6e9f0c142486700c6a2f4edfc3d8099d840bc653fe1fc17d6fbe697f506cd",
+          "output": "efd208fb4c1885d2291330b58be587471eafbe68ab3d51be2bad64e85eb3d090",
+          "parameters_sha256": "0569d8c6be97878dc354189d31da96b8d7381e9a06a18f2938c81f36f1acbb6f",
+          "purpose": "Look for earlier item scale evidence",
+          "remaining": {
+            "calls": 16,
+            "context_bytes": 32768,
+            "decisions": 2,
+            "iterations": 3,
+            "result_bytes": 4096,
+            "seconds": 600.0,
+            "steps": 2,
+            "tools": 1
+          },
+          "requests": 0,
+          "seconds": 0.0006775999972887803,
+          "status": "EMPTY",
+          "visible": [
+            "EV:champion"
+          ]
+        },
+        {
+          "available": [
+            "abstain",
+            "submit"
+          ],
+          "bill": {
+            "estimated_usd": 0,
+            "id": 2,
+            "input_tokens": 0,
+            "latency_ms": null,
+            "output_tokens": 0
+          },
+          "bytes": 0,
+          "cited": [
+            "EV:champion",
+            "EV:action:aa81a7c0920dd4bc38598b35"
+          ],
+          "id": "218e5edc146c6a0d54407d84",
+          "input": "63a73662bb16f425fa7bc60e16558095d1bd96278647d0a8bb9ea528234e6c02",
+          "input_bytes": 2513,
+          "name": "abstain",
+          "output": "984c0ccce7e2c3cf81f3d2e5b48b103060cd0487056da4f32eddf2ac7672840f",
+          "parameters_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "purpose": "No internal scale evidence and no permitted follow-up",
+          "remaining": {
+            "calls": 15,
+            "context_bytes": 32768,
+            "decisions": 1,
+            "iterations": 3,
+            "result_bytes": 4096,
+            "seconds": 599.9993224000027,
+            "steps": 1,
+            "tools": 0
+          },
+          "requests": 0,
+          "status": "ABSTAINED",
+          "visible": [
+            "EV:action:aa81a7c0920dd4bc38598b35",
+            "EV:champion"
+          ]
+        }
+      ],
+      "submission": null
+    },
+    "chain": [
+      {
+        "calls": [
+          {
+            "estimated_usd": 0,
+            "id": 1,
+            "input_tokens": 0,
+            "key": "PROPOSAL/0/research_action_enhanced/81d1e0e65593cd0e142d0842",
+            "latency_ms": null,
+            "model": "offline_reply",
+            "operation": "research_action_enhanced",
+            "output_tokens": 0,
+            "prompt_version": "actions-v1",
+            "status": "LOCAL"
+          },
+          {
+            "estimated_usd": 0,
+            "id": 2,
+            "input_tokens": 0,
+            "key": "REFLECTION/0/reflect_enhanced",
+            "latency_ms": null,
+            "model": "offline_reply",
+            "operation": "reflect_enhanced",
+            "output_tokens": 0,
+            "prompt_version": "bpr-score-v1",
+            "status": "LOCAL"
+          }
+        ],
+        "candidate": "7dd44e9c5f6dac06f752be93b36d51e60d6b693e",
+        "decision": "REJECTED",
+        "experiment": "chain-0001",
+        "gates": {
+          "G0": "PASS",
+          "G1": "PASS",
+          "G2": "PASS",
+          "G3": "FAIL",
+          "G4": "NOT_VERIFIABLE"
+        },
+        "parent": "d01f2215c35938f5a85a8aa3ada262aa5c7b9d6c",
+        "score": 0.4005149978319906,
+        "seconds": 11.247953399994003,
+        "skill_event": null,
+        "source": null,
+        "steps": [
+          {
+            "available": [
+              "abstain",
+              "diagnose",
+              "inspect",
+              "memory",
+              "skills",
+              "submit"
+            ],
+            "bill": {
+              "estimated_usd": 0,
+              "id": 1,
+              "input_tokens": 0,
+              "latency_ms": null,
+              "output_tokens": 0
+            },
+            "bytes": 0,
+            "cited": [
+              "EV:champion"
+            ],
+            "id": "81d1e0e65593cd0e142d0842",
+            "input": "388b31d253542b1764a9459b20929396e8977df1e6b2f70663159718ebc04666",
+            "input_bytes": 2420,
+            "name": "submit",
+            "output": "5248be3e5837c039abfddfc8fed322a6959888b43f839111952470eaf1dd2de4",
+            "parameters_sha256": "ff46d22126795ba8e222b2d1a038f067f4c0b981077bc7d8f677153201d592c7",
+            "purpose": "Check ranking against this parent",
+            "remaining": {
+              "calls": 16,
+              "context_bytes": 32768,
+              "decisions": 6,
+              "iterations": 3,
+              "result_bytes": 4096,
+              "seconds": 600.0,
+              "steps": 6,
+              "tools": 4
+            },
+            "requests": 0,
+            "status": "SUBMITTED",
+            "visible": [
+              "EV:champion"
+            ]
+          }
+        ],
+        "submission": "f5f0ca4fd7349e3daf7cac6fbda94dfb2b233db44e72efd3a80856a4ccb1c4e9"
+      },
+      {
+        "calls": [
+          {
+            "estimated_usd": 0,
+            "id": 3,
+            "input_tokens": 0,
+            "key": "PROPOSAL/0/research_action_enhanced/23f942da5dac22dad21eedcf",
+            "latency_ms": null,
+            "model": "offline_reply",
+            "operation": "research_action_enhanced",
+            "output_tokens": 0,
+            "prompt_version": "actions-v1",
+            "status": "LOCAL"
+          },
+          {
+            "estimated_usd": 0,
+            "id": 4,
+            "input_tokens": 0,
+            "key": "PROPOSAL/0/research_action_enhanced/cc57236ca9af2ade7b621f69",
+            "latency_ms": null,
+            "model": "offline_reply",
+            "operation": "research_action_enhanced",
+            "output_tokens": 0,
+            "prompt_version": "actions-v1",
+            "status": "LOCAL"
+          },
+          {
+            "estimated_usd": 0,
+            "id": 5,
+            "input_tokens": 0,
+            "key": "REFLECTION/0/reflect_enhanced",
+            "latency_ms": null,
+            "model": "offline_reply",
+            "operation": "reflect_enhanced",
+            "output_tokens": 0,
+            "prompt_version": "bpr-score-v1",
+            "status": "LOCAL"
+          }
+        ],
+        "candidate": "92dc10ec50441248c4ad3920eb74211ac074b30a",
+        "decision": "REJECTED",
+        "experiment": "chain-0002",
+        "gates": {
+          "G0": "PASS",
+          "G1": "PASS",
+          "G2": "PASS",
+          "G3": "FAIL",
+          "G4": "NOT_VERIFIABLE"
+        },
+        "parent": "d01f2215c35938f5a85a8aa3ada262aa5c7b9d6c",
+        "score": 0.4005149978319906,
+        "seconds": 11.131769300001906,
+        "skill_event": null,
+        "source": null,
+        "steps": [
+          {
+            "available": [
+              "abstain",
+              "diagnose",
+              "inspect",
+              "memory",
+              "skills",
+              "submit"
+            ],
+            "bill": {
+              "estimated_usd": 0,
+              "id": 3,
+              "input_tokens": 0,
+              "latency_ms": null,
+              "output_tokens": 0
+            },
+            "bytes": 0,
+            "cited": [
+              "EV:champion"
+            ],
+            "delivered": [
+              "EV:action:23f942da5dac22dad21eedcf",
+              "EV:memory:e8318af9a2bfbd3b0b5d"
+            ],
+            "id": "23f942da5dac22dad21eedcf",
+            "input": "7bc336efc4e2c77db58a8fcc95162fc77fe5a12c3c047416177e48ee8515fcaf",
+            "input_bytes": 2420,
+            "name": "memory",
+            "observation": "1a8988fae4134b8ac1843e6eaaddbbb651efe45e02288c8ce79c377425293454",
+            "output": "efd208fb4c1885d2291330b58be587471eafbe68ab3d51be2bad64e85eb3d090",
+            "parameters_sha256": "0569d8c6be97878dc354189d31da96b8d7381e9a06a18f2938c81f36f1acbb6f",
+            "purpose": "Look for earlier item scale evidence",
+            "remaining": {
+              "calls": 14,
+              "context_bytes": 32768,
+              "decisions": 6,
+              "iterations": 2,
+              "result_bytes": 4096,
+              "seconds": 600.0,
+              "steps": 6,
+              "tools": 4
+            },
+            "requests": 0,
+            "seconds": 0.001174400000309106,
+            "status": "OK",
+            "visible": [
+              "EV:champion"
+            ]
+          },
+          {
+            "available": [
+              "abstain",
+              "compare",
+              "diagnose",
+              "history",
+              "inspect",
+              "memory",
+              "skills",
+              "submit"
+            ],
+            "bill": {
+              "estimated_usd": 0,
+              "id": 4,
+              "input_tokens": 0,
+              "latency_ms": null,
+              "output_tokens": 0
+            },
+            "bytes": 0,
+            "cited": [
+              "EV:champion",
+              "EV:memory:e8318af9a2bfbd3b0b5d"
+            ],
+            "id": "cc57236ca9af2ade7b621f69",
+            "input": "7adaa6d349289b35fd51e2a57093bf389423ea9846ed0609aca52e3525da4364",
+            "input_bytes": 3544,
+            "name": "submit",
+            "output": "afeaa4bdbdf42e6d11cc3479a2a3aee8324b34d4e972c01846db9dba35a9fb48",
+            "parameters_sha256": "f1a0451c67a10d42647ec864cee26da231f0889e0587bfe45dcacb363c7b3e55",
+            "purpose": "Check ranking against this parent",
+            "remaining": {
+              "calls": 13,
+              "context_bytes": 32768,
+              "decisions": 5,
+              "iterations": 2,
+              "result_bytes": 4096,
+              "seconds": 599.9988255999997,
+              "steps": 5,
+              "tools": 3
+            },
+            "requests": 0,
+            "status": "SUBMITTED",
+            "visible": [
+              "EV:action:23f942da5dac22dad21eedcf",
+              "EV:champion",
+              "EV:memory:e8318af9a2bfbd3b0b5d"
+            ]
+          }
+        ],
+        "submission": "2decb1d9d286501d84aeee6c0b73318c6fd256f31bd29bf5462aecbd9f40b4ea"
+      },
+      {
+        "calls": [
+          {
+            "estimated_usd": 0,
+            "id": 6,
+            "input_tokens": 0,
+            "key": "PROPOSAL/0/research_action_enhanced/0fdff2fc2d9b7a8fc868eb2d",
+            "latency_ms": null,
+            "model": "offline_reply",
+            "operation": "research_action_enhanced",
+            "output_tokens": 0,
+            "prompt_version": "actions-v1",
+            "status": "LOCAL"
+          },
+          {
+            "estimated_usd": 0,
+            "id": 7,
+            "input_tokens": 0,
+            "key": "PROPOSAL/0/research_action_enhanced/0a4eb1d5fe9e775e0c653e61",
+            "latency_ms": null,
+            "model": "offline_reply",
+            "operation": "research_action_enhanced",
+            "output_tokens": 0,
+            "prompt_version": "actions-v1",
+            "status": "LOCAL"
+          },
+          {
+            "estimated_usd": 0,
+            "id": 8,
+            "input_tokens": 0,
+            "key": "REFLECTION/0/reflect_enhanced",
+            "latency_ms": null,
+            "model": "offline_reply",
+            "operation": "reflect_enhanced",
+            "output_tokens": 0,
+            "prompt_version": "bpr-score-v1",
+            "status": "LOCAL"
+          },
+          {
+            "estimated_usd": 0,
+            "id": 9,
+            "input_tokens": 0,
+            "key": "MEMORY_UPDATE/0/learn_skill_enhanced",
+            "latency_ms": null,
+            "model": "offline_reply",
+            "operation": "learn_skill_enhanced",
+            "output_tokens": 0,
+            "prompt_version": "LEARNED_V1",
+            "status": "LOCAL"
+          }
+        ],
+        "candidate": "90df2b34c21161158c4981ae6a7280b874abe065",
+        "decision": "REJECTED",
+        "experiment": "chain-0003",
+        "gates": {
+          "G0": "PASS",
+          "G1": "PASS",
+          "G2": "PASS",
+          "G3": "FAIL",
+          "G4": "NOT_VERIFIABLE"
+        },
+        "parent": "d01f2215c35938f5a85a8aa3ada262aa5c7b9d6c",
+        "score": 0.4005149978319906,
+        "seconds": 11.233897099999012,
+        "skill_event": {
+          "triggers": [
+            "LEARNED_V1",
+            "abstain"
+          ],
+          "versions": []
+        },
+        "source": null,
+        "steps": [
+          {
+            "available": [
+              "abstain",
+              "diagnose",
+              "inspect",
+              "memory",
+              "skills",
+              "submit"
+            ],
+            "bill": {
+              "estimated_usd": 0,
+              "id": 6,
+              "input_tokens": 0,
+              "latency_ms": null,
+              "output_tokens": 0
+            },
+            "bytes": 0,
+            "cited": [
+              "EV:champion"
+            ],
+            "delivered": [
+              "EV:action:0fdff2fc2d9b7a8fc868eb2d",
+              "EV:memory:8c2b040f01543338d328",
+              "EV:memory:e8318af9a2bfbd3b0b5d"
+            ],
+            "id": "0fdff2fc2d9b7a8fc868eb2d",
+            "input": "27680cd2fc0c7d750a04d42faa8ba1ba15027938e198376a5676654439fc78f0",
+            "input_bytes": 2420,
+            "name": "memory",
+            "observation": "5a31c9412439b3b9f9b4725155efab2a7a9d43ee72e2f0d9f1671b010972ee2f",
+            "output": "efd208fb4c1885d2291330b58be587471eafbe68ab3d51be2bad64e85eb3d090",
+            "parameters_sha256": "0569d8c6be97878dc354189d31da96b8d7381e9a06a18f2938c81f36f1acbb6f",
+            "purpose": "Look for earlier item scale evidence",
+            "remaining": {
+              "calls": 11,
+              "context_bytes": 32768,
+              "decisions": 6,
+              "iterations": 1,
+              "result_bytes": 4096,
+              "seconds": 600.0,
+              "steps": 6,
+              "tools": 4
+            },
+            "requests": 0,
+            "seconds": 0.001041899999108864,
+            "status": "OK",
+            "visible": [
+              "EV:champion"
+            ]
+          },
+          {
+            "available": [
+              "abstain",
+              "compare",
+              "diagnose",
+              "history",
+              "inspect",
+              "memory",
+              "skills",
+              "submit"
+            ],
+            "bill": {
+              "estimated_usd": 0,
+              "id": 7,
+              "input_tokens": 0,
+              "latency_ms": null,
+              "output_tokens": 0
+            },
+            "bytes": 0,
+            "cited": [
+              "EV:champion",
+              "EV:memory:e8318af9a2bfbd3b0b5d"
+            ],
+            "id": "0a4eb1d5fe9e775e0c653e61",
+            "input": "33da66364acee5b8eac03fff4a1ef5eebfe653032873529b891e81c1ea576399",
+            "input_bytes": 4223,
+            "name": "submit",
+            "output": "81cbdf607e84dc0c81d40bee790a7e62a80accfaa76ada0ccd7aa9a443b526dc",
+            "parameters_sha256": "db69deac49acb322af942f155b73ac27d29ca7361fd1f8955d15b5b15f96742f",
+            "purpose": "Check ranking against this parent",
+            "remaining": {
+              "calls": 10,
+              "context_bytes": 32768,
+              "decisions": 5,
+              "iterations": 1,
+              "result_bytes": 4096,
+              "seconds": 599.9989581000009,
+              "steps": 5,
+              "tools": 3
+            },
+            "requests": 0,
+            "status": "SUBMITTED",
+            "visible": [
+              "EV:action:0fdff2fc2d9b7a8fc868eb2d",
+              "EV:champion",
+              "EV:memory:8c2b040f01543338d328",
+              "EV:memory:e8318af9a2bfbd3b0b5d"
+            ]
+          }
+        ],
+        "submission": "f91cc3d1cbffaf6f2dc1f943e684fd579f35a813e720bb82f8b0ce936cf7a461"
+      }
+    ]
+  },
+  "live": "NOT_RUN",
+  "provider": "scripted OfflineReplies",
+  "source_manifest": "8ae22659ac7e88e6950348e99de179d9b3239d4dc9004819c23d64960c417d03"
+}

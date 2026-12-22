@@ -1,0 +1,219 @@
+{
+  "alternate": {
+    "observations": [
+      {
+        "decision": "PROMOTED",
+        "delta": 0.09999999999999998,
+        "direction": "better",
+        "failure": null,
+        "id": "p12dev-0001",
+        "iteration": 1,
+        "metric": "mock_score",
+        "seed": 42,
+        "value": 0.35
+      },
+      {
+        "decision": "PROMOTED",
+        "delta": 0.09999999999999998,
+        "direction": "better",
+        "failure": null,
+        "id": "p12dev-0002",
+        "iteration": 2,
+        "metric": "mock_score",
+        "seed": 42,
+        "value": 0.44999999999999996
+      }
+    ],
+    "steps": [
+      "Order prior STEP_SIZE settings by the signed residual.",
+      "Use a smaller interpolation within the nearest residual bracket."
+    ]
+  },
+  "arms": {
+    "A": {
+      "agent_fingerprint": "186d77e11ae8c1ff9b5f0f6d7411cee5513a3888f55986d34c7a4ab11d6836cd",
+      "baseline": 0.25,
+      "campaign": "vf759228ec0464576A",
+      "charged_seconds": 2.7788775999997597,
+      "duplicate_experiment_rate": 0.0,
+      "execution_success_rate": 1.0,
+      "experiment_success_rate": 0.6666666666666666,
+      "experiments": [
+        "vf759228ec0464576A-0001",
+        "vf759228ec0464576A-0002",
+        "vf759228ec0464576A-0003"
+      ],
+      "exposure": [
+        null,
+        null,
+        null
+      ],
+      "hypothesis_quality": 0.5,
+      "improvement_per_gpu_hour": 518.1948280126209,
+      "net_validation_gain": 0.4,
+      "provider_calls": 6,
+      "skills_per_iteration": [
+        [],
+        [],
+        []
+      ],
+      "total_calls": 6,
+      "total_charged_seconds": 4.002507600000172
+    },
+    "B": {
+      "agent_fingerprint": "186d77e11ae8c1ff9b5f0f6d7411cee5513a3888f55986d34c7a4ab11d6836cd",
+      "baseline": 0.25,
+      "campaign": "vf759228ec0464576B",
+      "charged_seconds": 2.947564899999634,
+      "duplicate_experiment_rate": 0.0,
+      "execution_success_rate": 1.0,
+      "experiment_success_rate": 0.6666666666666666,
+      "experiments": [
+        "vf759228ec0464576B-0001",
+        "vf759228ec0464576B-0002",
+        "vf759228ec0464576B-0003"
+      ],
+      "exposure": [
+        {
+          "candidate": "935bfba34963a44c639c60fb7a8c846a06fc3fff",
+          "claimed": [],
+          "decision": "PROMOTED",
+          "metric": 0.44999999999999996,
+          "provided": [
+            [
+              "learned-d002cf7878fc95d3b80b451d",
+              1
+            ]
+          ]
+        },
+        {
+          "candidate": "1c44de5caa78ac662887477a1f02405024484c45",
+          "claimed": [],
+          "decision": "PROMOTED",
+          "metric": 0.65,
+          "provided": [
+            [
+              "learned-d002cf7878fc95d3b80b451d",
+              1
+            ]
+          ]
+        },
+        {
+          "candidate": "179c51be1bd96e4143f9a0b5edeeddf9329df59a",
+          "claimed": [],
+          "decision": "REJECTED",
+          "metric": 0.35,
+          "provided": [
+            [
+              "learned-d002cf7878fc95d3b80b451d",
+              1
+            ]
+          ]
+        }
+      ],
+      "hypothesis_quality": 0.5,
+      "improvement_per_gpu_hour": 488.53886134964455,
+      "net_validation_gain": 0.4,
+      "provider_calls": 6,
+      "skills_per_iteration": [
+        [
+          [
+            "learned-d002cf7878fc95d3b80b451d",
+            1
+          ]
+        ],
+        [
+          [
+            "learned-d002cf7878fc95d3b80b451d",
+            1
+          ]
+        ],
+        [
+          [
+            "learned-d002cf7878fc95d3b80b451d",
+            1
+          ]
+        ]
+      ],
+      "total_calls": 6,
+      "total_charged_seconds": 3.893072500000926
+    }
+  },
+  "calls": 9,
+  "candidate": [
+    "learned-d002cf7878fc95d3b80b451d",
+    1,
+    "042419861520717cbf84ecc847cbeae966e4359daaf1e54d3bf31e50e649143d"
+  ],
+  "context": "3f9bc1f0fd1ba577f0f6bdc4866a45ee17cdd58949deaf953b618a3ec8e1d1b6",
+  "decision": "REJECTED",
+  "evidence": [
+    "p12dev-0001",
+    "p12dev-0002",
+    "p12dev-0003"
+  ],
+  "follow_snapshot": [],
+  "lifecycle": [
+    "PROPOSED",
+    "CANDIDATE",
+    "DEPRECATED"
+  ],
+  "output": {
+    "method": {
+      "action": "new",
+      "counter_evidence": [
+        "p12dev-0003"
+      ],
+      "external_ids": [],
+      "interpretation": "A contracting residual could explain this direction.",
+      "limitation": "Stochastic gradients may change the residual ordering.",
+      "name": "Residual bracket advance",
+      "observations": [
+        {
+          "decision": "PROMOTED",
+          "delta": 0.19999999999999996,
+          "direction": "better",
+          "failure": null,
+          "id": "p12dev-0001",
+          "iteration": 1,
+          "metric": "mock_score",
+          "seed": 42,
+          "value": 0.44999999999999996
+        },
+        {
+          "decision": "PROMOTED",
+          "delta": 0.20000000000000007,
+          "direction": "better",
+          "failure": null,
+          "id": "p12dev-0002",
+          "iteration": 2,
+          "metric": "mock_score",
+          "seed": 42,
+          "value": 0.65
+        }
+      ],
+      "parents": [],
+      "prediction": "The paired gain should remain positive without oscillation.",
+      "problem": "Step gains may reverse past the optimum.",
+      "reason": "Probe stability near the last observed bracket.",
+      "steps": [
+        "Order prior STEP_SIZE settings by the signed residual.",
+        "Use a smaller advance within the nearest residual bracket."
+      ],
+      "tags": [
+        "scalar dynamics",
+        "bracketing"
+      ],
+      "trigger": "Successive comparable changes in the scalar step.",
+      "verification": "Compare mock_score with the immediate parent on fresh paired seeds."
+    }
+  },
+  "provider": "scripted MockProvider",
+  "remote": "NOT_RUN",
+  "seeds": [
+    103,
+    104
+  ],
+  "source": "d938eb8463b0a8940c9499c41bcde3c3083988a98986fb656c198f34ccb2ca80",
+  "study": "f759228ec0464576"
+}

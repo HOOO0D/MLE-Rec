@@ -1,0 +1,156 @@
+{
+  "baseline_confirm": [
+    {
+      "metrics": {
+        "Hit@10": 0.1921443736730361,
+        "NDCG@10": 0.06245727366741741,
+        "Recall@10": 0.10973949381592694
+      },
+      "seed": 42
+    },
+    {
+      "metrics": {
+        "Hit@10": 0.18046709129511676,
+        "NDCG@10": 0.06345567758631462,
+        "Recall@10": 0.10137203855356722
+      },
+      "seed": 43
+    },
+    {
+      "metrics": {
+        "Hit@10": 0.1740976645435244,
+        "NDCG@10": 0.05700981674498523,
+        "Recall@10": 0.09707056920432716
+      },
+      "seed": 44
+    }
+  ],
+  "baseline_first": {
+    "Hit@10": 0.18404255319148935,
+    "NDCG@10": 0.06473944873295089,
+    "Recall@10": 0.10637453562985479
+  },
+  "baseline_mean": 0.06475800444050729,
+  "baseline_seconds": 53.46928140000455,
+  "calls": 2,
+  "champion": 1,
+  "changed_files": [
+    "score.json"
+  ],
+  "confirm": [
+    {
+      "metrics": {
+        "Hit@10": 0.18577494692144372,
+        "NDCG@10": 0.06297305569581511,
+        "Recall@10": 0.10749545040946315
+      },
+      "seed": 42
+    },
+    {
+      "metrics": {
+        "Hit@10": 0.18577494692144372,
+        "NDCG@10": 0.06662975856821614,
+        "Recall@10": 0.10216063424662152
+      },
+      "seed": 43
+    },
+    {
+      "metrics": {
+        "Hit@10": 0.17940552016985137,
+        "NDCG@10": 0.05835183494172181,
+        "Recall@10": 0.09796995585212147
+      },
+      "seed": 44
+    }
+  ],
+  "delta": 0.0011975617036302465,
+  "experiment_id": "p9-bpr-score-v1-0001",
+  "freeze_sha256": "bfa12cae6430fc4e5c9ca6d1f9979146e12bffd28da469392cdbb83f30930718",
+  "gates": {
+    "G0": "PASS",
+    "G1": "PASS",
+    "G2": "PASS",
+    "G3": "PASS",
+    "G4": "PASS"
+  },
+  "git_commit": "dd35b7e88bdea766484f02aefb79389927678d5a",
+  "gpu_seconds": 59.37798290000137,
+  "mode": "bpr-score-v1",
+  "new_memory_items": {
+    "episode": "p9-bpr-score-v1-0001",
+    "failures": [],
+    "semantic": []
+  },
+  "parent_commit": "8b8e61833adb1cf9740b9f8b7da89788debaa9f4",
+  "parent_score_sha256": "7d455ea47ecacbc1f8ca07ff86b782553f2ecb85acee26c4f79fea016d4fb8dd",
+  "promotion_status": "PROMOTED",
+  "proposal_sha256": "8c8bed248500a4555280b3b60aca062349fba88701c58752ac1b5f5bda27a006",
+  "protocol_hash": "59258ccb632006fb35b4c35e0091764838c83b3c9efb3cbf54e0a392f7c9996d",
+  "provider": "offline_reply",
+  "reason": "passed configured threshold on 3 seed(s)",
+  "score_sha256": "cc44ba3ca2c41112b193f18108028649eaa0ae368001144d5d639319cd15f737",
+  "score_spec": {
+    "tree": [
+      "sum",
+      [
+        "mul",
+        "u",
+        [
+          "tanh",
+          "i"
+        ]
+      ]
+    ],
+    "version": "bpr-score-v1"
+  },
+  "score_witnesses": {
+    "42": {
+      "confirm": "170c269989b586fe8529987e5784ef3821d4a58d4c7ef4fabdfccbcdbf0c86c6",
+      "evaluate": "170c269989b586fe8529987e5784ef3821d4a58d4c7ef4fabdfccbcdbf0c86c6",
+      "train": "170c269989b586fe8529987e5784ef3821d4a58d4c7ef4fabdfccbcdbf0c86c6"
+    },
+    "43": {
+      "confirm": "e1aa380e24aed580ef8c56884cbaee50431fb7fe4c5a67766ecf219035ed4e10",
+      "evaluate": "e1aa380e24aed580ef8c56884cbaee50431fb7fe4c5a67766ecf219035ed4e10",
+      "train": "e1aa380e24aed580ef8c56884cbaee50431fb7fe4c5a67766ecf219035ed4e10"
+    },
+    "44": {
+      "confirm": "0ed82afb76170cead7d009a2678ac14f702bd3ca03bc688a84dc5514fc4c274c",
+      "evaluate": "0ed82afb76170cead7d009a2678ac14f702bd3ca03bc688a84dc5514fc4c274c",
+      "train": "0ed82afb76170cead7d009a2678ac14f702bd3ca03bc688a84dc5514fc4c274c"
+    }
+  },
+  "search": [
+    {
+      "checkpoint_hash": "4193e147468069ddb4055143505f9a68c910094ec1c09c559a5baec0972bbf55",
+      "metrics": {
+        "Hit@10": 0.1925531914893617,
+        "NDCG@10": 0.06612800749209927,
+        "Recall@10": 0.11661263086795003
+      },
+      "seed": 42
+    },
+    {
+      "checkpoint_hash": "8d3bee27dbf7cbf7524cd4726e4e41a1b811bdf9417a865a22c854ad34558f69",
+      "metrics": {
+        "Hit@10": 0.18723404255319148,
+        "NDCG@10": 0.06490841863470063,
+        "Recall@10": 0.10632218844984802
+      },
+      "seed": 43
+    },
+    {
+      "checkpoint_hash": "3aac5a92f2d0c029de3e0f73cca58622101dc35f9be2b3006322e690573dc700",
+      "metrics": {
+        "Hit@10": 0.20106382978723406,
+        "NDCG@10": 0.06683027230561274,
+        "Recall@10": 0.1165066700439041
+      },
+      "seed": 44
+    }
+  ],
+  "search_ndcg": 0.06595556614413754,
+  "status": "COMPLETED",
+  "training_time": 30.95446069999889,
+  "worker_seconds": 112.84726430000592
+}

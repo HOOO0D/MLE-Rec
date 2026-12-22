@@ -16,10 +16,18 @@ def quantile(ordered, p):
     return ordered[max(0, math.ceil(len(ordered) * p) - 1)]
 
 
+P7_VERSION = "p7-observe-v1"
+
+
+def prefix_hash(items):
+    return hashlib.sha256(" ".join(map(str, items)).encode("ascii")).hexdigest()
+
+
 class DatasetProfiler:
-    def profile(self, train: Path, manifest: dict) -> tuple[dict, dict]:
+    def profile(self, train: Path, manifest: dict, *, p7=False) -> tuple[dict, dict]:
         start = time.perf_counter()
         counts, lengths = Counter(), []
+        prefixes = []
         sha = hashlib.sha256()
         with train.open("rb") as f:
             for line in f:
@@ -28,6 +36,8 @@ class DatasetProfiler:
                 if user != len(lengths) or not items or len(items) != len(set(items)):
                     raise ValueError("invalid training histories")
                 lengths.append(len(items))
+                if p7:
+                    prefixes.append(prefix_hash(items))
                 counts.update(items)
         lengths.sort()
         n, m, total = len(lengths), len(counts), sum(lengths)
@@ -38,6 +48,10 @@ class DatasetProfiler:
                 raise ValueError("training manifest mismatch")
         head = sorted(counts, key=lambda i: (-counts[i], i))[:math.ceil(m * .2)]
         groups = dict(head=head, activity_cut=stats.median(lengths), length_cut=quantile(lengths, .90))
+        if p7:
+            active = sum(x > groups["activity_cut"] for x in lengths)
+            groups.update(version=P7_VERSION, prefixes=prefixes,
+                          population=dict(active=active, less_active=n-active))
         density = total / (n*m)
         values = dict(number_of_users=n, number_of_items=m, number_of_interactions=total,
                       interaction_density=density, sparsity=1-density,
@@ -222,6 +236,78 @@ class TrainingDiagnostics:
         grad.update(samples=len(self.samples), interval=self.collector.interval, seconds=self.seconds)
         return dict(training_diagnostics=dict(epochs=rows, observations=dynamics(rows)),
                     gradient_statistics=grad, embedding_statistics=embeddings)
+
+
+class P7Search:
+    """Observe the same score batches as measure(). Never evaluate an extra candidate."""
+
+    def __init__(self, groups):
+        self.groups = groups
+        self.head = set(groups["head"])
+
+    def measure(self, entry, path, protocol, score):
+        import numpy as np
+        start = time.perf_counter()
+        records = {}
+        for line in path.read_text(encoding="ascii").splitlines():
+            uid, targets, prefix = line.split("\t")
+            uid = int(uid)
+            seen = list(map(int, prefix.split()))
+            if (not 0 <= uid < len(self.groups["prefixes"])
+                    or prefix_hash(seen) != self.groups["prefixes"][uid]):
+                raise ValueError("Search prefix mismatch")
+            records[uid] = (set(map(int, targets.split())), seen)
+        activity = {name: [] for name in self.groups["population"]}
+        counts = {name: Counter() for name in ("head", "tail")}
+        self.seconds = time.perf_counter()-start
+
+        def observe(users, catalog):
+            scores = score(users, catalog)
+            tick = time.perf_counter()
+            if scores.shape != (len(users), len(catalog)) or not np.isfinite(scores).all():
+                raise ValueError("invalid scores")
+            for uid, row in zip(users, scores, strict=True):
+                targets, seen = records[uid]
+                mask = np.ones(len(catalog), dtype=bool)
+                mask[np.asarray(seen)-1] = False
+                top = set(catalog[mask][np.argsort(-row[mask], kind="stable")[:10]])
+                for name, subset in (("head", targets & self.head), ("tail", targets - self.head)):
+                    if subset:
+                        counts[name].update(users=1, targets=len(subset), hits=len(top & subset))
+            self.seconds += time.perf_counter()-tick
+            return scores
+
+        means, results = entry.measure(path, protocol, observe)
+        tick = time.perf_counter()
+        for uid, metrics in results.items():
+            key = "active" if len(records[uid][1]) > self.groups["activity_cut"] else "less_active"
+            activity[key].append(metrics)
+        total = sum(c["targets"] for c in counts.values())
+        groups = {}
+        for key, rows in activity.items():
+            n, base = len(rows), self.groups["population"][key]
+            groups[key] = dict(users=n, train_users=base, coverage=n/base if base else None,
+                               metrics={k: stats.fmean(r[k] for r in rows) for k in means} if n >= 2 else None,
+                               missing=None if n >= 2 else "empty" if not n else "fewer than two users")
+        for key, c in counts.items():
+            n = c["targets"]
+            groups[key] = dict(users=c["users"], targets=n, share=n/total,
+                               recall=c["hits"]/n if c["users"] >= 2 else None,
+                               missing=None if c["users"] >= 2 else "empty" if not n else "fewer than two users")
+        self.seconds += time.perf_counter()-tick
+        self.result = dict(version=P7_VERSION, activity_cut=self.groups["activity_cut"],
+                           head_items=len(self.head), groups=groups, seconds=self.seconds)
+        return means, results
+
+    def evaluate(self, entry, model, path, protocol):
+        start = time.perf_counter()
+        means, users = self.measure(entry, path, protocol, entry.model_scores(model))
+        Path("ranking.json").write_text(json.dumps(dict(seconds=time.perf_counter()-start, users=users),
+                                                   allow_nan=False), encoding="ascii")
+        return means
+
+    def finish(self):
+        return dict(evaluation_diagnostics=self.result)
 
 
 class EvaluationDiagnostics:

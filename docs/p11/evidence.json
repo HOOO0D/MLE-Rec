@@ -1,0 +1,101 @@
+{
+  "capture": {
+    "baseline": 0.4005149978319906,
+    "bytes": 920,
+    "calls": 4,
+    "config": "08f725e3a992a6d286aa761b2f2cca33ab73ebcdf3811108fbc5d23870a6f4cb",
+    "evidence_sha256": "cce1bc4e6f4514ca486b69ed6335a794c2b6cfb4e6eea9280ebe8070bb85915d",
+    "link": {
+      "change": "81e84f464e867f137c282ee76e418dfa2eddb5c554152e5153c888be22f612a2",
+      "claim": "In this fixture tanh bounds each item coordinate but may attenuate gradients.",
+      "evidence_id": "EV:external:a2fae26f91c477153ee16a1b431e8206e7d2b01660d8de68cf54d1ee90483f2e",
+      "experiment": "p11tiny-0001",
+      "hypothesis": "ac549b1d087032b9a64c2a14e9065ce52276d8635e43f6831868ead9f18f3121",
+      "parent": "98b5ba5783a6442b3125198bc597ec9dfee80708",
+      "snapshot": "8f5ec2c8ea321b52eebc1f0dfc8c991328eadec1f52d15e5601baa4fecca10d9",
+      "source_id": "SRC-2ee0e08c675965e8f22dcbad",
+      "version": "700b2db3fdf0832c9874bdcf65aaeadb405709ef51d3c71f9e5835a3dd5dc7de"
+    },
+    "manifest_sha256": "8c57381737eaadbf6490eb82f5db035c1867c6b557aec43eae07a0d438fb9f3b",
+    "query": {
+      "limit": 3,
+      "purpose": "Can bounding item vectors help low Search NDCG",
+      "query": "bounded embedding",
+      "source": "europepmc"
+    },
+    "rank": 1,
+    "requests": 2,
+    "result": {
+      "candidate": "c6f1f785362c5145959d550130acba3fb81a59ee",
+      "decision": "REJECTED",
+      "evidence_id": "EV:external:a2fae26f91c477153ee16a1b431e8206e7d2b01660d8de68cf54d1ee90483f2e",
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "FAIL",
+        "G4": "NOT_VERIFIABLE"
+      },
+      "metric": 0.4005149978319906
+    },
+    "score_sha256": "cc44ba3ca2c41112b193f18108028649eaa0ae368001144d5d639319cd15f737",
+    "selection": {
+      "count": 1,
+      "kind": "body",
+      "source_id": "SRC-2ee0e08c675965e8f22dcbad",
+      "start": 1
+    },
+    "tool_seconds": 0.9937685000004421
+  },
+  "live": "NOT_RUN",
+  "origin": "fixture",
+  "replay": {
+    "baseline": 0.4005149978319906,
+    "bytes": 0,
+    "calls": 4,
+    "config": "611eda3f1d5ae7059b9038ff35686c263038e7c6c0d32605796f3696237fd3af",
+    "evidence_sha256": "cce1bc4e6f4514ca486b69ed6335a794c2b6cfb4e6eea9280ebe8070bb85915d",
+    "link": {
+      "change": "81e84f464e867f137c282ee76e418dfa2eddb5c554152e5153c888be22f612a2",
+      "claim": "In this fixture tanh bounds each item coordinate but may attenuate gradients.",
+      "evidence_id": "EV:external:a2fae26f91c477153ee16a1b431e8206e7d2b01660d8de68cf54d1ee90483f2e",
+      "experiment": "p11replay-0001",
+      "hypothesis": "ac549b1d087032b9a64c2a14e9065ce52276d8635e43f6831868ead9f18f3121",
+      "parent": "db93ec479869a511ed6bb6c6c21d0e59f6342c94",
+      "snapshot": "8f5ec2c8ea321b52eebc1f0dfc8c991328eadec1f52d15e5601baa4fecca10d9",
+      "source_id": "SRC-2ee0e08c675965e8f22dcbad",
+      "version": "700b2db3fdf0832c9874bdcf65aaeadb405709ef51d3c71f9e5835a3dd5dc7de"
+    },
+    "manifest_sha256": "8c57381737eaadbf6490eb82f5db035c1867c6b557aec43eae07a0d438fb9f3b",
+    "query": {
+      "limit": 3,
+      "purpose": "Can bounding item vectors help low Search NDCG",
+      "query": "bounded embedding",
+      "source": "europepmc"
+    },
+    "rank": 1,
+    "requests": 0,
+    "result": {
+      "candidate": "749a402df69041f349314eb6c1a1975f8db4e4d5",
+      "decision": "REJECTED",
+      "evidence_id": "EV:external:a2fae26f91c477153ee16a1b431e8206e7d2b01660d8de68cf54d1ee90483f2e",
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "FAIL",
+        "G4": "NOT_VERIFIABLE"
+      },
+      "metric": 0.4005149978319906
+    },
+    "score_sha256": "cc44ba3ca2c41112b193f18108028649eaa0ae368001144d5d639319cd15f737",
+    "selection": {
+      "count": 1,
+      "kind": "body",
+      "source_id": "SRC-2ee0e08c675965e8f22dcbad",
+      "start": 1
+    },
+    "tool_seconds": 0.000191100003576139
+  },
+  "source_manifest": "a9c0a080ee7d8d4f3b291f56b16f502f4fcabab5ff0d1e51610409cbdfd71309"
+}

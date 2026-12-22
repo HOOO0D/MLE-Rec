@@ -28,6 +28,14 @@ def terms(text: str) -> set[str]:
     return set(re.findall(r"\w{2,}", text.lower()))
 
 
+def lexical_score(t, tokens, row, same_scope, other_campaign):
+    overlap = len(tokens & terms(row["hypothesis"] + " " + row["modification_summary"]))
+    model = row["backbone"] == t.backbone_name
+    dataset = row["dataset"] == t.dataset_name
+    if overlap or model or dataset:
+        return (same_scope, model, dataset, row["task"] == t.task_type, overlap, other_campaign)
+
+
 def size(obj) -> int:
     return len(dump(obj).encode("utf-8"))
 
@@ -56,6 +64,8 @@ class References:
 
 class Memory:
     def __init__(self, base: Path, db: sqlite3.Connection):
+        self.base = base.resolve()
+        self.encoder = self.encoder_path = None
         self.bind(base, db)
         self.external: ExternalKnowledge = References(db)
 
@@ -87,11 +97,38 @@ class Memory:
             if sig == signature:
                 match.update(status="EXACT", related=eid)
                 break
+
+            # 字符串相似度而非语义相似度
             if match["status"] == "NEW" and SequenceMatcher(
                 None, r["hypothesis"].lower()[:512], json.loads(hyp)["hypothesis"].lower()[:512]
             ).ratio() >= 0.8:
                 match.update(status="SIMILAR", related=eid)
         return match
+
+    @staticmethod
+    def _episode_values(t, s, r, scope, subject):
+        """Canonical archive columns except the timestamp, also used for read-only checks."""
+        duplicate = r["duplicate"]
+        hypothesis = {k: r[k] for k in ("hypothesis", "plan", "modification_summary")}
+        if "structured_proposal" in r:
+            hypothesis["structured_proposal"] = r["structured_proposal"]
+        # A rolled-back Store.save may retry with the already enriched dict.
+        if "research_trace" in r:
+            hypothesis["research_trace"] = r["research_trace"]
+        facts = {k: v for k, v in r.items() if k not in (*hypothesis, "reflection", "structured_reflection", "repair_history")}
+        facts.update(subject, scope=scope)
+        if (s.get("study") or {}).get("batch"):
+            facts["memory_group"] = s["study"]["batch"]
+        hypotheses = dict(hypothesis, repairs=[h.get("structured_proposal") or h.get("hypothesis")
+                                                for h in r.get("repair_history", [])])
+        facts["repair_history"] = [{k: v for k, v in h.items() if k not in ("hypothesis", "structured_proposal")}
+                                   for h in r.get("repair_history", [])]
+        projection = summary(r)
+        projection["duplicate"] = duplicate["status"]
+        projection["execution_status"] = r["execution_status"]
+        return (r["experiment_id"], t.campaign_id, r["iteration"], scope, t.backbone_name, t.dataset_name, t.task_type,
+                duplicate["signature"], duplicate["direction"], dump(facts), dump(hypotheses),
+                dump({k: r[k] for k in ("reflection", "structured_reflection") if k in r}), dump(projection))
 
     def archive(self, t: TaskSpec, s: Record, r: Record) -> None:
         eid, i = r["experiment_id"], r["iteration"]
@@ -105,24 +142,9 @@ class Memory:
         parent = {}
         if r["parent_experiment_id"]:
             parent = self.episode(r["parent_experiment_id"])["OBSERVED_FACT"]
-        duplicate = self.match(t, scope, parent, r)
-        r["duplicate"] = duplicate
-        hypothesis = {k: r[k] for k in ("hypothesis", "plan", "modification_summary")}
-        if "structured_proposal" in r:
-            hypothesis["structured_proposal"] = r["structured_proposal"]
-        facts = {k: v for k, v in r.items() if k not in (*hypothesis, "reflection", "structured_reflection", "repair_history")}
-        facts.update(subject, scope=scope)
-        hypotheses = dict(hypothesis, repairs=[h.get("structured_proposal") or h.get("hypothesis")
-                                                for h in r.get("repair_history", [])])
-        facts["repair_history"] = [{k: v for k, v in h.items() if k not in ("hypothesis", "structured_proposal")}
-                                   for h in r.get("repair_history", [])]
-        projection = summary(r)
-        projection["duplicate"] = duplicate["status"]
-        projection["execution_status"] = r["execution_status"]
-        self.db.execute("""INSERT INTO mem.episodes VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
-            (eid, t.campaign_id, i, scope, t.backbone_name, t.dataset_name, t.task_type,
-             duplicate["signature"], duplicate["direction"], dump(facts), dump(hypotheses),
-             dump({k: r[k] for k in ("reflection", "structured_reflection") if k in r}), dump(projection), now()))
+        r["duplicate"] = self.match(t, scope, parent, r)
+        values = self._episode_values(t, s, r, scope, subject)
+        self.db.execute("""INSERT INTO mem.episodes VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)""", (*values, now()))
         for pattern in r.get("failure_patterns", []):
             attempt = pattern["supporting_evidence"]["attempt"]
             attempted = (r.get("repair_history", []) + [r])[attempt]
@@ -137,7 +159,15 @@ class Memory:
             self.distill(t, scope, r, parent, subject, s)
         if s.get("campaign"):
             from .distillation import persist
+            if s["campaign"]["skill_mode"] == "LEARNED_V1":
+                from . import learned
+                learned.persist(self, t, s, subject, r)
             persist(self,scope,subject,r)
+            comparison = (s.get("study") or {}).get("comparison") or {}
+            if i and (comparison.get("skill_cycle") == "bootstrap-v1" or "decision" in comparison):
+                from . import research_trace
+                if research_trace.enabled(s):
+                    research_trace.persist(self, t, s, r)
 
     def distill(self, t: TaskSpec, scope: str, r: Record, parent: Record, subject: Record,
                 state: Record) -> None:
@@ -189,7 +219,7 @@ class Memory:
             self.db.execute("INSERT OR REPLACE INTO mem.semantic VALUES(?,?,?,?,?,?)",
                             (digest([scope, "DATASET_PROFILE"]), scope, "DATASET_PROFILE",
                              dump([{"id": p["experiment_id"]} for p in measured]), dump(profile), now()))
-        if not triggers or state.get("campaign",{}).get("skill_mode") in ("STATIC","LLM_DISTILL"):
+        if not triggers or state.get("campaign",{}).get("skill_mode") in ("STATIC","LLM_DISTILL","LEARNED_V1"):
             return
         versions = []
         groups = {}
@@ -235,7 +265,11 @@ class Memory:
         self.db.execute("INSERT INTO mem.distillations VALUES(?,?,?,?)",
                         (current, dump(triggers), dump(versions), now()))
 
-    def retrieve(self, t: TaskSpec, state: Record, query: str, *, exclude: str = "") -> Record:
+    def retrieve(self, t: TaskSpec, state: Record, query: str, *, exclude: str = "",
+                 trace=None, rebuild=False) -> Record:
+        if state.get("campaign", {}).get("retrieval") is not None:
+            from .retrieval import search
+            return search(self, t, state, query, exclude, trace if trace is not None else {}, rebuild=rebuild)
         scope = scope_of(t, state)
         result = dict(recent=[], skills=[], experiments=[], failures=[], semantic=[], external=[])
         budget = t.memory_context_bytes
@@ -286,20 +320,19 @@ class Memory:
                 SELECT id,campaign,scope,backbone,dataset,task,projection FROM mem.episodes
                 WHERE iteration>0 AND id!=? ORDER BY rowid DESC""", (exclude,)):
             p = json.loads(data)
-            overlap = len(tokens & terms(p["hypothesis"] + " " + p["modification_summary"]))
-            if not (overlap or backbone == t.backbone_name or dataset == t.dataset_name):
+            score = lexical_score(t, tokens, dict(p, backbone=backbone, dataset=dataset, task=task),
+                                  scope == other, campaign != t.campaign_id)
+            if score is None:
                 continue
             label = ("CROSS_BACKBONE_REFERENCE" if backbone != t.backbone_name else
                      "SAME_SCOPE" if scope == other else "CONTEXT_REFERENCE")
-            score = (scope == other, backbone == t.backbone_name, dataset == t.dataset_name,
-                     task == t.task_type, overlap, campaign != t.campaign_id)
             ranked.append((score, dict(id=eid, backbone=backbone, dataset=dataset, task=task,
                 applicability=label, hypothesis=p["hypothesis"][:240],
                 interpretation=(p["reflection"] or "")[:160], decision=p["promotion_status"],
                 validation_delta=p.get("delta"), modification=p["modification_summary"][:160])))
         for _, reference in sorted(ranked, key=lambda pair: pair[0], reverse=True)[:8]:
             append("experiments", reference)
-        if not state.get("study"):
+        if not state.get("study") and state.get("campaign", {}).get("literature", {}).get("mode", "local") == "local":
             for ref in self.external.search(f"{t.backbone_name} {t.dataset_name} {query}", 3):
                 append("external", ref)
         return result

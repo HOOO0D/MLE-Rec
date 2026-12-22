@@ -43,11 +43,18 @@ class CampaignSpec:
     activation_boundaries: tuple[int, ...] = ()
     study_budget: int = 0
     predecessor: str | None = None
+    retrieval: Record | None = None
+    literature: Record | None = None
+    actions: Record | None = None
 
     def resolve(self, task: TaskSpec, state: Record, snapshot: list) -> Record:
         require(self.stage in ("OFFLINE", "PREFLIGHT", "PILOT", "FULL", "BENCHMARK"), "invalid stage")
         require(self.research_objective.strip() and self.skill_mode in
-                ("STATIC", "RULE_DISTILL", "LLM_DISTILL", "VALIDATED_EVOLUTION"), "invalid campaign")
+                ("STATIC", "RULE_DISTILL", "LLM_DISTILL", "VALIDATED_EVOLUTION", "LEARNED_V1"), "invalid campaign")
+        if self.skill_mode == "LEARNED_V1":
+            require(task.context_mode == "ENHANCED_CONTEXT" and
+                    (state.get("study") or {}).get("comparison", {}).get("memory", True),
+                    "learned skills require visible evidence")
         for limit in (self.max_wall_seconds, self.max_consecutive_failures, self.max_uninformative,
                       self.max_invalid, self.stagnation_patience):
             require(type(limit) is int and limit > 0, "positive campaign limits required")
@@ -62,7 +69,7 @@ class CampaignSpec:
         else:
             require(not self.activation_boundaries and not self.study_budget, "frozen skills required")
         if self.stage!="BENCHMARK":
-            require((self.stage == "OFFLINE") == (task.provider == "mock"), "provider/stage mismatch")
+            require((self.stage == "OFFLINE") == (task.provider in ("mock", "offline_reply")), "provider/stage mismatch")
         provider = settings() if task.provider=="openai_compatible" else dict(model=task.provider)
         require(self.max_api_estimated_cost is None or provider.get("usd_per_million"),
                 "local cost cap requires explicit provider prices")
@@ -85,6 +92,12 @@ class CampaignSpec:
 
 
 def initialize(root, db, task, state, config):
+    if config.retrieval is not None:
+        from .retrieval import policy
+        policy(config.retrieval)
+        require(task.context_mode == "ENHANCED_CONTEXT", "retrieval requires enhanced context")
+        require(config.skill_mode not in ("LLM_DISTILL", "LEARNED_V1") or config.retrieval["mode"] != "off",
+                "off retrieval cannot send archived evidence to distillation")
     if config.stage=="BENCHMARK":
         require((state.get("study") or {}).get("comparison") and task.context_mode=="ENHANCED_CONTEXT"
                 and task.mutation_policy.get("level","L0") in ("L0","L1"),"expected frozen finite study")
@@ -130,9 +143,35 @@ def initialize(root, db, task, state, config):
     if config.stage=="BENCHMARK":
         snapshot=state["study"]["skills"]
     spec = config.resolve(task, state, snapshot)
+    if config.literature is None:
+        spec.pop("literature")
+    else:
+        from .sources import policy
+        spec["literature"] = policy(config.literature, study=bool(state.get("study")))
+        if spec["literature"]["mode"] not in ("off", "local"):
+            require(task.context_mode == "ENHANCED_CONTEXT", "source tools require enhanced context")
+    if config.retrieval is None:
+        spec.pop("retrieval")
+    else:
+        from .embedding import BGE
+        from .retrieval import policy
+        spec["retrieval"] = policy(config.retrieval)
+        spec["memory_policy"]["encoder_sha256"] = BGE.fingerprint
+    if task.provider == "offline_reply":
+        spec.update(replies_sha256=digest(state["replies"]), mutation_mode=task.mutation_mode)
+    if config.actions is None:
+        spec.pop("actions")
+    else:
+        from .actions import configure
+        configure(spec, state, task)
+        if not spec["actions"]["skills"]:
+            snapshot = []
+            spec["skill_policy"]["active_snapshot"] = []
     if config.stage=="BENCHMARK":
         from .ablation import PROMPT
         spec.update(comparison_hash=digest(state["study"]),prompt_version=PROMPT)
+        if state["study"]["comparison"].get("protocol")=="p7-v15":
+            spec.update(prompt_version="p7-v15/"+task.mutation_mode,mutation_mode=task.mutation_mode)
     state.update(campaign=spec, campaign_hash=digest(spec), skill_snapshot=snapshot,
                  started_at=time.time(), counters={}, interventions=[], used_studies=[])
     write(root/"campaign_spec.json", dump(spec))
@@ -141,6 +180,8 @@ def initialize(root, db, task, state, config):
 def check(manager):
     s = manager.state
     spec = s["campaign"]
+    if manager.task.provider == "offline_reply":
+        require(spec["replies_sha256"] == digest(s["replies"]), "offline replies changed")
     require(digest(spec) == s["campaign_hash"] == digest(json.loads(
         (manager.root/"campaign_spec.json").read_text(encoding="utf-8"))), "campaign spec changed")
     if spec["stage"]=="BENCHMARK":
@@ -163,6 +204,19 @@ def accounting(rows):
                 missing_cost=sum(c.get("estimated_usd") is None for c in calls))
 
 
+# The compact profile bounds the entire serialized request, not a truncated view.
+# The gateway must also enforce the exact token and price limits independently.
+WINDOW = "compact-v1"
+BODY_LIMIT = 12000
+INPUT_LIMIT = BODY_LIMIT + 1024
+
+
+def input_reservation(spec):
+    if (spec.get("actions") or {}).get("window") == WINDOW:
+        return INPUT_LIMIT
+    return spec["memory_policy"]["prompt_bytes"] + 8192
+
+
 def exhausted(s, rows, *, reserve=False):
     spec = s["campaign"]
     if not wall(s):
@@ -171,7 +225,7 @@ def exhausted(s, rows, *, reserve=False):
         return "MAX_API_CALLS"
     usage = accounting(rows)
     # Input bytes plus instruction/framing allowance and 2048 completion tokens.
-    inp = spec["memory_policy"]["prompt_bytes"] + 8192
+    inp = input_reservation(spec)
     cap = spec["max_api_tokens_if_supported"]
     if cap and (usage["missing_tokens"] or usage["tokens"] + (inp+2048 if reserve else 1) > cap):
         return "TOKEN_BUDGET_OR_UNKNOWN_USAGE"
@@ -188,22 +242,36 @@ class Pause(Exception):
     pass
 
 
+def call_key(row, op):
+    key = f"{row['phase']}/{row['repairs']}/{op}"
+    if row.get("parent_method_sha256"):
+        key += "/"+row["parent_method_sha256"]+"/"+row["parent_commit"]
+    return key + "/" + row["actions"][-1]["id"] if op == "research_action_enhanced" else key
+
+
 def invoke(manager, row, op, action):
     s = manager.state
     if "campaign" not in s:
         manager.charge_call(row, op)
         return action()
     spec, db = s["campaign"], manager.db
-    if manager.task.provider=="local_policy":
+    if manager.task.provider=="local_policy" and spec.get("actions"):
+        manager.agent.provider.draw=row["iteration"]-1
+    if manager.task.provider=="local_policy" and op != "learn_skill_enhanced" and not spec.get("actions"):
         manager.agent.provider.draw=row["iteration"]-1
         row.setdefault("local_operations",[]).append(op)
         return action()
-    key = f"{row['phase']}/{row['repairs']}/{op}"
+    key = call_key(row, op)
     cached = row.get("operation_results", {})
     if key in cached:
         return cached[key]
     entries = row.setdefault("llm_calls", [])
     previous = [c for c in entries if c.get("key") == key]
+    if previous and spec.get("actions") and previous[-1]["status"] in (
+            "PENDING", "UNKNOWN_AFTER_INTERRUPT", "NETWORK_ERROR"):
+        from .actions import pause
+        previous[-1]["status"] = "UNKNOWN_AFTER_INTERRUPT"
+        pause(manager, row)
     if previous and previous[-1]["status"] == "PENDING":
         previous[-1]["status"] = "UNKNOWN_AFTER_INTERRUPT"
         db.save(s, row, "unresolved_api_reservation")
@@ -226,11 +294,21 @@ def invoke(manager, row, op, action):
         call = entries[-1]
         try:
             value = action()
+            if call.get("window") == WINDOW and (
+                    call.get("input_tokens") is None or call.get("output_tokens") is None or
+                    call.get("estimated_usd") is None or call["input_tokens"] > INPUT_LIMIT or
+                    call["output_tokens"] > 2048 or call.get("reported_model") != call["model"]):
+                from .actions import pause
+                call["status"] = "UNKNOWN_AFTER_INTERRUPT"
+                pause(manager, row)
         except ProviderUnavailable as exc:
             code = call.get("http_status")
             call["classification"] = "API_FAILURE"
             if call["status"] == "PENDING":
                 call["status"] = "NETWORK_ERROR"
+            if spec.get("actions") and code is None:
+                from .actions import pause
+                pause(manager, row)
             if code in (401, 403):
                 s.update(status="PAUSED", provider_error="API_FAILURE authentication")
                 db.save(s, row, "authentication_pause")
@@ -241,6 +319,9 @@ def invoke(manager, row, op, action):
         except (ValueError, RuntimeError, KeyError, TypeError, AttributeError) as exc:
             if "forbidden" in str(exc) or "secret" in str(exc):
                 raise
+            if call.get("window") == WINDOW and call.get("sent") is False:
+                s["reason"] = "REQUEST_WINDOW_EXCEEDED"
+                raise RuntimeError("compact request blocked before transport") from exc
             call.update(classification="INVALID_RESPONSE", status="INVALID_RESPONSE")
             if len(previous) >= spec["invalid_retries"]:
                 raise RuntimeError("INVALID_RESPONSE retries exhausted") from exc
@@ -265,6 +346,8 @@ def boundary(manager, iteration):
     scope = scope_of(manager.task, s)
     old = {a["skill_id"]: a for a in s["skill_snapshot"]}
     for skill in library.list(scope, "ACTIVE"):
+        if skill.get("strategy") == "LEARNED_V1" and skill["group"] != (s.get("study") or {}).get("batch"):
+            continue
         studies = skill["validation_ids"]
         if not studies or len(s["used_studies"]) >= (1 if benchmark else spec["study_budget"]):
             continue

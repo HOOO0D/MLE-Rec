@@ -1,0 +1,57 @@
+{
+  "off": {
+    "actions": [
+      [
+        "memory",
+        "submit"
+      ],
+      [
+        "memory",
+        "submit"
+      ]
+    ],
+    "calls": 6,
+    "observations": 2,
+    "protocol": "3f3ed0b318d91e6d90dd5356f4639fbe77f087ffa20466d579e9f1f6444cc3d9",
+    "records": "042ba1a5ea941ca794b9c1b8c90a9d3f1a1e78f94ca90e942d6c9b37f1c6a88c",
+    "seal": "9bb7facdc89f13f64ce6479220f5068ff1f2f95ffb8e3d176bdc1a752c04a54c",
+    "seconds": 82.76333830000067,
+    "setup": 0,
+    "tools": 0.0018798999999489752,
+    "views": 4,
+    "worker": 82.76145840000072
+  },
+  "on": {
+    "actions": [
+      [
+        "memory",
+        "diagnose",
+        "submit"
+      ],
+      [
+        "memory",
+        "compare",
+        "diagnose",
+        "submit"
+      ]
+    ],
+    "calls": 9,
+    "observations": 5,
+    "protocol": "61d4ab922ff3fdc45991ab1e23fe3f7fa9977c73f4307bf583a2b8c4d015370f",
+    "records": "042ba1a5ea941ca794b9c1b8c90a9d3f1a1e78f94ca90e942d6c9b37f1c6a88c",
+    "seal": "e3f8e67e6d92db8f2b0d339ded7c6c4dd740580782a313ee6aa79fcc8885d1f6",
+    "seconds": 83.67788510000014,
+    "setup": 0.006890800000064701,
+    "tools": 0.018984499999760374,
+    "views": 7,
+    "worker": 83.65200980000031
+  },
+  "ordinary": {
+    "evidence": [
+      "EV:action:872fa2455ef7dd6cd88d68c8"
+    ],
+    "experiment": "ordinary-0001",
+    "submission": "018e600b3ae02ac113b707d9b57dfdc6dd9b04c2f14b9b354a92be003aee145a",
+    "trials": 3
+  }
+}

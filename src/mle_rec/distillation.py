@@ -38,6 +38,9 @@ def validate(ctx, reply):
 
 def prepare(manager, row):
     state, t = manager.state, manager.task
+    if state["campaign"]["skill_mode"] == "LEARNED_V1":
+        from . import learned
+        return learned.prepare(manager, row)
     if (not row["iteration"] or state["campaign"]["skill_mode"]!="LLM_DISTILL"
             or row["iteration"] % t.distill_interval):
         return

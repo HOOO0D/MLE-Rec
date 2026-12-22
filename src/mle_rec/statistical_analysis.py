@@ -126,6 +126,7 @@ def csv_file(path,columns,data):
 
 def generate(root:Path, out:Path, *, outcomes=None, gpu_price=None):
     spec,t=load(root)
+    require(spec["version"]!="p7-v15","development report only")
     seal=read(root/"sealed.json")
     require(seal["batch"]==digest(spec),"invalid seal")
     hidden={}

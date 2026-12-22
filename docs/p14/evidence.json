@@ -1,0 +1,760 @@
+{
+  "candidate": "59bd1ca36a1e029af98640d5d8b445eeae44fc8dc06fec2f658fe358fde97444",
+  "batches": {
+    "p14-paired": {
+      "verified": {
+        "baseline": "874f3262d53f5d14da2fbb3f06ea9b6456013b2b421ad152d7bea56bb70224ed",
+        "cells": [
+          "Random_17",
+          "Memory_17",
+          "Agent_17",
+          "Generated_17"
+        ],
+        "commands": 16,
+        "negative": 6,
+        "paired_comparisons": 3,
+        "reference_checked": true,
+        "report": "aadc3656e506aef1ed8bce8e40847bfe6de3ad1b62e3e5fa8fc631add736cc5d",
+        "seal": "9c90ed28d1a339b869f56fddb7cfc7de9d4e76691b55021f6e9c8c17bcb089c2"
+      },
+      "commands": [
+        {
+          "command": "--help",
+          "entry": "study_runner.py",
+          "exit": 0,
+          "expected": null
+        },
+        {
+          "command": "freeze",
+          "entry": "study_runner.py",
+          "exit": 0,
+          "expected": null
+        },
+        {
+          "command": "--vault",
+          "entry": "p7_final.py",
+          "exit": 1,
+          "expected": "unsealed"
+        },
+        {
+          "command": "run",
+          "entry": "study_runner.py",
+          "exit": 0,
+          "expected": null
+        },
+        {
+          "command": "run",
+          "entry": "study_runner.py",
+          "exit": 0,
+          "expected": null
+        },
+        {
+          "command": "run",
+          "entry": "study_runner.py",
+          "exit": 0,
+          "expected": null
+        },
+        {
+          "command": "run",
+          "entry": "study_runner.py",
+          "exit": 0,
+          "expected": null
+        },
+        {
+          "command": "run",
+          "entry": "study_runner.py",
+          "exit": 0,
+          "expected": null
+        },
+        {
+          "command": "seal",
+          "entry": "study_runner.py",
+          "exit": 0,
+          "expected": null
+        },
+        {
+          "command": "run",
+          "entry": "study_runner.py",
+          "exit": 1,
+          "expected": "batch sealed"
+        },
+        {
+          "command": "report",
+          "entry": "study_runner.py",
+          "exit": 0,
+          "expected": null
+        },
+        {
+          "command": "report",
+          "entry": "study_runner.py",
+          "exit": 2,
+          "expected": "development report only"
+        },
+        {
+          "command": "--vault",
+          "entry": "p7_final.py",
+          "exit": 1,
+          "expected": "seal mismatch"
+        },
+        {
+          "command": "--vault",
+          "entry": "p7_final.py",
+          "exit": 1,
+          "expected": "unbound labels"
+        },
+        {
+          "command": "--vault",
+          "entry": "p7_final.py",
+          "exit": 0,
+          "expected": null
+        },
+        {
+          "command": "--vault",
+          "entry": "p7_final.py",
+          "exit": 1,
+          "expected": "already reserved"
+        }
+      ],
+      "campaigns": [
+        {
+          "method": "Random",
+          "seed": 17,
+          "status": "COMPLETED",
+          "gain": 0.0,
+          "iterations": 1,
+          "first_promotion": null,
+          "valid_patch": 1.0,
+          "effective_training": 1.0,
+          "abstentions": 0,
+          "gates": {
+            "G0": {
+              "PASS": 1
+            },
+            "G1": {
+              "PASS": 1
+            },
+            "G2": {
+              "PASS": 1
+            },
+            "G3": {
+              "FAIL": 1
+            },
+            "G4": {
+              "NOT_VERIFIABLE": 1
+            }
+          },
+          "actions": {},
+          "skill_events": [],
+          "trajectory": [
+            {
+              "confirm": 0.17450059729659417,
+              "cost": {
+                "api_usd": 0,
+                "confirmation_evaluations": 3,
+                "confirmation_training_runs": 2,
+                "device_seconds": 38.92182119999052,
+                "diagnostic_seconds": 0,
+                "distill_api_usd": 0,
+                "distill_calls": 0,
+                "input_tokens": 0,
+                "llm_calls": 0,
+                "output_tokens": 0,
+                "repairs": 0,
+                "retrieval_calls": 0,
+                "retrieval_ms": 0,
+                "synthesis_calls": 0,
+                "synthesis_usd": 0,
+                "training_runs": 3,
+                "training_seconds": 15.135623399994074
+              },
+              "decision": "BASELINE",
+              "round": 0,
+              "search": 0.1498687757803903
+            },
+            {
+              "confirm": 0.17450059729659417,
+              "cost": {
+                "api_usd": 0,
+                "confirmation_evaluations": 3,
+                "confirmation_training_runs": 2,
+                "device_seconds": 52.31288379999387,
+                "diagnostic_seconds": 0,
+                "distill_api_usd": 0,
+                "distill_calls": 0,
+                "input_tokens": 0,
+                "llm_calls": 0,
+                "output_tokens": 0,
+                "repairs": 0,
+                "retrieval_calls": 2,
+                "retrieval_ms": 0.8025999995879829,
+                "synthesis_calls": 0,
+                "synthesis_usd": 0,
+                "training_runs": 4,
+                "training_seconds": 20.167436399995495
+              },
+              "decision": "REJECTED",
+              "round": 1,
+              "search": 0.1498687757803903
+            }
+          ],
+          "total_usd": null
+        },
+        {
+          "method": "Memory",
+          "seed": 17,
+          "status": "COMPLETED",
+          "gain": 0.0,
+          "iterations": 1,
+          "first_promotion": null,
+          "valid_patch": 1.0,
+          "effective_training": 1.0,
+          "abstentions": 0,
+          "gates": {
+            "G0": {
+              "PASS": 1
+            },
+            "G1": {
+              "PASS": 1
+            },
+            "G2": {
+              "PASS": 1
+            },
+            "G3": {
+              "PASS": 1
+            },
+            "G4": {
+              "FAIL": 1
+            }
+          },
+          "actions": {},
+          "skill_events": [],
+          "trajectory": [
+            {
+              "confirm": 0.17450059729659417,
+              "cost": {
+                "api_usd": 0,
+                "confirmation_evaluations": 3,
+                "confirmation_training_runs": 2,
+                "device_seconds": 38.50105850000182,
+                "diagnostic_seconds": 0,
+                "distill_api_usd": 0,
+                "distill_calls": 0,
+                "input_tokens": 0,
+                "llm_calls": 0,
+                "output_tokens": 0,
+                "repairs": 0,
+                "retrieval_calls": 0,
+                "retrieval_ms": 0,
+                "synthesis_calls": 0,
+                "synthesis_usd": 0,
+                "training_runs": 3,
+                "training_seconds": 15.207328200001939
+              },
+              "decision": "BASELINE",
+              "round": 0,
+              "search": 0.1498687757803903
+            },
+            {
+              "confirm": 0.17450059729659417,
+              "cost": {
+                "api_usd": 0,
+                "confirmation_evaluations": 6,
+                "confirmation_training_runs": 4,
+                "device_seconds": 76.47714740001175,
+                "diagnostic_seconds": 0,
+                "distill_api_usd": 0,
+                "distill_calls": 0,
+                "input_tokens": 0,
+                "llm_calls": 2,
+                "output_tokens": 0,
+                "repairs": 0,
+                "retrieval_calls": 2,
+                "retrieval_ms": 1.8770000024233013,
+                "synthesis_calls": 0,
+                "synthesis_usd": 0,
+                "training_runs": 6,
+                "training_seconds": 30.32561340000393
+              },
+              "decision": "REJECTED",
+              "round": 1,
+              "search": 0.1498687757803903
+            }
+          ],
+          "total_usd": null
+        },
+        {
+          "method": "Agent",
+          "seed": 17,
+          "status": "COMPLETED",
+          "gain": 0.0,
+          "iterations": 1,
+          "first_promotion": null,
+          "valid_patch": 1.0,
+          "effective_training": 1.0,
+          "abstentions": 0,
+          "gates": {
+            "G0": {
+              "PASS": 1
+            },
+            "G1": {
+              "PASS": 1
+            },
+            "G2": {
+              "PASS": 1
+            },
+            "G3": {
+              "PASS": 1
+            },
+            "G4": {
+              "FAIL": 1
+            }
+          },
+          "actions": {},
+          "skill_events": [],
+          "trajectory": [
+            {
+              "confirm": 0.17450059729659417,
+              "cost": {
+                "api_usd": 0,
+                "confirmation_evaluations": 3,
+                "confirmation_training_runs": 2,
+                "device_seconds": 36.325843200000236,
+                "diagnostic_seconds": 0,
+                "distill_api_usd": 0,
+                "distill_calls": 0,
+                "input_tokens": 0,
+                "llm_calls": 0,
+                "output_tokens": 0,
+                "repairs": 0,
+                "retrieval_calls": 0,
+                "retrieval_ms": 0,
+                "synthesis_calls": 0,
+                "synthesis_usd": 0,
+                "training_runs": 3,
+                "training_seconds": 14.74060709999685
+              },
+              "decision": "BASELINE",
+              "round": 0,
+              "search": 0.1498687757803903
+            },
+            {
+              "confirm": 0.17450059729659417,
+              "cost": {
+                "api_usd": 0,
+                "confirmation_evaluations": 6,
+                "confirmation_training_runs": 4,
+                "device_seconds": 70.16717419999986,
+                "diagnostic_seconds": 0,
+                "distill_api_usd": 0,
+                "distill_calls": 0,
+                "input_tokens": 0,
+                "llm_calls": 2,
+                "output_tokens": 0,
+                "repairs": 0,
+                "retrieval_calls": 2,
+                "retrieval_ms": 0.8511999985785224,
+                "synthesis_calls": 0,
+                "synthesis_usd": 0,
+                "training_runs": 6,
+                "training_seconds": 28.00285829999848
+              },
+              "decision": "REJECTED",
+              "round": 1,
+              "search": 0.1498687757803903
+            }
+          ],
+          "total_usd": null
+        },
+        {
+          "method": "Generated",
+          "seed": 17,
+          "status": "COMPLETED",
+          "gain": 0.0,
+          "iterations": 1,
+          "first_promotion": null,
+          "valid_patch": 1.0,
+          "effective_training": 1.0,
+          "abstentions": 0,
+          "gates": {
+            "G0": {
+              "PASS": 1
+            },
+            "G1": {
+              "PASS": 1
+            },
+            "G2": {
+              "PASS": 1
+            },
+            "G3": {
+              "FAIL": 1
+            },
+            "G4": {
+              "NOT_VERIFIABLE": 1
+            }
+          },
+          "actions": {},
+          "skill_events": [],
+          "trajectory": [
+            {
+              "confirm": 0.17450059729659417,
+              "cost": {
+                "api_usd": 0,
+                "confirmation_evaluations": 3,
+                "confirmation_training_runs": 2,
+                "device_seconds": 34.411924799998815,
+                "diagnostic_seconds": 0,
+                "distill_api_usd": 0,
+                "distill_calls": 0,
+                "input_tokens": 0,
+                "llm_calls": 0,
+                "output_tokens": 0,
+                "repairs": 0,
+                "retrieval_calls": 0,
+                "retrieval_ms": 0,
+                "synthesis_calls": 0,
+                "synthesis_usd": 0,
+                "training_runs": 3,
+                "training_seconds": 13.678369100001873
+              },
+              "decision": "BASELINE",
+              "round": 0,
+              "search": 0.1498687757803903
+            },
+            {
+              "confirm": 0.17450059729659417,
+              "cost": {
+                "api_usd": 0,
+                "confirmation_evaluations": 3,
+                "confirmation_training_runs": 2,
+                "device_seconds": 45.94707990000097,
+                "diagnostic_seconds": 0,
+                "distill_api_usd": 0,
+                "distill_calls": 0,
+                "input_tokens": 0,
+                "llm_calls": 2,
+                "output_tokens": 0,
+                "repairs": 0,
+                "retrieval_calls": 2,
+                "retrieval_ms": 1.723199999105418,
+                "synthesis_calls": 0,
+                "synthesis_usd": 0,
+                "training_runs": 4,
+                "training_seconds": 17.972237300004053
+              },
+              "decision": "REJECTED",
+              "round": 1,
+              "search": 0.1498687757803903
+            }
+          ],
+          "total_usd": null
+        }
+      ],
+      "pairs": [
+        {
+          "ci95": null,
+          "control": "Random",
+          "mean": 0.0,
+          "median": 0.0,
+          "metric": "gain",
+          "missing": 0,
+          "n": 1,
+          "paired_seeds": [
+            17
+          ],
+          "sd": null,
+          "standardized_difference": null,
+          "treatment": "Agent",
+          "unmatched": [],
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "ci95": null,
+          "control": "Agent",
+          "mean": 0.0,
+          "median": 0.0,
+          "metric": "gain",
+          "missing": 0,
+          "n": 1,
+          "paired_seeds": [
+            17
+          ],
+          "sd": null,
+          "standardized_difference": null,
+          "treatment": "Memory",
+          "unmatched": [],
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "ci95": null,
+          "control": "Memory",
+          "mean": 0.0,
+          "median": 0.0,
+          "metric": "gain",
+          "missing": 0,
+          "n": 1,
+          "paired_seeds": [
+            17
+          ],
+          "sd": null,
+          "standardized_difference": null,
+          "treatment": "Generated",
+          "unmatched": [],
+          "values": [
+            0.0
+          ]
+        }
+      ]
+    },
+    "p14-chain": {
+      "verified": {
+        "baseline": "874f3262d53f5d14da2fbb3f06ea9b6456013b2b421ad152d7bea56bb70224ed",
+        "cells": [
+          "IntegrationBGE_17"
+        ],
+        "commands": 13,
+        "negative": 6,
+        "paired_comparisons": 0,
+        "reference_checked": false,
+        "report": "865bf1072bbb1a6f14822d12874605c31c872ff31c935a1bef867d3ff95e9222",
+        "seal": "9c663f4c46a1c09f3362325903436bce50c5410ec565144046f18747799edc25"
+      },
+      "commands": [
+        {
+          "command": "--help",
+          "entry": "study_runner.py",
+          "exit": 0,
+          "expected": null
+        },
+        {
+          "command": "freeze",
+          "entry": "study_runner.py",
+          "exit": 0,
+          "expected": null
+        },
+        {
+          "command": "--vault",
+          "entry": "p7_final.py",
+          "exit": 1,
+          "expected": "unsealed"
+        },
+        {
+          "command": "run",
+          "entry": "study_runner.py",
+          "exit": 0,
+          "expected": null
+        },
+        {
+          "command": "run",
+          "entry": "study_runner.py",
+          "exit": 0,
+          "expected": null
+        },
+        {
+          "command": "seal",
+          "entry": "study_runner.py",
+          "exit": 0,
+          "expected": null
+        },
+        {
+          "command": "run",
+          "entry": "study_runner.py",
+          "exit": 1,
+          "expected": "batch sealed"
+        },
+        {
+          "command": "report",
+          "entry": "study_runner.py",
+          "exit": 0,
+          "expected": null
+        },
+        {
+          "command": "report",
+          "entry": "study_runner.py",
+          "exit": 2,
+          "expected": "development report only"
+        },
+        {
+          "command": "--vault",
+          "entry": "p7_final.py",
+          "exit": 1,
+          "expected": "seal mismatch"
+        },
+        {
+          "command": "--vault",
+          "entry": "p7_final.py",
+          "exit": 1,
+          "expected": "unbound labels"
+        },
+        {
+          "command": "--vault",
+          "entry": "p7_final.py",
+          "exit": 0,
+          "expected": null
+        },
+        {
+          "command": "--vault",
+          "entry": "p7_final.py",
+          "exit": 1,
+          "expected": "already reserved"
+        }
+      ],
+      "campaigns": [
+        {
+          "method": "IntegrationBGE",
+          "seed": 17,
+          "status": "COMPLETED",
+          "gain": 0.0174326443905069,
+          "iterations": 3,
+          "first_promotion": 2,
+          "valid_patch": 1.0,
+          "effective_training": 1.0,
+          "abstentions": 0,
+          "gates": {
+            "G0": {
+              "PASS": 3
+            },
+            "G1": {
+              "PASS": 3
+            },
+            "G2": {
+              "PASS": 3
+            },
+            "G3": {
+              "FAIL": 2,
+              "PASS": 1
+            },
+            "G4": {
+              "NOT_VERIFIABLE": 2,
+              "PASS": 1
+            }
+          },
+          "actions": {
+            "memory": 3,
+            "read": 3,
+            "search": 3,
+            "submit": 3
+          },
+          "skill_events": [
+            {
+              "iteration": 3,
+              "triggers": [
+                "LEARNED_V1",
+                "abstain"
+              ],
+              "versions": []
+            }
+          ],
+          "trajectory": [
+            {
+              "confirm": 0.17450059729659417,
+              "cost": {
+                "api_usd": 0,
+                "confirmation_evaluations": 3,
+                "confirmation_training_runs": 2,
+                "device_seconds": 39.31601349999255,
+                "diagnostic_seconds": 0,
+                "distill_api_usd": 0,
+                "distill_calls": 0,
+                "input_tokens": 0,
+                "llm_calls": 0,
+                "output_tokens": 0,
+                "repairs": 0,
+                "retrieval_calls": 0,
+                "retrieval_ms": 0,
+                "synthesis_calls": 0,
+                "synthesis_usd": 0,
+                "training_runs": 3,
+                "training_seconds": 15.749765100001241
+              },
+              "decision": "BASELINE",
+              "round": 0,
+              "search": 0.1498687757803903
+            },
+            {
+              "confirm": 0.17450059729659417,
+              "cost": {
+                "api_usd": 0,
+                "confirmation_evaluations": 3,
+                "confirmation_training_runs": 2,
+                "device_seconds": 52.633955599998444,
+                "diagnostic_seconds": 0,
+                "distill_api_usd": 0,
+                "distill_calls": 0,
+                "input_tokens": 0,
+                "llm_calls": 5,
+                "output_tokens": 0,
+                "repairs": 0,
+                "retrieval_calls": 1,
+                "retrieval_ms": 95.12380000160192,
+                "synthesis_calls": 0,
+                "synthesis_usd": 0,
+                "training_runs": 4,
+                "training_seconds": 20.693404100002226
+              },
+              "decision": "REJECTED",
+              "round": 1,
+              "search": 0.1498687757803903
+            },
+            {
+              "confirm": 0.20686225269701145,
+              "cost": {
+                "api_usd": 0,
+                "confirmation_evaluations": 6,
+                "confirmation_training_runs": 4,
+                "device_seconds": 91.14344659999915,
+                "diagnostic_seconds": 0,
+                "distill_api_usd": 0,
+                "distill_calls": 0,
+                "input_tokens": 0,
+                "llm_calls": 10,
+                "output_tokens": 0,
+                "repairs": 0,
+                "retrieval_calls": 2,
+                "retrieval_ms": 245.0739000014437,
+                "synthesis_calls": 0,
+                "synthesis_usd": 0,
+                "training_runs": 7,
+                "training_seconds": 35.73707810000269
+              },
+              "decision": "PROMOTED",
+              "round": 2,
+              "search": 0.1673014201708972
+            },
+            {
+              "confirm": 0.20686225269701145,
+              "cost": {
+                "api_usd": 0,
+                "confirmation_evaluations": 6,
+                "confirmation_training_runs": 4,
+                "device_seconds": 104.64497659999324,
+                "diagnostic_seconds": 0,
+                "distill_api_usd": 0,
+                "distill_calls": 0,
+                "input_tokens": 0,
+                "llm_calls": 16,
+                "output_tokens": 0,
+                "repairs": 0,
+                "retrieval_calls": 3,
+                "retrieval_ms": 390.8480000027339,
+                "synthesis_calls": 1,
+                "synthesis_usd": 0,
+                "training_runs": 8,
+                "training_seconds": 40.72203470000022
+              },
+              "decision": "REJECTED",
+              "round": 3,
+              "search": 0.1673014201708972
+            }
+          ],
+          "total_usd": null
+        }
+      ],
+      "pairs": []
+    }
+  },
+  "bge": "e0a8eb25b8abd5850df393ece8dfe800cbbfee5f294b731223c6c49ba65705be"
+}

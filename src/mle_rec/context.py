@@ -6,6 +6,8 @@ import json
 
 from .schemas import Record, TaskSpec, dump, number, require
 from .mutation import MutationPolicy, FILE, VARIANTS
+from . import sampling, scoring
+from .diagnostics import P7_VERSION
 
 H_TEXT = ("observation", "suspected_mechanism", "target_component", "proposed_intervention", "uncertainty")
 H_LIST = ("evidence_ids", "alternative_explanations", "predicted_outcomes", "falsification_conditions", "assumptions")
@@ -23,9 +25,8 @@ PROPOSAL = dict(status="PROPOSED", hypothesis=shape(H_TEXT, H_LIST),
                 change=dict(file="string", variable="string", value=1),
                 novelty_check=shape(("difference_from_prior_attempts", "justification"),
                                     ("related_experiment_ids",)))
-PLAN_PROMPT = (
-    'Return exactly one JSON object. Schema (replace placeholders): ' + json.dumps(PROPOSAL) +
-    '. Select one changed numeric literal only from editable, preserving integer types and constraints. '
+PLAN_SCHEMA = 'Return exactly one JSON object. Schema (replace placeholders): ' + json.dumps(PROPOSAL)
+PLAN_RULES = (
     'State a testable mechanism, concrete predictions, alternative and rejection condition. '
     'Use only AVAILABLE evidence_ids from this context. EV:champion always denotes the supplied '
     'champion validation metrics. Never invent measurements. Match task metric names exactly. '
@@ -33,6 +34,11 @@ PLAN_PROMPT = (
     'If no defensible edit, return only {"status":"NO_OP","reason":"..."} or '
     '{"status":"INSUFFICIENT_EVIDENCE","reason":"..."}.'
 )
+PLAN_PROMPT = (PLAN_SCHEMA +
+    '. Select one changed numeric literal only from editable, preserving integer types and constraints. ' +
+    PLAN_RULES)
+SCORE_PROMPT = (PLAN_SCHEMA +
+    '. Follow score_contract for one change. Set target_component to change.variable. ' + PLAN_RULES)
 REFLECT_PROMPT = (
     'Return only JSON with OBSERVED_FACT (array of available evidence IDs only), INTERPRETATION, '
     'HYPOTHESIS and INCONCLUSIVE (each a string). Discuss paired changes and uncertainty. '
@@ -102,6 +108,8 @@ def measurements(row: Record, profile: dict | None):
                 ("embedding_statistics", "final weights, sample <=512 rows per table, population std"),
                 ("evaluation_diagnostics", "validation only, fixed candidates, margin vs mean negative")):
             value = d.get(key)
+            if key == "evaluation_diagnostics" and value and value.get("version") == P7_VERSION:
+                method = "Search full unseen top 10, user means by activity, target recall by popularity"
             if key == "training_diagnostics" and value:
                 value = dict(value, epochs=value["epochs"][-8:])
             artifact = d.get("eval_artifact" if key == "evaluation_diagnostics" else "train_artifact")
@@ -146,6 +154,15 @@ class ResearchContext:
             ctx["outcome"]["scores_by_seed"] = {str(t["seed"]): t["metrics"] for t in current["trials"]}
         cap = self.task.context_bytes
         policy = MutationPolicy.parse(self.task)
+        if self.task.mutation_mode == sampling.VERSION and current is None:
+            ctx["training_contract"] = sampling.contract(champion)
+            ctx["legal_changes"] = sampling.options(champion["method"]) if champion["sampling_contrast"] else []
+            ctx["backbone_structure"] = {k:dict(editable={},fixed=v["editable"]) for k,v in structure.items()}
+        if self.task.mutation_mode == scoring.VERSION and current is None:
+            ctx["score_contract"] = scoring.contract(champion["score_spec"])
+            ctx["score_contract"]["dimension"] = structure[scoring.MODEL]["editable"]["DIM"]
+            ctx["score_contract"]["batch_size"] = self.task.training_config["batch_size"]
+            ctx["score_contract"]["items"] = self.task.training_config["n_items"]
         if policy.level != "L0":
             ctx["mutation_policy"] = dict(level=policy.level, components={
                 k: list(VARIANTS[k]) if policy.level == "L1" else "local function"
@@ -183,14 +200,18 @@ def available_ids(ctx):
     for key in ("dataset_profile", "training_diagnostics", "gradient_statistics", "embedding_statistics",
                 "evaluation_diagnostics", "experiment_comparison", "verification"):
         result.update(ev["evidence_id"] for ev in ctx.get(key, []) if ev["availability_status"] == "AVAILABLE")
+    for seq in [ctx.get("active_skills", []), *ctx.get("retrieved_memory", {}).values()]:
+        result.update(item["evidence_id"] for item in seq if isinstance(item, dict)
+                      and item.get("evidence_id", "").startswith("EV:memory:"))
+    result.update(ctx.get("action_evidence", {}))
     return result
 
 
-def citations(ctx, result, ids):
+def citations(ctx, result, ids, *, external=()):
     require(isinstance(ids, list) and ids and all(isinstance(i, str) for i in ids),
             "evidence IDs required")
     mentioned = set(re.findall(r"EV:[A-Za-z0-9_:-]+", dump(result)))
-    require((set(ids) | mentioned) <= available_ids(ctx), "unknown or unavailable evidence ID")
+    require((set(ids) | mentioned) <= available_ids(ctx) | set(external), "unknown or unavailable evidence ID")
 
 
 def check_fields(obj, text, arrays):
@@ -204,6 +225,8 @@ def check_fields(obj, text, arrays):
 
 def proposal(t, ctx, result):
     require(isinstance(result, dict), "invalid proposal")
+    if t.mutation_mode in (scoring.VERSION, sampling.VERSION):
+        require(length(result) <= 8192, "proposal too large")
     status = result.get("status")
     if status in ("NO_OP", "INSUFFICIENT_EVIDENCE"):
         check_fields(result, ("status", "reason"), ())
@@ -211,7 +234,16 @@ def proposal(t, ctx, result):
         return dict(proposal_status=status, structured_proposal=result, plan=result["reason"])
     require(status == "PROPOSED" and set(result) == set(PROPOSAL), "invalid proposal status")
     h, p, n, change = (result[k] for k in ("hypothesis", "experiment_plan", "novelty_check", "change"))
-    check_fields(h, H_TEXT, H_LIST)
+    require(isinstance(h, dict), "invalid hypothesis")
+    claim = "external_claim" in h
+    adoption = "adopted_skills" in h
+    check_fields(h, H_TEXT + (("external_claim",) if claim else ()),
+                 H_LIST + (("adopted_skills",) if adoption else ()))
+    if adoption:
+        visible = {f"{a['skill_id']}@{a['version']}" for a in ctx.get("active_skills", [])
+                   if a.get("strategy") == "LEARNED_V1"}
+        claims = h["adopted_skills"]
+        require(set(claims) <= visible and len(set(claims)) == len(claims), "unknown learned skill")
     check_fields(p, P_TEXT, P_LIST)
     check_fields(n, ("difference_from_prior_attempts", "justification"), ("related_experiment_ids",))
     past = ctx.get("recent_experiments", ctx.get("recent", []))
@@ -219,14 +251,31 @@ def proposal(t, ctx, result):
     known.update(r["id"] for r in ctx.get("retrieved_memory", ctx).get("experiments", []))
     known.add(ctx.get("champion_summary", ctx.get("champion", {})).get("experiment_id"))
     require(set(n["related_experiment_ids"]) <= known, "unknown prior experiment")
-    citations(ctx, result, h["evidence_ids"])
+    external = [e for e in h["evidence_ids"] if e.startswith("EV:external:")]
+    if external or claim:
+        require(claim and len(h["external_claim"]) <= 400 and len(external) == 1
+                and "EV:champion" in h["evidence_ids"]
+                and external == [x["evidence_id"] for x in ctx.get("external_evidence", [])
+                                 if x["status"] == "AVAILABLE"], "forbidden external citation")
+    citations(ctx, result, h["evidence_ids"], external=external)
+    if "method_evidence" in ctx:
+        from .method_evidence import validate
+        validate(ctx,result)
     require(p["primary_metric"] == t.primary_metric and p["secondary_metrics"] == t.secondary_metrics,
             "metric mismatch")
     require(isinstance(change, dict) and set(change) == {"file", "variable", "value"}
             and all(isinstance(change[k], str) for k in ("file", "variable")), "invalid edit")
     file, variable = change["file"], change["variable"]
     policy = MutationPolicy.parse(t)
-    if policy.level == "L0":
+    if t.mutation_mode == sampling.VERSION:
+        require(h["target_component"] == sampling.VARIABLE, "inconsistent sampling target")
+        change = sampling.change_for(change, ctx["training_contract"]["parent"])
+        require(change in ctx["legal_changes"], "unavailable sampling change")
+    elif t.mutation_mode == scoring.VERSION:
+        require(h["target_component"] == variable, "inconsistent BPR target")
+        change = scoring.change_for(change, ctx["backbone_structure"][scoring.MODEL]["editable"],
+                                    ctx["score_contract"]["parent"], t.training_config)
+    elif policy.level == "L0":
         require(number(change["value"]), "invalid numeric edit")
         require(variable in t.allowed_modifications.get(file, []), "forbidden edit")
         old = ctx.get("backbone_structure", ctx.get("structure"))[file]["editable"][variable]

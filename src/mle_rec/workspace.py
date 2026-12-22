@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import ast
+import json
 import os
 import subprocess
 from pathlib import Path
@@ -9,6 +10,7 @@ from uuid import uuid4
 
 from .schemas import Record, TaskSpec, fingerprint, number, require
 from .mutation import FILE, MutationPolicy, PatchValidator
+from . import sampling, scoring
 
 
 def fields(code: str) -> dict[str, ast.expr]:
@@ -46,12 +48,21 @@ class Workspace:
         self.root, self.task = root, task
         self.files = [*task.allowed_modifications, *task.protected_files]
         self.policy = MutationPolicy.parse(task)
+        self.generated = task.mutation_mode == scoring.VERSION
+        self.sampling = task.mutation_mode == sampling.VERSION
+        if self.sampling:
+            self.files.append(sampling.FILE)
+        if self.generated:
+            self.files.append(scoring.FILE)
         if self.policy.level != "L0":
             self.files.append(FILE)
 
     def manifest(self, source: Path) -> dict[str, str]:
         result = {}
         for name in self.files:
+            if name == sampling.FILE and self.sampling and source == Path(self.task.source_dir):
+                result[name] = sampling.sha(sampling.artifact(sampling.DEFAULT))
+                continue
             path = source / name
             require(path.resolve() == path.absolute() and path.is_file(), "invalid source file")
             require(path.resolve() not in (Path(self.task.train_entrypoint),
@@ -80,17 +91,28 @@ class Workspace:
         base = Path(self.task.source_dir) if not parent else Path(parent["source"])
         if parent:
             self.verify(base, parent["manifest"])
+        if self.generated:
+            if parent:
+                self.check_change(experiment, parent)
+            else:
+                require(self.score_spec(base) == scoring.DOT, "expected dot baseline")
         source = self.root / experiment["experiment_id"] / uuid4().hex / "source"
         source.mkdir(parents=True)
         before = self.manifest(base)
         for name in self.files:
             target = source / name
             target.parent.mkdir(parents=True, exist_ok=True)
-            content = (base / name).read_bytes()
-            compile(content, name, "exec")
+            content = (sampling.artifact(sampling.DEFAULT) if self.sampling and name == sampling.FILE and not parent
+                       else (base / name).read_bytes())
+            if name != scoring.FILE and not (self.sampling and name == sampling.FILE):
+                compile(content, name, "exec")
             target.write_bytes(content)
         self.verify(source, before)
-        if change and self.policy.level != "L0":
+        if self.sampling and change:
+            (source / sampling.FILE).write_bytes(sampling.artifact(self.method(experiment, parent)))
+        elif self.generated and change and change["file"] == scoring.FILE:
+            (source / scoring.FILE).write_bytes(scoring.encode(change["value"]) + b"\n")
+        elif change and self.policy.level != "L0":
             content = PatchValidator(self.policy).apply(parent, experiment, experiment["patch"])
             (source / FILE).write_bytes(content)
         elif change:
@@ -110,8 +132,49 @@ class Workspace:
         commit = self.git(source, "commit-tree", tree, *parents, "-m", source.parent.name)
         self.git(source, "update-ref", "refs/heads/snapshot-" + source.parent.name, commit)
         diff = self.git(source, "diff", parent["git_commit"], commit) if parent else ""
-        return dict(source=str(source), manifest=manifest, git_commit=commit,
-                    code_diff=diff, changed_files=changed)
+        result = dict(source=str(source), manifest=manifest, git_commit=commit,
+                      code_diff=diff, changed_files=changed)
+        if self.sampling:
+            spec = self.method(experiment, parent)
+            result.update(method=spec, method_sha256=sampling.method_hash(spec))
+        if self.generated:
+            spec = self.score_spec(source)
+            result.update(score_spec=spec, score_sha256=scoring.sha(spec))
+        return result
+
+    def method(self, row, parent):
+        if parent is None:
+            require(not row["iteration"] and not row.get("change"), "expected sampling baseline")
+            return sampling.DEFAULT.copy()
+        sampling.verify_method(Path(parent["source"]),parent["method"],parent["method_sha256"])
+        require(row["parent_commit"]==parent["git_commit"] and
+                row["parent_method_sha256"]==parent["method_sha256"], "parent method integrity")
+        expected = sampling.change_for(row["structured_proposal"]["change"],parent["method"])
+        require(parent["sampling_contrast"] and sampling.encode(row["change"])==sampling.encode(expected),
+                "sampling change integrity")
+        return dict(version=sampling.VERSION, exponent=expected["value"])
+
+    def check_method(self, row, parent):
+        require(self.method(row,parent)==row["method"], "inherited method integrity")
+        sampling.verify_method(Path(row["source"]),row["method"],row["method_sha256"])
+
+    def score_spec(self, source):
+        settings = self.structure(source)[scoring.MODEL]["editable"]
+        raw = json.loads((source / scoring.FILE).read_bytes())
+        return scoring.validate(raw, settings, self.task.training_config)
+
+    def check_change(self, row, parent):
+        base = Path(parent["source"])
+        self.verify(base, parent["manifest"])
+        spec = self.score_spec(base)
+        require(row["parent_commit"] == parent["git_commit"] and spec == parent["score_spec"] == row["parent_score_spec"]
+                and row["parent_score_sha256"] == parent["score_sha256"] == scoring.sha(spec),
+                "parent score integrity")
+        raw = row["structured_proposal"]
+        require(scoring.sha(raw) == row["proposal_sha256"], "proposal integrity")
+        settings = self.structure(base)[scoring.MODEL]["editable"]
+        expected = scoring.change_for(raw["change"], settings, spec, self.task.training_config)
+        require(scoring.encode(expected) == scoring.encode(row["change"]), "change integrity")
 
     def structure(self, source: Path) -> Record:
         result = {}

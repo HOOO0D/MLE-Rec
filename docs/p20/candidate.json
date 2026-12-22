@@ -1,0 +1,287 @@
+{
+  "corpus": {
+    "body_sha256": {
+      "acceptance/p11_sources.py": "cce1bc4e6f4514ca486b69ed6335a794c2b6cfb4e6eea9280ebe8070bb85915d",
+      "acceptance/p18_evidence.py": "47b8ee6e8e8ce570474716e21c607ed7a0bc81329d21ca9647f10b789a3cbdf7"
+    },
+    "builders": [
+      "acceptance/p13_actions.py#fixed_corpus",
+      "acceptance/p18_evidence.py#note"
+    ],
+    "method_rights": "local_fixture",
+    "origin": "fixture"
+  },
+  "criteria": "docs/p15/matrix-v1.json",
+  "diagnostics": "p7-observe-v1",
+  "environment": {
+    "git": "git version 2.56.1.windows.2",
+    "interpreter_sha256": "0c81a500d76bd4a9af739d528acd57bde001dc9e666effb3494bbaec30a71004",
+    "packages": {
+      "PyYAML": "6.0.3",
+      "filelock": "3.32.3",
+      "numpy": "2.4.6",
+      "pytest": "9.1.1",
+      "torch": "2.14.1+cu126"
+    },
+    "platform": "Windows-10-10.0.22631-SP0",
+    "python": "3.11.17 | packaged by Anaconda, Inc. | (main, Oct  1 2026, 20:16:54) [MSC v.1942 64 bit (AMD64)]",
+    "sqlite": "3.53.4"
+  },
+  "external": {
+    "bge": {
+      "bundled": false,
+      "condition": "Optional dense/hybrid only; require local licensed snapshot and exact BGE checks",
+      "model": "BAAI/bge-small-zh-v1.5",
+      "revision": "7999e1d3359715c523056ef9478215996d62a620",
+      "sha256": {
+        "config.json": "3853a7979202c348751b753e36f579c41d8da7d36af617d3d907e1fc9b441f2a",
+        "model.safetensors": "354763b9b1357bc9c44f62c6be2276321081ed2567773608c0d0785b61d5a026",
+        "tokenizer.json": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26"
+      }
+    },
+    "public_p7": {
+      "bundled": false,
+      "condition": "Separate approved MovieLens 100K development splits; verify licence and hashes",
+      "sha256": {
+        "confirm.tsv": "373eb868ac479a0fc4570bc3ae4fd1aa13900ac64e67a9b8f95d04f9a296b04d",
+        "search.tsv": "55d3c13d390f121831b153c8dcb933b736c956f13b602e6d246d92183c327c9a",
+        "train.tsv": "34a545d96f31291ccfd05bcfdedb718be78e7e09e67f8027f130e701d48dd93e"
+      },
+      "version": "ml100k-bpr-basket-v1"
+    }
+  },
+  "files": {
+    "acceptance/p10_retrieval.py": "18809b2169287bcd0c6c4a1a024e536d935246453418ebae80084010282f53e2",
+    "acceptance/p11_sources.py": "b61c0a573649d7ed21ba9bdbe60b3109aab5f068d51d6b330f1ace9567d41c22",
+    "acceptance/p12_skills.py": "2434214c217e3e7e30077d0e24e164d0aad1176298ba323be3025316a231c8d3",
+    "acceptance/p13_actions.py": "319a22a3407f7e5119046def774803b7fc3bd114de2451c13de36376085bae47",
+    "acceptance/p14_rc.py": "395eb45dd7822a37447ae717c675437473ef5e1bd0ba6678ccf950124f62a300",
+    "acceptance/p14_study.py": "b7cf854e76189c783bf7b844603fcd8986c1a213b43578f53169110d306384aa",
+    "acceptance/p15_audit.py": "4a2ad82cefdbd65ee42d47858963c5163133e2f8e81de15ca4406ae6e7ce5950",
+    "acceptance/p15_collect.py": "bb1a767ca026edfbcfb63e638b3296381ff7725681719289f068e5329c0fe140",
+    "acceptance/p16_observe.py": "07182e5087b20a20c4463dabf353e3139fdf94359454c73e46d7886141c4f4f0",
+    "acceptance/p17_sampler.py": "7cc94acf016ec70fa9e300486d9ae550b7bd1082cc58b339066f219543701984",
+    "acceptance/p18_evidence.py": "04495f5bc7c0a64986aa655fa9e46dd0dca73d87d3eef182777aec903e9e8291",
+    "acceptance/p19_cycle.py": "7fd6bf024ca6a52ca2655abfe66d53edda6387061d14482040f30190644df4c4",
+    "acceptance/p20_chain.py": "be51389c0887cb0ebfee7dfe0ba738d631d99e264070b5d98499948b89374457",
+    "acceptance/p20_matrix.py": "d1dab8a2fe4d77db4409b7c12f11961f328acd29def404e2b8c83b1ed3d03b10",
+    "acceptance/p20_rc.py": "e7afc6e4168bbe9380abaae4fd1c2954895c2b4e2932c048227d4dc8c2439b9c",
+    "acceptance/p8_campaign.py": "d8406a110aec371487eb0341bb81a6a9e3c51f9091eaba75d67a85e463ad9b83",
+    "acceptance/p9_campaign.py": "aebaa493aa07125c9570aa9e7815680caa00cc2094868d20b0cc2f60b38ba6aa",
+    "backbone/amazon.py": "854513fce3c584a656bb6d3efd6a783f6d7bb5bba1b322cb740e2b08f0628ae9",
+    "backbone/benchmark.py": "e867d51fee9eb228f571d1c7b5ef1a13bbb9378f451b50b8cc8fc442b3ae2269",
+    "backbone/bpr_mf.py": "c3574449c78b7622d2f538d9dc62872584377e8cfced3baafa3c0a4b39b88bdd",
+    "backbone/components.py": "00c814aa453cb5606adb6736e13ca61c2b978eae839ff033fdbeada914dee2e6",
+    "backbone/evaluate.py": "74988a8f022e3bbf3488b308c1f34a8cb6e1a9d7594b9ca320d78d7f0d9c57a2",
+    "backbone/modular.py": "09eb506faa20c9e2a12a7e5fd8bfb8034b030bd04456e965086bbe5ed47fc555",
+    "backbone/prepare.py": "5b96d9c93c9383d897a3136b14cad5b8cc0b3b02ed172e2e08a69a3ee024bdeb",
+    "backbone/sasrec.py": "f157d3c4b46d0958ec69ba41df0963698d4402a539fc458714518b99802baab6",
+    "backbone/score.json": "d8bcd5b4b9e20ceb1ee6defa201d2e532a20fc7c7f38f93926011f3f849a59d6",
+    "backbone/train.py": "b48107a71910bfbb08cc2e6f2b5c101bf6634b8f958a03d0be54138619800665",
+    "benchmark_p7/__init__.py": "20cc87c275c983d61c576b9701c28e16c3f13723221ebb23d6a1dac29c7bceb6",
+    "benchmark_p7/calibrate.py": "6c64db95544003ea581f37930f6cbd9ea581987fcccaf18d51ba1b17c9e13638",
+    "benchmark_p7/check.py": "bd49352a38acb1ad71df30365208bb3d2ccd5c0657c56604a2a56ef7b59848af",
+    "benchmark_p7/evaluate.py": "07fc1e9df6dc1968f214eddc68a62e5cc252cbde6d59ff03236bebece14cbf60",
+    "benchmark_p7/prepare.py": "dce99f7d02bb963a4248e97aafa1df9e0f16891962056da6c9068d7f5c9e8f21",
+    "benchmark_p7/report.py": "e74c8b9196a846a353ffaea94413a0997b255bc90809594a27a150d036ab521b",
+    "configs/benchmarks/p10.json": "e2d695ed5bccb9c218b3b5ef8682597787f5a89ccada94bb268a84a6bd70813e",
+    "configs/benchmarks/p7.json": "e050ac94018d7388752bac21bbd622c9424cefc104de0260770bb7dd853b018b",
+    "configs/benchmarks/p9_reply.json": "2effbf7f89fd1b5fa7e438593e99c8c4cf86ebbb136dfc466048f4a6a4ba5023",
+    "configs/studies/ablation.json": "be1244b443928769f4876ca154b3d078a87f540021e779db44d95ac635b1ebeb",
+    "configs/studies/transfer.json": "551f4e90d04ae507d8a730d5aac4d2048b0b7a8577eeba92826c256424a7ffe4",
+    "configs/studies/v15.json": "dd4619c32dd22e71fbc876ee2ac5cbbcd1529e5fdd277e13f9e31e0f0255ef1a",
+    "configs/tasks/mock.yaml": "81ea350fd0f7b3e03c3cb6c40902564689a8c385baa8b9e2da012ecaec63d822",
+    "docs/p14/candidate-r2.json": "d980e5f097964a4d2ae0e519d194f6f6ccd8e34bf2d106467b9cff5652617012",
+    "docs/p15/matrix-v1.json": "332e880e65a2bab9dfe9cfd42ae1274f841a83c3a5171456c3477b2c6331d4b3",
+    "docs/p20/rebuild.md": "edafeaaafb50bf78a565351324477875a384596ed7a35e6422a76e6af7039e7d",
+    "docs/p7/baseline_results.csv": "cd20b090037421a77541f2b434cb1c01731045fc3ed7837e6e3caa122fce1c99",
+    "docs/p7/benchmark_manifest.json": "e03053b12313352ffbac5617b4c31823f5a3c661339f8067ec6aeefe77627abd",
+    "mle.py": "a7b137d47eff2ae184a2931297a131626c5f3ad3c0f840b3b1dfaee7cf46a835",
+    "p7_final.py": "a956566d67ae6d979810bc95d3ffdee9868abda5b5d63991c40001ed8bebf79c",
+    "pyproject.toml": "ffce2604a9bdc5b839cdd0aae402e2a0937226dd15aa8ec7b6815787368887c7",
+    "src/mle_rec/__init__.py": "d555ae0be5471244b217bbbe0842dae03e384ac5bbc52e881ce801506d3d3b69",
+    "src/mle_rec/ablation.py": "dcaaaa474fe203013ae39cbee4a16b3a4af291be86e99d3799b713d168697d67",
+    "src/mle_rec/actions.py": "cae1f3ec2a52c82077a11d393aeb1710d502a84d978cff4d13016c0ac65a4b87",
+    "src/mle_rec/adapters.py": "ba8c9b10d19b131e9f41a8b4c4a63d9db77a2d9b4da6a9739ee66ebe618dcf72",
+    "src/mle_rec/agent.py": "c6eb82e35d7703045fbdc68695a10dff2dc4cd93e853771a9be2a25b7776de27",
+    "src/mle_rec/architecture.py": "2fc0f6385e09b4534518de9de970813307c6e162f1482c5ba90f9d0939022748",
+    "src/mle_rec/campaign.py": "5a8634febb13c6bc7fdeaac60987aefc7493b4ed1e6e994d88daf644b5e83710",
+    "src/mle_rec/campaign_report.py": "ca98c536b77a005a1464e85dab35b1d815e9318b71c79f47039a189c6a3dd1e8",
+    "src/mle_rec/cli.py": "f2290585084af4854dcff8850e5c93585dc4ed32f8f6af28e8ca59d5753db703",
+    "src/mle_rec/comparison.py": "a473e6cd5a1d66d17a50a58f68b43eed5c2241d689b911e29841d1ed3eb52327",
+    "src/mle_rec/context.py": "f7937e60f49a46a8c1832cadd27e425e85d5c7b1a1760057ba954346e853b2a8",
+    "src/mle_rec/cycle_policy.py": "7491ad38993550290df52b8f19467a989e59f9d55a172df6602e14c0cb5d2d4b",
+    "src/mle_rec/cycle_snapshot.py": "f2ab175a801bed516b8e90154f68be7bceb815ab1b16220843f8d35e0f3f79f9",
+    "src/mle_rec/diagnostics.py": "d4e5037f07a7f31ea21305359a6a3e4dd5f06e13d1efeef5c612d5673bf16579",
+    "src/mle_rec/distillation.py": "3cf042d37d945467448c907713fa2ea6b23bc7675263d30e3b31905f3c896583",
+    "src/mle_rec/embedding.py": "9b774673713ac3a819fca1bd7b9fff225ca45c17cd33fcc621591f9724878a97",
+    "src/mle_rec/execution.py": "714d74234675c2bd4e4948343d3d6070b2db95bf426bb34b133c5c9ab7c14f94",
+    "src/mle_rec/feedback.py": "8e41aaed2872f8a3dfd68a7fe4d0e0e5349414c258838bdf90ca3e6c1e5e0404",
+    "src/mle_rec/guard.py": "d2b24586f55c51c4cb474f5a242a3f9bf1f5a126329706ba2a9f9355faa5772b",
+    "src/mle_rec/harness.py": "14d9ff0ccb6df5514d5f3d6cf8b60e6203504652ee9cdc4d3dd95461dae2594b",
+    "src/mle_rec/heldout.py": "12b0b079c5909cb80a6c84bb24f8ecfc29b834c41ec456ec63c9bc25890ab5d4",
+    "src/mle_rec/learned.py": "14272ae0d7f3c80c8765098c50d686f7340aa4e1758f6da2aea3790ddf587eda",
+    "src/mle_rec/literature.py": "b63211619c840eb1caabeec17edcdeff34719fcf30ae0653af5536996bfbc92b",
+    "src/mle_rec/llm.py": "7b88af1e26d9e253820e04dbb161b10dc2884404081c142de2f78f9325ea0399",
+    "src/mle_rec/memory.py": "ef4ccd11a12741a45cdcbe3dea39018be7cf8064d05771272ac53e58978b6277",
+    "src/mle_rec/memory.sql": "c8006a824e05833611b6b296423ac7d9c16b72994d5a12998d1bbef59b070451",
+    "src/mle_rec/method_evidence.py": "4c4592b323495ec3334d6c153bcab9ff68c77e46cc3319be1e9e012aa37935cd",
+    "src/mle_rec/mutation.py": "0afb8ba8d862c2f74106acfe45ef805a9335337e0e10fe4003d70c390205406c",
+    "src/mle_rec/novelty.py": "e0634ded84baf9bb2f3fd57227ac5c9c90c9ea1c8ae4e8dc0f05d4c67953710b",
+    "src/mle_rec/observations.py": "ef4f8723493938d4d42188daadf0596305d57ede59f21a0d5c587441c7d59d06",
+    "src/mle_rec/p20_decision.py": "c7362b2039b457a6cc0c2c81ecd3621b53e54a84a73baaf578da70461f2c970a",
+    "src/mle_rec/p7_integrity.py": "3a148757e4c27c3bd5945a99c3d517c2416dd185e46bac04dd297ee80763e3a2",
+    "src/mle_rec/paired_cycle.py": "b7d271d3309a059c12c3050771579d34361efe1129a7622b73121763ac1c27b3",
+    "src/mle_rec/policy.py": "db956c797e02ff04ebcb9a16e3267eeb83b6b2e3010fb94970d4167d759bc715",
+    "src/mle_rec/prediction.py": "ee9326fb555cd57dcdbaf37b9b0cbc41c0f15fc8a9cf026258e7a055bbae6c46",
+    "src/mle_rec/probe.py": "8ba4dd6d0a65d5fcbf4b7c8ac44bcd114d312c500c889093821c7bf134957035",
+    "src/mle_rec/reporting.py": "57c8525683af5c8be6389b7b3dfec221398326824ac3ef1f205dcb19aa4e9887",
+    "src/mle_rec/research_trace.py": "0967d3d4364e8ab8cf52490428b9053d125fe4e2f83956602d62a6affd56013f",
+    "src/mle_rec/retrieval.py": "1664bd4d0c510dfc77221750d8d7dee0442b9561ba44b58a0aabb7b44be27428",
+    "src/mle_rec/sampling.py": "8695e4a23fd056104a45bb28a01e4798f1227af862e5f373f22b474f717cee89",
+    "src/mle_rec/sandbox.py": "cdfde21b41c4677f0afc23eccd15e96625394eeaff76373a20123ff8b0c492ef",
+    "src/mle_rec/schemas.py": "ddb7877079656e4ed87735a6c8a5b1750abada8b5f3e69f3f7b22b3e166b4616",
+    "src/mle_rec/scoring.py": "336ab1079ea8b99b23ee60e33364551a1abd5c38b8b294fb39f984e2ac83d0c6",
+    "src/mle_rec/skills.py": "96f014192e51b2bd07f478d3e5227a10776d32940aad116f8d549ff402e4d188",
+    "src/mle_rec/source_http.py": "68d3b531f5c894e4e3244a6af243092143ebb846b55fba2d3653182d29804e6f",
+    "src/mle_rec/sources.py": "72bab4d470e10c945e8edacc9386324c7fb4c45809f73944e30df7e5ef2bb445",
+    "src/mle_rec/statistical_analysis.py": "336d284c9713068fbb79cdaeb182aaa506ddc0b6b300bc7d36470cb50e3a7898",
+    "src/mle_rec/storage.py": "936af43d80320f15321060d5e88b09794c9bed12928fc0d98bf9a743c76f0e83",
+    "src/mle_rec/study.py": "59ef6a76859d031af6f45f8794e514cc1c86b4a75599baa5621ef35169aa3415",
+    "src/mle_rec/study_runner.py": "e35bfbb5d1eab2f71145bf1cae842bc13f93f3d7ad47954d32e4bfd0b679a26a",
+    "src/mle_rec/supervisor.py": "9cdd4ce1d5eb2735bab74c48c8e5e129f4207a201744c76177ef50d239f4924e",
+    "src/mle_rec/v15.py": "399d80dbe478cfdca4b0c58ded42d77a80204be3b6d9f8ca6d6f6b0bf559dc16",
+    "src/mle_rec/v15_report.py": "e2aa80fb5d4c9e5630401ea3834e51bdefd4c3ff4cd3ea7102f44badeaf4f689",
+    "src/mle_rec/verification.py": "06ec225726d62fa4f654ebe8f882853b0cfb948769900a872327d66fc2331541",
+    "src/mle_rec/worker.py": "8b185f7185cfc04f18748b69a4c59cab75052a8bb40bcb5a5e7dace004b7d4e0",
+    "src/mle_rec/workspace.py": "5b4e9339269724a60c92f80419258c51c2361f0eaf9a052b4f95db9fdae79afb",
+    "study_runner.py": "d521798b6401b2023e5e22c20c16a4a64f886fb3159e11d37062558b906d45b6",
+    "tests/fixtures/source/constants.py": "8663d73293c75297330ec3f43abbb0791af3e09e548ddc84e81dc1ac455bd7c1",
+    "tests/fixtures/source/model.py": "4be9bfdfd602ad5da6a494a857ff888d8a7fcd0dfe26bac03cdfa8a8773fc82e",
+    "tests/fixtures/train.py": "80644d406c14a112fbe30778ed85c9569f116302709221d12aeccf55b7e011bd",
+    "tests/fixtures/validate.py": "b08d2c583b4e66c3bd5a08850e65c3241eaf98170a834b2a9c8822bfcfd823f9",
+    "tests/test_p12.py": "65f754c166f0b7dd3a17c9aa2a42ec983c915c9afd7b8bd9a4eb3d48abddb9bd",
+    "tests/test_p13.py": "1efa17b0e17adf60fc2608059a0137c70c4c11fc08f0e8654eb413f47ee815e5",
+    "tests/test_p14.py": "85db40bfb12415a2e491c1e315c4e32ba024b5e31fbb47094cb1911c409fe99c",
+    "tests/test_p15.py": "1074c9002615bf528c6ba7efc2403f748b658e98819425ef1c4ece8b1d0947ed",
+    "tests/test_p16.py": "034426bebd1060ea144247a40ac1fcac68e1f18a0aa1428014bb517b17cf1e2c",
+    "tests/test_p17.py": "87db89833e3ee6ebe20fb5be01adfaa851b3d30d8aac38db7cba632be6e95d00",
+    "tests/test_p18.py": "1aae199bc1c84c80e5b7f7960a2ed236c7e320aa701970e973482352ba22785b",
+    "tests/test_p19_paired.py": "67cf6fd8a73610f760c98688c3d8f9d793015139cc1476a4dbff2de70fd95233",
+    "tests/test_p19_policy.py": "f60bd0c33eb3b413f9f4c2b20a4291abe1b7c15f287cc7dad132462ede552d43",
+    "tests/test_p19_snapshot.py": "9d8581b17215137dc340f78f5ee0f9a9d9a336708b6f57981c98208274aaba24",
+    "tests/test_p19_trace.py": "800d43a394564eff3a59b4f0b81c6e6bbb6c81a3095ef47d3a19248c3909be35",
+    "tests/test_p20_chain.py": "b23b8a7ff4df870e1cf56edc1b8762c7f98976f29fbb3096b24d8ff9a8205bde",
+    "tests/test_p20_chain_window.py": "0597cd86b36e4f39a53f8ae9a5af4acb043c951b6c4b7d39e661c6d6ff16c9a4",
+    "tests/test_p20_matrix.py": "e70d9670e1e7ba4090c1e48356b3832324d318f9273ad345c43cda431ea913e0",
+    "tests/test_p20_rc.py": "5a39da0fe28338e03bd9bf32a0acf81218b51350d733f3b4673ff10cb470ed9a"
+  },
+  "historical_only": [
+    "docs/p14/candidate-r2.json"
+  ],
+  "initial_state": {
+    "bootstrap_static": [],
+    "manual_only": "src/mle_rec/ablation.py#static_skills",
+    "memory": [],
+    "validated_skills": [],
+    "validation": {
+      "limit": 1,
+      "rounds": 3,
+      "seeds": [
+        1042,
+        1043
+      ],
+      "wall": 3600
+    }
+  },
+  "methods": {
+    "actions": "actions-v1",
+    "method_evidence": "sampler-evidence-v1",
+    "p20_decision": "p20-chain-v1",
+    "paired_cycle": "bootstrap-v1",
+    "sampling": "p7-sampler-v1",
+    "scoring": "bpr-score-v1",
+    "sources": "sources-v1"
+  },
+  "prompts": [
+    "src/mle_rec/agent.py",
+    "src/mle_rec/actions.py",
+    "src/mle_rec/context.py",
+    "configs/benchmarks/p9_reply.json",
+    "src/mle_rec/v15.py",
+    "src/mle_rec/cycle_policy.py",
+    "src/mle_rec/p20_decision.py",
+    "src/mle_rec/method_evidence.py"
+  ],
+  "scope": "CPU synthetic development only; no network, live model, paid calls or real final evaluation",
+  "study": {
+    "campaign_seeds": [
+      17
+    ],
+    "decision": {
+      "manual_intent": "favor-frequent",
+      "policies": [
+        "manual-v1",
+        "fixed-v1",
+        "adaptive-v1"
+      ],
+      "rounds": 2,
+      "static_skills": []
+    },
+    "evaluation": {
+      "entry": "benchmark_p7/evaluate.py",
+      "k": 10,
+      "min_delta": 0.001,
+      "min_seed_wins": 2,
+      "primary": "NDCG@10",
+      "ranking": "full-unseen-train-catalog",
+      "splits": [
+        "Search",
+        "Confirm"
+      ]
+    },
+    "fixtures": [
+      "acceptance/p14_study.py",
+      "acceptance/p17_sampler.py"
+    ],
+    "mock": {
+      "seeds": [
+        42,
+        43
+      ],
+      "task": "configs/tasks/mock.yaml",
+      "validation_seeds": [
+        103,
+        104
+      ]
+    },
+    "providers": [
+      "offline_reply",
+      "local_policy",
+      "mock"
+    ],
+    "scripted_defaults": {
+      "calls": 24,
+      "model": "scripted-development",
+      "retries": 0,
+      "steps": 6,
+      "tools": 4,
+      "wall_seconds": 3600
+    },
+    "train_seeds": [
+      42,
+      43,
+      44
+    ],
+    "training": {
+      "batch_size": 8,
+      "device": "cpu",
+      "epochs": 1,
+      "lr": 0.01,
+      "max_len": 1,
+      "model": "bpr-mf"
+    },
+    "version": "p7-v15"
+  },
+  "version": "p20-offline-v1"
+}

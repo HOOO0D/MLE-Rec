@@ -1,0 +1,29 @@
+{
+  "version": "p7-v15",
+  "defaults": {"policy":"agent","space":"fixed","retrieval":"legacy","snapshot":false,"skills":"none","evolve":false,"active":false},
+  "arms": {
+    "Random":{"policy":"uniform","retrieval":"off"},
+    "Agent":{"retrieval":"off"},
+    "Memory":{},
+    "Generated":{"space":"generated"},
+    "Dense":{"retrieval":"dense"},
+    "Hybrid":{"retrieval":"hybrid"},
+    "Sources":{"snapshot":true},
+    "Static":{"skills":"manual"},
+    "Validated":{"skills":"validated"},
+    "Evolve":{"skills":"validated","evolve":true},
+    "Active":{"active":true},
+    "Integration":{"space":"generated","snapshot":true,"active":true,"evolve":true},
+    "IntegrationBGE":{"space":"generated","snapshot":true,"active":true,"evolve":true,"retrieval":"hybrid"}
+  },
+  "pairs":[["Random","Agent"],["Agent","Memory"],["Memory","Generated"],
+           ["Memory","Dense"],["Memory","Hybrid"],["Dense","Hybrid"],["Memory","Sources"],
+           ["Memory","Static"],["Memory","Validated"],["Static","Validated"],
+           ["Validated","Evolve"],["Memory","Active"]],
+  "primary":"Last confirmed Champion Search NDCG@10 minus baseline, per campaign",
+  "failure":"Carry last confirmed Champion. No promotion = 0. Missing baseline excludes pair and is counted.",
+  "uncertainty":"second minus first on matched campaign seeds, bootstrap CI only at n >= 10",
+  "reference":"Exact baseline per-seed Search and Confirm metrics, numeric settings and tensor bytes",
+  "live_limits":{"max_api_tokens_if_supported":60000,"max_api_estimated_cost":3},
+  "validation":{"seeds":[1042,1043],"rounds":3,"wall":3600,"limit":1}
+}

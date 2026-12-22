@@ -27,7 +27,16 @@ def fingerprint(path: Path) -> str:
 def write(path: Path, text: str) -> None:
     tmp = path.with_suffix(path.suffix + ".tmp")
     tmp.write_text(text, encoding="utf-8")
-    tmp.replace(path)
+    # Windows can briefly lock an exported report. Only retry the atomic rename.
+    for attempt in range(6):
+        try:
+            tmp.replace(path)
+            break
+        except PermissionError:
+            if os.name != "nt" or attempt == 5:
+                raise
+            import time
+            time.sleep(.05 * 2**attempt)
 
 
 def number(x: Any) -> bool:
@@ -116,7 +125,7 @@ class TaskSpec:
         require(re.fullmatch(r"[A-Za-z0-9][a-zA-Z0-9_-]{0,79}", self.campaign_id),
                 "invalid campaign_id")
         require(self.adapter in ("torch", "mock"), "unknown adapter")
-        require(self.provider in ("mock", "openai_compatible", "local_policy"), "unknown provider")
+        require(self.provider in ("mock", "openai_compatible", "local_policy", "offline_reply"), "unknown provider")
         require(self.metric_direction in ("maximize", "minimize"), "invalid direction")
         for names in (self.secondary_metrics, self.protected_files, self.random_seeds):
             require(isinstance(names, list) and len(set(names)) == len(names), "expected unique list")

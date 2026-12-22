@@ -7,6 +7,7 @@ from pathlib import Path
 import random
 
 from .context import PROPOSAL
+from . import scoring, sources
 from .mutation import FILE, VARIANTS, target
 from .schemas import dump, require
 from .skills import METHODS, digest
@@ -57,9 +58,10 @@ def prepare_view(manager,row,view,structure=None):
     # Even a Champion can carry historical comparisons. Keep only the current parent contrast.
     if structure is not None:
         view["experiment_comparison"]=[]
-        view["legal_changes"]=list(options(manager.task,structure))
-        require(view["legal_changes"],"empty search space")
-        if row["iteration"]>1:
+        if manager.task.mutation_mode != scoring.VERSION and "training_contract" not in view:
+            view["legal_changes"]=list(options(manager.task,structure))
+            require(view["legal_changes"],"empty search space")
+        if row["iteration"]>1 and state.get("campaign", {}).get("retrieval") is None:
             previous=manager.db.get(row["iteration"]-1)
             view["immediate_feedback"]={k:previous.get(k) for k in
                 ("change","promotion_status","failure_type","delta","primary_metric")}
@@ -78,7 +80,8 @@ def prepare_view(manager,row,view,structure=None):
     if structure is not None:
         row["injection"]=dict(skills=[[s["skill_id"],s["version"]] for s in view["active_skills"]],
             retrieved=sorted(view["retrieved_memory"]),recent=len(view["recent_experiments"]),
-            legal_changes=view["legal_changes"],prompt=PROMPT)
+            legal_changes=view.get("legal_changes"),prompt=view.get("training_contract",{}).get(
+                "version",scoring.VERSION if "score_contract" in view else PROMPT))
         row["memory_retrieval"]["provided"]=[a["experiment_id"] for a in view["recent_experiments"]]
 
 
@@ -89,6 +92,13 @@ class LocalPolicy:
         self.draw=0
 
     def complete(self, op, ctx):
+        if op == "research_action_enhanced":
+            from .actions import direct
+            return direct(self, ctx)
+        if op == "learn_skill_enhanced":
+            return {"method": None}
+        if op in ("source_query_enhanced", "source_read_enhanced"):
+            return sources.local_action(op, ctx)
         if op=="reflect_enhanced":
             return dict(OBSERVED_FACT=["EV:champion"],INTERPRETATION="Local control.",
                         HYPOTHESIS="None inferred.",INCONCLUSIVE="No agent quality evaluation.")
@@ -111,6 +121,7 @@ class LocalPolicy:
         proposal["experiment_plan"].update(primary_metric=task["primary_metric"],
                                            secondary_metrics=task["secondary_metrics"])
         proposal["novelty_check"]["related_experiment_ids"]=[]
+        sources.local_citation(ctx, proposal)
         return proposal
 
 

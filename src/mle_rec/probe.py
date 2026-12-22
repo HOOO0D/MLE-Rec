@@ -52,6 +52,13 @@ def run(entry, model, request: dict, count: int) -> dict:
                 check(name, None, "missing verification_batch(config, seed)")
                 raise LookupError("required probe unavailable")
             batch = entry.verification_batch(config, request["seed"])
+            if request.get("sampling"):
+                sampler = entry.negative
+                check("sampling_method", sampler.draws==batch["negatives"].numel() and
+                      (not sampler.exponent or sampler.contrast) and
+                      bool((batch["negatives"]>0).all()) and
+                      bool((batch["negatives"]<=config["n_items"]).all()),
+                      request["sampling"]["method_sha256"])
             if request.get("architecture"):
                 from architecture import ArchitectureVerifier
                 name = "architecture_contract"
@@ -118,6 +125,20 @@ def run(entry, model, request: dict, count: int) -> dict:
                   "NaN/Inf check on gradients")
             check("nonzero_gradient", any(torch.count_nonzero(g).item() for g in grads),
                   "at least one gradient must be nonzero")
+            if request.get("binding"):
+                check("both_embeddings", all(torch.count_nonzero(g).item() for g in grads),
+                      "both embeddings must have nonzero gradients")
+                users, pos, neg = args
+                with torch.no_grad():
+                    scores = model.score_candidates(users, None, torch.stack([pos, neg], -1))
+                    check("pair_catalog", torch.allclose(prediction, scores[:, 0]-scores[:, 1]),
+                          "pair and catalog margins must agree")
+                    if request.get("parent_spec"):
+                        u = model.user_embedding(users)
+                        prior = (model.parent_score(u, model.item_embedding(pos))
+                                 - model.parent_score(u, model.item_embedding(neg)))
+                        check("changed_margin", not torch.allclose(prior, prediction),
+                              "indistinguishable from parent on probe")
 
         times["G1"] = time.perf_counter() - start
         active = "G2"

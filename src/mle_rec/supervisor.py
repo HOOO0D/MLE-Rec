@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import os
 import signal
 import subprocess
@@ -56,7 +57,15 @@ def supervise() -> None:
     if duration > req["limit"] and status == "OK":
         status = "TIMEOUT"
     tmp = Path("receipt.tmp")
-    tmp.write_text(json.dumps(dict(status=status, seconds=duration, exit_code=proc.returncode)))
+    result = dict(status=status, seconds=duration, exit_code=proc.returncode)
+    if status == "OK" and ("binding" in req or "sampling" in req):
+        result["output_sha256"] = hashlib.sha256(Path("output.json").read_bytes()).hexdigest()
+    if "sampling" in req:
+        result["method_sha256"] = req["sampling"]["method_sha256"]
+        result["request_sha256"] = hashlib.sha256(Path("request.json").read_bytes()).hexdigest()
+        if status=="OK" and req["stage"]=="train":
+            result["weights_sha256"] = hashlib.sha256(Path("weights.pt").read_bytes()).hexdigest()
+    tmp.write_text(json.dumps(result))
     tmp.replace(receipt)
 
 

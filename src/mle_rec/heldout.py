@@ -49,6 +49,7 @@ def score(task, row, trial, labels, count):
 def evaluate_closed(root: Path, vault: Path, *, authorize_gpu=False):
     with FileLock(root/".batch.lock",timeout=0):
         spec,task=load(root)
+        require(spec["version"]!="p7-v15","use independent P7 evaluator")
         require((root/"sealed.json").is_file() and spec["hidden"],"search has not been sealed")
         seal=read(root/"sealed.json")
         require(seal["batch"]==digest(spec) and set(seal["winners"])=={c["id"] for c in spec["cells"]},

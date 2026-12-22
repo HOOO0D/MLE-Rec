@@ -76,6 +76,18 @@ class PyTorchAdapter:
                        source=record["source"], config=self.task.training_config,
                        adapter=self.task.adapter, entry=self.task.train_entrypoint,
                        checkpoint=str(checkpoint or directory / "weights.pt"))
+        if self.workspace.sampling:
+            from . import sampling
+            request["sampling"] = sampling.binding(record, job["seed"])
+            if job["stage"] in ("train","verify"):
+                request["prefix_sha256"] = self.task.protocol["train_sha256"]
+        if self.workspace.generated:
+            request["binding"] = dict(manifest=record["manifest"], commit=record["git_commit"],
+                                      score_sha256=record["score_sha256"],
+                                      protocol=record["protocol_hash"], seed=job["seed"])
+            if job["stage"] == "verify" and record.get("parent_score_sha256") not in (
+                    None, record["score_sha256"]):
+                request["parent_spec"] = record["parent_score_spec"]
         if self.task.collect_diagnostics and self.task.adapter == "torch" and job["stage"] in ("train", "evaluate"):
             request["diagnostic_groups"] = str(self.workspace.root / "dataset_groups.json")
         if self.workspace.policy.level != "L0":

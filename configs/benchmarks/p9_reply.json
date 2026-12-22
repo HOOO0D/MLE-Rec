@@ -1,0 +1,42 @@
+{
+  "plan_enhanced": {
+    "status": "PROPOSED",
+    "hypothesis": {
+      "observation": "The Champion supplies a paired validation reference for NDCG@10.",
+      "evidence_ids": ["EV:champion"],
+      "suspected_mechanism": "Large item coordinates may dominate the margin.",
+      "target_component": "score",
+      "proposed_intervention": "Bound item coordinates with tanh before the inner product.",
+      "uncertainty": "Saturation could attenuate useful gradients.",
+      "alternative_explanations": ["Sampling variation may dominate."],
+      "predicted_outcomes": ["Search NDCG@10 improves by at least 0.001."],
+      "falsification_conditions": ["No paired improvement on the first seed."],
+      "assumptions": ["Extreme coordinates carry noise."]
+    },
+    "experiment_plan": {
+      "primary_metric": "NDCG@10",
+      "secondary_metrics": ["Recall@10", "Hit@10"],
+      "success_criteria": "Pass the frozen paired validation gates.",
+      "failure_criteria": "Insufficient Search improvement or replication.",
+      "estimated_cost": "One candidate, up to three full CPU trainings.",
+      "controlled_variables": ["seeds", "optimizer", "sampler", "protocol"],
+      "diagnostic_targets": ["finite gradients", "paired NDCG@10"]
+    },
+    "change": {
+      "file": "score.json",
+      "variable": "score",
+      "value": {"version": "bpr-score-v1", "tree": ["sum", ["mul", "u", ["tanh", "i"]]]}
+    },
+    "novelty_check": {
+      "difference_from_prior_attempts": "First intervention against dot product.",
+      "justification": "One bounded transform isolates the item-side effect.",
+      "related_experiment_ids": []
+    }
+  },
+  "reflect_enhanced": {
+    "OBSERVED_FACT": ["EV:champion"],
+    "INTERPRETATION": "Offline reply using only the Champion reference.",
+    "HYPOTHESIS": "Item scale may affect ranking.",
+    "INCONCLUSIVE": "A single trajectory cannot establish an agent advantage."
+  }
+}

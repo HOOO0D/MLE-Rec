@@ -44,6 +44,10 @@ def export_campaign(root, task, state, rows):
             "training_time","gpu_seconds","peak_gpu_memory","provider_calls","reflection","reflection_failure","duplicate_status",
             "memory_retrieval_trace","used_skills","evidence_references","new_memory_items","skill_event")
         item = {k:r.get(k) for k in keys}
+        if "method" in r:
+            item.update(method=r["method"], method_sha256=r["method_sha256"],
+                        parent_method_sha256=r.get("parent_method_sha256"),
+                        sampling_witnesses=r.get("sampling_witnesses",{}))
         item.update(gates={k:v["status"] for k,v in r["verification"].items()},
                     trials=[dict(seed=x["seed"],metrics=x["metrics"],checkpoint_hash=x["checkpoint_hash"])
                             for x in r["trials"]],usage=accounting([r]))
@@ -70,6 +74,9 @@ def export_campaign(root, task, state, rows):
         completed=sum(r["phase"]=="COMPLETED" for r in rows[1:]),
         measured=sum(bool(r["trials"]) for r in rows[1:]),interventions=state["interventions"],
         failures=dict(Counter(r["failure_type"] for r in rows if r.get("failure_type"))))
+    if any("method" in r for r in rows):
+        summary["training_methods"] = [{k:r.get(k) for k in ("experiment_id","parent_method_sha256",
+                                        "method","method_sha256")} for r in rows]
     save("campaign_summary",summary)
     return ["", "## Campaign", "", "Validation only. Costs are local estimates. Missing usage is unknown.",
             "", "~~~json",dump(summary),"~~~"]

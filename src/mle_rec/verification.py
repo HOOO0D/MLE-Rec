@@ -10,6 +10,7 @@ from statistics import fmean
 from .schemas import Record, TaskSpec, dump
 from .workspace import Workspace, edit
 from .mutation import FILE, PatchValidator, digest
+from . import scoring
 
 PASS, FAIL, NV = "PASS", "FAIL", "NOT_VERIFIABLE"
 PROTOCOL = "PROTOCOL_FAILURE"
@@ -109,12 +110,27 @@ def protocol(t: TaskSpec, s: Record, r: Record, parent: Record | None,
         key = "authorized_diff"
         workspace.verify(source, r["manifest"])
         expected = dict(parent["manifest"] if parent else s["original"])
+        if workspace.sampling:
+            from . import sampling
+            workspace.check_method(r, parent)
+            check(r, "G0", "sampling_method", PASS, r["method_sha256"])
+        if workspace.generated:
+            spec = workspace.score_spec(source)
+            if spec != r["score_spec"] or scoring.sha(spec) != r["score_sha256"]:
+                raise ValueError("score integrity")
+            check(r, "G0", "score_sha256", PASS, r["score_sha256"])
+            if parent:
+                workspace.check_change(r, parent)
         if parent:
             change = r["change"]
             path, var = change["file"], change["variable"]
             if r["changed_files"] != [path]:
                 raise ValueError("edit outside whitelist")
-            if workspace.policy.level != "L0":
+            if workspace.sampling and path == sampling.FILE:
+                data = sampling.artifact(r["method"])
+            elif workspace.generated and path == scoring.FILE:
+                data = scoring.encode(change["value"]) + b"\n"
+            elif workspace.policy.level != "L0":
                 if (path != FILE or digest(r["patch"]) != r["patch_hash"]
                         or digest(r["structured_proposal"]) != r["hypothesis_id"]
                         or r["structured_proposal"]["change"]["variable"] != var):

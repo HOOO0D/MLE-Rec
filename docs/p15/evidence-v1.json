@@ -1,0 +1,192 @@
+{
+  "candidate": "d980e5f097964a4d2ae0e519d194f6f6ccd8e34bf2d106467b9cff5652617012",
+  "checker": "PASS",
+  "errors": [],
+  "matrix": "332e880e65a2bab9dfe9cfd42ae1274f841a83c3a5171456c3477b2c6331d4b3",
+  "pin": "8435e8c85a1076c179fa2975ef469054e60cfdd4bcab0e10d266a2cf44b77628",
+  "root": "a15c821",
+  "tasks": {
+    "base": {
+      "evidence": {
+        "cells": 5,
+        "reference": "874f3262d53f5d14da2fbb3f06ea9b6456013b2b421ad152d7bea56bb70224ed",
+        "seeds": [
+          42,
+          43,
+          44
+        ]
+      },
+      "finding": "VERIFIED",
+      "status": "PASS"
+    },
+    "bootstrap": {
+      "evidence": {
+        "same_scope": false,
+        "scripted_limits": [
+          "scripted fixture supports up to three rounds",
+          "evolution requires a live study with a post-validation round",
+          "independently pinned validated skill required"
+        ],
+        "synthesized": 0
+      },
+      "finding": "NOT_CONNECTED",
+      "status": "BLOCKED"
+    },
+    "history": {
+      "evidence": {
+        "cited": false,
+        "previous": "Integration_17-0001",
+        "visible": true
+      },
+      "finding": "VERIFIED",
+      "status": "PASS"
+    },
+    "init": {
+      "evidence": {
+        "change": {
+          "file": "bpr_mf.py",
+          "value": 0.03,
+          "variable": "INIT_STD"
+        },
+        "gates": "G0-G4",
+        "iteration": 2,
+        "origin": "offline_reply",
+        "score_inherited": true
+      },
+      "finding": "VERIFIED",
+      "status": "PASS"
+    },
+    "literature": {
+      "evidence": {
+        "changed_claims": 3,
+        "changed_scripted_edits": 0,
+        "linked": 3,
+        "origin": "fixture"
+      },
+      "finding": "NOT_CONNECTED",
+      "status": "BLOCKED"
+    },
+    "model-live": {
+      "evidence": {
+        "provider": "offline_reply"
+      },
+      "finding": "NOT_RUN",
+      "status": "CONDITIONAL"
+    },
+    "observe": {
+      "evidence": {
+        "diagnostic_fields": 0,
+        "parent_measurements": 0,
+        "provider_views": 12
+      },
+      "finding": "NOT_CONNECTED",
+      "status": "BLOCKED"
+    },
+    "off": {
+      "evidence": {
+        "local_calls": 2,
+        "mode": "off",
+        "tools": 0
+      },
+      "finding": "VERIFIED",
+      "status": "PASS"
+    },
+    "regularize": {
+      "evidence": {
+        "fixed": [
+          "DIM",
+          "INIT_STD"
+        ],
+        "parser": "forbidden BPR change",
+        "probe": "L2_REG"
+      },
+      "finding": "UNSUPPORTED",
+      "status": "BLOCKED"
+    },
+    "report": {
+      "evidence": {
+        "campaigns": 5,
+        "final_results_imported": false,
+        "paired_campaign_seeds": [
+          17
+        ]
+      },
+      "finding": "VERIFIED",
+      "status": "PASS"
+    },
+    "reservation": {
+      "evidence": {
+        "explicit_pause": false,
+        "probe": "marker only",
+        "result_written": false
+      },
+      "finding": "NOT_CONNECTED",
+      "status": "BLOCKED"
+    },
+    "resume": {
+      "evidence": {
+        "calls_after": 16,
+        "calls_before": 8,
+        "interrupt": "round 2 after read",
+        "submissions": 3
+      },
+      "finding": "VERIFIED",
+      "status": "PASS"
+    },
+    "sample": {
+      "evidence": {
+        "fixed": [
+          "DIM",
+          "INIT_STD"
+        ],
+        "parser": "forbidden BPR change",
+        "probe": "NEGATIVE_SAMPLING_EXPONENT"
+      },
+      "finding": "UNSUPPORTED",
+      "status": "BLOCKED"
+    },
+    "score": {
+      "evidence": {
+        "decision": "REJECTED",
+        "score": "cc44ba3ca2c41112b193f18108028649eaa0ae368001144d5d639319cd15f737",
+        "witness": "f3761715d08b0e1378e204802cecabff28707104231cd8bb3c3acba409afa0a2"
+      },
+      "finding": "VERIFIED",
+      "status": "PASS"
+    },
+    "seal": {
+      "evidence": {
+        "commands": 18,
+        "expected_rejections": 8,
+        "seal": "7e4582f737207e497357c452a4f822236643ff108943e255592266e44da33869"
+      },
+      "finding": "EXPECTED_REJECTION",
+      "status": "PASS"
+    },
+    "skill": {
+      "evidence": {
+        "lifecycle": [
+          "PROPOSED",
+          "CANDIDATE",
+          "DEPRECATED"
+        ],
+        "rounds_per_arm": 3,
+        "route": "scripted scalar Campaign",
+        "seeds": [
+          103,
+          104
+        ]
+      },
+      "finding": "VERIFIED",
+      "status": "PASS"
+    },
+    "sources-live": {
+      "evidence": {
+        "origin": "fixture"
+      },
+      "finding": "NOT_RUN",
+      "status": "CONDITIONAL"
+    }
+  },
+  "version": "p15-v1"
+}

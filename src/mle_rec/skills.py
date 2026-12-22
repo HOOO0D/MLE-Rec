@@ -41,19 +41,45 @@ class SkillLibrary:
     def __init__(self, db: sqlite3.Connection):
         self.db = db
 
+    def provenance(self, skill):
+        """Read legacy provenance without rewriting historical rows or advice."""
+        if skill.get("strategy"):
+            return skill["origin"], skill["strategy"]
+        if skill["skill_id"].startswith("static-"):
+            return "BUILTIN", "STATIC"
+        for triggers, versions in self.db.execute("SELECT triggers,versions FROM mem.distillations"):
+            if [skill["skill_id"], skill["version"]] in json.loads(versions):
+                if "LLM_PERIODIC" in json.loads(triggers):
+                    return "BUILTIN", "LLM_DISTILL"
+                return "RULE", "RULE_DISTILL"
+        return "LEGACY", "UNKNOWN"
+
+    @staticmethod
+    def _decode(raw):
+        skill = json.loads(raw)
+        if skill.get("strategy") == "LEARNED_V1":
+            item = skill["method"]
+            require(skill["content_hash"] == digest(item)
+                    and skill["procedure"] == " ".join(item["steps"])
+                    and skill["preconditions"] == [item["trigger"]]
+                    and skill["expected_outcome"] == item["prediction"]
+                    and skill["supporting_experiments"] == [x["id"] for x in item["observations"]],
+                    "learned content integrity")
+        return skill
+
     def list(self, scope: str | None = None, status: str | None = None) -> list[Record]:
         # 列出所有Skill
         rows = self.db.execute("""SELECT data FROM mem.skills WHERE
             (? IS NULL OR scope=?) AND (? IS NULL OR status=?) ORDER BY rowid""",
             (scope, scope, status, status))
-        return [json.loads(row[0]) for row in rows]
+        return [self._decode(row[0]) for row in rows]
 
     def get(self, sid: str, version: int) -> Record:
         # 获取Skill
         row = self.db.execute("SELECT data FROM mem.skills WHERE id=? AND version=?",
                               (sid, version)).fetchone()
         require(row, "unknown skill version")
-        return json.loads(row[0])
+        return self._decode(row[0])
 
     def _save(self, skill: Record, status: str, event: str) -> Record:
         sid, v = skill["skill_id"], skill["version"]
@@ -101,6 +127,7 @@ class SkillLibrary:
 
     def revise(self, sid: str, v: int, procedure: str) -> Record:
         old = self.get(sid, v)
+        require(old.get("strategy") != "LEARNED_V1", "learned revision requires new evidence")
         require(0 < len(procedure.strip()) <= 1000 and procedure != old["procedure"],
                 "provide a changed procedure of 1 to 1000 characters")
         context = dict(backbone=old["applicable_backbones"][0], task=old["applicable_tasks"][0],
@@ -110,9 +137,15 @@ class SkillLibrary:
 
     def record_study(self, report: Record) -> None:
         skill = self.get(report["skill_id"], report["version"])
+        require(skill.get("strategy") != "LEARNED_V1", "trusted paired study required")
         require(skill["validation_status"] == "CANDIDATE", "not a candidate")
         self.db.execute("INSERT INTO mem.studies VALUES(?,?,?,?)",
                         (report["study_id"], skill["skill_id"], skill["version"], dump(report)))
+        self._outcome(skill, report)
+
+    def _outcome(self, skill, report):
+        if skill.get("strategy") == "LEARNED_V1" and report["decision"] == "INCONCLUSIVE":
+            return
         skill["validation_ids"].append(report["study_id"])
         if report["decision"] == "VALIDATED":
             skill["confidence"] = 0.75
@@ -126,6 +159,12 @@ class SkillLibrary:
         skill = self.get(sid, version)
         require(skill["validation_status"] == "VALIDATED" and skill["validation_ids"],
                 "independent validation required")
+        if skill.get("strategy") == "LEARNED_V1":
+            row = self.db.execute("SELECT report FROM mem.studies WHERE id=? AND skill=? AND version=?",
+                                  (skill["validation_ids"][-1], sid, version)).fetchone()
+            report = json.loads(row[0]) if row else {}
+            require(report.get("decision") == "VALIDATED" and report.get("held_out_seeds")
+                    and report.get("content_hash") == skill["content_hash"], "study integrity")
         for old in self.list(skill["scope"], "ACTIVE"):
             if old["skill_id"] == sid:
                 require(old["version"] < version, "cannot roll back via activation")
@@ -149,5 +188,11 @@ class SkillLibrary:
 
     @staticmethod
     def advice(skill: Record) -> Record:
-        return {k: skill[k] for k in ("skill_id", "version", "category", "procedure",
+        advice = {k: skill[k] for k in ("skill_id", "version", "category", "procedure",
                                        "preconditions", "expected_outcome", "confidence")}
+        if skill.get("strategy") == "LEARNED_V1":
+            item = skill["method"]
+            advice.update(strategy=skill["strategy"], trust="UNTRUSTED_ADVICE",
+                          content_hash=skill["content_hash"], limitation=item["limitation"],
+                          verification=item["verification"])
+        return advice

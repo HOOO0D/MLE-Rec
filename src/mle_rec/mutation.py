@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .schemas import Record, dump, require
+from . import sampling, scoring
 
 FILE = "components.py"
 CONTRACTS = ["shape", "dtype", "causal", "padding"]
@@ -37,6 +38,14 @@ class MutationPolicy:
     @classmethod
     def parse(cls, task):
         raw = task.mutation_policy
+        if getattr(task, "mutation_mode", None) in (scoring.VERSION, sampling.VERSION):
+            require(raw == {} and task.adapter == "torch" and task.backbone_name == "BPR-MF"
+                    and task.training_config.get("model") == "bpr-mf"
+                    and task.training_config.get("device") == "cpu"
+                    and task.context_mode == "ENHANCED_CONTEXT"
+                    and task.allowed_modifications == {scoring.MODEL: ["DIM", "INIT_STD"]}
+                    and task.protected_files == ["amazon.py"], "invalid BPR generation contract")
+            return cls()
         require(isinstance(raw, dict) and set(raw) <= {"level", "components", "max_bytes", "allow_constructors"},
                 "invalid mutation policy")
         level = raw.get("level", "L0")

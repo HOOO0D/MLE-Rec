@@ -6,6 +6,7 @@ import json
 import platform
 import subprocess
 import sys
+import time
 from dataclasses import asdict
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
@@ -18,7 +19,7 @@ from .adapters import BackboneAdapter, EvaluationAdapter, MockAdapter, PyTorchAd
 from .agent import MockProvider, OpenAICompatible, ProviderUnavailable, ResearchAgent
 from .comparison import ExperimentComparator
 from .context import ResearchContext
-from .diagnostics import DatasetProfiler
+from .diagnostics import DatasetProfiler, P7_VERSION
 from .novelty import novelty
 from .mutation import FILE, MutationPolicy, PatchValidator, digest, registered_patch
 from .llm import settings
@@ -28,6 +29,7 @@ from .reporting import export
 from .schemas import Record, TaskSpec, dump, fingerprint, require, write
 from .storage import EDGES, Store
 from .workspace import Workspace
+from . import scoring, retrieval, literature, sources, source_http, actions, sampling
 
 
 def environment() -> Record:
@@ -49,6 +51,8 @@ def adapter_for(t: TaskSpec, workspace: Workspace) -> BackboneAdapter:
 class ExperimentManager:
     def __init__(self, root: Path, db: Store):
         self.root, self.db = root, db
+        self.source_transport = None
+        self.source_origin = "fixture"
         self.task, self.state = db.load()
         self.memory = db.memory = Memory(root.parent, db.db)
         t = self.task
@@ -59,7 +63,10 @@ class ExperimentManager:
         self.evaluator = EvaluationAdapter(t)
         self.agent = ResearchAgent(MockProvider() if t.provider == "mock" else OpenAICompatible())
         self.comparison=(self.state.get("study") or {}).get("comparison")
-        if t.provider=="local_policy":
+        if t.provider == "offline_reply":
+            from .agent import OfflineReplies
+            self.agent = ResearchAgent(OfflineReplies(self.state))
+        elif t.provider=="local_policy":
             from .ablation import LocalPolicy
             require(self.comparison,"local policy requires a comparison arm")
             self.agent=ResearchAgent(LocalPolicy(self.comparison))
@@ -67,18 +74,30 @@ class ExperimentManager:
             self.agent.provider.sampling=self.comparison["sampling"]
 
     def champion(self) -> Record | None:
+        # 获取当前最优实验
         index = self.state["champion"]
         return self.db.get(index) if index is not None else None
 
     def create(self, baseline: bool) -> Record:
+        # 创建实验，Baseline=True表示创建基线实验
         s, t = self.state, self.task
         parent = self.champion()
         require(s["active"] is None and baseline == (parent is None), "invalid experiment start")
         if not baseline:
+            if ((self.comparison or {}).get("skill_cycle") and s["iterations"] == t.distill_interval
+                    and s["campaign"]["skill_mode"] == "LEARNED_V1"):
+                # Direct Harness.run must not skip StudyRunner's publication boundary.
+                from . import paired_cycle, study_runner
+                base = self.root.parent
+                spec, _ = study_runner.load(base.parent.parent)
+                paired_cycle.verify(base, self.root, t, self.comparison, spec, s)
             s["iterations"] += 1
             if "campaign" in s:
                 campaign.boundary(self, s["iterations"])
         i = s["iterations"]
+        if retrieval.enabled(s):
+            from .skills import now
+            s["retrieval_cutoff"] = now()
         eid = f"{t.campaign_id}-{i:04d}"
         s.update(active=i, status="BASELINE" if baseline else "RUNNING", reason=None)
         r = dict(experiment_id=eid, campaign_id=t.campaign_id, iteration=i,
@@ -93,12 +112,21 @@ class ExperimentManager:
                  artifact_paths=[], trials=[], confirmation=[], repairs=0, attempts=[], job=None,
                  parent_iteration=s["champion"], verification=V.reports(eid),
                  protocol_hash=s["protocol_hash"], adapter=t.adapter, provider_calls=0)
+        if self.workspace.sampling and parent:
+            r["parent_method_sha256"] = parent["method_sha256"]
+        if self.workspace.generated and parent:
+            r["parent_score_sha256"] = parent["score_sha256"]
+            r["parent_score_spec"] = parent["score_spec"]
         self.db.save(s, r, "created")
         return r
 
     def transition(self, r: Record, phase: str) -> None:
         previous = r["phase"]
-        r.pop("operation_results", None)
+        # P19 rechecks each local action and the induction against phase-keyed
+        # receipts after archival. Other modes retain the transient cache policy.
+        if not ((self.comparison or {}).get("skill_cycle") == "bootstrap-v1"
+                and self.task.provider == "offline_reply"):
+            r.pop("operation_results", None)
         require(phase in EDGES[previous], f"illegal transition {previous} -> {phase}")
         r["phase"] = phase
         self.db.save(self.state, r, "transition", previous=previous)
@@ -110,16 +138,28 @@ class ExperimentManager:
             # Persist the reservation before the network call. The next state
             # transition commits the updated receipt even for a rejected reply.
             receipt = provider.reserve(operation)
+            if (self.state.get("campaign", {}).get("actions") or {}).get("window") == campaign.WINDOW:
+                receipt.update(window=campaign.WINDOW, reserved_input=campaign.INPUT_LIMIT, reserved_output=2048)
             r.setdefault("llm_calls", []).append(receipt)
             self.state.setdefault("llm", settings())
         self.state["calls"] += 1
         r["provider_calls"] += 1
         if "campaign" in self.state:
             if not isinstance(provider, OpenAICompatible):
-                r.setdefault("llm_calls", []).append(dict(model="mock", operation=operation,
+                r.setdefault("llm_calls", []).append(dict(model=self.task.provider, operation=operation,
                     status="PENDING", input_tokens=None, output_tokens=None, estimated_usd=None, latency_ms=None))
             r["llm_calls"][-1].update(id=self.state["calls"], prompt_version=campaign.VERSION,
-                key=f"{r['phase']}/{r['repairs']}/{operation}")
+                key=campaign.call_key(r,operation))
+            if self.task.provider == "offline_reply" or (actions.enabled(self.state)
+                    and self.task.provider in ("mock","local_policy")):
+                r["llm_calls"][-1].update(input_tokens=0, output_tokens=0, estimated_usd=0,
+                                           prompt_version=self.task.mutation_mode)
+            if operation == "learn_skill_enhanced":
+                r["llm_calls"][-1]["prompt_version"] = "LEARNED_V1"
+            if operation == actions.OP:
+                r["llm_calls"][-1]["prompt_version"] = actions.VERSION
+            if self.workspace.sampling and operation in (actions.OP,"plan_enhanced"):
+                r["llm_calls"][-1]["prompt_version"] = sampling.VERSION+"/"+operation
             provider.campaign_timeout = max(.01, min(45, campaign.wall(self.state)))
         self.db.save(self.state, r, "provider_call", number=self.state["calls"])
 
@@ -130,7 +170,16 @@ class ExperimentManager:
                 require(fingerprint(self.root / name) == sha, "dataset profile changed")
             if r.get("source"):
                 self.workspace.verify(Path(r["source"]), r["manifest"])
-        except (ValueError, OSError) as exc:
+                if self.workspace.sampling:
+                    parent = self.db.get(r["parent_iteration"]) if r["iteration"] else None
+                    self.workspace.check_method(r, parent)
+                if self.workspace.generated:
+                    spec = self.workspace.score_spec(Path(r["source"]))
+                    require(spec == r["score_spec"] and scoring.sha(spec) == r["score_sha256"],
+                            "score integrity")
+                    if r["parent_iteration"] is not None:
+                        self.workspace.check_change(r, self.db.get(r["parent_iteration"]))
+        except (ValueError, OSError, KeyError) as exc:
             raise V.GateError("G0", "integrity", V.PROTOCOL, str(exc)) from exc
 
     def run_job(self, r: Record, stage: str) -> None:
@@ -142,6 +191,9 @@ class ExperimentManager:
             if gate == "G4":
                 V.require_pass(r, "G3")
         self.check_inputs(r)
+        if stage == "verify" and not r["iteration"] and actions.diagnostic_mode(self.state):
+            from .observations import profile
+            profile(self, r)
         if not r["job"]:
             if stage in ("evaluate", "confirm"):
                 ref = r["trials"][len(r["confirmation"])] if stage == "confirm" else r
@@ -173,7 +225,25 @@ class ExperimentManager:
                 detail += f" {info['type']}: {info['message']}"
             raise V.GateError(gate, stage, V.classify(gate, detail), detail)
         self.check_inputs(r)
+        if self.workspace.generated or self.workspace.sampling:
+            require(fingerprint(directory / "output.json") == receipt["output_sha256"],
+                    "worker output integrity")
         output = json.loads((directory / "output.json").read_text(encoding="utf-8"))
+        if self.workspace.sampling:
+            require(receipt["method_sha256"]==output["method_sha256"]==r["method_sha256"]
+                    and receipt["request_sha256"]==fingerprint(directory/"request.json"),
+                    "sampling receipt integrity")
+            if stage=="verify":
+                r["sampling_contrast"] = output["sampling_witness"]["contrast"]
+            elif stage=="train":
+                require(fingerprint(directory/"weights.pt")==receipt["weights_sha256"],
+                        "training checkpoint integrity")
+                r.setdefault("sampling_witnesses",{})[str(job["seed"])] = output["sampling_witness"]
+        if self.workspace.generated and stage != "verify":
+            proof = output["score_witness"]
+            proofs = r.setdefault("score_witnesses", {}).setdefault(str(job["seed"]), {})
+            require(stage == "train" or proofs.get("train") == proof, "reconstruction integrity")
+            proofs[stage] = proof
         if self.workspace.policy.level == "L2":
             require(output.get("isolation", {}).get("blocked") is True, "isolation proof missing")
             r.setdefault("isolation", []).append(dict(stage=stage, seed=job["seed"], **output["isolation"]))
@@ -204,6 +274,9 @@ class ExperimentManager:
         elif stage == "train":
             file = directory / "weights.pt"
             r.update(checkpoint=str(file), checkpoint_hash=fingerprint(file))
+            if actions.diagnostic_mode(self.state):
+                from .observations import bind
+                bind(self.state, r, job["seed"])
             V.check(r, gate, f"training_seed_{job['seed']}", V.PASS, resources)
             self.transition(r, "EVALUATION")
         elif stage == "confirm":
@@ -214,6 +287,9 @@ class ExperimentManager:
             metrics = self.evaluator.metrics(output)
             r["trials"].append(dict(seed=job["seed"], metrics=metrics,
                                     checkpoint=r["checkpoint"], checkpoint_hash=r["checkpoint_hash"]))
+            if actions.diagnostic_mode(self.state):
+                from .observations import bind
+                bind(self.state, r, job["seed"])
             if gate == "G3":
                 V.preliminary(self.task, r, self.champion())
             self.transition(r, "CONFIRMATION")
@@ -238,7 +314,61 @@ class ExperimentManager:
             V.confirmation(t, r, parent, decision)
             self.transition(r, "PROMOTION")
 
+    def query_memory(self, query: str) -> Record:
+        """For a trusted controller holding the runner lock. Expose only the query string."""
+        index = self.state["active"]
+        require(not actions.enabled(self.state), "use the metered action interface")
+        require(index and isinstance(query, str) and 0 < len(query) <= 512, "inactive or invalid query")
+        row = self.db.get(index)
+        context = self._recall(row, query)
+        view = dict(recent_experiments=context["recent"], active_skills=context["skills"],
+                    retrieved_memory={k: context[k] for k in ("experiments", "failures", "semantic")
+                                      if context[k]})
+        retrieval.delivery(row, view, tool=True)
+        self.db.save(self.state, row, "retrieval_delivered")
+        return context
+
+    def _recall(self, r: Record, query: str) -> Record:
+        t, s = self.task, self.state
+        require(retrieval.enabled(s) and s["active"] == r["iteration"]
+                and r["phase"] in ("PROPOSAL", "REFLECTION"), "inactive retrieval")
+        campaign.check(self)
+        traces = r.setdefault("retrievals", [])
+        if traces and traces[-1]["status"] == "PENDING":
+            last = traces[-1]
+            self.budget.settle(r, last["limit"])
+            last.update(status="INTERRUPTED", seconds=last["limit"], estimated=True)
+            self.db.save(s, r, "retrieval_interrupted")
+            raise V.GateError("G0", "retrieval", V.RESOURCE, "unknown retrieval cost charged")
+        limit = min(self.budget.remaining()["seconds"], t.experiment_timeout,
+                    t.gpu_budget["experiment_seconds"] - r["gpu_seconds"])
+        require(limit > 0, "retrieval budget exhausted")
+        trace = dict(status="PENDING", phase=r["phase"], limit=limit, attempt=len(traces)+1)
+        traces.append(trace)
+        self.db.save(s, r, "retrieval_reserved", limit=limit)
+        start = time.perf_counter()
+        try:
+            context = self.memory.retrieve(t, s, query, exclude=r["experiment_id"], trace=trace)
+        except Exception as exc:
+            trace.update(status="FAILED", error=type(exc).__name__)
+            raise ValueError("retrieval unavailable: " + str(exc)[:160]) from exc
+        except BaseException:
+            trace.update(status="INTERRUPTED")
+            raise
+        else:
+            trace.update(status="OK")
+        finally:
+            seconds = time.perf_counter()-start
+            self.budget.settle(r, seconds)
+            trace.update(seconds=seconds, elapsed_ms=seconds*1000)
+            if seconds > limit:
+                trace["status"] = "OVER_BUDGET"
+            self.db.save(s, r, "retrieval_settled", seconds=seconds)
+        require(seconds <= limit, "retrieval budget exhausted")
+        return context
+
     def advance(self, r: Record) -> None:
+        # 状态机
         s, t, phase = self.state, self.task, r["phase"]
         parent = self.champion()
         if phase == "CREATED":
@@ -248,18 +378,29 @@ class ExperimentManager:
             if self.workspace.policy.level == "L2" and r.get("hypothesis_id"):
                 self.transition(r, "CANDIDATE")
                 return
+            if actions.enabled(s):
+                return actions.advance(self,r,parent)
             structure = self.adapter.structure(Path(parent["source"]))
             query = r.get("hypothesis") or parent["hypothesis"] + " " + t.task_name
-            context = self.memory.retrieve(t, s, query)
+            if retrieval.enabled(s) and not parent["iteration"] and not r.get("hypothesis"):
+                query = t.task_name
+            context = self._recall(r, query) if retrieval.enabled(s) else self.memory.retrieve(t, s, query)
             r["skills_used"] = [[x["skill_id"], x["version"]] for x in context["skills"]]
             r["memory_retrieval"] = dict(bytes=size(context), references=[
                 x["id"] for x in context["experiments"]])
             if t.context_mode == "ENHANCED_CONTEXT":
-                view = ResearchContext(t, self.root).build(parent, context, structure,
+                visible_parent = dict(parent, comparisons={}) if retrieval.enabled(s) else parent
+                view = ResearchContext(t, self.root).build(visible_parent, context, structure,
                     self.budget.remaining(), r.get("repair_reason"))
+                if self.workspace.sampling:
+                    attempted = [old.get("change") for old in self.db.history()[:-1]
+                                 if old.get("parent_commit")==r["parent_commit"]]
+                    view["legal_changes"] = [c for c in view["legal_changes"] if c not in attempted]
                 if "campaign" in s:
                     view["research_objective"] = s["campaign"]["research_objective"]
                     view["stagnation_review"] = s.get("review") if not self.comparison or self.comparison["memory"] else None
+                    if retrieval.enabled(s) and retrieval.mode(s) == "off":
+                        view["stagnation_review"] = None
                     while size(view) > t.context_bytes:
                         if view["retrieved_memory"]:
                             view["retrieved_memory"].popitem()
@@ -271,6 +412,10 @@ class ExperimentManager:
                 if self.comparison:
                     from .ablation import prepare_view
                     prepare_view(self,r,view,structure)
+                if sources.enabled(s):
+                    literature.consult(self, r, view)
+                if retrieval.enabled(s):
+                    retrieval.delivery(r, view)
                 folder = self.root / r["experiment_id"]
                 folder.mkdir(exist_ok=True)
                 path = folder / f"research_context_{r['provider_calls']}.json"
@@ -279,6 +424,13 @@ class ExperimentManager:
                                                                   bytes=size(view)))
                 op = "plan_architecture" if self.workspace.policy.level != "L0" else "plan_enhanced"
                 r.update(campaign.invoke(self,r,op,lambda: self.agent.propose_structured(t, view)))
+                if any(a.get("strategy") == "LEARNED_V1" for a in view["active_skills"]):
+                    h = r["structured_proposal"].get("hypothesis", {})
+                    r["skill_exposure"] = dict(provided=r["skills_used"], claimed=h.get("adopted_skills", []))
+                if sources.enabled(s):
+                    r["source_link"] = literature.binding(r, self.root)
+                if retrieval.enabled(s):
+                    retrieval.delivery(r, view, proposal=r["structured_proposal"])
                 if r["proposal_status"] != "PROPOSED":
                     for name in ("change", "novelty", "numeric_settings"):
                         r.pop(name, None)
@@ -291,13 +443,33 @@ class ExperimentManager:
                 r.update(campaign.invoke(self,r,"plan",lambda: self.agent.propose(
                     t, parent, context, structure, self.budget.remaining(), r.get("repair_reason"))))
             r["novelty"] = novelty(r, self.db.history()[:-1])
+            if self.workspace.generated:
+                r["proposal_sha256"] = scoring.sha(r["structured_proposal"])
             if self.workspace.policy.level != "L0":
                 r["hypothesis_id"] = digest(r["structured_proposal"])
             self.transition(r, "CANDIDATE")
         elif phase == "CANDIDATE":
             if parent:
+                if actions.enabled(s):
+                    actions.verify(self,r,parent)
+                if sources.enabled(s):
+                    literature.verify(r, self.root)
                 change = r["change"]
-                if self.workspace.policy.level != "L0":
+                if self.workspace.sampling:
+                    self.check_inputs(parent)
+                    require(not r.get("source") and not r["git_commit"] and s["active"]==r["iteration"]
+                            and self.db.get(r["iteration"])["phase"]=="CANDIDATE", "second submission forbidden")
+                    self.workspace.method(r,parent)
+                elif self.workspace.generated:
+                    self.check_inputs(parent)
+                    require(r["parent_iteration"] == s["champion"], "parent integrity")
+                    saved = self.db.get(r["iteration"])
+                    require(not r["git_commit"] and not r.get("source")
+                            and saved["phase"] == "CANDIDATE" and saved["iteration"] == s["active"]
+                            and saved["proposal_sha256"] == r["proposal_sha256"],
+                            "second submission forbidden")
+                    self.workspace.check_change(r, parent)
+                elif self.workspace.policy.level != "L0":
                     self.check_inputs(parent)
                     require(r["hypothesis_id"] == digest(r["structured_proposal"]), "hypothesis integrity")
                     if self.workspace.policy.level == "L2":
@@ -332,7 +504,13 @@ class ExperimentManager:
             r["artifact_paths"].append(r["source"])
             self.transition(r, "VERIFICATION")
         elif phase == "VERIFICATION":
+            if parent and actions.enabled(s):
+                actions.verify(self,r,parent)
+            if parent and sources.enabled(s):
+                literature.verify(r, self.root)
             V.protocol(t, s, r, parent, self.workspace, self.budget.remaining())
+            if parent and (self.workspace.generated or self.workspace.sampling) and novelty(r, self.db.history()[:-1])["status"] == "EXACT":
+                raise V.GateError("G1", "duplicate", V.PERFORMANCE, "duplicate on same Champion")
             if parent and feedback.blocked(t, r, self.db.history()[:-1]):
                 raise V.GateError("G1", "repeated_direction", V.PERFORMANCE,
                                   "same failed change on the same Champion and task")
@@ -375,14 +553,23 @@ class ExperimentManager:
                 r["reflection"] = "Fallback. Provider unavailable before proposal."
             else:
                 try:
-                    context = self.memory.retrieve(t, s, r["hypothesis"], exclude=r["experiment_id"])
+                    context = (actions.empty() if actions.enabled(s) else
+                               self._recall(r, r["hypothesis"]) if retrieval.enabled(s) else
+                               self.memory.retrieve(t, s, r["hypothesis"], exclude=r["experiment_id"]))
                     if t.context_mode == "ENHANCED_CONTEXT":
                         ref = self.db.get(r["parent_iteration"])
+                        current = dict(r, comparisons={}, novelty=None) if retrieval.enabled(s) else r
+                        if actions.diagnostic_mode(s):
+                            # Observations are opt-in tools, including after a failed gate.
+                            current = dict(current, diagnostics={})
                         view = ResearchContext(t, self.root).build(ref, context, {},
-                            self.budget.remaining(), current=r)
+                            self.budget.remaining(), current=current)
                         if self.comparison:
                             from .ablation import prepare_view
                             prepare_view(self,r,view)
+                        if (actions.enabled(s) and s["campaign"]["skill_mode"]=="LEARNED_V1"
+                                and r["trials"] and r["iteration"] % t.distill_interval == 0):
+                            view["may_learn"] = True
                         if "campaign" in s and isinstance(self.agent.provider, OpenAICompatible):
                             from .context import available_ids
                             options = sorted(available_ids(view),key=lambda k:("vs-" not in k, "gates" not in k,k))
@@ -390,12 +577,16 @@ class ExperimentManager:
                             while size(view)>t.context_bytes and view["retrieved_memory"]:
                                 view["retrieved_memory"].popitem()
                             require(size(view)<=t.context_bytes,"reflection context exceeds byte budget")
+                        if retrieval.enabled(s) and not actions.enabled(s):
+                            retrieval.delivery(r, view)
                         folder = self.root / r["experiment_id"]
                         folder.mkdir(exist_ok=True)
                         write(folder / f"reflection_context_{r['provider_calls']}.json", dump(view))
                         r["structured_reflection"] = campaign.invoke(self,r,"reflect_enhanced",
                             lambda: self.agent.reflect_structured(view))
                         r["reflection"] = dump(r["structured_reflection"])
+                        if retrieval.enabled(s) and not actions.enabled(s):
+                            retrieval.delivery(r, view, reflection=r["structured_reflection"])
                     else:
                         r["reflection"] = campaign.invoke(self,r,"reflect",lambda: self.agent.reflect(r, context))
                 except ProviderUnavailable:
@@ -408,11 +599,21 @@ class ExperimentManager:
                     r["reflection"] = f"Fallback. {r['promotion_status']} · {r['reason']}"
             self.transition(r, "MEMORY_UPDATE")
         elif phase == "MEMORY_UPDATE":
+            if "skill_exposure" in r:
+                r["skill_exposure"].update(candidate=r["git_commit"], decision=r["promotion_status"],
+                                             metric=r["primary_metric"])
+            if r.get("source_link"):
+                r["source_result"] = dict(evidence_id=r["source_link"]["evidence_id"],
+                    candidate=r["git_commit"], decision=r["promotion_status"], metric=r["primary_metric"],
+                    gates={k: v["status"] for k, v in r["verification"].items()})
             if "campaign" in s:
-                distillation.prepare(self, r)
+                if not actions.enabled(s) or r.get("structured_reflection",{}).get("request_skill"):
+                    distillation.prepare(self, r)
                 campaign.review(self, r)
                 s["reason"] = s["reason"] or campaign.exhausted(s,self.db.history())
             reason = s["reason"] or self.budget.exhausted()
+            if t.provider == "offline_reply" and s["iterations"] >= len(s["replies"]):
+                reason = reason or "OFFLINE_REPLIES_COMPLETE"
             if not s["baseline"]:
                 s.update(status="FAILED", reason=r["reason"])
             elif reason:
@@ -479,6 +680,10 @@ class ExperimentManager:
             self.transition(r, "REJECTED")
             return
         elif (error.kind in (V.EXECUTION, V.SEMANTIC) and r["iteration"]
+              and (not actions.enabled(self.state) or self.workspace.policy.level=="L2"
+                   and r.get("submission") and not r.get("git_commit"))
+              and not (self.workspace.generated and r.get("proposal_sha256"))
+              and not self.workspace.sampling
               and phase in ("PROPOSAL", "CANDIDATE", "VERIFICATION")
               and not self.state["reason"] and self.budget.remaining()["calls"] >= 2):
             if (r["repairs"] < self.task.max_repairs and (self.workspace.policy.level == "L0" or
@@ -516,10 +721,39 @@ class Harness:
 
     @classmethod
     def initialize(cls, base: Path, t: TaskSpec, *, study: Record | None = None,
-                   config: campaign.CampaignSpec | None = None) -> Harness:
+                   config: campaign.CampaignSpec | None = None, replies: list | None = None) -> Harness:
         root = (base / t.campaign_id).resolve()
+        v15 = (study or {}).get("comparison", {}).get("protocol") == "p7-v15"
+        if t.mutation_mode == sampling.VERSION:
+            from .p7_integrity import sampling_task
+            require(config and (v15 or config.stage=="OFFLINE"), "sampling requires a P7 campaign")
+            sampling_task(t, benchmark=(root, study, config, replies) if v15 else None)
+        elif v15:
+            from .v15 import authorize
+            authorize(root, t, study, config, replies)
+        if t.provider == "offline_reply":
+            required = {"plan_enhanced", "reflect_enhanced"}
+            optional = set()
+            if config and config.literature and config.literature.get("mode") in ("live","snapshot","replay"):
+                optional = {"source_query_enhanced", "source_read_enhanced"}
+            if config and config.actions is not None:
+                required = {"actions", "reflect_enhanced"}
+                optional = {"learn_skill_enhanced"} if config.skill_mode=="LEARNED_V1" else set()
+            require(config and (config.stage == "OFFLINE" or v15) and (config.skill_mode == "STATIC"
+                    or config.actions is not None and config.skill_mode=="LEARNED_V1")
+                    and t.context_mode == "ENHANCED_CONTEXT" and t.adapter == "torch"
+                    and t.training_config.get("device") == "cpu" and (not study or v15)
+                    and isinstance(replies, list) and 0 < len(replies) <= t.max_iterations
+                    and all(isinstance(x, dict) and required <= set(x) <= required | optional
+                            and size(x) <= 16384 for x in replies), "invalid offline replies")
+        if t.mutation_mode == scoring.VERSION:
+            require(t.provider == "offline_reply" or v15, "BPR generation requires offline replies")
         require(t.provider!="local_policy" or (study and study.get("comparison") and config
                 and config.stage=="BENCHMARK"),"local policy requires a study")
+        mode = (config.actions or {}).get("diagnostics") if config else None
+        if mode is not None or (t.collect_diagnostics and t.protocol.get("ranking")=="full-unseen-train-catalog"):
+            from .observations import validate_task
+            validate_task(t, mode)
         workspace = Workspace(root, t)
         adapter_for(t, workspace).check()
         inputs = t.inputs()
@@ -531,13 +765,15 @@ class Harness:
                      original=workspace.manifest(Path(t.source_dir)),
                      protocol_hash=hashlib.sha256(contract.encode()).hexdigest())
         policy = MutationPolicy.parse(t)
+        if t.provider == "offline_reply":
+            state["replies"] = replies
         if policy.level == "L2":
             from . import sandbox
             state["isolation_proof"] = sandbox.check()
         root.mkdir(parents=True, exist_ok=False)
         if policy.level != "L0":
             write(root / "mutation_policy.json", dump(asdict(policy)))
-        if t.collect_diagnostics and t.adapter == "torch":
+        if t.collect_diagnostics and t.adapter == "torch" and mode != P7_VERSION:
             profile, groups = DatasetProfiler().profile(Path(t.dataset_path), t.protocol)
             require(profile["dataset_hash"] == inputs[t.dataset_path], "dataset changed")
             state["profile_files"] = {}
@@ -579,7 +815,7 @@ class Harness:
         except TimeoutError:
             pass  # runner polls the durable request at phase boundaries
 
-    def run(self, command: str, count: int = 1) -> Record:
+    def run(self, command: str, count: int = 1, *, authorize_sources=False, source_transport=None) -> Record:
         require(command in ("baseline", "run", "resume") and type(count) is int and count > 0,
                 "invalid run request")
         with self.lock:
@@ -587,9 +823,19 @@ class Harness:
             try:
                 manager = ExperimentManager(self.root, db)
                 s = manager.state
+                if s.get("campaign", {}).get("literature", {}).get("mode") == "live":
+                    if authorize_sources is True:
+                        manager.source_transport = source_http.https
+                        manager.source_origin = "live"
+                    elif source_transport is not None and source_transport is not source_http.https:
+                        manager.source_transport = source_transport
+                    if command != "baseline" and s["status"] not in ("COMPLETED", "FAILED"):
+                        require(manager.source_transport is not None and not s.get("study"),
+                                "live not authorized")
                 if "campaign" in s:
                     campaign.check(manager)
-                    if s["campaign"]["stage"]=="BENCHMARK" and s["status"] not in ("COMPLETED","FAILED"):
+                    if s["campaign"]["stage"]=="BENCHMARK" and (s["status"] not in ("COMPLETED","FAILED")
+                            or s["study"]["comparison"].get("protocol")=="p7-v15"):
                         from .study_runner import load
                         from .skills import digest as study_digest
                         base=next((path for path in self.root.parents if (path/"batch.json").is_file()),None)

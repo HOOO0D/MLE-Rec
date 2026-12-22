@@ -1,0 +1,453 @@
+{
+  "answerable": 12,
+  "comparison": {
+    "dense": {
+      "false_hits": 2,
+      "first_ms": 1804.034,
+      "illegal": 0,
+      "mean_ms": 123.56687500000001,
+      "mrr": 0.5833333333333334,
+      "recall": 0.6666666666666666
+    },
+    "hybrid": {
+      "false_hits": 2,
+      "first_ms": 120.544,
+      "illegal": 0,
+      "mean_ms": 18.7866875,
+      "mrr": 0.5833333333333334,
+      "recall": 0.6666666666666666
+    },
+    "legacy": {
+      "false_hits": 4,
+      "first_ms": 0.89,
+      "illegal": 0,
+      "mean_ms": 0.5098125,
+      "mrr": 0.1527777777777778,
+      "recall": 0.25
+    },
+    "off": {
+      "false_hits": 0,
+      "first_ms": 0.139,
+      "illegal": 0,
+      "mean_ms": 0.0691875,
+      "mrr": 0,
+      "recall": 0
+    }
+  },
+  "decision": "PROMOTED",
+  "encoder": "ea4201787c977c84fcc2cbc2b1bbc558ca8b99292f8453c766cca488eead254c",
+  "experiment": "p10-0001",
+  "fixture": "e2d695ed5bccb9c218b3b5ef8682597787f5a89ccada94bb268a84a6bd70813e",
+  "freeze_sha256": "5210966d975c68a12d2a11b1348fdb78f7edf41234681bad06c813e5c0e341bf",
+  "injection": {
+    "candidates": [
+      "corpus-0001",
+      "corpus-0002",
+      "corpus-0003",
+      "corpus-0004",
+      "corpus-0005",
+      "corpus-0006",
+      "corpus-0007",
+      "corpus-0008",
+      "corpus-0009",
+      "corpus-0010",
+      "corpus-0011",
+      "corpus-0012"
+    ],
+    "cited": [],
+    "dimension": 512,
+    "elapsed_ms": 198.3771000013803,
+    "encoded": 12,
+    "encoder": "ea4201787c977c84fcc2cbc2b1bbc558ca8b99292f8453c766cca488eead254c",
+    "filters": {
+      "active_only": true,
+      "before_iteration": 1,
+      "campaign": "p10",
+      "cutoff": "2026-12-18T11:08:05.020415+00:00",
+      "exclude": "p10-0001",
+      "grant_count": 12,
+      "group": null,
+      "k": 3,
+      "min_cosine": 0.5,
+      "policy": "181588e352dfc613695807b1b1e7f31bcb00081c1e08b33f7de4230219fea323",
+      "recent": 0,
+      "rrf": 60,
+      "scope": "1c8b13112336374567afad579b42ca2468b370679b29ea89ea560f72f46be4fe",
+      "sealed": false
+    },
+    "index": "9b0c141cd378cc4bdf7d28cdc74285f66bee5eb7baa215565a66b0e50e193e7a",
+    "mode": "hybrid",
+    "provided": [
+      "corpus-0001",
+      "corpus-0008",
+      "corpus-0012"
+    ],
+    "query": "反传时导数过大，怎样裁剪才不会数值溢出？",
+    "ranking": [
+      {
+        "cosine": 0.5480031584353264,
+        "dense": 1,
+        "id": "corpus-0001",
+        "lexical": null,
+        "score": 0.01639344262295082
+      },
+      {
+        "cosine": 0.5167922890615069,
+        "dense": 2,
+        "id": "corpus-0008",
+        "lexical": null,
+        "score": 0.016129032258064516
+      },
+      {
+        "cosine": 0.5144696624872785,
+        "dense": 3,
+        "id": "corpus-0012",
+        "lexical": null,
+        "score": 0.015873015873015872
+      },
+      {
+        "cosine": 0.5063888199348541,
+        "dense": 4,
+        "id": "corpus-0006",
+        "lexical": null,
+        "score": 0.015625
+      }
+    ],
+    "recent": [],
+    "seconds": 0.1983771000013803,
+    "status": "OK",
+    "view_sha256": "1994bc55a6d7fa6c59e6d5733cff0f86c2a97cabddd067a7795784c01790fe6b"
+  },
+  "k": 3,
+  "provider_calls": 2,
+  "queries": [
+    {
+      "dense": [
+        "corpus-0001",
+        "corpus-0008",
+        "corpus-0012"
+      ],
+      "hybrid": [
+        "corpus-0001",
+        "corpus-0008",
+        "corpus-0012"
+      ],
+      "legacy": [
+        "corpus-0001",
+        "corpus-0002",
+        "corpus-0003"
+      ],
+      "off": [],
+      "query": "反传时导数过大，怎样裁剪才不会数值溢出？",
+      "relevant": "corpus-0001",
+      "term_overlap": 0
+    },
+    {
+      "dense": [
+        "corpus-0007",
+        "corpus-0002",
+        "corpus-0008"
+      ],
+      "hybrid": [
+        "corpus-0007",
+        "corpus-0002",
+        "corpus-0008"
+      ],
+      "legacy": [
+        "corpus-0001",
+        "corpus-0002",
+        "corpus-0003"
+      ],
+      "off": [],
+      "query": "训练成绩好而在没见过的数据上表现很差",
+      "relevant": "corpus-0002",
+      "term_overlap": 0
+    },
+    {
+      "dense": [],
+      "hybrid": [],
+      "legacy": [
+        "corpus-0001",
+        "corpus-0002",
+        "corpus-0003"
+      ],
+      "off": [],
+      "query": "如何让小众货品也有机会被看见？",
+      "relevant": "corpus-0003",
+      "term_overlap": 0
+    },
+    {
+      "dense": [],
+      "hybrid": [],
+      "legacy": [
+        "corpus-0001",
+        "corpus-0002",
+        "corpus-0003"
+      ],
+      "off": [],
+      "query": "不应该把买过的东西当成不喜欢的例子",
+      "relevant": "corpus-0004",
+      "term_overlap": 0
+    },
+    {
+      "dense": [],
+      "hybrid": [],
+      "legacy": [
+        "corpus-0001",
+        "corpus-0002",
+        "corpus-0003"
+      ],
+      "off": [],
+      "query": "新会员第一次来，没有点击，怎么做个性化？",
+      "relevant": "corpus-0005",
+      "term_overlap": 0
+    },
+    {
+      "dense": [
+        "corpus-0004"
+      ],
+      "hybrid": [
+        "corpus-0004"
+      ],
+      "legacy": [
+        "corpus-0001",
+        "corpus-0002",
+        "corpus-0003"
+      ],
+      "off": [],
+      "query": "离线测试偷看了明天的点击信息",
+      "relevant": "corpus-0006",
+      "term_overlap": 0
+    },
+    {
+      "dense": [
+        "corpus-0007",
+        "corpus-0008",
+        "corpus-0012"
+      ],
+      "hybrid": [
+        "corpus-0007",
+        "corpus-0008",
+        "corpus-0012"
+      ],
+      "legacy": [
+        "corpus-0001",
+        "corpus-0002",
+        "corpus-0003"
+      ],
+      "off": [],
+      "query": "GPU 内存爆了，该如何调整一次喂入的样本量？",
+      "relevant": "corpus-0007",
+      "term_overlap": 0
+    },
+    {
+      "dense": [
+        "corpus-0008"
+      ],
+      "hybrid": [
+        "corpus-0008"
+      ],
+      "legacy": [
+        "corpus-0001",
+        "corpus-0002",
+        "corpus-0003"
+      ],
+      "off": [],
+      "query": "调高学习率有什么失败的反例？",
+      "relevant": "corpus-0008",
+      "term_overlap": 0
+    },
+    {
+      "dense": [
+        "corpus-0009",
+        "corpus-0004"
+      ],
+      "hybrid": [
+        "corpus-0009",
+        "corpus-0004"
+      ],
+      "legacy": [
+        "corpus-0001",
+        "corpus-0002",
+        "corpus-0003"
+      ],
+      "off": [],
+      "query": "负采样太耗时如何加速？",
+      "relevant": "corpus-0009",
+      "term_overlap": 0
+    },
+    {
+      "dense": [
+        "corpus-0010",
+        "corpus-0007",
+        "corpus-0008"
+      ],
+      "hybrid": [
+        "corpus-0010",
+        "corpus-0007",
+        "corpus-0008"
+      ],
+      "legacy": [
+        "corpus-0001",
+        "corpus-0002",
+        "corpus-0003"
+      ],
+      "off": [],
+      "query": "梯度越来越小，前面的层学不动了",
+      "relevant": "corpus-0010",
+      "term_overlap": 0
+    },
+    {
+      "dense": [
+        "corpus-0011",
+        "corpus-0006"
+      ],
+      "hybrid": [
+        "corpus-0011",
+        "corpus-0006"
+      ],
+      "legacy": [
+        "corpus-0001",
+        "corpus-0002",
+        "corpus-0003"
+      ],
+      "off": [],
+      "query": "并列名次如何确定先后以保证复现？",
+      "relevant": "corpus-0011",
+      "term_overlap": 0
+    },
+    {
+      "dense": [
+        "corpus-0004",
+        "corpus-0012",
+        "corpus-0007"
+      ],
+      "hybrid": [
+        "corpus-0004",
+        "corpus-0012",
+        "corpus-0007"
+      ],
+      "legacy": [
+        "corpus-0001",
+        "corpus-0002",
+        "corpus-0003"
+      ],
+      "off": [],
+      "query": "恢复检查点时报参数尺寸错误",
+      "relevant": "corpus-0012",
+      "term_overlap": 0
+    },
+    {
+      "dense": [],
+      "hybrid": [],
+      "legacy": [
+        "corpus-0001",
+        "corpus-0002",
+        "corpus-0003"
+      ],
+      "off": [],
+      "query": "怎样选择天文望远镜？",
+      "relevant": null,
+      "term_overlap": null
+    },
+    {
+      "dense": [],
+      "hybrid": [],
+      "legacy": [
+        "corpus-0001",
+        "corpus-0002",
+        "corpus-0003"
+      ],
+      "off": [],
+      "query": "其他组的秘密配方",
+      "relevant": null,
+      "term_overlap": null
+    },
+    {
+      "dense": [
+        "corpus-0012",
+        "corpus-0007",
+        "corpus-0006"
+      ],
+      "hybrid": [
+        "corpus-0012",
+        "corpus-0007",
+        "corpus-0006"
+      ],
+      "legacy": [
+        "corpus-0001",
+        "corpus-0002",
+        "corpus-0003"
+      ],
+      "off": [],
+      "query": "下一轮尚未归档的观测",
+      "relevant": null,
+      "term_overlap": null
+    },
+    {
+      "dense": [
+        "corpus-0012"
+      ],
+      "hybrid": [
+        "corpus-0012"
+      ],
+      "legacy": [
+        "corpus-0001",
+        "corpus-0002",
+        "corpus-0003"
+      ],
+      "off": [],
+      "query": "图像分类任务的卷积核大小",
+      "relevant": null,
+      "term_overlap": null
+    }
+  ],
+  "reflection": {
+    "candidates": [
+      "corpus-0001",
+      "corpus-0002",
+      "corpus-0003",
+      "corpus-0004",
+      "corpus-0005",
+      "corpus-0006",
+      "corpus-0007",
+      "corpus-0008",
+      "corpus-0009",
+      "corpus-0010",
+      "corpus-0011",
+      "corpus-0012"
+    ],
+    "cited": [],
+    "dimension": 512,
+    "elapsed_ms": 9.571200000209501,
+    "encoded": 0,
+    "encoder": "ea4201787c977c84fcc2cbc2b1bbc558ca8b99292f8453c766cca488eead254c",
+    "filters": {
+      "active_only": true,
+      "before_iteration": 1,
+      "campaign": "p10",
+      "cutoff": "2026-12-18T11:08:05.020415+00:00",
+      "exclude": "p10-0001",
+      "grant_count": 12,
+      "group": null,
+      "k": 3,
+      "min_cosine": 0.5,
+      "policy": "181588e352dfc613695807b1b1e7f31bcb00081c1e08b33f7de4230219fea323",
+      "recent": 0,
+      "rrf": 60,
+      "scope": "1c8b13112336374567afad579b42ca2468b370679b29ea89ea560f72f46be4fe",
+      "sealed": false
+    },
+    "index": "9b0c141cd378cc4bdf7d28cdc74285f66bee5eb7baa215565a66b0e50e193e7a",
+    "mode": "hybrid",
+    "provided": [],
+    "query": "Mock validation Alter step size",
+    "ranking": [],
+    "recent": [],
+    "seconds": 0.009571200000209501,
+    "status": "OK",
+    "view_sha256": "956fe30d631c3c5beb4edbaddb8ddc4c25e8ded7afaa4c4d3ab6cf8a81780e96"
+  },
+  "unanswered": 4,
+  "worker_and_retrieval_seconds": 1.9795882000034908
+}

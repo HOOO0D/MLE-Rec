@@ -1,0 +1,487 @@
+{
+  "candidate": "32bcfaa8a93a5e749e93d49685cea601f7ba0a786acb7646c669cdb6fbb2bc4c",
+  "engineering": "CONDITIONAL",
+  "full_freeze": false,
+  "matrix": "332e880e65a2bab9dfe9cfd42ae1274f841a83c3a5171456c3477b2c6331d4b3",
+  "pins": {
+    "cycle": "5fcd34181fdc876954a9255915de2990711eded3e09465bca25d14874f8facaa",
+    "link": "a27aecf6c6e14ef3db34ea59fb7b4cbd2257d724ae43b2dccf25822758e41e12",
+    "sample": "bf4b2a4cda36865fccf7524a8c90f250f388f471ab7e27a4df5b19f9a6aa3cd0"
+  },
+  "protocol": "p7-v15",
+  "real_end_to_end": "NOT_RUN",
+  "receipts": {
+    "cycle/evidence.json": "a0ac9de78c1d2ba14a19162a07907b51ae88c00fddb4ef424d73a0260d724927",
+    "legacy/chain/batch/arms/Integration_17/knowledge.sqlite3": "ca722ad026d2a13d4e67e60ef5a60a8306cafc670b19a99f6154e167aee3e9e1",
+    "legacy/chain/batch/baseline.json": "8456adc511042bb5abfdbb7f5cf6c47ca9d0ee29fce42ca02b76e4516dfde2ef",
+    "legacy/chain/batch/sealed.json": "b73e1ed40d3c70ab494ce573c7c112e084302bc995ca8d90397611e1301f62a2",
+    "legacy/chain/interrupt.json": "8d2ef1b513c4bd0e028b284d5152da9182637c6067e0858c3158aa84b8340a37",
+    "legacy/chain/report/development.json": "6109923fc65653dbae2f12176476389e9fb6a9994ee3e5ae9f55e370c7e8be8a",
+    "legacy/chain/seal.txt": "3d3d31901d68ff01b795e53c8ab8245d0a4008152746a1b1803c84d3cf48bda8",
+    "legacy/chain/views.json": "d66631e3c7bb6d878d6ccc48ccd969f60ffd1023befee3ce7d9b1cf2e42efed4",
+    "legacy/controls/batch/baseline.json": "8456adc511042bb5abfdbb7f5cf6c47ca9d0ee29fce42ca02b76e4516dfde2ef",
+    "legacy/controls/batch/final.reserved": "25133b20937f69cf6b5cdac4898b9c61296e79196a2123e11f11c58c78e3c9b0",
+    "legacy/controls/batch/sealed.json": "ed5e8f9512f48de207cce312e58b8263509f0f66f302d83c7a4bbb61be543b40",
+    "legacy/controls/commands.json": "80d12679657cfb0010c86ffbf4506cb176bb9a7fca54c7e90e1a38ad0dd2e607",
+    "legacy/controls/original/reference/harness.sqlite3": "23382c96493b2277fd6322c553d142b3b51655f3a73548b0e9ea5c63c273d6e2",
+    "legacy/controls/report/development.json": "ad2090ede6331960c201ff0b21381d45f0cdde6f86792583970d1bc5847636ad",
+    "legacy/controls/verified.json": "2988443b83bf4a5a1b630d150cc5cb9623b4077311695007a4185d49b7b5d2c6",
+    "legacy/skill/knowledge.sqlite3": "d406cac58d409084ad84a80711a7fe2a349be2e31ddc6eb1a917fac2a47481c6",
+    "legacy/skill/p12dev/harness.sqlite3": "833f893fae50ed5ac3d633d8ce0e1be6d6a95d1dbe47ffb00ae92d2bae5e2fa2",
+    "legacy/skill/p12follow/harness.sqlite3": "8c48137179859de04ab83e4d62d5b2f5add72a5b26a0b92663301cf36660b079",
+    "legacy/skill/sources.json": "01457d95da0c8639bbd9097543198f636118cef4ee29553612b69995baa801cb",
+    "legacy/skill/studies/c17e336625ab40f3/A/vc17e336625ab40f3A/harness.sqlite3": "4d769e3de32d01864749d9bae95795cc415b4d4a251b7f9cf7e174ed4c14ef45",
+    "legacy/skill/studies/c17e336625ab40f3/B/vc17e336625ab40f3B/harness.sqlite3": "1ff65acd978ef4526a7ee157e2254c645cc94c713156bd39c7a9e084e65411f8",
+    "legacy/skill/studies/c17e336625ab40f3/report.json": "7f02a909a380e50a2e000544f276cddd41c0aadd8ecf7fcdd420ac4bd44c224e",
+    "legacy/skill/summary.json": "d44b32bda1c94a1280eff1f5afcc39c943365bbd562da53805f3e593bea6f39e",
+    "link/evidence.json": "af292e7eabf44dc1bb59f1909eac12b7e726cdd91450af11a9ef17f7cbe333bc",
+    "sample/criteria.json": "2d4dd492190204bb3be76860fc832722d3e4cb95658f62bef0b9eb13dc08bad7",
+    "sample/evidence.json": "b3344e17d9b9e03a09a4361a1909fcef6021417c5be09721a1d52e5110ef5466",
+    "sample/legacy/legacy/harness.sqlite3": "6744aa6734c3741b9afd76396ee13fcf67b79ab12d2fe8aa6f021fb3ebcaa94c",
+    "sample/off-report/development.json": "3302d2eb0ec39a4fcd8c313f74590a5ce774bf2d33a2096989bcb6b284c7cb3e",
+    "sample/on-report/development.json": "b381d36e829af9ee9d5f88569838d19e825a6e9c8fe127f08047ee5c0f96b918",
+    "sample/on/interruption.json": "3f6e46c4c6c9aaaff51ca41283ed3b348fcb751a85bdc60c905a28cdd3adfbca",
+    "sample/ordinary/ordinary/harness.sqlite3": "b3821fa69a04667a34b7dc6b1cf3b0afcbe885c84788da75dc11a53321467382"
+  },
+  "research_gain": "NOT_EVALUATED",
+  "scope": "synthetic offline CPU development only",
+  "skill_qualification": "CONDITIONAL",
+  "tasks": {
+    "base": {
+      "evidence": {
+        "cells": 5,
+        "reference": "874f3262d53f5d14da2fbb3f06ea9b6456013b2b421ad152d7bea56bb70224ed",
+        "seeds": [
+          42,
+          43,
+          44
+        ]
+      },
+      "finding": "VERIFIED",
+      "freeze": "required",
+      "status": "PASS"
+    },
+    "bootstrap": {
+      "evidence": {
+        "baseline": "903ac337c1902e1d067bf493a77401e0000740a5d2ccb6ec02d343499f4a91bc",
+        "decision": "REJECTED",
+        "formal_qualification": "CONDITIONAL",
+        "lifecycle": [
+          "PROPOSED",
+          "CANDIDATE",
+          "DEPRECATED"
+        ],
+        "next_visible": [],
+        "paired_seeds": [
+          1042,
+          1043
+        ],
+        "scope": "ce6c5e1850780cf288c221cd30855fe835d5ff4ea6c2ec704b4b239d74a644ea"
+      },
+      "finding": "VERIFIED",
+      "freeze": "required",
+      "status": "PASS"
+    },
+    "history": {
+      "evidence": {
+        "cited": false,
+        "previous": "Integration_17-0001",
+        "visible": true
+      },
+      "finding": "VERIFIED",
+      "freeze": "required",
+      "status": "PASS"
+    },
+    "init": {
+      "evidence": {
+        "change": {
+          "file": "bpr_mf.py",
+          "value": 0.03,
+          "variable": "INIT_STD"
+        },
+        "gates": "G0-G4",
+        "iteration": 2,
+        "origin": "offline_reply",
+        "score_inherited": true
+      },
+      "finding": "VERIFIED",
+      "freeze": "required",
+      "status": "PASS"
+    },
+    "literature": {
+      "evidence": {
+        "baseline": "903ac337c1902e1d067bf493a77401e0000740a5d2ccb6ec02d343499f4a91bc",
+        "cases": {
+          "adaptive": {
+            "actions": [
+              [
+                "memory",
+                "diagnose",
+                "search",
+                "read",
+                "submit"
+              ],
+              [
+                "memory",
+                "compare",
+                "abstain"
+              ]
+            ],
+            "calls": {
+              "calls": 9,
+              "estimated_usd": 0,
+              "missing_cost": 0,
+              "missing_tokens": 0,
+              "tokens": 0
+            },
+            "decision": "REJECTED",
+            "seconds": 38.12125649999507,
+            "snapshot": "c684e00cae0054cc2f6e0265206e607da9806ebf12fe6b71f2bf605828f8fa5d",
+            "training": 1
+          },
+          "fixed": {
+            "actions": [
+              [
+                "diagnose",
+                "search",
+                "read",
+                "submit"
+              ],
+              [
+                "memory",
+                "abstain"
+              ]
+            ],
+            "calls": {
+              "calls": 7,
+              "estimated_usd": 0,
+              "missing_cost": 0,
+              "missing_tokens": 0,
+              "tokens": 0
+            },
+            "decision": "REJECTED",
+            "seconds": 37.24490539999897,
+            "snapshot": "c684e00cae0054cc2f6e0265206e607da9806ebf12fe6b71f2bf605828f8fa5d",
+            "training": 1
+          },
+          "manual": {
+            "actions": [
+              [
+                "diagnose",
+                "search",
+                "read",
+                "submit"
+              ],
+              [
+                "memory",
+                "history",
+                "abstain"
+              ]
+            ],
+            "calls": {
+              "calls": 8,
+              "estimated_usd": 0,
+              "missing_cost": 0,
+              "missing_tokens": 0,
+              "tokens": 0
+            },
+            "decision": "REJECTED",
+            "seconds": 37.78037030000269,
+            "snapshot": "c684e00cae0054cc2f6e0265206e607da9806ebf12fe6b71f2bf605828f8fa5d",
+            "training": 1
+          },
+          "off": {
+            "actions": [
+              [
+                "memory",
+                "diagnose",
+                "abstain"
+              ],
+              [
+                "memory",
+                "abstain"
+              ]
+            ],
+            "calls": {
+              "calls": 5,
+              "estimated_usd": 0,
+              "missing_cost": 0,
+              "missing_tokens": 0,
+              "tokens": 0
+            },
+            "decision": "SKIPPED",
+            "seconds": 28.6905934000024,
+            "snapshot": null,
+            "training": 0
+          },
+          "unsupported": {
+            "actions": [
+              [
+                "memory",
+                "diagnose",
+                "search",
+                "read",
+                "abstain"
+              ],
+              [
+                "memory",
+                "abstain"
+              ]
+            ],
+            "calls": {
+              "calls": 7,
+              "estimated_usd": 0,
+              "missing_cost": 0,
+              "missing_tokens": 0,
+              "tokens": 0
+            },
+            "decision": "SKIPPED",
+            "seconds": 28.443405500000154,
+            "snapshot": "9820e90194b6dd17ba5910453cdecf8ddad0a48fa7a5e57faf22e46020d75538",
+            "training": 0
+          }
+        },
+        "comparable": [
+          "manual",
+          "fixed",
+          "adaptive"
+        ],
+        "link": "a27aecf6c6e14ef3db34ea59fb7b4cbd2257d724ae43b2dccf25822758e41e12",
+        "scope": "ce6c5e1850780cf288c221cd30855fe835d5ff4ea6c2ec704b4b239d74a644ea"
+      },
+      "finding": "VERIFIED",
+      "freeze": "required",
+      "status": "PASS"
+    },
+    "model-live": {
+      "evidence": {
+        "provider": "offline_reply"
+      },
+      "finding": "NOT_RUN",
+      "freeze": "required",
+      "status": "CONDITIONAL"
+    },
+    "observe": {
+      "evidence": {
+        "diagnostic_ids": [
+          "EV:action:1707b8bf9c0ce519f0c0c219",
+          "EV:action:2ec33ea22a00b834799c9de0"
+        ],
+        "link": "a27aecf6c6e14ef3db34ea59fb7b4cbd2257d724ae43b2dccf25822758e41e12"
+      },
+      "finding": "VERIFIED",
+      "freeze": "required",
+      "status": "PASS"
+    },
+    "off": {
+      "evidence": {
+        "link": "a27aecf6c6e14ef3db34ea59fb7b4cbd2257d724ae43b2dccf25822758e41e12",
+        "local_calls": 2,
+        "mode": "off",
+        "sampler_calls": 4,
+        "tools": 0
+      },
+      "finding": "VERIFIED",
+      "freeze": "required",
+      "status": "PASS"
+    },
+    "regularize": {
+      "evidence": {
+        "fixed": [
+          "DIM",
+          "INIT_STD"
+        ],
+        "parser": "forbidden BPR change",
+        "probe": "L2_REG"
+      },
+      "finding": "UNSUPPORTED",
+      "freeze": "one-of-training",
+      "status": "BLOCKED"
+    },
+    "report": {
+      "evidence": {
+        "campaigns": 5,
+        "costs": {
+          "Agent_17": {
+            "api_usd": 0,
+            "device_seconds": 59.23142879999614,
+            "llm_calls": 2,
+            "training_runs": 6
+          },
+          "Generated_17": {
+            "api_usd": 0,
+            "device_seconds": 39.62137160000202,
+            "llm_calls": 2,
+            "training_runs": 4
+          },
+          "Integration_17": {
+            "api_usd": 0,
+            "device_seconds": 85.60011680000753,
+            "llm_calls": 16,
+            "training_runs": 8
+          },
+          "Memory_17": {
+            "api_usd": 0,
+            "device_seconds": 60.10811650000869,
+            "llm_calls": 2,
+            "training_runs": 6
+          },
+          "Random_17": {
+            "api_usd": 0,
+            "device_seconds": 41.625098599999546,
+            "llm_calls": 0,
+            "training_runs": 4
+          }
+        },
+        "final_results_imported": false,
+        "paired_campaign_seeds": [
+          17
+        ],
+        "total_usd": null,
+        "verified": {
+          "cycle": "5fcd34181fdc876954a9255915de2990711eded3e09465bca25d14874f8facaa",
+          "link": "a27aecf6c6e14ef3db34ea59fb7b4cbd2257d724ae43b2dccf25822758e41e12",
+          "sample": "bf4b2a4cda36865fccf7524a8c90f250f388f471ab7e27a4df5b19f9a6aa3cd0"
+        }
+      },
+      "finding": "VERIFIED",
+      "freeze": "required",
+      "status": "PASS"
+    },
+    "reservation": {
+      "evidence": {
+        "remaining": {
+          "calls": 0,
+          "iterations": 0,
+          "requests": 0,
+          "seconds": 7098.307138100003,
+          "tokens": 0,
+          "usd": 0,
+          "wall": 7076.983999967575
+        },
+        "stages": [
+          "reserved",
+          "a_done",
+          "b_running",
+          "decided",
+          "activated"
+        ],
+        "usage": {
+          "calls": 24,
+          "iterations": 6,
+          "requests": 0,
+          "seconds": 101.6928618999973,
+          "tokens": 0,
+          "usd": 0,
+          "wall": 123.01600003242493
+        }
+      },
+      "finding": "VERIFIED",
+      "freeze": "required",
+      "status": "PASS"
+    },
+    "resume": {
+      "evidence": {
+        "calls_after": 16,
+        "calls_before": 8,
+        "chain": [
+          "read",
+          "submitted",
+          "trained"
+        ],
+        "interrupt": "round 2 after read",
+        "skill_cycle": "5fcd34181fdc876954a9255915de2990711eded3e09465bca25d14874f8facaa",
+        "submissions": 3,
+        "training": "sample/on/interruption.json"
+      },
+      "finding": "VERIFIED",
+      "freeze": "required",
+      "status": "PASS"
+    },
+    "sample": {
+      "evidence": {
+        "baseline": "903ac337c1902e1d067bf493a77401e0000740a5d2ccb6ec02d343499f4a91bc",
+        "calls": 9,
+        "changes": [
+          {
+            "changed": 16,
+            "decision": "REJECTED",
+            "draws": 44,
+            "method": {
+              "exponent": 1.0,
+              "version": "p7-sampler-v1"
+            },
+            "samples": "1257a3ac2980277a41218daccc7fb4ebdd64cb281f7a8b874cdb63f9b4bf5957"
+          },
+          {
+            "changed": 12,
+            "decision": "REJECTED",
+            "draws": 44,
+            "method": {
+              "exponent": -1.0,
+              "version": "p7-sampler-v1"
+            },
+            "samples": "09b66800f989bb938af760ac77296b9a3875a2303f7c96fabf3db67d5c109cae"
+          }
+        ],
+        "diagnostic_ids": [
+          "EV:action:1707b8bf9c0ce519f0c0c219",
+          "EV:action:2ec33ea22a00b834799c9de0"
+        ],
+        "off_calls": 4,
+        "seconds": 49.38164439999491
+      },
+      "finding": "VERIFIED",
+      "freeze": "one-of-training",
+      "status": "PASS"
+    },
+    "score": {
+      "evidence": {
+        "decision": "REJECTED",
+        "score": "cc44ba3ca2c41112b193f18108028649eaa0ae368001144d5d639319cd15f737",
+        "witness": "f3761715d08b0e1378e204802cecabff28707104231cd8bb3c3acba409afa0a2"
+      },
+      "finding": "VERIFIED",
+      "freeze": "required",
+      "status": "PASS"
+    },
+    "seal": {
+      "evidence": {
+        "commands": 18,
+        "expected_rejections": 8,
+        "seal": "dda811f980b6216c78e344619c90f6834e1a6b63c615c42126af402aabe3127f"
+      },
+      "finding": "EXPECTED_REJECTION",
+      "freeze": "required",
+      "status": "PASS"
+    },
+    "skill": {
+      "evidence": {
+        "lifecycle": [
+          "PROPOSED",
+          "CANDIDATE",
+          "DEPRECATED"
+        ],
+        "rounds_per_arm": 3,
+        "route": "scripted scalar Campaign",
+        "seeds": [
+          103,
+          104
+        ]
+      },
+      "finding": "VERIFIED",
+      "freeze": "required",
+      "status": "PASS"
+    },
+    "sources-live": {
+      "evidence": {
+        "origin": "fixture"
+      },
+      "finding": "NOT_RUN",
+      "freeze": "required",
+      "status": "CONDITIONAL"
+    }
+  },
+  "training_branch": "sample",
+  "version": "p20-matrix-v1"
+}

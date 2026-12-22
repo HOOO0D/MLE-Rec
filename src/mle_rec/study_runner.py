@@ -56,26 +56,44 @@ def archive(root, hashes):
     commit=git("commit-tree",git("write-tree"),"-m","P6.5 protocol snapshot")
     # Windows can briefly lock a freshly created ref. Only retry this idempotent
     # write inside the new snapshot, never a worker or a provider request.
-    for attempt in range(4):
+    for attempt in range(8):
         try:
             git("update-ref","HEAD",commit)
             require(git("rev-parse","--verify","HEAD")==commit,"snapshot ref mismatch")
             break
         except subprocess.CalledProcessError:
-            if os.name!="nt" or attempt==3:
+            if os.name!="nt" or attempt==7:
                 raise
             time.sleep(0.15*2**attempt)
     return dict(harness_commit=commit,backbone_commit=commit,backbone_tree=git("rev-parse","HEAD:backbone"))
 
 
 def freeze(root: Path, task: TaskSpec, groups, seeds, *, vault=None, live=False,
-           wall=3600, agent_snapshot=None, transport=None, study_rounds=3):
+           wall=3600, agent_snapshot=None, transport=None, study_rounds=3, retrieval=None,
+           literature_by_group=None, learned_groups=(), actions_by_group=None):
+    if actions_by_group is not None:
+        require(isinstance(actions_by_group,dict) and set(actions_by_group)<=set(groups)
+                and retrieval is not None and not transport, "invalid action groups")
+    if learned_groups:
+        require(set(learned_groups) <= set(groups) & {"G5", "G6"} and not transport
+                and task.distill_interval >= 3 and (retrieval or {}).get("mode") != "off",
+                "invalid learned group")
+    if literature_by_group is not None:
+        from .sources import policy
+        require(isinstance(literature_by_group, dict) and set(literature_by_group) <= set(groups),
+                "unauthorized literature group")
+        literature_by_group = {g: policy(p, study=True) for g, p in literature_by_group.items()}
+    if retrieval is not None:
+        from .retrieval import policy
+        retrieval = policy(retrieval)
+        require(not transport, "retrieval studies require group-local memory")
     require(groups and len(set(groups))==len(groups) and set(groups)<=GROUPS.keys(),"select explicit arms")
     require(task.distill_interval>=2 and task.training_config.get("device","cpu") in ("cpu","cuda"),
             "unsupported benchmark training configuration")
     require(seeds and len(set(seeds))==len(seeds) and all(type(i) is int and 0<=i<2**32 for i in seeds),
             "distinct search seeds required")
-    require(task.mutation_policy.get("level","L0") in ("L0","L1"),"separate code evolution track")
+    require(task.mutation_mode in ("NUMERIC_ONLY", "CONTROLLED_CODE_EVOLUTION")
+            and task.mutation_policy.get("level","L0") in ("L0","L1"),"separate code evolution track")
     require(task.context_mode=="ENHANCED_CONTEXT" and study_rounds>=3 and type(wall) is int and wall>0,
             "unsupported study protocol")
     provider=settings() if live else dict(model="local_policy")
@@ -125,6 +143,14 @@ def freeze(root: Path, task: TaskSpec, groups, seeds, *, vault=None, live=False,
         study_rounds=study_rounds,study_training_seeds=[1042,1043],study_wall_per_arm=3600,
         termination=dict(max_failures=3,uninformative=3,invalid=2,review_after=3),
         study_boundary=task.distill_interval,study_limit=1,duplicate_guard="same parent and edit, every arm")
+    if retrieval is not None:
+        spec["retrieval"] = retrieval
+    if literature_by_group is not None:
+        spec["literature_by_group"] = literature_by_group
+    if learned_groups:
+        spec["learned_groups"] = sorted(set(learned_groups))
+    if actions_by_group is not None:
+        spec["actions_by_group"] = actions_by_group
     write(root/"batch.json",dump(spec))
     write(root/"freeze.json",dump(dict(sha256=digest(spec))))
     return spec
@@ -133,6 +159,9 @@ def freeze(root: Path, task: TaskSpec, groups, seeds, *, vault=None, live=False,
 def load(root):
     spec=read(root/"batch.json")
     require(read(root/"freeze.json")["sha256"]==digest(spec),"batch changed")
+    if spec["version"]=="p7-v15":
+        from .v15 import verify
+        return verify(root,spec)
     task=TaskSpec(**spec["task"])
     require(spec["inputs"]==task.inputs() and spec["source"]==sources()
             and spec["environment"]==environment(),"source, split or environment changed")
@@ -157,6 +186,10 @@ def checkpoint(folder):
 
 
 def validate_boundary(base,folder,t,arm,spec,state):
+    if "skill_cycle" in (spec or {}):
+        from . import paired_cycle
+        require(spec["skill_cycle"] == arm.get("skill_cycle") == paired_cycle.VERSION, "invalid skill cycle")
+        return paired_cycle.boundary(base,folder,t,arm,spec,state)
     # A single independently budgeted study. Incomplete studies never activate a skill.
     marker=base/"study_reservation.json"
     if marker.exists():
@@ -186,13 +219,19 @@ def validate_boundary(base,folder,t,arm,spec,state):
         store.db.close()
 
 
-def run_cell(root: Path, cell_id: str, *, authorize_live=False, resume=False):
+def run_cell(root: Path, cell_id: str, *, authorize_live=False, resume=False, baseline_only=False):
     with FileLock(root/".batch.lock",timeout=0):
         spec,task=load(root)
         require(not (root/"sealed.json").exists(),"batch sealed")
         cell=next((c for c in spec["cells"] if c["id"]==cell_id),None)
         require(cell,"unknown campaign")
+        if spec["version"]=="p7-v15":
+            from .v15 import execute
+            return execute(root,spec,task,cell,authorize_live,resume,baseline_only)
+        require(not baseline_only,"baseline-only requires p7-v15")
         arm=dict(spec["groups"][cell["group"]],search_seed=cell["seed"],sampling=spec["sampling"])
+        if cell["group"] in spec.get("learned_groups", []):
+            arm["distill"] = "LEARNED_V1"
         if spec["live"]:
             require(authorize_live and settings()==spec["provider"],"explicit matching live provider required")
         local=arm["policy"]=="uniform" or not spec["live"]
@@ -204,8 +243,12 @@ def run_cell(root: Path, cell_id: str, *, authorize_live=False, resume=False):
         base=directory(root,cell)
         t=replace(task,campaign_id=cell_id,provider="local_policy" if local else "openai_compatible")
         config=CampaignSpec("Improve paired validation within the frozen finite space.",spec["wall"],
-            stage="BENCHMARK",skill_mode=arm["distill"])
+            stage="BENCHMARK",skill_mode=arm["distill"],retrieval=spec.get("retrieval"),
+            actions=spec.get("actions_by_group",{}).get(cell["group"]),
+            literature=spec.get("literature_by_group", {}).get(cell["group"]))
         folder=base/cell_id
+        if config.actions is not None and not config.actions.get("skills"):
+            skills=[]
         study=dict(skills=skills,comparison=arm,batch=digest(spec))
         if resume:
             h=Harness(folder)
@@ -238,6 +281,11 @@ def seal(root):
     with FileLock(root/".batch.lock",timeout=0):
         spec,task=load(root)
         require(not (root/"sealed.json").exists(),"already sealed")
+        if spec["version"]=="p7-v15":
+            from .v15 import closure
+            receipt=closure(root,spec,task)
+            write(root/"sealed.json",dump(receipt))
+            return digest(receipt)
         winners={}
         for cell in spec["cells"]:
             folder=directory(root,cell)/cell["id"]

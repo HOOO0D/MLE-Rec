@@ -26,8 +26,17 @@ def execute(request: dict) -> dict:
     checkpoint = Path(request["checkpoint"])
     mock = request["adapter"] == "mock"
     extra = {}
+    binding = request.get("binding")
+    method = request.get("sampling")
 
     def observed(result):
+        if method:
+            result["method_sha256"] = method["method_sha256"]
+            if stage == "train":
+                result["sampling_witness"] = dict(sampler.witness(sampler.events*config["epochs"]),
+                    initial=initial, final=sampling.tensors(model))
+        if binding:
+            result["score_witness"] = scoring.witness(model)
         if extra:
             result["diagnostics"] = extra["observer"].finish()
             Path("diagnostics.json").write_text(json.dumps(result["diagnostics"], allow_nan=False))
@@ -50,7 +59,37 @@ def execute(request: dict) -> dict:
         if torch.cuda.is_available():
             torch.cuda.reset_peak_memory_stats()
         entry = load_module(request["entry"])
+        if method:
+            sampling = load_module(str(Path(__file__).with_name("sampling.py")))
+            spec = json.loads((source/sampling.FILE).read_bytes())
+            sampling.verify_method(source,spec,method["method_sha256"])
+            sampling.check(method["source_sha256"]==sampling.source_hash() and method["seed"]==seed
+                           and all(sampling.sha((source/k).read_bytes())==v
+                                   for k,v in method["manifest"].items()), "sampling source integrity")
+            if stage in ("verify","train"):
+                prefix = Path(config["train_file"])
+                sampling.check(sampling.sha(prefix.read_bytes())==request["prefix_sha256"], "prefix integrity")
+                rows = entry.histories(prefix,config)
+                sampler = sampling.Sampler(rows,config["n_items"],spec,seed,entry.negative,config["epochs"])
+                # The module belongs only to this isolated job. Keep batch construction and optimizer intact.
+                entry.negative = sampler
         model = entry.build_model(source, config)
+        if method and stage=="train":
+            initial = sampling.tensors(model)
+        if binding:
+            scoring = load_module(str(Path(__file__).with_name("scoring.py")))
+            spec = json.loads((source / scoring.FILE).read_bytes())
+            if scoring.sha(scoring.normalize(spec)[0]) != binding["score_sha256"]:
+                raise ValueError("score integrity")
+            scoring.bind(model, spec)
+            if stage == "train":
+                def finite_gradient(grad):
+                    if not torch.isfinite(grad).all().item():
+                        raise ValueError("non-finite training gradient")
+                for parameter in model.parameters():
+                    parameter.register_hook(finite_gradient)
+            if request.get("parent_spec"):
+                model.parent_score = scoring.compile_score(request["parent_spec"])
         if not isinstance(model, torch.nn.Module):
             raise TypeError("build_model must return a PyTorch Module")
         count = sum(p.numel() for p in model.parameters())
@@ -58,11 +97,22 @@ def execute(request: dict) -> dict:
             sys.path.insert(0, str(Path(__file__).parent))
         if request.get("diagnostic_groups"):
             tools = load_module(str(Path(__file__).with_name("diagnostics.py")))
-            extra["observer"] = (tools.TrainingDiagnostics(model, seed) if stage == "train" else
-                                 tools.EvaluationDiagnostics(json.loads(
-                                     Path(request["diagnostic_groups"]).read_text())))
+            if stage == "train":
+                extra["observer"] = tools.TrainingDiagnostics(model, seed)
+            elif stage == "evaluate":
+                groups = json.loads(Path(request["diagnostic_groups"]).read_text())
+                extra["observer"] = (tools.P7Search(groups) if groups.get("version")==tools.P7_VERSION
+                                     else tools.EvaluationDiagnostics(groups))
+            else:
+                raise ValueError("diagnostics unavailable for this stage")
         if stage in ("evaluate", "confirm", "predict"):
             state = torch.load(checkpoint, map_location="cpu", weights_only=True)
+            if method:
+                sampling.check(isinstance(state,dict) and set(state)=={"sampling","weights"}
+                               and state["sampling"]==method, "sampler checkpoint integrity")
+                state = state["weights"]
+            if binding:
+                state = scoring.unpack(state, binding)
             model.load_state_dict(state, strict=True)
             model.eval()
             with torch.inference_mode():
@@ -71,13 +121,21 @@ def execute(request: dict) -> dict:
                     predict(model, request)
                     peak = torch.cuda.max_memory_allocated() / 2**20 if torch.cuda.is_available() else 0
                     return {"peak_gpu_memory": peak, "parameters": count}
-                metrics = entry.evaluate(model, Path(request["validation_path"]),
-                                         request["protocol"], seed, **extra)
+                if extra and isinstance(extra["observer"], tools.P7Search):
+                    metrics = extra["observer"].evaluate(entry, model, Path(request["validation_path"]),
+                                                         request["protocol"])
+                else:
+                    metrics = entry.evaluate(model, Path(request["validation_path"]),
+                                             request["protocol"], seed, **extra)
             peak = torch.cuda.max_memory_allocated() / 2**20 if torch.cuda.is_available() else 0
             return observed({"metrics": metrics, "peak_gpu_memory": peak, "parameters": count})
     if stage == "verify":
         probe = load_module(str(Path(__file__).with_name("probe.py")))
-        return probe.run(entry, model, request, count)
+        result = probe.run(entry, model, request, count)
+        if method:
+            result["method_sha256"] = method["method_sha256"]
+            result["sampling_witness"] = sampler.witness(min(8,sampler.events))
+        return result
     if stage != "train":
         raise ValueError("unknown operation")
     started = time.perf_counter()
@@ -92,7 +150,10 @@ def execute(request: dict) -> dict:
             peak = torch.cuda.max_memory_allocated() / 2**20
         if any(not torch.isfinite(p).all().item() for p in model.parameters()):
             raise ValueError("non-finite trained parameters")
-        torch.save(model.state_dict(), checkpoint)
+        state = model.state_dict()
+        if method:
+            state = dict(sampling=method, weights=state)
+        torch.save(dict(binding=binding, weights=state) if binding else state, checkpoint)
     return observed({"training_time": time.perf_counter() - started, "peak_gpu_memory": peak,
                      "parameters": count})
 
