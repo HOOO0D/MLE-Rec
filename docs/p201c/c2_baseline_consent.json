@@ -1,0 +1,30 @@
+{
+  "phase": "P20.1-C2",
+  "scope": "baseline-only",
+  "basis": "user_confirmation_in_chat",
+  "annotation_ids": [
+    "c783f728-0bcf-4fcc-b85e-2d00c211c2c1",
+    "370cd1ad-d937-4931-ae20-bb4ef19c1e22"
+  ],
+  "cell": "LIVE-A_17",
+  "batch": "40e3192d0add7311be8b045572ccc8b682717bfb012dc5d73f0f8f5ffae1cbf6",
+  "candidate": "3f764e5e92c46a4b204de69de0e416e47ca0877b14efa19a5df5bf91298470a5",
+  "price_date": "2026-12-22",
+  "plan_sha256": "291c628cc03e5c9ad7e57f6b6630d3476fce8c5ade9c6120e0aa330361fbb923",
+  "initial_status": "FROZEN",
+  "device": "cpu",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "stages": [
+    "baseline",
+    "search",
+    "confirm"
+  ],
+  "model_requests": 0,
+  "research_iterations": 0,
+  "credential_injection": false,
+  "external_controls_attested": false
+}
