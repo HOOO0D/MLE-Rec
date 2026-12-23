@@ -1,0 +1,521 @@
+"""P20.1-A transport and outbound boundary. In-memory synthetic inputs only."""
+from copy import deepcopy
+import json
+
+import pytest
+
+from mle_rec import actions, context, deepseek, egress, learned, paper_evidence, sampling, scoring, sources
+from mle_rec.agent import OpenAICompatible, ProviderUnavailable, ResearchAgent
+from mle_rec.diagnostics import P7_VERSION
+from mle_rec.schemas import TaskSpec, dump
+from mle_rec.skills import digest
+from mle_rec.verification import reports
+
+SENTINEL = "not_for_remote"
+SEARCH = {"NDCG@10": .23, "Recall@10": .5, "Hit@10": .25}
+NO_OP = dict(status="NO_OP", reason="Insufficient paired measurements.")
+DIAG = "EV:action:" + "b" * 24
+
+
+def provider(unit="LIVE-A", role="main", live=False):
+    return deepseek.DeepSeek(dict(protocol="p7-v15", role=role, runtime=dict(version="p201-a", unit=unit,
+        live=live, provider=deepseek.profile())))
+
+
+def response(reply):
+    message = dict(role="assistant", content=reply if isinstance(reply, str) else json.dumps(reply),
+                   reasoning_content=SENTINEL)
+    return dict(id="req_12345", model="deepseek-flash", system_fingerprint="fp_123",
+                usage=dict(prompt_tokens=8, completion_tokens=12, total_tokens=20,
+                           prompt_cache_hit_tokens=2, prompt_cache_miss_tokens=6),
+                choices=[dict(message=message, finish_reason="stop")])
+
+
+def sample(tmp_path, unit="LIVE-A", role="main", reflection=False):
+    active = unit != "LIVE-A"
+    owner = unit + "_17" if role == "main" else "v" + "a" * 16 + role
+    seeds = [42, 43, 44] if role == "main" else [1042, 1043]
+    task = TaskSpec(campaign_id=owner, task_type="next_rating_basket", task_name=SENTINEL,
+        backbone_name="BPR-MF", dataset_name="synthetic", dataset_path=SENTINEL, source_dir=SENTINEL,
+        train_entrypoint="train", evaluation_entrypoint="evaluate", primary_metric="NDCG@10",
+        context_bytes=65536, distill_interval=3, validation_path="search", confirmation_path="confirm",
+        protocol=dict(split="validation"),
+        metric_direction="maximize", secondary_metrics=["Recall@10", "Hit@10"], random_seeds=seeds,
+        gpu_budget=dict(experiment_seconds=20, campaign_seconds=120), max_iterations=6, experiment_timeout=10,
+        llm_call_budget=37, max_repairs=0,
+        allowed_modifications={scoring.MODEL: ["DIM", "INIT_STD"]}, protected_files=["amazon.py"],
+        min_delta=.001, min_seed_wins=2, adapter="torch", context_mode="ENHANCED_CONTEXT", provider="deepseek",
+        mutation_mode=sampling.VERSION if active else scoring.VERSION,
+        training_config=dict(model="bpr-mf", device="cpu", batch_size=8, n_users=10, n_items=20))
+    fixed = {scoring.MODEL: dict(DIM=16, INIT_STD=.03)}
+    structure = {scoring.MODEL: dict(source=SENTINEL, editable=fixed[scoring.MODEL])}
+    parent = dict(experiment_id=owner + "-0000", primary_metric=.23, secondary_metrics=dict(SEARCH, test=SENTINEL),
+                  numeric_settings=fixed, verification=reports(owner + "-0000"), random_seeds=seeds,
+                  score_spec=scoring.DOT, method=sampling.DEFAULT, method_sha256=sampling.method_hash(sampling.DEFAULT),
+                  sampling_contrast=True)
+    current = None
+    if reflection:
+        current = dict(parent, experiment_id=owner + "-0003", promotion_status="REJECTED", hypothesis="Ranking shift",
+                       trials=[dict(seed=seeds[0], metrics=dict(SEARCH, confirm=SENTINEL))],
+                       change=sampling.options(sampling.DEFAULT)[0] if active else None)
+    ctx = context.ResearchContext(task, tmp_path).build(parent, actions.empty(), structure,
+                dict(iterations=3, calls=10, seconds=99, private=SENTINEL), current=current)
+    ctx.update(research_objective=SENTINEL, raw_dataset=SENTINEL, other_groups=[SENTINEL])
+    if reflection:
+        ctx["evidence_index"] = {"1": ctx["verification"][0]["evidence_id"], "2": "EV:champion", "3": SENTINEL}
+        ctx["outcome"]["scores_by_seed"][SENTINEL] = SEARCH
+    elif active:
+        ctx.update(step=1, observation_protocol=P7_VERSION, action_evidence={},
+                   tools=dict(submit="proposal", abstain="{}", diagnose=SENTINEL, memory="query", inspect=SENTINEL))
+        if unit == "LIVE-B":
+            ctx.update(method_evidence=paper_evidence.VERSION)
+        else:
+            ctx["tools"]["skills"] = "query"
+    return task, ctx
+
+
+def proposal(change):
+    result = deepcopy(context.PROPOSAL)
+    result["hypothesis"].update(evidence_ids=["EV:champion"], target_component=change["variable"])
+    result["experiment_plan"].update(primary_metric="NDCG@10", secondary_metrics=["Recall@10", "Hit@10"])
+    result["novelty_check"]["related_experiment_ids"] = []
+    result["change"] = change
+    return result
+
+
+def test_multiround_dataset_profile_projection():
+    scope = egress._Scope("LIVE-A", "main", "LIVE-A_17", False)
+    item = dict(dataset="synthetic", task="next_rating_basket", train_bytes=135, train_sha256="e"*64)
+    ident = "semantic:" + "c"*64
+    row = dict(id=ident, evidence_id="EV:memory:"+digest(ident)[:20], evidence=["LIVE-A_17-0003"])
+    def project(profile):
+        return scope.memory("semantic", dict(row, statement=dump(profile)))
+    assert project(item)["statement"] == "synthetic (next_rating_basket)"
+    for bad in (dict(item, dataset="other"), dict(item, private_record="unapproved")):
+        with pytest.raises(ValueError):
+            project(bad)
+
+
+def test_score_wire_and_receipt(tmp_path):
+    task, ctx = sample(tmp_path)
+    ctx["score_contract"]["grammar"] = SENTINEL
+    ctx["backbone_structure"][scoring.MODEL]["editable"]["file"] = SENTINEL
+    tree = dict(version=scoring.VERSION, tree=["mean", ["mul", "i", "u"]])
+    change = dict(file=scoring.FILE, variable="score", value=tree)
+    reply = proposal(change)
+    seen = []
+    p = provider()
+    assert isinstance(p, OpenAICompatible)
+    receipt = p.reserve(deepseek.PLAN)
+    assert not receipt["sent"] and receipt["status"] == "PENDING"
+    with deepseek.simulated(lambda body: seen.append(body) or response(reply)):
+        result = ResearchAgent(p).propose_structured(task, ctx)
+    assert result["change"] == change and receipt is p.receipt
+    assert receipt["status"] == "OK" and receipt["sent"] and receipt["estimated_usd"] is None
+    assert receipt["response_id"] == "req_12345" and receipt["system_fingerprint"] == "fp_123"
+    assert receipt["model"] == receipt["reported_model"] == "deepseek-flash"
+    assert receipt["documented_model"] != receipt["reported_model"]
+    assert [receipt[k + "_tokens"] for k in ("input", "output", "cache_hit", "cache_miss")] == [8, 12, 2, 6]
+    body, = seen
+    assert SENTINEL not in dump([receipt, body]) and "structured_reply" not in receipt
+    assert set(body) == {"temperature", "max_tokens", "thinking", "model", "messages", "response_format"}
+    assert body["thinking"] == {"type": "disabled"} and body["temperature"] == .3 and body["max_tokens"] == 4096
+    assert body["response_format"] == {"type": "json_object"}
+    prompt, user = body["messages"]
+    view = json.loads(user["content"])
+    assert view["operation"] == deepseek.PLAN and view["score_contract"]["parent"] == scoring.DOT
+    assert all(x in prompt["content"] for x in ("JSON", "score.json", "tree", "novelty_check", "NO_OP"))
+    assert receipt["body_bytes"] == len(deepseek._encode(body).encode()) <= 81920
+
+
+def test_reflection_indexed_legacy_contract(tmp_path):
+    _, ctx = sample(tmp_path, "LIVE-C", reflection=True)
+    ctx["may_learn"] = True
+    reply = dict(OBSERVED_FACT=[1], INTERPRETATION="Search score unchanged", HYPOTHESIS="Weak exposure change",
+                 INCONCLUSIVE="Not a causal claim", request_skill=True)
+    packet = response(reply)
+    packet["usage"] = dict(prompt_tokens=100, completion_tokens=80)
+    seen = []
+    p = provider("LIVE-C")
+    receipt = p.reserve(deepseek.REFLECT)
+    with deepseek.simulated(lambda b: seen.append(b) or packet):
+        value = ResearchAgent(p).reflect_structured(ctx)
+    assert value == dict(reply, OBSERVED_FACT=[ctx["evidence_index"]["1"]])
+    assert receipt["cache_hit_tokens"] is receipt["cache_miss_tokens"] is None
+    assert SENTINEL not in dump(seen)
+    view = json.loads(seen[0]["messages"][1]["content"])
+    assert view["outcome"]["scores_by_seed"] == {"42": SEARCH}
+    assert set(view["evidence_index"]) == {"1", "2"} and "G4" not in dump(view)
+    assert "request_skill" in seen[0]["messages"][0]["content"]
+
+
+def diagnose(ctx):
+    seed = str(ctx["task_specification"]["random_seeds"][0])
+    groups = dict(active=dict(users=4, metrics=dict(SEARCH, confirm=SENTINEL), ratings=SENTINEL), test=SENTINEL)
+    diag = dict(status="AVAILABLE", groups=groups, search=dict(SEARCH, private=SENTINEL),
+                sampling=dict(method=sampling.DEFAULT, draws=10, users=SENTINEL),
+                last_epochs=[dict(epoch=1, loss=.9, raw=SENTINEL)])
+    value = dict(experiment=ctx["champion_summary"]["experiment_id"], decision="BASELINE",
+                 gates={"G3": "PASS", "G4": SENTINEL}, seeds={seed: diag, SENTINEL: diag})
+    ctx.update(step=2, action_evidence={DIAG: dict(tool="diagnose", status="OK", value=value)},
+               last_observation=dict(name="diagnose", status="OK", evidence_id=DIAG))
+
+
+def test_sampler_and_paper(tmp_path):
+    task, ctx = sample(tmp_path, "LIVE-B")
+    diagnose(ctx)
+    snapshot, _ = paper_evidence.fixture()
+    data = paper_evidence.open_corpus(snapshot)
+    item = data["fragment"]
+    hit = dict(sources.metadata(data["documents"][0]), rank=1, line=item["start"], headers=SENTINEL)
+    ctx.update(untrusted_hits=[hit], external_evidence=[item], read_status="OK")
+    plan = proposal(ctx["legal_changes"][0])
+    ids = ["EV:champion", DIAG, item["evidence_id"]]
+    plan["hypothesis"].update(evidence_ids=ids, external_claim="Sampling weights depend on item frequency.",
+        paper_method="Sampling weights depend on item frequency", paper_conditions="Implicit pairwise ranking",
+        parameter_choice="Check a negative tilt", replication_gap="Local controlled epoch count")
+    action = dict(name="submit", parameters=plan, purpose="Check frequency weighting", evidence_ids=ids)
+    seen = []
+    p = provider("LIVE-B")
+    p.reserve(actions.OP)
+    with deepseek.simulated(lambda b: seen.append(b) or response(action)):
+        agent = ResearchAgent(p)
+        assert agent.act(ctx) == action
+        assert agent.check_proposal(task, ctx, plan)["change"] == plan["change"]
+    assert SENTINEL not in dump(seen) and paper_evidence.PROMPT in seen[0]["messages"][0]["content"]
+    view = json.loads(seen[0]["messages"][1]["content"])
+    assert view["external_evidence"][0]["text"] == item["text"] and "inspect" not in view["tools"]
+    assert view["action_evidence"][DIAG]["value"]["seeds"]["42"]["search"] == SEARCH
+
+
+def test_arms_and_memory(tmp_path):
+    _, ctx = sample(tmp_path, "LIVE-C", "B")
+    diagnose(ctx)
+    eid = ctx["champion_summary"]["experiment_id"]
+    ctx["retrieved_memory"] = dict(experiments=[dict(id=eid, applicability="SAME_SCOPE", decision="BASELINE",
+        hypothesis="Baseline", modification="", interpretation=SENTINEL, evidence_id="EV:memory:" + digest(eid)[:20])])
+    ctx["active_skills"] = [dict(skill_id="learned-" + "a" * 24, version=1, category="LEARNED",
+        confidence=.25, content_hash="a" * 64,
+        strategy=learned.MODE, trust="UNTRUSTED_ADVICE", preconditions=["Repeated failure"], procedure="Inspect Search",
+        limitation="Small sample", expected_outcome="Detect failures", verification="Check paired NDCG@10", raw=SENTINEL)]
+    view = egress.outbound(actions.OP, ctx, "LIVE-C", "B", False)
+    assert SENTINEL not in dump(view) and view["active_skills"][0]["procedure"] == "Inspect Search"
+    assert set(view["action_evidence"][DIAG]["value"]["seeds"]) == {"1042"}
+    assert "adopted_skills" in deepseek.instruction(actions.OP, view)
+    _, control = sample(tmp_path, "LIVE-C", "A")
+    for key in ("active_skills", "retrieved_memory", "action_evidence"):
+        with pytest.raises(ValueError):
+            egress.outbound(actions.OP, dict(control, **{key: ctx[key]}), "LIVE-C", "A", False)
+    with pytest.raises(ValueError):
+        provider("LIVE-C", "A").reserve(learned.OP)
+    _, main = sample(tmp_path, "LIVE-C")
+    sid = ctx["active_skills"][0]["skill_id"]
+    main["active_skills"] = [dict(ctx["active_skills"][0], confidence=.75,
+        evidence_id="EV:memory:" + digest(f"skill:{sid}:1")[:20])]
+    with pytest.raises(ValueError):
+        egress.outbound(actions.OP, main, "LIVE-C", "main", False)
+    main["remaining_budget"]["iterations"] = 2
+    assert egress.outbound(actions.OP, main, "LIVE-C", "main", False)["active_skills"][0]["skill_id"] == sid
+
+
+def test_induction(tmp_path):
+    ctx = dict(experiments={}, parents={}, scope=SENTINEL, fields=[SENTINEL])
+    for i in (1, 2):
+        eid = f"LIVE-C_17-{i:04d}"
+        fact = dict(id=eid, iteration=i, metric="NDCG@10", value=.23, delta=0., direction="flat",
+                    decision="REJECTED", failure="PERFORMANCE_FAILURE", seeds=[42, 43, 44], wins=0)
+        ctx["experiments"][eid] = dict(fact=fact, target=[sampling.FILE, sampling.VARIABLE],
+                                       setting=(-1., 1.)[i - 1], external=None, raw=SENTINEL)
+    method = dict.fromkeys(learned.TEXT, "Uncertain paired improvement")
+    method.update(verification="Check paired NDCG@10", tags=["sampling"], parents=[], action="new",
+                  steps=["Inspect NEGATIVE_SAMPLING_EXPONENT before changing exposure", "Contrast Search outcomes"],
+                  observations=[v["fact"] for v in ctx["experiments"].values()], counter_evidence=[], external_ids=[])
+    p = provider("LIVE-C")
+    p.reserve(learned.OP)
+    seen = []
+    with deepseek.simulated(lambda b: seen.append(b) or response(dict(method=dict(method, observations=[1, 2])))):
+        assert ResearchAgent(p).learn_skill(ctx)["method"] == method
+    assert SENTINEL not in dump(seen) and "NEGATIVE_SAMPLING_EXPONENT" in seen[0]["messages"][0]["content"]
+    for bad in (dict(ctx, parents={SENTINEL: {}}), dict(ctx, experiments={"LIVE-B_17-0001": {}})):
+        with pytest.raises(ValueError):
+            egress.outbound(learned.OP, bad, "LIVE-C", "main", False)
+
+
+@pytest.mark.parametrize("finish", ["length", "content_filter", "tool_calls", "insufficient_system_resource", "aborted", SENTINEL])
+def test_incomplete_completion(tmp_path, finish):
+    _, ctx = sample(tmp_path)
+    packet = response(NO_OP)
+    packet["choices"][0]["finish_reason"] = finish
+    p = provider()
+    receipt = p.reserve(deepseek.PLAN)
+    with deepseek.simulated(lambda _: packet), pytest.raises(ProviderUnavailable):
+        p.complete(deepseek.PLAN, ctx)
+    assert receipt["status"] == "INVALID_RESPONSE" and receipt["input_tokens"] == 8
+    if finish == "aborted":
+        assert receipt["finish_reason"] == finish
+    assert SENTINEL not in dump(receipt) and "reply_sha256" not in receipt
+
+
+@pytest.mark.parametrize("content", ["  ", "[1]", "{", '{"a":1,"a":2}', '{"a":NaN}', "{}",
+    dict(NO_OP, reasoning_content=SENTINEL), dict(NO_OP, reason="<think>private</think>"),
+    dict(NO_OP, reason="Bearer abc"), dict(NO_OP, reason="C:\\private"), dict(NO_OP, reason="/home/private")])
+def test_no_invalid_output_on_receipt(tmp_path, content):
+    _, ctx = sample(tmp_path)
+    packet = response(content)
+    packet.update(id="Bearer bad", system_fingerprint="sk-unsafe", model="deepseek-" + "/tmp")
+    p = provider()
+    receipt = p.reserve(deepseek.PLAN)
+    with deepseek.simulated(lambda _: packet), pytest.raises(ProviderUnavailable) as exc:
+        p.complete(deepseek.PLAN, ctx)
+    assert receipt["reported_model"] is receipt["response_id"] is receipt["system_fingerprint"] is None
+    assert receipt["sent"] and receipt["status"] == "INVALID_RESPONSE" and receipt["output_tokens"] == 12
+    assert SENTINEL not in dump(receipt) and exc.value.__context__ is None and "reply_sha256" not in receipt
+
+
+def test_unknown_usage_provider_error_timeout(tmp_path):
+    _, ctx = sample(tmp_path)
+    p = provider()
+    for packet in [dict(response(NO_OP), usage={}), dict(response(NO_OP), error=dict(message=SENTINEL)),
+                   dict(response(NO_OP), usage=dict(prompt_tokens=True, completion_tokens=2))]:
+        receipt = p.reserve(deepseek.PLAN)
+        with deepseek.simulated(lambda _: packet), pytest.raises(ProviderUnavailable):
+            p.complete(deepseek.PLAN, ctx)
+        assert receipt["status"] in ("PROVIDER_ERROR", "INVALID_USAGE") and SENTINEL not in dump(receipt)
+    calls = []
+    def timeout(body):
+        calls.append(body)
+        raise TimeoutError(SENTINEL)
+    receipt = p.reserve(deepseek.PLAN)
+    with deepseek.simulated(timeout):
+        for _ in range(2):
+            with pytest.raises(ProviderUnavailable):
+                p.complete(deepseek.PLAN, ctx)
+    assert len(calls) == 1 and receipt["status"] == "TIMEOUT" and receipt["input_tokens"] is None
+
+
+def test_no_implicit_transport_or_oversize_request(tmp_path):
+    _, ctx = sample(tmp_path)
+    for p in (provider(), provider(live=True)):
+        receipt = p.reserve(deepseek.PLAN)
+        with pytest.raises(ProviderUnavailable):
+            p.complete(deepseek.PLAN, ctx)
+        assert not receipt["sent"]
+    calls = []
+    with deepseek.simulated(calls.append):
+        p = provider()
+        ctx["recent_experiments"] = [dict(experiment_id="LIVE-A_17-0000", hypothesis="测" * 4000,
+            modification_summary="", promotion_status="BASELINE")] * 8
+        receipt = p.reserve(deepseek.PLAN)
+        with pytest.raises(ProviderUnavailable):
+            p.complete(deepseek.PLAN, ctx)
+        assert not receipt["sent"] and receipt["body_bytes"] > 81920
+        with pytest.raises(ValueError), deepseek.authorized():
+            pytest.fail("mixed transports")
+        assert not calls
+
+
+@pytest.mark.parametrize("code", [302, 401, 403, 429, 503])
+def test_http_failure_receives_only_safe_metadata(code):
+    from io import BytesIO
+    from types import SimpleNamespace
+    from time import perf_counter
+    stream = BytesIO(dump(dict(error=dict(message=SENTINEL))).encode())
+    fake = SimpleNamespace(status=code, getheader=lambda _: "req.42", read1=stream.read1)
+    receipt = {}
+    deepseek._receive(fake, receipt, None, perf_counter() + 1, None)
+    assert receipt == dict(status="HTTP_ERROR", http_status=code, request_id="req.42")
+    with pytest.raises(TimeoutError):
+        deepseek._receive(fake, receipt, None, perf_counter() - 1, None)
+
+
+def test_invalid_action_never_reaches_cache(tmp_path):
+    _, ctx = sample(tmp_path, "LIVE-C")
+    p = provider("LIVE-C")
+    for reply in [dict(name="submit", parameters=dict(status="PROPOSED", hypothesis=dict(
+            evidence_ids=["EV:champion"], hidden=SENTINEL)), purpose="Propose a change", evidence_ids=["EV:champion"]),
+            dict(name="memory", parameters=dict(query=SENTINEL, private=True), purpose="Recall history",
+                 evidence_ids=["EV:champion"])]:
+        receipt = p.reserve(actions.OP)
+        with deepseek.simulated(lambda b: response(reply)), pytest.raises(ProviderUnavailable):
+            ResearchAgent(p).act(ctx)
+        assert receipt["status"] == "INVALID_RESPONSE" and SENTINEL not in dump(receipt)
+
+
+@pytest.mark.parametrize("bad", ["/etc/private", "C:/private", "Bearer example", "LIVE-B_17-0000",
+                                 "test_scores = 1", "def secret_model(x):", {"nested": SENTINEL}])
+def test_block_before_dispatch(tmp_path, bad):
+    _, ctx = sample(tmp_path, "LIVE-C", reflection=True)
+    ctx["outcome"]["hypothesis"] = bad
+    p = provider("LIVE-C")
+    receipt = p.reserve(deepseek.REFLECT)
+    seen = []
+    with deepseek.simulated(seen.append), pytest.raises(ProviderUnavailable):
+        ResearchAgent(p).reflect_structured(ctx)
+    assert not seen and receipt["status"] == "BLOCKED" and not receipt["sent"]
+
+
+def recent_view(tmp_path):
+    from statistics import fmean
+    task, ctx = sample(tmp_path)
+    parent = ctx["champion_summary"]
+    scores = {str(i): dict(SEARCH) for i in (42, 43, 44)}
+    parent.update(primary_metric=fmean([.23]*3), secondary_metrics={
+        k: fmean([SEARCH[k]]*3) for k in task.secondary_metrics})
+    tag = "a"*20
+    ctx.update(search_scope=dict(turn=5, tag=tag, private=SENTINEL),
+               search_reference=dict(parent=parent["experiment_id"], scores=scores, collected=False))
+    for i in (4, 3):
+        eid = f"LIVE-A_17-{i:04d}"
+        ctx["recent_experiments"].append(dict(experiment_id=eid, promotion_status="REJECTED",
+            hypothesis="Earlier trial", modification_summary="Changed dimension", change=None,
+            search_check=dict(reason=None, scores=scores), hidden=False, evidence_id=f"EV:recent:{eid}:{tag}"))
+    return task, ctx
+
+
+def test_plan_index_round_trip(tmp_path):
+    task, ctx = recent_view(tmp_path)
+    ctx["evidence_index"] = {"1": SENTINEL}
+    wire = []
+    change = dict(file=scoring.MODEL, variable="DIM", value=32)
+    def decide(body):
+        assert SENTINEL not in dump(body)
+        view = json.loads(body["messages"][1]["content"])
+        wire.append(view)
+        index = view["evidence_index"]
+        assert index["1"] == "EV:champion"
+        assert set(index.values()) == context.available_ids(view) == context.available_ids(ctx)
+        selected = [v["evidence_id"] for v in view["recent_experiments"]]
+        plan = proposal(change)
+        plan["hypothesis"]["evidence_ids"] = [1]+[int(k) for k,v in index.items() if v in selected]
+        return response(plan)
+    p = provider()
+    receipt = p.reserve(deepseek.PLAN)
+    with deepseek.simulated(decide):
+        result = ResearchAgent(p).propose_structured(task, ctx)
+    assert receipt["status"] == "OK" and len(wire) == 1
+    expected = {"EV:champion", *(v["evidence_id"] for v in ctx["recent_experiments"])}
+    assert set(result["structured_proposal"]["hypothesis"]["evidence_ids"]) == expected
+    assert result["change"] == change
+
+
+@pytest.mark.parametrize("ids,code", [
+    ([1, 0], "PROPOSAL_INDEX"), ([1, 999], "PROPOSAL_INDEX"),
+    ([1, True], "PROPOSAL_CITATION_TYPE"), ([1, 2.0], "PROPOSAL_CITATION_TYPE"),
+    ([1, "EV:champion"], "PROPOSAL_CITATION_TYPE"),
+    ([1, 1], "PROPOSAL_DUPLICATE_ID"), ([2], "PROPOSAL_CHAMPION"),
+    (["EV:champion", "EV:recent:LIVE-A_17-0004:"+"b"*20], "PROPOSAL_ID"),
+    (["EV:champion", "LIVE-A_17-0004"], "PROPOSAL_ID"),
+    (["EV:champion", "EV:external:"+"d"*64], "PROPOSAL_ID"),
+    (["EV:champion", "EV:LIVE-B_17-0000:all:gates"], "PROPOSAL_ID"),
+    (["EV:champion", "EV:memory:"+SENTINEL], "PROPOSAL_ID"),
+    (["EV:champion", "EV:recent:LIVE-A_17-0002:"+"a"*20], "PROPOSAL_ID"),
+    ([1], "PROPOSAL_PROSE_ID"),
+])
+def test_plan_invalid_citations_fail_once(tmp_path, ids, code):
+    task, ctx = recent_view(tmp_path)
+    plan = proposal(dict(file=scoring.MODEL, variable="DIM", value=32))
+    plan["hypothesis"]["evidence_ids"] = ids
+    if code == "PROPOSAL_PROSE_ID":
+        plan["hypothesis"]["observation"] = "Unknown EV:recent:" + SENTINEL
+    seen = []
+    p = provider()
+    receipt = p.reserve(deepseek.PLAN)
+    with deepseek.simulated(lambda _: seen.append(True) or response(plan)):
+        for _ in range(2):
+            with pytest.raises(ProviderUnavailable):
+                ResearchAgent(p).propose_structured(task, ctx)
+    assert seen == [True] and receipt["failure_code"] == code
+    assert receipt["status"] == "INVALID_RESPONSE" and "reply_sha256" not in receipt
+    assert SENTINEL not in dump(receipt)
+
+
+@pytest.mark.parametrize("bad", ["future", "hidden", "sealed", "foreign", "duplicate", "unbound", "tag"])
+def test_no_invented_recent_authority(tmp_path, bad):
+    _, ctx = recent_view(tmp_path)
+    item = ctx["recent_experiments"][0]
+    if bad in ("hidden", "sealed"):
+        item[bad] = True
+    elif bad == "future":
+        ctx["search_scope"]["turn"] = 4
+    elif bad == "foreign":
+        item["experiment_id"] = "LIVE-C_17-0004"
+    elif bad == "duplicate":
+        ctx["recent_experiments"].append(deepcopy(item))
+    elif bad == "unbound":
+        del item["search_check"]
+    else:
+        item["evidence_id"] += "f"
+    with pytest.raises(ValueError):
+        egress.outbound(deepseek.PLAN, ctx, "LIVE-A", "main", False)
+
+
+@pytest.mark.parametrize("unit", ["LIVE-B", "LIVE-C"])
+def test_action_cannot_reuse_live_a_evidence(tmp_path, unit):
+    _, ctx = sample(tmp_path, unit)
+    view = egress.outbound(actions.OP, ctx, unit, "main", False)
+    assert "evidence_index" not in view and "search_scope" not in view
+    with pytest.raises(ValueError, match="unknown action evidence"):
+        actions.validate(dict(name="abstain", purpose="No supported alternative", parameters={},
+                              evidence_ids=["EV:recent:LIVE-A_17-0003:"+"a"*20]), view)
+
+
+@pytest.mark.parametrize("role", ["main", "A", "B"])
+def test_live_c_single_envelope(tmp_path, role):
+    _, ctx = sample(tmp_path, "LIVE-C", role)
+    view = egress.outbound(actions.OP, ctx, "LIVE-C", role, False)
+    prompt = deepseek.instruction(actions.OP, view)
+    sample_json = prompt.split("(replace placeholders): ", 1)[1].split(" The proposal belongs", 1)[0]
+    sample_action = deepseek._decode(sample_json)
+    assert list(sample_action) == ["name", "purpose", "parameters", "evidence_ids"]
+    assert sample_action["evidence_ids"] == sample_action["parameters"]["hypothesis"]["evidence_ids"]
+    assert type(sample_action["parameters"]["change"]["value"]) is str and "0.5" not in prompt
+    assert "unique keys" in prompt and prompt.count('"parameters":') == 1
+    for change in view["legal_changes"]:
+        action = dict(sample_action, parameters=proposal(change))
+        assert actions.validate(deepseek._decode(dump(action)), view) == action
+    p = provider("LIVE-C", role)
+    for invalid in (sample_json.replace('"name":', '"name":"memory","name":', 1),
+                    sample_json.replace('"evidence_ids":', '"evidence_ids":[],"evidence_ids":', 1)):
+        receipt = p.reserve(actions.OP)
+        with deepseek.simulated(lambda _: response(invalid)), pytest.raises(ProviderUnavailable):
+            ResearchAgent(p).act(ctx)
+        assert receipt["status"] == "INVALID_RESPONSE" and receipt["failure_code"] == "CONTENT_DUPLICATE_KEY"
+        assert "reply_sha256" not in receipt and "short public goal" not in dump(receipt)
+
+
+@pytest.mark.parametrize("overrides,code", [
+    (dict(extra=SENTINEL), "ACTION_FIELDS"),
+    (dict(name="history"), "ACTION_UNAVAILABLE"),
+    (dict(parameters=[]), "ACTION_PARAMETERS"),
+    (dict(purpose="a"), "ACTION_PURPOSE"),
+    (dict(purpose="Cite EV:champion"), "ACTION_PURPOSE"),
+    (dict(evidence_ids=[]), "ACTION_CITATIONS"),
+    (dict(evidence_ids=["EV:champion", "EV:champion"]), "ACTION_CITATIONS"),
+    (dict(evidence_ids=["EV:action:"+"d"*24]), "ACTION_CITATIONS"),
+    (dict(parameters={"query": ""}), "ACTION_QUERY"),
+    (dict(name="diagnose"), "ACTION_TARGET"),
+    (dict(name="abstain"), "ACTION_ABSTENTION"),
+    (dict(name="submit"), "ACTION_SUBMISSION"),
+    (dict(name="submit", parameters={"status":"PROPOSED"}), "CONTRACT_KEY_LOOKUP"),
+    (dict(name="submit", parameters={"status":"PROPOSED","hypothesis":None}), "CONTRACT_TYPE"),
+])
+def test_live_c_rejected_action_code(tmp_path, overrides, code):
+    _, ctx = sample(tmp_path, "LIVE-C")
+    reply = dict(name="skills", parameters={"query":SENTINEL}, purpose="Check local advice",
+                 evidence_ids=["EV:champion"])
+    reply.update(overrides)
+    p = provider("LIVE-C")
+    receipt = p.reserve(actions.OP)
+    called = []
+    with deepseek.simulated(lambda _: called.append(True) or response(reply)):
+        for _ in range(2):
+            with pytest.raises(ProviderUnavailable):
+                ResearchAgent(p).act(ctx)
+    assert called == [True]
+    assert receipt["status"] == "INVALID_RESPONSE" and receipt["failure_code"] == code
+    assert SENTINEL not in dump(receipt) and "reply_sha256" not in receipt
+
+
+def test_unknown_contract_diagnostic_is_opaque():
+    for exc in (ValueError(SENTINEL), RuntimeError(SENTINEL)):
+        assert deepseek._failure_code("CONTRACT", exc) == "CONTRACT"

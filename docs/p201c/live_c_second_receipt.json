@@ -1,0 +1,598 @@
+{
+  "arms": {
+    "main": {
+      "rounds": [
+        {
+          "available": null,
+          "calls": 0,
+          "change": null,
+          "confirm_count": 3,
+          "declared": false,
+          "delivered": false,
+          "delta": null,
+          "distillation_skip": null,
+          "execution_status": "SUCCESS",
+          "failure_type": null,
+          "frequencies": {
+            "42": 44.02204043628625,
+            "43": 43.92205994502084,
+            "44": 43.81853507138423
+          },
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "PASS"
+          },
+          "iteration": 0,
+          "parent_iteration": null,
+          "phase": "COMPLETED",
+          "primary_metric": 0.06475800444050729,
+          "promotion_status": "BASELINE",
+          "reflected": false,
+          "request_skill": false,
+          "search": {
+            "42": {
+              "Hit@10": 0.18404255319148935,
+              "NDCG@10": 0.06473944873295089,
+              "Recall@10": 0.10637453562985479
+            },
+            "43": {
+              "Hit@10": 0.18617021276595744,
+              "NDCG@10": 0.06585280584305142,
+              "Recall@10": 0.10635891590678825
+            },
+            "44": {
+              "Hit@10": 0.18723404255319148,
+              "NDCG@10": 0.0636817587455196,
+              "Recall@10": 0.11047239108409321
+            }
+          },
+          "search_target_recall": {
+            "head": [
+              0.18992932862190812,
+              0.18462897526501768,
+              0.18992932862190812
+            ],
+            "tail": [
+              0.031788079470198675,
+              0.04370860927152318,
+              0.039735099337748346
+            ]
+          },
+          "secondary_metrics": {
+            "Hit@10": 0.18581560283687945,
+            "Recall@10": 0.10773528087357875
+          },
+          "seed_wins": null,
+          "submitted": false,
+          "tool_steps": []
+        },
+        {
+          "available": 3,
+          "calls": 4,
+          "change": {
+            "file": "sampler.json",
+            "value": 0.5,
+            "variable": "NEGATIVE_SAMPLING_EXPONENT"
+          },
+          "cited_tools": [
+            "diagnose"
+          ],
+          "confirm_count": 0,
+          "declared": false,
+          "delivered": false,
+          "delta": -0.006781302529309472,
+          "distillation_skip": null,
+          "execution_status": "SUCCESS",
+          "failure_type": "PERFORMANCE_FAILURE",
+          "frequencies": {
+            "42": 83.37663474328279,
+            "43": 83.29681032189411,
+            "44": 83.3649623126718
+          },
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "FAIL"
+          },
+          "iteration": 1,
+          "paired_delta": [
+            -0.006065494439914346,
+            -0.00511024144097736,
+            -0.00916817170703671
+          ],
+          "parent_iteration": 0,
+          "phase": "COMPLETED",
+          "primary_metric": 0.05797670191119783,
+          "promotion_status": "REJECTED",
+          "reflected": true,
+          "request_skill": false,
+          "search": {
+            "42": {
+              "Hit@10": 0.17659574468085107,
+              "NDCG@10": 0.05867395429303654,
+              "Recall@10": 0.09931568726781492
+            },
+            "43": {
+              "Hit@10": 0.1851063829787234,
+              "NDCG@10": 0.06074256440207406,
+              "Recall@10": 0.10229398851739277
+            },
+            "44": {
+              "Hit@10": 0.16702127659574467,
+              "NDCG@10": 0.054513587038482886,
+              "Recall@10": 0.09294157379263762
+            }
+          },
+          "search_target_recall": {
+            "head": [
+              0.15371024734982333,
+              0.16342756183745583,
+              0.14840989399293286
+            ],
+            "tail": [
+              0.051655629139072845,
+              0.06754966887417219,
+              0.04900662251655629
+            ]
+          },
+          "secondary_metrics": {
+            "Hit@10": 0.17624113475177305,
+            "Recall@10": 0.09818374985928176
+          },
+          "seed_wins": 0,
+          "submitted": true,
+          "tool_steps": [
+            {
+              "cited": [
+                "EV:champion"
+              ],
+              "delivered": [
+                "EV:action:6ec99019324479f4295ef9fa"
+              ],
+              "name": "skills",
+              "status": "EMPTY"
+            },
+            {
+              "cited": [
+                "EV:champion"
+              ],
+              "delivered": [
+                "EV:action:f2d9f809ad80d2500884b775"
+              ],
+              "name": "diagnose",
+              "status": "OK"
+            },
+            {
+              "cited": [
+                "EV:champion",
+                "EV:action:f2d9f809ad80d2500884b775"
+              ],
+              "delivered": null,
+              "name": "submit",
+              "status": "SUBMITTED"
+            }
+          ],
+          "visible_memory": 0,
+          "visible_recent": 0
+        },
+        {
+          "available": 2,
+          "calls": 4,
+          "change": {
+            "file": "sampler.json",
+            "value": -1.0,
+            "variable": "NEGATIVE_SAMPLING_EXPONENT"
+          },
+          "cited_tools": [
+            "diagnose"
+          ],
+          "confirm_count": 0,
+          "declared": false,
+          "delivered": false,
+          "delta": -0.02065561995199749,
+          "distillation_skip": null,
+          "execution_status": "SUCCESS",
+          "failure_type": "PERFORMANCE_FAILURE",
+          "frequencies": {
+            "42": 7.215604327392037,
+            "43": 7.213896426354527,
+            "44": 7.221523454819544
+          },
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "FAIL"
+          },
+          "iteration": 2,
+          "paired_delta": [
+            -0.021161137685123052,
+            -0.02177760695539953,
+            -0.019028115215469897
+          ],
+          "parent_iteration": 0,
+          "phase": "COMPLETED",
+          "primary_metric": 0.04410238448850981,
+          "promotion_status": "REJECTED",
+          "reflected": true,
+          "request_skill": false,
+          "search": {
+            "42": {
+              "Hit@10": 0.14361702127659576,
+              "NDCG@10": 0.043578311047827833,
+              "Recall@10": 0.0742950016886187
+            },
+            "43": {
+              "Hit@10": 0.13936170212765958,
+              "NDCG@10": 0.04407519888765189,
+              "Recall@10": 0.07437014522120905
+            },
+            "44": {
+              "Hit@10": 0.13829787234042554,
+              "NDCG@10": 0.0446536435300497,
+              "Recall@10": 0.06809819317798042
+            }
+          },
+          "search_target_recall": {
+            "head": [
+              0.1431095406360424,
+              0.14575971731448764,
+              0.14045936395759717
+            ],
+            "tail": [
+              0.0,
+              0.0026490066225165563,
+              0.003973509933774834
+            ]
+          },
+          "secondary_metrics": {
+            "Hit@10": 0.14042553191489363,
+            "Recall@10": 0.07225444669593606
+          },
+          "seed_wins": 0,
+          "submitted": true,
+          "tool_steps": [
+            {
+              "cited": [
+                "EV:champion"
+              ],
+              "delivered": [
+                "EV:action:82096f786be7aabf4d8a1265"
+              ],
+              "name": "skills",
+              "status": "EMPTY"
+            },
+            {
+              "cited": [
+                "EV:champion"
+              ],
+              "delivered": [
+                "EV:action:dbaeb6d8abad1816bfea23b3"
+              ],
+              "name": "diagnose",
+              "status": "OK"
+            },
+            {
+              "cited": [
+                "EV:champion",
+                "EV:action:dbaeb6d8abad1816bfea23b3"
+              ],
+              "delivered": null,
+              "name": "submit",
+              "status": "SUBMITTED"
+            }
+          ],
+          "visible_memory": 0,
+          "visible_recent": 0
+        },
+        {
+          "available": 1,
+          "calls": 1,
+          "change": null,
+          "confirm_count": 0,
+          "declared": false,
+          "delivered": false,
+          "delta": null,
+          "distillation_skip": null,
+          "execution_status": "PENDING",
+          "failure_type": null,
+          "frequencies": {},
+          "gates": {
+            "G0": "NOT_VERIFIABLE",
+            "G1": "NOT_VERIFIABLE",
+            "G2": "NOT_VERIFIABLE",
+            "G3": "NOT_VERIFIABLE",
+            "G4": "NOT_VERIFIABLE"
+          },
+          "iteration": 3,
+          "parent_iteration": 0,
+          "phase": "PROPOSAL",
+          "primary_metric": null,
+          "promotion_status": "PENDING",
+          "reflected": false,
+          "request_skill": false,
+          "search": {},
+          "secondary_metrics": {},
+          "seed_wins": null,
+          "submitted": false,
+          "tool_steps": [
+            {
+              "cited": null,
+              "delivered": null,
+              "name": null,
+              "status": "PENDING"
+            }
+          ]
+        }
+      ],
+      "state": {
+        "active": 3,
+        "calls": 9,
+        "champion": 0,
+        "iterations": 3,
+        "reason": "provider failure; no automatic retry",
+        "status": "PAUSED"
+      },
+      "usage": {
+        "calls": 9,
+        "cpu_seconds": 233.61645340000177,
+        "estimated_cny": 0.02058624,
+        "known_tokens": 17597,
+        "papers": {
+          "bytes": 0,
+          "http_requests": 0,
+          "reads": 0,
+          "searches": 0
+        }
+      }
+    }
+  },
+  "baseline_sha256": "1484bc98d7d00b0acab944ae9399e17f255a3097188d80949635a30792675f33",
+  "batch": "f789d277348c62b5c79621eb5696edb44ccf09c2f2aa076640d8e09a40f28eb6",
+  "budget": {
+    "actual_cny": null,
+    "blocked": true,
+    "calls": 9,
+    "currency": "CNY",
+    "estimated_cny": 0.02058624,
+    "guarded_cny": 0.048448,
+    "known_tokens": 17597,
+    "overrun": 0,
+    "pending": 0,
+    "reserved_calls": 0,
+    "unknown": 0
+  },
+  "cell": "LIVE-C_17",
+  "checked_children": 68,
+  "date": "2026-12-23",
+  "last_request_verified": true,
+  "launcher_sha256": "b281b624d3e5554f1f21d8ea44db21d38ea7dc15222d2dbc4f9aac52f91f4202",
+  "posts": 9,
+  "prior_receipt_verified": true,
+  "receipts": [
+    {
+      "band": "off_peak",
+      "body_bytes": 6301,
+      "body_sha256": "759f609a32a8dd95bd9a39d79f7c559d331ff9e5b411b9d3cd18508f3028b68f",
+      "cache_hit_tokens": 0,
+      "cache_miss_tokens": 1479,
+      "estimated_cny": 0.001735,
+      "failure_code": null,
+      "finish_reason": "stop",
+      "guarded_cny": 0.00347,
+      "http_status": 200,
+      "id": 1,
+      "input_tokens": 1479,
+      "iteration": 1,
+      "latency_ms": 1613.23,
+      "model": "deepseek-flash",
+      "operation": "research_action_enhanced",
+      "output_tokens": 64,
+      "reported_model": "deepseek-flash",
+      "role": "main",
+      "sent": true,
+      "settlement": "ESTIMATED",
+      "status": "OK"
+    },
+    {
+      "band": "off_peak",
+      "body_bytes": 6447,
+      "body_sha256": "22378481219d4424cdd232f8d767e6284d568483474b826d0d42a87b7a875542",
+      "cache_hit_tokens": 512,
+      "cache_miss_tokens": 1021,
+      "estimated_cny": 0.00121924,
+      "failure_code": null,
+      "finish_reason": "stop",
+      "guarded_cny": 0.003442,
+      "http_status": 200,
+      "id": 2,
+      "input_tokens": 1533,
+      "iteration": 1,
+      "latency_ms": 765.09,
+      "model": "deepseek-flash",
+      "operation": "research_action_enhanced",
+      "output_tokens": 47,
+      "reported_model": "deepseek-flash",
+      "role": "main",
+      "sent": true,
+      "settlement": "ESTIMATED",
+      "status": "OK"
+    },
+    {
+      "band": "off_peak",
+      "body_bytes": 10828,
+      "body_sha256": "3525f9060a0bd8cac1fc39194c8a8449ab6d5e25e7be5127ddd6ed4a8aafacd6",
+      "cache_hit_tokens": 512,
+      "cache_miss_tokens": 2468,
+      "estimated_cny": 0.00545424,
+      "failure_code": null,
+      "finish_reason": "stop",
+      "guarded_cny": 0.011912,
+      "http_status": 200,
+      "id": 3,
+      "input_tokens": 2980,
+      "iteration": 1,
+      "latency_ms": 6487.86,
+      "model": "deepseek-flash",
+      "operation": "research_action_enhanced",
+      "output_tokens": 744,
+      "reported_model": "deepseek-flash",
+      "role": "main",
+      "sent": true,
+      "settlement": "ESTIMATED",
+      "status": "OK"
+    },
+    {
+      "band": "off_peak",
+      "body_bytes": 3915,
+      "body_sha256": "20e0f10ff025957b97cd601c821792d12038af1d44c775e32cc4e96e61a0b242",
+      "cache_hit_tokens": 0,
+      "cache_miss_tokens": 1031,
+      "estimated_cny": 0.001959,
+      "failure_code": null,
+      "finish_reason": "stop",
+      "guarded_cny": 0.003918,
+      "http_status": 200,
+      "id": 4,
+      "input_tokens": 1031,
+      "iteration": 1,
+      "latency_ms": 1640.29,
+      "model": "deepseek-flash",
+      "operation": "reflect_enhanced",
+      "output_tokens": 232,
+      "reported_model": "deepseek-flash",
+      "role": "main",
+      "sent": true,
+      "settlement": "ESTIMATED",
+      "status": "OK"
+    },
+    {
+      "band": "off_peak",
+      "body_bytes": 6214,
+      "body_sha256": "0d900ef33df8f94b5c0a445b0ee50fe503e019db5c60932ad6591eb8e8f45df6",
+      "cache_hit_tokens": 768,
+      "cache_miss_tokens": 684,
+      "estimated_cny": 0.00098736,
+      "failure_code": null,
+      "finish_reason": "stop",
+      "guarded_cny": 0.00348,
+      "http_status": 200,
+      "id": 5,
+      "input_tokens": 1452,
+      "iteration": 2,
+      "latency_ms": 1145.86,
+      "model": "deepseek-flash",
+      "operation": "research_action_enhanced",
+      "output_tokens": 72,
+      "reported_model": "deepseek-flash",
+      "role": "main",
+      "sent": true,
+      "settlement": "ESTIMATED",
+      "status": "OK"
+    },
+    {
+      "band": "off_peak",
+      "body_bytes": 6360,
+      "body_sha256": "9aa2bf7755f6e44ea067b2a463e891da93bd985335e1ae754a4447cc4d375a4a",
+      "cache_hit_tokens": 640,
+      "cache_miss_tokens": 872,
+      "estimated_cny": 0.0010728,
+      "failure_code": null,
+      "finish_reason": "stop",
+      "guarded_cny": 0.0034,
+      "http_status": 200,
+      "id": 6,
+      "input_tokens": 1512,
+      "iteration": 2,
+      "latency_ms": 836.92,
+      "model": "deepseek-flash",
+      "operation": "research_action_enhanced",
+      "output_tokens": 47,
+      "reported_model": "deepseek-flash",
+      "role": "main",
+      "sent": true,
+      "settlement": "ESTIMATED",
+      "status": "OK"
+    },
+    {
+      "band": "off_peak",
+      "body_bytes": 10742,
+      "body_sha256": "931bf0c07939cdc3e350d40d341cfcd062096e2659c9ab5bf9f135a9cc99b527",
+      "cache_hit_tokens": 512,
+      "cache_miss_tokens": 2444,
+      "estimated_cny": 0.00516224,
+      "failure_code": null,
+      "finish_reason": "stop",
+      "guarded_cny": 0.011328,
+      "http_status": 200,
+      "id": 7,
+      "input_tokens": 2956,
+      "iteration": 2,
+      "latency_ms": 3624.2,
+      "model": "deepseek-flash",
+      "operation": "research_action_enhanced",
+      "output_tokens": 677,
+      "reported_model": "deepseek-flash",
+      "role": "main",
+      "sent": true,
+      "settlement": "ESTIMATED",
+      "status": "OK"
+    },
+    {
+      "band": "off_peak",
+      "body_bytes": 3885,
+      "body_sha256": "e5e433ac5d235fdb57e03ecb628d1381548dc7f8b93b80debfdd0c537e552d98",
+      "cache_hit_tokens": 128,
+      "cache_miss_tokens": 893,
+      "estimated_cny": 0.00195156,
+      "failure_code": null,
+      "finish_reason": "stop",
+      "guarded_cny": 0.004154,
+      "http_status": 200,
+      "id": 8,
+      "input_tokens": 1021,
+      "iteration": 2,
+      "latency_ms": 3045.52,
+      "model": "deepseek-flash",
+      "operation": "reflect_enhanced",
+      "output_tokens": 264,
+      "reported_model": "deepseek-flash",
+      "role": "main",
+      "sent": true,
+      "settlement": "ESTIMATED",
+      "status": "OK"
+    },
+    {
+      "band": "off_peak",
+      "body_bytes": 6128,
+      "body_sha256": "d25472715112b66bb1cc0c3c89b7d7434d8404bbe2e6f5c18edfd6b148584180",
+      "cache_hit_tokens": 640,
+      "cache_miss_tokens": 784,
+      "estimated_cny": 0.0010448,
+      "failure_code": "CONTRACT",
+      "finish_reason": "stop",
+      "guarded_cny": 0.003344,
+      "http_status": 200,
+      "id": 9,
+      "input_tokens": 1424,
+      "iteration": 3,
+      "latency_ms": 1160.66,
+      "model": "deepseek-flash",
+      "operation": "research_action_enhanced",
+      "output_tokens": 62,
+      "reported_model": "deepseek-flash",
+      "role": "main",
+      "sent": true,
+      "settlement": "ESTIMATED",
+      "status": "INVALID_RESPONSE"
+    }
+  ],
+  "source_digest": "2a41e43ed8d16fee79ba99c852bd342d16d291ba7b9594d3040676c35735f894",
+  "source_directory": "cw-2a41e43ed8"
+}

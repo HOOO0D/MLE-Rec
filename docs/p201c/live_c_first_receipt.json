@@ -1,0 +1,149 @@
+{
+  "action_results": [
+    {
+      "cited": [
+        "EV:champion"
+      ],
+      "delivered": [
+        "EV:action:feb4861b21c4f0403c816928"
+      ],
+      "name": "skills",
+      "purpose": "Consult scoped skills on negative sampling exponent choices before proposing a sampler change.",
+      "status": "EMPTY"
+    },
+    {
+      "cited": [
+        "EV:champion"
+      ],
+      "delivered": [
+        "EV:action:571b48c8386a303ca645bf98"
+      ],
+      "name": "diagnose",
+      "purpose": "Diagnose champion training and Search groups before proposing a sampler exponent change.",
+      "status": "OK"
+    }
+  ],
+  "baseline": {
+    "confirm_count": 3,
+    "parameters": 83648,
+    "search": 0.06475800444050729,
+    "secondary": {
+      "Hit@10": 0.18581560283687945,
+      "Recall@10": 0.10773528087357875
+    },
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "sha256": "1484bc98d7d00b0acab944ae9399e17f255a3097188d80949635a30792675f33"
+  },
+  "batch": "b3a5b229b1f1344981c3e2004e5c652a4a648f06efa5ed8028e88fbb7d02dfb0",
+  "budget": {
+    "actual_cny": null,
+    "blocked": true,
+    "calls": 3,
+    "currency": "CNY",
+    "estimated_cny": 0.00826448,
+    "guarded_cny": 0.018536,
+    "known_tokens": 6745,
+    "overrun": 0,
+    "pending": 0,
+    "reserved_calls": 0,
+    "unknown": 0
+  },
+  "candidate_trained": false,
+  "checked_children": 34,
+  "child_arms": [],
+  "completed_research_rounds": 0,
+  "controller": {
+    "active": 1,
+    "champion": 0,
+    "iterations": 1,
+    "reason": "provider failure; no automatic retry",
+    "status": "PAUSED"
+  },
+  "day": "2026-12-23",
+  "failed_step": 3,
+  "launcher_sha256": "206fabe3c95576a882728636d2f92f6c94a2c41a1331af7e8559e7e0de3be457",
+  "post_count": 3,
+  "proposal_accepted": false,
+  "receipts": [
+    {
+      "band": "off_peak",
+      "body_bytes": 6118,
+      "body_sha256": "7a078574fec402dd466bcf10648637b3560f665f7cc601623d0953c2a4f510b1",
+      "cache_hit_tokens": 0,
+      "cache_miss_tokens": 1449,
+      "estimated_cny": 0.001737,
+      "failure_code": null,
+      "finish_reason": "stop",
+      "guarded_cny": 0.003474,
+      "http_status": 200,
+      "id": 1,
+      "input_tokens": 1449,
+      "iteration": 1,
+      "latency_ms": 1217.63,
+      "model": "deepseek-flash",
+      "operation": "research_action_enhanced",
+      "output_tokens": 72,
+      "reported_model": "deepseek-flash",
+      "role": "main",
+      "sent": true,
+      "settlement": "ESTIMATED",
+      "status": "OK"
+    },
+    {
+      "band": "off_peak",
+      "body_bytes": 6264,
+      "body_sha256": "c15b3b608a2048f9642b31f5de127e57261233e8e9b8eed8a35df47b88e44588",
+      "cache_hit_tokens": 512,
+      "cache_miss_tokens": 993,
+      "estimated_cny": 0.00117924,
+      "failure_code": null,
+      "finish_reason": "stop",
+      "guarded_cny": 0.003362,
+      "http_status": 200,
+      "id": 2,
+      "input_tokens": 1505,
+      "iteration": 1,
+      "latency_ms": 844.83,
+      "model": "deepseek-flash",
+      "operation": "research_action_enhanced",
+      "output_tokens": 44,
+      "reported_model": "deepseek-flash",
+      "role": "main",
+      "sent": true,
+      "settlement": "ESTIMATED",
+      "status": "OK"
+    },
+    {
+      "band": "off_peak",
+      "body_bytes": 10647,
+      "body_sha256": "69b6b1260a5ea2e4a76285629b0fbe2e34e6fc52fbf977bcd09c52a8867aa749",
+      "cache_hit_tokens": 512,
+      "cache_miss_tokens": 2438,
+      "estimated_cny": 0.00534824,
+      "failure_code": "CONTENT_DUPLICATE_KEY",
+      "finish_reason": "stop",
+      "guarded_cny": 0.0117,
+      "http_status": 200,
+      "id": 3,
+      "input_tokens": 2950,
+      "iteration": 1,
+      "latency_ms": 3180.86,
+      "model": "deepseek-flash",
+      "operation": "research_action_enhanced",
+      "output_tokens": 725,
+      "reported_model": "deepseek-flash",
+      "role": "main",
+      "sent": true,
+      "settlement": "ESTIMATED",
+      "status": "INVALID_RESPONSE"
+    }
+  ],
+  "reflection": false,
+  "request_reconstructed": true,
+  "source_pin": "13f464f60d6a0d185ecefafe6096e816baa482e071e3197553617ecc68ba2796",
+  "unit": "LIVE-C_17"
+}
