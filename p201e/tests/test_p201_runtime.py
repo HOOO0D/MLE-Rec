@@ -1,0 +1,215 @@
+"""Synthetic HTTP decisions through the actual CLI, ResearchAgent, SQLite and CPU jobs."""
+from collections import Counter
+import json
+import sys
+
+import pytest
+
+import study_runner as cli
+from acceptance.p13_actions import act
+from acceptance.p17_sampler import fixture
+from acceptance.p9_campaign import reply
+from mle_rec import cycle_policy, deepseek, live_budget, paired_cycle, paper_evidence, v15
+from mle_rec.storage import Store
+from mle_rec.schemas import dump, write
+from mle_rec.study_runner import checkpoint, history, read
+
+
+class Wire:
+    """Test double at the transport boundary only. One predeclared decision per input."""
+    def __init__(self, unit):
+        self.unit, self.rounds, self.calls = unit, Counter(), []
+        self.partitions = set()
+
+    def decide(self, v):
+        op = v['operation']
+        if op == 'learn_skill_enhanced':
+            return cycle_policy.induce(v)
+        if op == 'reflect_enhanced':
+            reflection = reply('fixed')[op]
+            reflection.update(OBSERVED_FACT=[int(next(iter(v['evidence_index'])))],
+                              INTERPRETATION='Check the observed gate separately from the hypothesis.')
+            if v.get('may_learn'):
+                reflection['request_skill'] = True
+            return reflection
+        owner = v['champion_summary']['experiment_id'].rsplit('-', 1)[0]
+        if v.get('step', 1) == 1:
+            self.rounds[owner] += 1
+        n = self.rounds[owner]
+        if op == 'plan_enhanced':
+            if n == 1:
+                return reply('generated')[op]
+            if n in (2, 3):
+                plan = reply('fixed')[op]
+                plan['change']['value'] = .03 if n == 2 else .05
+                plan['hypothesis']['proposed_intervention'] = 'Test a distinct initialization scale.'
+                options = v['evidence_index']
+                assert options['1'] == 'EV:champion'
+                recent = [int(i) for i, k in options.items() if k.startswith("EV:recent:")]
+                plan['hypothesis']['evidence_ids'] = [1, *recent]
+                return plan
+            return dict(status='INSUFFICIENT_EVIDENCE', reason='No new predicted contrast beyond the observed settings.')
+        assert op == 'research_action_enhanced'
+        tools, step = v['tools'], v['step']
+        past = v['action_evidence']
+        if self.unit == 'LIVE-C' and step == 1:
+            return act('skills', 'Look for relevant local advice', dict(query='negative sampling'))
+        if n > 3:
+            if self.unit == 'LIVE-B' and step == 1:
+                return act('memory', 'Check previous interventions', dict(query='negative sampling'))
+            return act('abstain', 'No new supported exponent contrast remains for the parent.', {},
+                       ['EV:champion', *past.keys()])
+        if self.unit == 'LIVE-B' and step == 1 and n > 1:
+            return act('memory', 'Check previous interventions', dict(query='negative sampling'))
+        diag = next((k for k,x in past.items() if x['tool']=='diagnose'), None)
+        if not diag:
+            return act('diagnose', 'Inspect training and Search subgroups', dict(id='EV:champion'))
+        if 'search' in tools:
+            return act('search', 'Identify public negative sampling methods',
+                       dict(query='negative sampling', source=paper_evidence.SOURCE, limit=1))
+        if 'read' in tools:
+            hit, = v['untrusted_hits']
+            return act('read', 'Read the selected method paragraph',
+                       dict(source_id=hit['source_id'], kind='body', start=hit['line'], count=1))
+        pair = reply('fixed')
+        v15.sampling_plan(pair, n - 1)
+        plan = pair['plan_enhanced']
+        h = plan['hypothesis']
+        ids = h['evidence_ids']
+        ids.append(diag)
+        if self.unit == 'LIVE-B':
+            item, = v['external_evidence']
+            ids.append(item['evidence_id'])
+            h.update(external_claim='The exponent is selected locally.',
+                     paper_method='Sampling weights depend on item frequency.',
+                     paper_conditions='Implicit pairwise ranking uses unseen negatives.',
+                     parameter_choice='Use a local exponent to test the direction of the frequency effect.',
+                     replication_gap='Local smoothing and the optimizer are not specified by the source.')
+        return act('submit', 'Test the single proposed intervention', plan, ids)
+
+    def __call__(self, body):
+        assert not {'seed','tools','web_search','reasoning_effort'} & body.keys()
+        self.partitions.add(body['user_id'])
+        view = json.loads(body['messages'][1]['content'])
+        self.calls.append(view)
+        value = self.decide(view)
+        return dict(model='deepseek-flash', id=f'synthetic-{len(self.calls)}',
+                    usage=dict(prompt_tokens=1800, prompt_cache_hit_tokens=800,
+                               prompt_cache_miss_tokens=1000, completion_tokens=250, total_tokens=2050),
+                    choices=[dict(finish_reason='stop', message=dict(role='assistant', content=dump(value),
+                                                                      reasoning_content='NEVER_PERSIST'))])
+
+
+def setup(tmp_path, monkeypatch, unit):
+    fixture(tmp_path)
+    root, public = tmp_path/'b', tmp_path/'public'
+    def run(*args):
+        monkeypatch.setattr(sys, 'argv', ['study_runner.py', '--root', str(root), *map(str,args)])
+        cli.main()
+    args = []
+    if unit == 'LIVE-B':
+        corpus, pin = paper_evidence.fixture()
+        write(tmp_path/'paper.json', dump(corpus))
+        args = ['--corpus',tmp_path/'paper.json','--corpus-sha256',pin]
+    run('freeze', public/'task.json', '--commitment', public/'commitment.json', '--protocol','p201-a',
+        '--unit',unit,'--simulate',*args)
+    cell = unit+'_17'
+    return root, cell, root/'arms'/cell/cell, run
+
+
+@pytest.mark.parametrize('unit',['LIVE-A','LIVE-B','LIVE-C'])
+def test_simulated_cli(tmp_path, monkeypatch, unit):
+    root, cell, folder, run = setup(tmp_path, monkeypatch, unit)
+    wire = Wire(unit)
+    with deepseek.simulated(wire):
+        run('run', cell, '--simulate', '--baseline-only')
+        assert not wire.calls and checkpoint(folder)['status'] == 'READY'
+        # Interrupt after durable transactions, not just at a preflight callback.
+        breaks = {'LIVE-A':['plan_enhanced', 'partial_search', 'reflect_enhanced'],
+                  'LIVE-B':['research_action_enhanced'],
+                  'LIVE-C':['learn_skill_enhanced','reserved','a_done','b_running','decided','activated']}[unit]
+        original = Store.save
+        def stop(stage):
+            if breaks and breaks[0] == stage:
+                breaks.pop(0)
+                raise KeyboardInterrupt
+        def after_commit(store, state, row, action, **details):
+            original(store, state, row, action, **details)
+            if action == 'transition' and row['phase'] == 'CONFIRMATION' and len(row['trials']) == 1:
+                assert row['verification']['G3']['status'] == 'NOT_VERIFIABLE' and not row['confirmation']
+                stop('partial_search')
+            if action == 'operation_result':
+                stop(details['operation'])
+        monkeypatch.setattr(Store, 'save', after_commit)
+        monkeypatch.setattr(paired_cycle, 'checkpoint', stop)
+        while breaks:
+            with pytest.raises(KeyboardInterrupt):
+                run('run', cell, '--simulate', '--resume')
+            saved = live_budget.summary(root)
+            assert not saved['blocked'] and len(wire.calls) == saved['calls']
+        run('run', cell, '--simulate', '--resume')
+    rows, state = history(folder), checkpoint(folder)
+    assert state['status']=='COMPLETED', (state['reason'],rows[-1].get('llm_calls', [])[-1:])
+    assert state['iterations'] == (6 if unit == 'LIVE-C' else 5)
+    assert all(r['trials'] and r['structured_reflection'] for r in rows[1:4])
+    assert all(not r['git_commit'] and not r['trials'] for r in rows[4:])
+    for row in rows[:4]:
+        assert [t['seed'] for t in row['trials']] == [42, 43, 44]
+        assert row['verification']['G3']['status'] == 'PASS'
+        assert 'minimum_improvement' not in row['verification']['G3']['checks']
+        assert 'paired_seeds' not in row['verification']['G4']['checks']
+        assert all(a['gate'] == ('G2' if a['stage']=='verify' else 'G4' if a['stage']=='confirm' else 'G3')
+                   for a in row['attempts'])
+        eligible = not row['iteration'] or row['delta'] >= .001 and row['seed_wins'] >= 2
+        assert len(row['confirmation']) == (3 if eligible else 0)
+    assert 'NEVER_PERSIST' not in dump(rows)
+    run('seal')
+    run('report', '--output', tmp_path/'report')
+    report, = read(tmp_path/'report'/'development.json')['campaigns']
+    bill = report['budget']
+    assert report['synthetic'] and bill['currency']=='CNY' and bill['actual_cny'] is None
+    assert bill['calls'] == len(wire.calls) == report['total']['llm_calls'] and not bill['blocked']
+    partitions = {live_budget.cache_partition(read(root/'freeze.json')['sha256'], role) for role in bill['roles']}
+    assert wire.partitions == partitions == {c['cache_partition'] for c in bill['receipts']}
+    assert len(partitions) == len(bill['roles'])
+    final = {(c['role'], c['id']):c for c in bill['receipts']}
+    assert len(final) == len(wire.calls) == {'LIVE-A':8, 'LIVE-B':21, 'LIVE-C':43}[unit]
+    assert all(final[c['role'], c['id']] == c for c in saved['receipts'])
+    if unit == 'LIVE-A':
+        assert rows[1]['change']['variable']=='score' and rows[1]['score_witnesses']
+        for row in rows[2:4]:
+            ids = row['structured_proposal']['hypothesis']['evidence_ids']
+            assert ids[0] == 'EV:champion' and all(isinstance(k, str) for k in ids)
+            trace = row['retrievals'][0]
+            assert set(ids[1:]) == set(trace['search_citations'])
+            assert set(trace['search_citations'].values()) <= set(trace['cited'])
+    else:
+        assert len(report['research_trace'])==state['iterations']
+        assert all(r['sampling_witnesses'] for r in rows[1:4])
+    if unit == 'LIVE-B':
+        assert rows[1]['source_link'] and any(v.get('retrieved_memory',{}).get('experiments') for v in wire.calls)
+    if unit == 'LIVE-C':
+        assert set(bill['roles'])=={'main','A','B'} and sorted(wire.rounds.values())==[3,3,6]
+        assert report['study_decision'] in ('REJECTED','VALIDATED','INCONCLUSIVE')
+        assert len(report['followup'])==3 and report['validation_phase']=='PUBLISHED'
+    with pytest.raises(ValueError, match='sealed'):
+        run('run', cell, '--simulate', '--resume')
+
+
+def test_unknown_never_repeated(tmp_path, monkeypatch):
+    root, cell, folder, run = setup(tmp_path, monkeypatch, 'LIVE-A')
+    calls = []
+    def interrupt(body):
+        calls.append(True)
+        raise KeyboardInterrupt
+    with deepseek.simulated(interrupt):
+        with pytest.raises(KeyboardInterrupt):
+            run('run',cell,'--simulate')
+        for _ in range(2):
+            try:
+                run('run',cell,'--simulate','--resume')
+            except (ValueError,RuntimeError):
+                pass
+    assert calls==[True] and checkpoint(folder)['status']=='PAUSED'
+    bill = live_budget.summary(root)
+    assert bill['blocked'] and bill['reserved_calls']==1 and bill['estimated_cny'] is None
