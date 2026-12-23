@@ -1,0 +1,1577 @@
+{
+  "d1": "8664366f523d94b1a0ade5baa788675d854644d4cf452d7b61bab452cc1af33f",
+  "histories": {
+    "cv": {
+      "baseline": {
+        "exponent": 0.0,
+        "means": {
+          "Hit@10": 0.18581560283687945,
+          "NDCG@10": 0.06475800444050729,
+          "Recall@10": 0.10773528087357875,
+          "frequency": 43.920878484230435,
+          "head": 0.1881625441696113,
+          "tail": 0.03841059602649007
+        },
+        "per_seed": {
+          "42": {
+            "Hit@10": 0.18404255319148935,
+            "NDCG@10": 0.06473944873295089,
+            "Recall@10": 0.10637453562985479,
+            "frequency": 44.02204043628625,
+            "head": 0.18992932862190812,
+            "tail": 0.031788079470198675
+          },
+          "43": {
+            "Hit@10": 0.18617021276595744,
+            "NDCG@10": 0.06585280584305142,
+            "Recall@10": 0.10635891590678825,
+            "frequency": 43.92205994502084,
+            "head": 0.18462897526501768,
+            "tail": 0.04370860927152318
+          },
+          "44": {
+            "Hit@10": 0.18723404255319148,
+            "NDCG@10": 0.0636817587455196,
+            "Recall@10": 0.11047239108409321,
+            "frequency": 43.81853507138423,
+            "head": 0.18992932862190812,
+            "tail": 0.039735099337748346
+          }
+        }
+      },
+      "batch": "b3a5b229b1f1344981c3e2004e5c652a4a648f06efa5ed8028e88fbb7d02dfb0",
+      "counterfactual": [],
+      "failures": [],
+      "harness_sha256": "991190e1102aa0faecc9d19e7cf681a46eec9f3086f54450d410f3035dd57ccf",
+      "knowledge_sha256": "56fd36bb1535ad481cf0c5cd810ca737a9c6db62430e532e64c2062e395be701",
+      "last_error": "CONTENT_DUPLICATE_KEY",
+      "request_count": 3,
+      "rounds": [
+        {
+          "calls": [
+            {
+              "action": "skills",
+              "body_sha256": "7a078574fec402dd466bcf10648637b3560f665f7cc601623d0953c2a4f510b1",
+              "bytes": 6118,
+              "call": 1,
+              "champion": {
+                "experiment_id": "LIVE-C_17-0000",
+                "primary_metric": 0.06475800444050729,
+                "secondary_metrics": {
+                  "Hit@10": 0.18581560283687945,
+                  "Recall@10": 0.10773528087357875
+                }
+              },
+              "choices": [
+                -1.0,
+                0.5,
+                1.0
+              ],
+              "cited": [
+                "EV:champion"
+              ],
+              "decisions_left": 5,
+              "fields": [
+                "action_evidence",
+                "active_skills",
+                "backbone_structure",
+                "champion_summary",
+                "legal_changes",
+                "observation_protocol",
+                "operation",
+                "recent_experiments",
+                "remaining_budget",
+                "research_objective",
+                "retrieved_memory",
+                "step",
+                "task_specification",
+                "tools",
+                "training_contract"
+              ],
+              "memory_prompt": true,
+              "menu": [
+                "abstain",
+                "compare",
+                "diagnose",
+                "memory",
+                "skills",
+                "submit"
+              ],
+              "operation": "research_action_enhanced",
+              "outcome": "EMPTY",
+              "recent": [],
+              "retrieved": {},
+              "skills": [],
+              "status": "OK",
+              "tools_left": 4,
+              "visible": [
+                "EV:champion"
+              ]
+            },
+            {
+              "action": "diagnose",
+              "body_sha256": "c15b3b608a2048f9642b31f5de127e57261233e8e9b8eed8a35df47b88e44588",
+              "bytes": 6264,
+              "call": 2,
+              "champion": {
+                "experiment_id": "LIVE-C_17-0000",
+                "primary_metric": 0.06475800444050729,
+                "secondary_metrics": {
+                  "Hit@10": 0.18581560283687945,
+                  "Recall@10": 0.10773528087357875
+                }
+              },
+              "choices": [
+                -1.0,
+                0.5,
+                1.0
+              ],
+              "cited": [
+                "EV:champion"
+              ],
+              "decisions_left": 4,
+              "fields": [
+                "action_evidence",
+                "active_skills",
+                "backbone_structure",
+                "champion_summary",
+                "last_observation",
+                "legal_changes",
+                "observation_protocol",
+                "operation",
+                "recent_experiments",
+                "remaining_budget",
+                "research_objective",
+                "retrieved_memory",
+                "step",
+                "task_specification",
+                "tools",
+                "training_contract"
+              ],
+              "memory_prompt": true,
+              "menu": [
+                "abstain",
+                "compare",
+                "diagnose",
+                "memory",
+                "skills",
+                "submit"
+              ],
+              "operation": "research_action_enhanced",
+              "outcome": "OK",
+              "recent": [],
+              "retrieved": {},
+              "skills": [],
+              "status": "OK",
+              "tools_left": 3,
+              "visible": [
+                "EV:action:feb4861b21c4f0403c816928",
+                "EV:champion"
+              ]
+            },
+            {
+              "action": null,
+              "body_sha256": "69b6b1260a5ea2e4a76285629b0fbe2e34e6fc52fbf977bcd09c52a8867aa749",
+              "bytes": 10647,
+              "call": 3,
+              "champion": {
+                "experiment_id": "LIVE-C_17-0000",
+                "primary_metric": 0.06475800444050729,
+                "secondary_metrics": {
+                  "Hit@10": 0.18581560283687945,
+                  "Recall@10": 0.10773528087357875
+                }
+              },
+              "choices": [
+                -1.0,
+                0.5,
+                1.0
+              ],
+              "cited": [],
+              "decisions_left": 3,
+              "diagnosed": "LIVE-C_17-0000",
+              "diagnosis_fields": [
+                "activity_cut",
+                "epochs",
+                "gradient_l2_mean",
+                "gradient_samples",
+                "groups",
+                "head_items",
+                "last_epochs",
+                "sampling",
+                "search",
+                "status",
+                "total_updates"
+              ],
+              "fields": [
+                "action_evidence",
+                "active_skills",
+                "backbone_structure",
+                "champion_summary",
+                "last_observation",
+                "legal_changes",
+                "observation_protocol",
+                "operation",
+                "recent_experiments",
+                "remaining_budget",
+                "research_objective",
+                "retrieved_memory",
+                "step",
+                "task_specification",
+                "tools",
+                "training_contract"
+              ],
+              "memory_prompt": true,
+              "menu": [
+                "abstain",
+                "compare",
+                "diagnose",
+                "memory",
+                "skills",
+                "submit"
+              ],
+              "operation": "research_action_enhanced",
+              "outcome": "PENDING",
+              "recent": [],
+              "retrieved": {},
+              "skills": [],
+              "status": "INVALID_RESPONSE",
+              "tools_left": 2,
+              "visible": [
+                "EV:action:571b48c8386a303ca645bf98",
+                "EV:action:feb4861b21c4f0403c816928",
+                "EV:champion"
+              ]
+            }
+          ],
+          "completed": false,
+          "iteration": 1
+        }
+      ],
+      "source_pin": "13f464f60d6a0d185ecefafe6096e816baa482e071e3197553617ecc68ba2796",
+      "verified_episodes": 1
+    },
+    "cw": {
+      "baseline": {
+        "exponent": 0.0,
+        "means": {
+          "Hit@10": 0.18581560283687945,
+          "NDCG@10": 0.06475800444050729,
+          "Recall@10": 0.10773528087357875,
+          "frequency": 43.920878484230435,
+          "head": 0.1881625441696113,
+          "tail": 0.03841059602649007
+        },
+        "per_seed": {
+          "42": {
+            "Hit@10": 0.18404255319148935,
+            "NDCG@10": 0.06473944873295089,
+            "Recall@10": 0.10637453562985479,
+            "frequency": 44.02204043628625,
+            "head": 0.18992932862190812,
+            "tail": 0.031788079470198675
+          },
+          "43": {
+            "Hit@10": 0.18617021276595744,
+            "NDCG@10": 0.06585280584305142,
+            "Recall@10": 0.10635891590678825,
+            "frequency": 43.92205994502084,
+            "head": 0.18462897526501768,
+            "tail": 0.04370860927152318
+          },
+          "44": {
+            "Hit@10": 0.18723404255319148,
+            "NDCG@10": 0.0636817587455196,
+            "Recall@10": 0.11047239108409321,
+            "frequency": 43.81853507138423,
+            "head": 0.18992932862190812,
+            "tail": 0.039735099337748346
+          }
+        }
+      },
+      "batch": "f789d277348c62b5c79621eb5696edb44ccf09c2f2aa076640d8e09a40f28eb6",
+      "counterfactual": [
+        {
+          "cutoff": "2026-12-23T05:01:52.451181+00:00",
+          "direct_prior_id_rejected": true,
+          "from_step": 1,
+          "iteration": 2,
+          "observations": [
+            {
+              "action": "memory",
+              "context_bytes": 4027,
+              "d1_request_bytes": 6744,
+              "decisions_left": 4,
+              "delta": -0.006781302529309472,
+              "hypothesis_truncated": true,
+              "local_bytes": 902,
+              "local_fields": [
+                "applicability",
+                "backbone",
+                "dataset",
+                "decision",
+                "evidence_id",
+                "hypothesis",
+                "id",
+                "interpretation",
+                "modification",
+                "task",
+                "validation_delta"
+              ],
+              "public_fields": [
+                "applicability",
+                "decision",
+                "evidence_id",
+                "hypothesis",
+                "id",
+                "modification",
+                "validation_delta"
+              ],
+              "returned": [
+                "LIVE-C_17-0001"
+              ],
+              "target": "LIVE-C_17-0001",
+              "tools_left": 3
+            },
+            {
+              "action": "history",
+              "context_bytes": 5086,
+              "d1_request_bytes": 7477,
+              "decisions_left": 3,
+              "local_bytes": 872,
+              "public_fields": [
+                "applicability",
+                "decision",
+                "evidence_id",
+                "hypothesis",
+                "id",
+                "modification",
+                "validation_delta"
+              ],
+              "tools_left": 2
+            },
+            {
+              "action": "compare",
+              "context_bytes": 7304,
+              "d1_request_bytes": 8453,
+              "decisions_left": 2,
+              "local_bytes": 1708,
+              "public_fields": [
+                "change",
+                "decision",
+                "experiment",
+                "failure",
+                "gates",
+                "per_seed_delta",
+                "reference",
+                "status"
+              ],
+              "tools_left": 1
+            },
+            {
+              "action": "diagnose",
+              "context_bytes": 15827,
+              "d1_request_bytes": 12626,
+              "decisions_left": 1,
+              "local_bytes": 7081,
+              "public_fields": [
+                "change",
+                "decision",
+                "experiment",
+                "failure",
+                "gates",
+                "method",
+                "seeds"
+              ],
+              "seed_fields": [
+                "activity_cut",
+                "epochs",
+                "gradient_l2_mean",
+                "gradient_samples",
+                "groups",
+                "head_items",
+                "last_epochs",
+                "sampling",
+                "search",
+                "status",
+                "total_updates"
+              ],
+              "tools_left": 0
+            }
+          ]
+        },
+        {
+          "cutoff": "2026-12-23T05:01:52.451181+00:00",
+          "direct_prior_id_rejected": true,
+          "from_step": 3,
+          "iteration": 2,
+          "observations": [
+            {
+              "action": "memory",
+              "context_bytes": 12785,
+              "d1_request_bytes": 11247,
+              "decisions_left": 2,
+              "delta": -0.006781302529309472,
+              "hypothesis_truncated": true,
+              "local_bytes": 902,
+              "local_fields": [
+                "applicability",
+                "backbone",
+                "dataset",
+                "decision",
+                "evidence_id",
+                "hypothesis",
+                "id",
+                "interpretation",
+                "modification",
+                "task",
+                "validation_delta"
+              ],
+              "public_fields": [
+                "applicability",
+                "decision",
+                "evidence_id",
+                "hypothesis",
+                "id",
+                "modification",
+                "validation_delta"
+              ],
+              "returned": [
+                "LIVE-C_17-0001"
+              ],
+              "target": "LIVE-C_17-0001",
+              "tools_left": 1
+            },
+            {
+              "action": "compare",
+              "context_bytes": 14680,
+              "d1_request_bytes": 11935,
+              "decisions_left": 1,
+              "local_bytes": 1708,
+              "public_fields": [
+                "change",
+                "decision",
+                "experiment",
+                "failure",
+                "gates",
+                "per_seed_delta",
+                "reference",
+                "status"
+              ],
+              "tools_left": 0
+            }
+          ]
+        },
+        {
+          "cutoff": "2026-12-23T05:01:52.451181+00:00",
+          "direct_prior_id_rejected": true,
+          "from_step": 3,
+          "iteration": 2,
+          "observations": [
+            {
+              "action": "memory",
+              "context_bytes": 12785,
+              "d1_request_bytes": 11247,
+              "decisions_left": 2,
+              "delta": -0.006781302529309472,
+              "hypothesis_truncated": true,
+              "local_bytes": 902,
+              "local_fields": [
+                "applicability",
+                "backbone",
+                "dataset",
+                "decision",
+                "evidence_id",
+                "hypothesis",
+                "id",
+                "interpretation",
+                "modification",
+                "task",
+                "validation_delta"
+              ],
+              "public_fields": [
+                "applicability",
+                "decision",
+                "evidence_id",
+                "hypothesis",
+                "id",
+                "modification",
+                "validation_delta"
+              ],
+              "returned": [
+                "LIVE-C_17-0001"
+              ],
+              "target": "LIVE-C_17-0001",
+              "tools_left": 1
+            },
+            {
+              "action": "diagnose",
+              "context_bytes": 21309,
+              "d1_request_bytes": 15539,
+              "decisions_left": 1,
+              "local_bytes": 7081,
+              "public_fields": [
+                "change",
+                "decision",
+                "experiment",
+                "failure",
+                "gates",
+                "method",
+                "seeds"
+              ],
+              "seed_fields": [
+                "activity_cut",
+                "epochs",
+                "gradient_l2_mean",
+                "gradient_samples",
+                "groups",
+                "head_items",
+                "last_epochs",
+                "sampling",
+                "search",
+                "status",
+                "total_updates"
+              ],
+              "tools_left": 0
+            }
+          ]
+        },
+        {
+          "cutoff": "2026-12-23T05:03:23.456770+00:00",
+          "direct_prior_id_rejected": true,
+          "from_step": 1,
+          "iteration": 3,
+          "observations": [
+            {
+              "action": "memory",
+              "context_bytes": 4860,
+              "d1_request_bytes": 7287,
+              "decisions_left": 4,
+              "delta": -0.02065561995199749,
+              "hypothesis_truncated": true,
+              "local_bytes": 1793,
+              "local_fields": [
+                "applicability",
+                "backbone",
+                "dataset",
+                "decision",
+                "evidence_id",
+                "hypothesis",
+                "id",
+                "interpretation",
+                "modification",
+                "task",
+                "validation_delta"
+              ],
+              "public_fields": [
+                "applicability",
+                "decision",
+                "evidence_id",
+                "hypothesis",
+                "id",
+                "modification",
+                "validation_delta"
+              ],
+              "returned": [
+                "LIVE-C_17-0001",
+                "LIVE-C_17-0002"
+              ],
+              "target": "LIVE-C_17-0002",
+              "tools_left": 3
+            },
+            {
+              "action": "history",
+              "context_bytes": 5910,
+              "d1_request_bytes": 8011,
+              "decisions_left": 3,
+              "local_bytes": 863,
+              "public_fields": [
+                "applicability",
+                "decision",
+                "evidence_id",
+                "hypothesis",
+                "id",
+                "modification",
+                "validation_delta"
+              ],
+              "tools_left": 2
+            },
+            {
+              "action": "compare",
+              "context_bytes": 8128,
+              "d1_request_bytes": 8987,
+              "decisions_left": 2,
+              "local_bytes": 1708,
+              "public_fields": [
+                "change",
+                "decision",
+                "experiment",
+                "failure",
+                "gates",
+                "per_seed_delta",
+                "reference",
+                "status"
+              ],
+              "tools_left": 1
+            },
+            {
+              "action": "diagnose",
+              "context_bytes": 16653,
+              "d1_request_bytes": 13162,
+              "decisions_left": 1,
+              "local_bytes": 7083,
+              "public_fields": [
+                "change",
+                "decision",
+                "experiment",
+                "failure",
+                "gates",
+                "method",
+                "seeds"
+              ],
+              "seed_fields": [
+                "activity_cut",
+                "epochs",
+                "gradient_l2_mean",
+                "gradient_samples",
+                "groups",
+                "head_items",
+                "last_epochs",
+                "sampling",
+                "search",
+                "status",
+                "total_updates"
+              ],
+              "tools_left": 0
+            }
+          ]
+        }
+      ],
+      "failures": [
+        [
+          "LIVE-C_17-0001",
+          "PERFORMANCE_FAILURE",
+          "paired_search"
+        ],
+        [
+          "LIVE-C_17-0002",
+          "PERFORMANCE_FAILURE",
+          "paired_search"
+        ]
+      ],
+      "harness_sha256": "68ee1f4080fec3d3cee2377a42f03461864b12c3ecbae5113fdacb94519fcddf",
+      "knowledge_sha256": "98fc72b5dc36fdf002bd10876d2467ed2f8fffe80b118673102c9dc039647ed7",
+      "last_error": "CONTRACT",
+      "request_count": 9,
+      "rounds": [
+        {
+          "assessment": {
+            "failed_checks": [
+              "paired_search"
+            ],
+            "falsifiers": [
+              "Reject if mean sampled training frequency does not increase relative to baseline.",
+              "Reject if paired Search NDCG@10 fails to improve by at least 0.001 or wins on fewer than two seeds."
+            ],
+            "intervention": "Set NEGATIVE_SAMPLING_EXPONENT to 0.5 so unseen-item negative draws follow (training frequency + 1)^0.5 instead of uniform sampling.",
+            "local_gates": {
+              "G0": "PASS",
+              "G1": "PASS",
+              "G2": "PASS",
+              "G3": "PASS",
+              "G4": "FAIL"
+            },
+            "mechanism": "A positive exponent mildly upweights frequent items as negatives, increasing gradient pressure on popular-item discrimination while preserving some tail exposure, which may improve ranking quality.",
+            "meeting_prediction": {
+              "frequency_direction": 3,
+              "ndcg_gain_ge_0_001": 0,
+              "tail_gain_ge_0_001": null
+            },
+            "novelty": "No prior experiment is visible; this is the first proposed change from the uniform-sampling parent.",
+            "paired_deltas": {
+              "42": {
+                "Hit@10": -0.007446808510638281,
+                "NDCG@10": -0.006065494439914346,
+                "Recall@10": -0.007058848362039863,
+                "frequency": 39.354594306996546,
+                "head": -0.036219081272084785,
+                "tail": 0.01986754966887417
+              },
+              "43": {
+                "Hit@10": -0.001063829787234044,
+                "NDCG@10": -0.00511024144097736,
+                "Recall@10": -0.004064927389395484,
+                "frequency": 39.37475037687327,
+                "head": -0.02120141342756185,
+                "tail": 0.023841059602649005
+              },
+              "44": {
+                "Hit@10": -0.02021276595744681,
+                "NDCG@10": -0.00916817170703671,
+                "Recall@10": -0.017530817291455586,
+                "frequency": 39.546427241287574,
+                "head": -0.041519434628975255,
+                "tail": 0.009271523178807944
+              }
+            },
+            "predictions": [
+              "Mean sampled training frequency should increase above the baseline near 44, indicating non-uniform popularity-weighted negative draws.",
+              "Paired Search NDCG@10 should improve by at least 0.001 over the champion across at least two seeds, with Recall@10 and Hit@10 not materially degraded."
+            ],
+            "prior_experiments_cited": [],
+            "trace": {
+              "complete": true,
+              "decision": "REJECTED",
+              "execution": "SUCCESS",
+              "mean_train_frequency_delta": 39.425257308385795,
+              "search_ndcg_delta": -0.006781302529309472,
+              "seeds": [
+                42,
+                43,
+                44
+              ],
+              "wins": 0
+            },
+            "trace_labels": {
+              "mean_train_frequency": "INCONCLUSIVE",
+              "search_ndcg": "INCONCLUSIVE"
+            }
+          },
+          "calls": [
+            {
+              "action": "skills",
+              "body_sha256": "759f609a32a8dd95bd9a39d79f7c559d331ff9e5b411b9d3cd18508f3028b68f",
+              "bytes": 6301,
+              "call": 1,
+              "champion": {
+                "experiment_id": "LIVE-C_17-0000",
+                "primary_metric": 0.06475800444050729,
+                "secondary_metrics": {
+                  "Hit@10": 0.18581560283687945,
+                  "Recall@10": 0.10773528087357875
+                }
+              },
+              "choices": [
+                -1.0,
+                0.5,
+                1.0
+              ],
+              "cited": [
+                "EV:champion"
+              ],
+              "decisions_left": 5,
+              "fields": [
+                "action_evidence",
+                "active_skills",
+                "backbone_structure",
+                "champion_summary",
+                "legal_changes",
+                "observation_protocol",
+                "operation",
+                "recent_experiments",
+                "remaining_budget",
+                "research_objective",
+                "retrieved_memory",
+                "step",
+                "task_specification",
+                "tools",
+                "training_contract"
+              ],
+              "memory_prompt": true,
+              "menu": [
+                "abstain",
+                "compare",
+                "diagnose",
+                "memory",
+                "skills",
+                "submit"
+              ],
+              "operation": "research_action_enhanced",
+              "outcome": "EMPTY",
+              "recent": [],
+              "retrieved": {},
+              "skills": [],
+              "status": "OK",
+              "tools_left": 4,
+              "visible": [
+                "EV:champion"
+              ]
+            },
+            {
+              "action": "diagnose",
+              "body_sha256": "22378481219d4424cdd232f8d767e6284d568483474b826d0d42a87b7a875542",
+              "bytes": 6447,
+              "call": 2,
+              "champion": {
+                "experiment_id": "LIVE-C_17-0000",
+                "primary_metric": 0.06475800444050729,
+                "secondary_metrics": {
+                  "Hit@10": 0.18581560283687945,
+                  "Recall@10": 0.10773528087357875
+                }
+              },
+              "choices": [
+                -1.0,
+                0.5,
+                1.0
+              ],
+              "cited": [
+                "EV:champion"
+              ],
+              "decisions_left": 4,
+              "fields": [
+                "action_evidence",
+                "active_skills",
+                "backbone_structure",
+                "champion_summary",
+                "last_observation",
+                "legal_changes",
+                "observation_protocol",
+                "operation",
+                "recent_experiments",
+                "remaining_budget",
+                "research_objective",
+                "retrieved_memory",
+                "step",
+                "task_specification",
+                "tools",
+                "training_contract"
+              ],
+              "memory_prompt": true,
+              "menu": [
+                "abstain",
+                "compare",
+                "diagnose",
+                "memory",
+                "skills",
+                "submit"
+              ],
+              "operation": "research_action_enhanced",
+              "outcome": "OK",
+              "recent": [],
+              "retrieved": {},
+              "skills": [],
+              "status": "OK",
+              "tools_left": 3,
+              "visible": [
+                "EV:action:6ec99019324479f4295ef9fa",
+                "EV:champion"
+              ]
+            },
+            {
+              "action": "submit",
+              "body_sha256": "3525f9060a0bd8cac1fc39194c8a8449ab6d5e25e7be5127ddd6ed4a8aafacd6",
+              "bytes": 10828,
+              "call": 3,
+              "champion": {
+                "experiment_id": "LIVE-C_17-0000",
+                "primary_metric": 0.06475800444050729,
+                "secondary_metrics": {
+                  "Hit@10": 0.18581560283687945,
+                  "Recall@10": 0.10773528087357875
+                }
+              },
+              "choices": [
+                -1.0,
+                0.5,
+                1.0
+              ],
+              "cited": [
+                "EV:champion",
+                "EV:action:f2d9f809ad80d2500884b775"
+              ],
+              "decisions_left": 3,
+              "diagnosed": "LIVE-C_17-0000",
+              "diagnosis_fields": [
+                "activity_cut",
+                "epochs",
+                "gradient_l2_mean",
+                "gradient_samples",
+                "groups",
+                "head_items",
+                "last_epochs",
+                "sampling",
+                "search",
+                "status",
+                "total_updates"
+              ],
+              "fields": [
+                "action_evidence",
+                "active_skills",
+                "backbone_structure",
+                "champion_summary",
+                "last_observation",
+                "legal_changes",
+                "observation_protocol",
+                "operation",
+                "recent_experiments",
+                "remaining_budget",
+                "research_objective",
+                "retrieved_memory",
+                "step",
+                "task_specification",
+                "tools",
+                "training_contract"
+              ],
+              "memory_prompt": true,
+              "menu": [
+                "abstain",
+                "compare",
+                "diagnose",
+                "memory",
+                "skills",
+                "submit"
+              ],
+              "operation": "research_action_enhanced",
+              "outcome": "SUBMITTED",
+              "recent": [],
+              "retrieved": {},
+              "skills": [],
+              "status": "OK",
+              "tools_left": 2,
+              "visible": [
+                "EV:action:6ec99019324479f4295ef9fa",
+                "EV:action:f2d9f809ad80d2500884b775",
+                "EV:champion"
+              ]
+            },
+            {
+              "agent_interpretation": "Setting NEGATIVE_SAMPLING_EXPONENT to 0.5 was rejected: all three seeds scored below the champion NDCG@10 of 0.06476 (0.05867, 0.06074, 0.05451), with secondary Hit@10 and Recall@10 also lower than champion values. All frozen gates passed, so the failure is performance-based rather than validity-based. The dataset is sparse (0.94) with a heavy tail (tail_item_ratio 0.8) and high interaction concentration (0.647).",
+              "body_sha256": "20e0f10ff025957b97cd601c821792d12038af1d44c775e32cc4e96e61a0b242",
+              "bytes": 3915,
+              "call": 4,
+              "champion": {
+                "experiment_id": "LIVE-C_17-0000",
+                "primary_metric": 0.06475800444050729,
+                "secondary_metrics": {
+                  "Hit@10": 0.18581560283687945,
+                  "Recall@10": 0.10773528087357875
+                }
+              },
+              "cited": [
+                "EV:LIVE-C_17-0001:all:gates",
+                "EV:LIVE-C_17-0001:all:data",
+                "EV:champion"
+              ],
+              "decision": "REJECTED",
+              "empty": [
+                "training_diagnostics",
+                "gradient_statistics",
+                "embedding_statistics",
+                "evaluation_diagnostics"
+              ],
+              "failure": "PERFORMANCE_FAILURE",
+              "fields": [
+                "active_skills",
+                "champion_summary",
+                "dataset_profile",
+                "embedding_statistics",
+                "evaluation_diagnostics",
+                "evidence_index",
+                "gradient_statistics",
+                "operation",
+                "outcome",
+                "recent_experiments",
+                "remaining_budget",
+                "research_objective",
+                "retrieved_memory",
+                "task_specification",
+                "training_diagnostics",
+                "verification"
+              ],
+              "index": {
+                "1": "EV:LIVE-C_17-0001:all:gates",
+                "2": "EV:LIVE-C_17-0001:all:data",
+                "3": "EV:champion"
+              },
+              "mechanism": {
+                "basis": "NO_DIRECT_MATCH",
+                "binding": false,
+                "status": "NOT_VERIFIABLE"
+              },
+              "operation": "reflect_enhanced",
+              "outcome_fields": [
+                "change",
+                "experiment_id",
+                "failure_type",
+                "hypothesis",
+                "mechanism_review",
+                "promotion_status",
+                "scores_by_seed"
+              ],
+              "recent": [],
+              "retrieved": {},
+              "skills": [],
+              "status": "OK",
+              "uncertainty": "No paired per-seed baseline scores or mechanism verification are available, so causality and the optimal exponent cannot be determined; the observed drop is consistent across seeds but the underlying cause remains uncertain.",
+              "visible_gates": {
+                "G0": {
+                  "status": "PASS"
+                },
+                "G1": {
+                  "status": "PASS"
+                },
+                "G2": {
+                  "status": "PASS"
+                },
+                "G3": {
+                  "status": "PASS"
+                }
+              }
+            }
+          ],
+          "completed": true,
+          "iteration": 1,
+          "measurements": {
+            "exponent": 0.5,
+            "means": {
+              "Hit@10": 0.17624113475177305,
+              "NDCG@10": 0.05797670191119783,
+              "Recall@10": 0.09818374985928176,
+              "frequency": 83.34613579261624,
+              "head": 0.15518256772673733,
+              "tail": 0.05607064017660044
+            },
+            "per_seed": {
+              "42": {
+                "Hit@10": 0.17659574468085107,
+                "NDCG@10": 0.05867395429303654,
+                "Recall@10": 0.09931568726781492,
+                "frequency": 83.37663474328279,
+                "head": 0.15371024734982333,
+                "tail": 0.051655629139072845
+              },
+              "43": {
+                "Hit@10": 0.1851063829787234,
+                "NDCG@10": 0.06074256440207406,
+                "Recall@10": 0.10229398851739277,
+                "frequency": 83.29681032189411,
+                "head": 0.16342756183745583,
+                "tail": 0.06754966887417219
+              },
+              "44": {
+                "Hit@10": 0.16702127659574467,
+                "NDCG@10": 0.054513587038482886,
+                "Recall@10": 0.09294157379263762,
+                "frequency": 83.3649623126718,
+                "head": 0.14840989399293286,
+                "tail": 0.04900662251655629
+              }
+            }
+          }
+        },
+        {
+          "assessment": {
+            "failed_checks": [
+              "paired_search"
+            ],
+            "falsifiers": [
+              "Search NDCG@10 fails to improve by 0.001 on at least two seeds.",
+              "Tail recall does not increase or gradient variance rises without ranking gain."
+            ],
+            "intervention": "Set NEGATIVE_SAMPLING_EXPONENT to -1.0 in sampler.json, changing negative draws from uniform to inverse-frequency weighting.",
+            "local_gates": {
+              "G0": "PASS",
+              "G1": "PASS",
+              "G2": "PASS",
+              "G3": "PASS",
+              "G4": "FAIL"
+            },
+            "mechanism": "Exponent -1.0 weights unseen items by inverse training frequency, so tail items appear more often as negatives and receive stronger gradient updates, improving their learned representations and Search ranking.",
+            "meeting_prediction": {
+              "frequency_direction": 3,
+              "ndcg_gain_ge_0_001": 0,
+              "tail_gain_ge_0_001": 0
+            },
+            "novelty": "No prior experiments are visible; this is the first inverse-frequency sampler test against the uniform baseline.",
+            "paired_deltas": {
+              "42": {
+                "Hit@10": -0.04042553191489359,
+                "NDCG@10": -0.021161137685123052,
+                "Recall@10": -0.03207953394123608,
+                "frequency": -36.80643610889421,
+                "head": -0.046819787985865724,
+                "tail": -0.031788079470198675
+              },
+              "43": {
+                "Hit@10": -0.04680851063829786,
+                "NDCG@10": -0.02177760695539953,
+                "Recall@10": -0.031988770685579204,
+                "frequency": -36.70816351866631,
+                "head": -0.038869257950530034,
+                "tail": -0.04105960264900663
+              },
+              "44": {
+                "Hit@10": -0.048936170212765945,
+                "NDCG@10": -0.019028115215469897,
+                "Recall@10": -0.042374197906112784,
+                "frequency": -36.597011616564686,
+                "head": -0.049469964664310945,
+                "tail": -0.03576158940397351
+              }
+            },
+            "predictions": [
+              "Mean train frequency of sampled negatives decreases relative to uniform sampling.",
+              "Tail-item recall and Search NDCG@10 increase by at least 0.001 on at least two seeds."
+            ],
+            "prior_experiments_cited": [],
+            "trace": {
+              "complete": true,
+              "decision": "REJECTED",
+              "execution": "SUCCESS",
+              "mean_train_frequency_delta": -36.703870414708405,
+              "search_ndcg_delta": -0.02065561995199749,
+              "seeds": [
+                42,
+                43,
+                44
+              ],
+              "wins": 0
+            },
+            "trace_labels": {
+              "mean_train_frequency": "INCONCLUSIVE",
+              "search_ndcg": "INCONCLUSIVE"
+            }
+          },
+          "calls": [
+            {
+              "action": "skills",
+              "body_sha256": "0d900ef33df8f94b5c0a445b0ee50fe503e019db5c60932ad6591eb8e8f45df6",
+              "bytes": 6214,
+              "call": 5,
+              "champion": {
+                "experiment_id": "LIVE-C_17-0000",
+                "primary_metric": 0.06475800444050729,
+                "secondary_metrics": {
+                  "Hit@10": 0.18581560283687945,
+                  "Recall@10": 0.10773528087357875
+                }
+              },
+              "choices": [
+                -1.0,
+                1.0
+              ],
+              "cited": [
+                "EV:champion"
+              ],
+              "decisions_left": 5,
+              "fields": [
+                "action_evidence",
+                "active_skills",
+                "backbone_structure",
+                "champion_summary",
+                "legal_changes",
+                "observation_protocol",
+                "operation",
+                "recent_experiments",
+                "remaining_budget",
+                "research_objective",
+                "retrieved_memory",
+                "step",
+                "task_specification",
+                "tools",
+                "training_contract"
+              ],
+              "memory_prompt": true,
+              "menu": [
+                "abstain",
+                "compare",
+                "diagnose",
+                "memory",
+                "skills",
+                "submit"
+              ],
+              "operation": "research_action_enhanced",
+              "outcome": "EMPTY",
+              "recent": [],
+              "retrieved": {},
+              "skills": [],
+              "status": "OK",
+              "tools_left": 4,
+              "visible": [
+                "EV:champion"
+              ]
+            },
+            {
+              "action": "diagnose",
+              "body_sha256": "9aa2bf7755f6e44ea067b2a463e891da93bd985335e1ae754a4447cc4d375a4a",
+              "bytes": 6360,
+              "call": 6,
+              "champion": {
+                "experiment_id": "LIVE-C_17-0000",
+                "primary_metric": 0.06475800444050729,
+                "secondary_metrics": {
+                  "Hit@10": 0.18581560283687945,
+                  "Recall@10": 0.10773528087357875
+                }
+              },
+              "choices": [
+                -1.0,
+                1.0
+              ],
+              "cited": [
+                "EV:champion"
+              ],
+              "decisions_left": 4,
+              "fields": [
+                "action_evidence",
+                "active_skills",
+                "backbone_structure",
+                "champion_summary",
+                "last_observation",
+                "legal_changes",
+                "observation_protocol",
+                "operation",
+                "recent_experiments",
+                "remaining_budget",
+                "research_objective",
+                "retrieved_memory",
+                "step",
+                "task_specification",
+                "tools",
+                "training_contract"
+              ],
+              "memory_prompt": true,
+              "menu": [
+                "abstain",
+                "compare",
+                "diagnose",
+                "memory",
+                "skills",
+                "submit"
+              ],
+              "operation": "research_action_enhanced",
+              "outcome": "OK",
+              "recent": [],
+              "retrieved": {},
+              "skills": [],
+              "status": "OK",
+              "tools_left": 3,
+              "visible": [
+                "EV:action:82096f786be7aabf4d8a1265",
+                "EV:champion"
+              ]
+            },
+            {
+              "action": "submit",
+              "body_sha256": "931bf0c07939cdc3e350d40d341cfcd062096e2659c9ab5bf9f135a9cc99b527",
+              "bytes": 10742,
+              "call": 7,
+              "champion": {
+                "experiment_id": "LIVE-C_17-0000",
+                "primary_metric": 0.06475800444050729,
+                "secondary_metrics": {
+                  "Hit@10": 0.18581560283687945,
+                  "Recall@10": 0.10773528087357875
+                }
+              },
+              "choices": [
+                -1.0,
+                1.0
+              ],
+              "cited": [
+                "EV:champion",
+                "EV:action:dbaeb6d8abad1816bfea23b3"
+              ],
+              "decisions_left": 3,
+              "diagnosed": "LIVE-C_17-0000",
+              "diagnosis_fields": [
+                "activity_cut",
+                "epochs",
+                "gradient_l2_mean",
+                "gradient_samples",
+                "groups",
+                "head_items",
+                "last_epochs",
+                "sampling",
+                "search",
+                "status",
+                "total_updates"
+              ],
+              "fields": [
+                "action_evidence",
+                "active_skills",
+                "backbone_structure",
+                "champion_summary",
+                "last_observation",
+                "legal_changes",
+                "observation_protocol",
+                "operation",
+                "recent_experiments",
+                "remaining_budget",
+                "research_objective",
+                "retrieved_memory",
+                "step",
+                "task_specification",
+                "tools",
+                "training_contract"
+              ],
+              "memory_prompt": true,
+              "menu": [
+                "abstain",
+                "compare",
+                "diagnose",
+                "memory",
+                "skills",
+                "submit"
+              ],
+              "operation": "research_action_enhanced",
+              "outcome": "SUBMITTED",
+              "recent": [],
+              "retrieved": {},
+              "skills": [],
+              "status": "OK",
+              "tools_left": 2,
+              "visible": [
+                "EV:action:82096f786be7aabf4d8a1265",
+                "EV:action:dbaeb6d8abad1816bfea23b3",
+                "EV:champion"
+              ]
+            },
+            {
+              "agent_interpretation": "The NEGATIVE_SAMPLING_EXPONENT=-1.0 variant passed all gates but was rejected as a performance failure: NDCG@10 fell to 0.0436-0.0447 across seeds 42-44 versus the champion's 0.0648, and Hit@10 (0.138-0.144) and Recall@10 (0.068-0.074) also trailed the champion's 0.1858 and 0.1077. The hypothesized tail-recall gain is not visible in the reported aggregate metrics.",
+              "body_sha256": "e5e433ac5d235fdb57e03ecb628d1381548dc7f8b93b80debfdd0c537e552d98",
+              "bytes": 3885,
+              "call": 8,
+              "champion": {
+                "experiment_id": "LIVE-C_17-0000",
+                "primary_metric": 0.06475800444050729,
+                "secondary_metrics": {
+                  "Hit@10": 0.18581560283687945,
+                  "Recall@10": 0.10773528087357875
+                }
+              },
+              "cited": [
+                "EV:LIVE-C_17-0002:all:gates",
+                "EV:champion"
+              ],
+              "decision": "REJECTED",
+              "empty": [
+                "training_diagnostics",
+                "gradient_statistics",
+                "embedding_statistics",
+                "evaluation_diagnostics"
+              ],
+              "failure": "PERFORMANCE_FAILURE",
+              "fields": [
+                "active_skills",
+                "champion_summary",
+                "dataset_profile",
+                "embedding_statistics",
+                "evaluation_diagnostics",
+                "evidence_index",
+                "gradient_statistics",
+                "operation",
+                "outcome",
+                "recent_experiments",
+                "remaining_budget",
+                "research_objective",
+                "retrieved_memory",
+                "task_specification",
+                "training_diagnostics",
+                "verification"
+              ],
+              "index": {
+                "1": "EV:LIVE-C_17-0002:all:gates",
+                "2": "EV:LIVE-C_17-0002:all:data",
+                "3": "EV:champion"
+              },
+              "mechanism": {
+                "basis": "NO_DIRECT_MATCH",
+                "binding": false,
+                "status": "NOT_VERIFIABLE"
+              },
+              "operation": "reflect_enhanced",
+              "outcome_fields": [
+                "change",
+                "experiment_id",
+                "failure_type",
+                "hypothesis",
+                "mechanism_review",
+                "promotion_status",
+                "scores_by_seed"
+              ],
+              "recent": [],
+              "retrieved": {},
+              "skills": [],
+              "status": "OK",
+              "uncertainty": "No per-segment head/tail recall breakdown is supplied, so the claimed tail-recall improvement cannot be directly checked; the mechanism review was NOT_VERIFIABLE with no direct match, and the single configuration at exponent -1.0 leaves the direction and magnitude of the effect across other exponents unknown.",
+              "visible_gates": {
+                "G0": {
+                  "status": "PASS"
+                },
+                "G1": {
+                  "status": "PASS"
+                },
+                "G2": {
+                  "status": "PASS"
+                },
+                "G3": {
+                  "status": "PASS"
+                }
+              }
+            }
+          ],
+          "completed": true,
+          "iteration": 2,
+          "measurements": {
+            "exponent": -1.0,
+            "means": {
+              "Hit@10": 0.14042553191489363,
+              "NDCG@10": 0.04410238448850981,
+              "Recall@10": 0.07225444669593606,
+              "frequency": 7.217008069522035,
+              "head": 0.1431095406360424,
+              "tail": 0.002207505518763797
+            },
+            "per_seed": {
+              "42": {
+                "Hit@10": 0.14361702127659576,
+                "NDCG@10": 0.043578311047827833,
+                "Recall@10": 0.0742950016886187,
+                "frequency": 7.215604327392037,
+                "head": 0.1431095406360424,
+                "tail": 0.0
+              },
+              "43": {
+                "Hit@10": 0.13936170212765958,
+                "NDCG@10": 0.04407519888765189,
+                "Recall@10": 0.07437014522120905,
+                "frequency": 7.213896426354527,
+                "head": 0.14575971731448764,
+                "tail": 0.0026490066225165563
+              },
+              "44": {
+                "Hit@10": 0.13829787234042554,
+                "NDCG@10": 0.0446536435300497,
+                "Recall@10": 0.06809819317798042,
+                "frequency": 7.221523454819544,
+                "head": 0.14045936395759717,
+                "tail": 0.003973509933774834
+              }
+            }
+          }
+        },
+        {
+          "calls": [
+            {
+              "action": null,
+              "body_sha256": "d25472715112b66bb1cc0c3c89b7d7434d8404bbe2e6f5c18edfd6b148584180",
+              "bytes": 6128,
+              "call": 9,
+              "champion": {
+                "experiment_id": "LIVE-C_17-0000",
+                "primary_metric": 0.06475800444050729,
+                "secondary_metrics": {
+                  "Hit@10": 0.18581560283687945,
+                  "Recall@10": 0.10773528087357875
+                }
+              },
+              "choices": [
+                1.0
+              ],
+              "cited": [],
+              "decisions_left": 5,
+              "fields": [
+                "action_evidence",
+                "active_skills",
+                "backbone_structure",
+                "champion_summary",
+                "legal_changes",
+                "observation_protocol",
+                "operation",
+                "recent_experiments",
+                "remaining_budget",
+                "research_objective",
+                "retrieved_memory",
+                "step",
+                "task_specification",
+                "tools",
+                "training_contract"
+              ],
+              "memory_prompt": true,
+              "menu": [
+                "abstain",
+                "compare",
+                "diagnose",
+                "memory",
+                "skills",
+                "submit"
+              ],
+              "operation": "research_action_enhanced",
+              "outcome": "PENDING",
+              "recent": [],
+              "retrieved": {},
+              "skills": [],
+              "status": "INVALID_RESPONSE",
+              "tools_left": 4,
+              "visible": [
+                "EV:champion"
+              ]
+            }
+          ],
+          "completed": false,
+          "iteration": 3
+        }
+      ],
+      "source_pin": "2a41e43ed8d16fee79ba99c852bd342d16d291ba7b9594d3040676c35735f894",
+      "verified_episodes": 3
+    }
+  },
+  "offline": true,
+  "separate_live_a_report": {
+    "feedback": [
+      {
+        "cited_memory": [],
+        "iteration": 1,
+        "paired_recent": [],
+        "validated": true
+      },
+      {
+        "cited_memory": [
+          "LIVE-A_17-0001"
+        ],
+        "iteration": 2,
+        "paired_recent": [
+          "LIVE-A_17-0001"
+        ],
+        "validated": true
+      },
+      {
+        "cited_memory": [
+          "LIVE-A_17-0001",
+          "LIVE-A_17-0002"
+        ],
+        "iteration": 3,
+        "paired_recent": [
+          "LIVE-A_17-0002",
+          "LIVE-A_17-0001"
+        ],
+        "validated": true
+      },
+      {
+        "cited_memory": [
+          "LIVE-A_17-0001",
+          "LIVE-A_17-0001",
+          "LIVE-A_17-0002"
+        ],
+        "iteration": 4,
+        "paired_recent": [
+          "LIVE-A_17-0003",
+          "LIVE-A_17-0002"
+        ],
+        "validated": true
+      },
+      {
+        "cited_memory": null,
+        "iteration": 5,
+        "paired_recent": [
+          "LIVE-A_17-0004",
+          "LIVE-A_17-0003"
+        ],
+        "validated": false
+      }
+    ],
+    "sha256": "bb15042b7c1150c779f69bf7db10af663e5edf8254169bad4730de982f7466ac"
+  }
+}
