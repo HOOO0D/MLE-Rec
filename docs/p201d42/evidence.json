@@ -1,0 +1,299 @@
+{
+  "version": "P20.1-D4.2",
+  "pin": "70f1765e599e7e464be736651ad25108a8216271189b462be75fce28649ccb15",
+  "base": "b850a81aa7cc8af01c22b5dbd8e6cf57f30ce7db71ca06466bb3e3412b373b5a",
+  "real_http_posts": 0,
+  "real_cny": 0,
+  "historical_read_only": {
+    "batch": "0ce8b634747c273a9a9db3c9164a916e98d0014ca15effcf60a45310f215f1e5",
+    "state": "PAUSED",
+    "receipt": 11,
+    "status": "INVALID_RESPONSE",
+    "error": "ACTION_ABSTENTION",
+    "accepted": false,
+    "eligible_prior_records": 2,
+    "harness_sha256": "b86dc6e5233c74889a8bae1a575f9ec8b41f24949244d3b450edca620dc5a514",
+    "knowledge_sha256": "de0836a47fc0fd33cd53a15d6d95ce6393a3f71ac857b034e2b3285864ba353b",
+    "history_sha256": "a4e4a062b253297870117419d2e329a77e01e5ea617f361f4c9224fcfcdd2ee5"
+  },
+  "simulations": {
+    "z42ad": {
+      "report": "runs/z42ad/test_simulated_cli_LIVE_C_skip0/report/development.json",
+      "report_sha256": "3f02837f7f153affc6a12f1dd513183fe849ba09a7baefd9bc37a54f7cb0b6f7",
+      "batch": "3bc002d2cd67ffd2b749c231cc023368ca25a1232049c66545ef019631c8c076",
+      "seal_sha256": "9bd9d84f67b289defe98918fad5e9176ce71d6e82e9ce0a5f7412e95bc8595f9",
+      "main_rounds": 5,
+      "training_seeds": [
+        42,
+        43,
+        44
+      ],
+      "r3": {
+        "status": "SKIPPED",
+        "trials": 0,
+        "actions": [
+          "research_action_enhanced",
+          "research_action_enhanced",
+          "reflect_enhanced",
+          "learn_skill_enhanced"
+        ],
+        "observed": [
+          "EV:LIVE-C_17-0001:all:search",
+          "EV:LIVE-C_17-0002:all:search"
+        ],
+        "choice": "REQUEST_INDUCTION",
+        "skill_sources": [
+          1,
+          2
+        ]
+      },
+      "validation": {
+        "A": {
+          "rounds": 3,
+          "delivered": 0,
+          "declared": 0,
+          "complete": true
+        },
+        "B": {
+          "rounds": 3,
+          "delivered": 3,
+          "declared": 0,
+          "complete": true
+        }
+      },
+      "validation_seeds": [
+        1042,
+        1043
+      ],
+      "difference": {
+        "duplicate_experiment_rate": 0.0,
+        "execution_success_rate": 0.0,
+        "experiment_success_rate": 0.0,
+        "hypothesis_quality": 0.0,
+        "improvement_per_gpu_hour": 0.0,
+        "net_validation_gain": 0.0
+      },
+      "simulated_calls": 42,
+      "calls_by_role": {
+        "A": 12,
+        "B": 12,
+        "main": 18
+      },
+      "blocked": false,
+      "unknown": 0,
+      "pending": 0,
+      "overrun": 0,
+      "induction_basis": "VOLUNTARY_ABSTENTION",
+      "induction": "CANDIDATE",
+      "study_decision": "REJECTED",
+      "validation_phase": "PUBLISHED",
+      "stop_reason": "CONSECUTIVE_UNINFORMATIVE"
+    },
+    "z42ae": {
+      "report": "runs/z42ae/test_simulated_cli_LIVE_C_0/report/development.json",
+      "report_sha256": "cc589cf27d5fa2d80f5b9b3d4bb95950bc3a3694d0fdef9eabddfa15af34fcfe",
+      "batch": "47d3cda947bf03c8ee1f8f141fedf85ec2bd89bb2116e4e0ffb174f981875f89",
+      "seal_sha256": "81e80cb724dc3ab956a2df847dc97b847fc2c7d9a5bef9fb0574c45b419d61da",
+      "main_rounds": 3,
+      "training_seeds": [
+        42,
+        43,
+        44
+      ],
+      "r3": {
+        "status": "REJECTED",
+        "trials": 3,
+        "actions": [
+          "research_action_enhanced",
+          "research_action_enhanced",
+          "research_action_enhanced",
+          "reflect_enhanced",
+          "learn_skill_enhanced"
+        ],
+        "observed": [
+          "EV:LIVE-C_17-0003:all:gates"
+        ],
+        "choice": "REQUEST_INDUCTION",
+        "skill_sources": [
+          1,
+          2
+        ]
+      },
+      "validation": {
+        "A": {
+          "rounds": 3,
+          "delivered": 0,
+          "declared": 0,
+          "complete": true
+        },
+        "B": {
+          "rounds": 3,
+          "delivered": 3,
+          "declared": 0,
+          "complete": true
+        }
+      },
+      "validation_seeds": [
+        1042,
+        1043
+      ],
+      "difference": {
+        "duplicate_experiment_rate": 0.0,
+        "execution_success_rate": 0.0,
+        "experiment_success_rate": 0.0,
+        "hypothesis_quality": 0.0,
+        "improvement_per_gpu_hour": 0.0,
+        "net_validation_gain": 0.0
+      },
+      "simulated_calls": 39,
+      "calls_by_role": {
+        "A": 12,
+        "B": 12,
+        "main": 15
+      },
+      "blocked": false,
+      "unknown": 0,
+      "pending": 0,
+      "overrun": 0,
+      "induction_basis": "MEASURED",
+      "induction": "CANDIDATE",
+      "study_decision": "REJECTED",
+      "validation_phase": "PUBLISHED",
+      "stop_reason": "SEARCH_SPACE_EXHAUSTED"
+    },
+    "z42ag": {
+      "report": "runs/z42ag/report/development.json",
+      "report_sha256": "0dc95c43c947e025622a0c8337382682475df23ef535b76fb5e4a5c7cabd13a1",
+      "batch": "00e5749583ededade71adb417565a6d4fd4fa543578dc54dc0af61075a7c414c",
+      "seal_sha256": "794af48330214923cb1cced81b56de35779daf03d6dbb3c261ca4763b84d41a0",
+      "main_rounds": 5,
+      "training_seeds": [
+        42,
+        43,
+        44
+      ],
+      "r3": {
+        "status": "SKIPPED",
+        "trials": 0,
+        "actions": [
+          "research_action_enhanced",
+          "research_action_enhanced",
+          "reflect_enhanced"
+        ],
+        "observed": [
+          "EV:LIVE-C_17-0001:all:search",
+          "EV:LIVE-C_17-0002:all:search"
+        ],
+        "choice": "DECLINE_INDUCTION",
+        "skill_sources": []
+      },
+      "validation": {},
+      "validation_seeds": [
+        1042,
+        1043
+      ],
+      "difference": null,
+      "simulated_calls": 17,
+      "calls_by_role": {
+        "main": 17
+      },
+      "blocked": false,
+      "unknown": 0,
+      "pending": 0,
+      "overrun": 0,
+      "induction_basis": "VOLUNTARY_ABSTENTION",
+      "induction": "DECLINE_INDUCTION",
+      "study_decision": "NO_CANDIDATE",
+      "validation_phase": "NOT_STARTED",
+      "stop_reason": "CONSECUTIVE_UNINFORMATIVE"
+    },
+    "z42ah": {
+      "report": "runs/z42ah/report/development.json",
+      "report_sha256": "0c4897869d13be4efe959c9e565253e6456e253b442ad62e9cebf9e088fedfbc",
+      "batch": "312669511f5902d37811e6485a0c46565587aac0b1560aa463347fc1d72701bf",
+      "seal_sha256": "a8a2f3fa83d36dc555ee0416ca5117cc6c24512c2d29afa4d52f3205b0c21bf0",
+      "main_rounds": 5,
+      "training_seeds": [
+        42,
+        43,
+        44
+      ],
+      "r3": {
+        "status": "SKIPPED",
+        "trials": 0,
+        "actions": [
+          "research_action_enhanced",
+          "research_action_enhanced",
+          "reflect_enhanced"
+        ],
+        "observed": [
+          "EV:LIVE-C_17-0001:all:search",
+          "EV:LIVE-C_17-0002:all:search"
+        ],
+        "choice": "INSUFFICIENT_EVIDENCE",
+        "skill_sources": []
+      },
+      "validation": {},
+      "validation_seeds": [
+        1042,
+        1043
+      ],
+      "difference": null,
+      "simulated_calls": 17,
+      "calls_by_role": {
+        "main": 17
+      },
+      "blocked": false,
+      "unknown": 0,
+      "pending": 0,
+      "overrun": 0,
+      "induction_basis": "VOLUNTARY_ABSTENTION",
+      "induction": "INSUFFICIENT_EVIDENCE",
+      "study_decision": "NO_CANDIDATE",
+      "validation_phase": "NOT_STARTED",
+      "stop_reason": "CONSECUTIVE_UNINFORMATIVE"
+    },
+    "z42ai": {
+      "report": "runs/z42ai/report/development.json",
+      "report_sha256": "52b1133148e7611df8a3d98f9dc78d14aa2a56ec5cac274b3a5748535c92eefd",
+      "batch": "f9cf76b40df317cd2a9f1c90388e35e152dd1d3b23ad5960589ce00c6bec365c",
+      "seal_sha256": "a165a82da81ae7d15a501c7edcbfb5729b106ea031a9da7ad2ab65913fac70d4",
+      "main_rounds": 4,
+      "training_seeds": [
+        42,
+        43,
+        44
+      ],
+      "r3": {
+        "status": "SKIPPED",
+        "trials": 0,
+        "actions": [
+          "research_action_enhanced",
+          "research_action_enhanced"
+        ],
+        "observed": [],
+        "choice": null,
+        "skill_sources": []
+      },
+      "validation": {},
+      "validation_seeds": [
+        1042,
+        1043
+      ],
+      "difference": null,
+      "simulated_calls": 13,
+      "calls_by_role": {
+        "main": 13
+      },
+      "blocked": false,
+      "unknown": 0,
+      "pending": 0,
+      "overrun": 0,
+      "induction_basis": "VOLUNTARY_ABSTENTION",
+      "induction": "INCOMPATIBLE_PAIRED_EVIDENCE",
+      "study_decision": "NO_CANDIDATE",
+      "validation_phase": "NOT_STARTED",
+      "stop_reason": "CONSECUTIVE_UNINFORMATIVE"
+    }
+  }
+}

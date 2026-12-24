@@ -1,0 +1,298 @@
+{
+  "candidate": "b850a81aa7cc8af01c22b5dbd8e6cf57f30ce7db71ca06466bb3e3412b373b5a",
+  "historical_batch": "25a3657f3857f3642d58b1746807b6086504c053a41b18dabfa3dbb77eb497c4",
+  "integration": {
+    "arms": {
+      "A": {
+        "actions": 9,
+        "advice_rounds": 0,
+        "calls": 12,
+        "claimed_rounds": 0,
+        "rounds": 3,
+        "seeds": [
+          1042,
+          1043
+        ],
+        "submitted_ids": [
+          4,
+          1,
+          3
+        ]
+      },
+      "B": {
+        "actions": 9,
+        "advice_rounds": 3,
+        "calls": 12,
+        "claimed_rounds": 0,
+        "rounds": 3,
+        "seeds": [
+          1042,
+          1043
+        ],
+        "submitted_ids": [
+          4,
+          1,
+          3
+        ]
+      },
+      "main": {
+        "actions": 11,
+        "advice_rounds": 0,
+        "calls": 15,
+        "claimed_rounds": 0,
+        "rounds": 3,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "submitted_ids": [
+          4,
+          1,
+          3
+        ]
+      }
+    },
+    "blocked": false,
+    "candidate": "54cf078b1728d430ad297be86df401c40a3037d6e07d32b91f77848bff46a12e",
+    "manifest_difference": [
+      "tests/test_p201_cycle.py"
+    ],
+    "outcome": {
+      "induction": "CANDIDATE",
+      "induction_decision": {
+        "choice": "REQUEST_INDUCTION",
+        "reason": "Review matched prior outcomes."
+      },
+      "stop_reason": "SEARCH_SPACE_EXHAUSTED",
+      "study_decision": "REJECTED",
+      "validation_comparison": {
+        "arms": {
+          "A": {
+            "complete": true,
+            "decisions": [
+              {
+                "choices": 3,
+                "decision": "REJECTED",
+                "declared": false,
+                "delivered_at_submit": false,
+                "exponent": 1.0,
+                "iteration": 1,
+                "parent_iteration": 0,
+                "queried": true,
+                "search": {
+                  "delta": -0.016117077599102067,
+                  "seeds": [
+                    1042,
+                    1043
+                  ],
+                  "value": 0.24972644862875462,
+                  "wins": 1
+                },
+                "submitted": true
+              },
+              {
+                "choices": 2,
+                "decision": "REJECTED",
+                "declared": false,
+                "delivered_at_submit": false,
+                "exponent": -1.0,
+                "iteration": 2,
+                "parent_iteration": 0,
+                "queried": true,
+                "search": {
+                  "delta": -0.016728108611222023,
+                  "seeds": [
+                    1042,
+                    1043
+                  ],
+                  "value": 0.24911541761663467,
+                  "wins": 0
+                },
+                "submitted": true
+              },
+              {
+                "choices": 1,
+                "decision": "REJECTED",
+                "declared": false,
+                "delivered_at_submit": false,
+                "exponent": 0.5,
+                "iteration": 3,
+                "parent_iteration": 0,
+                "queried": true,
+                "search": {
+                  "delta": -0.021752400364639546,
+                  "seeds": [
+                    1042,
+                    1043
+                  ],
+                  "value": 0.24409112586321713,
+                  "wins": 1
+                },
+                "submitted": true
+              }
+            ],
+            "duplicate_experiment_rate": 0.0,
+            "execution_success_rate": 1.0,
+            "experiment_success_rate": 0.0,
+            "hypothesis_quality": 0.5,
+            "improvement_per_gpu_hour": 0.0,
+            "net_validation_gain": 0.0,
+            "tokens": 24600,
+            "total_calls": 12
+          },
+          "B": {
+            "complete": true,
+            "decisions": [
+              {
+                "choices": 3,
+                "decision": "REJECTED",
+                "declared": false,
+                "delivered_at_submit": true,
+                "exponent": 1.0,
+                "iteration": 1,
+                "parent_iteration": 0,
+                "queried": true,
+                "search": {
+                  "delta": -0.016117077599102067,
+                  "seeds": [
+                    1042,
+                    1043
+                  ],
+                  "value": 0.24972644862875462,
+                  "wins": 1
+                },
+                "submitted": true
+              },
+              {
+                "choices": 2,
+                "decision": "REJECTED",
+                "declared": false,
+                "delivered_at_submit": true,
+                "exponent": -1.0,
+                "iteration": 2,
+                "parent_iteration": 0,
+                "queried": true,
+                "search": {
+                  "delta": -0.016728108611222023,
+                  "seeds": [
+                    1042,
+                    1043
+                  ],
+                  "value": 0.24911541761663467,
+                  "wins": 0
+                },
+                "submitted": true
+              },
+              {
+                "choices": 1,
+                "decision": "REJECTED",
+                "declared": false,
+                "delivered_at_submit": true,
+                "exponent": 0.5,
+                "iteration": 3,
+                "parent_iteration": 0,
+                "queried": true,
+                "search": {
+                  "delta": -0.021752400364639546,
+                  "seeds": [
+                    1042,
+                    1043
+                  ],
+                  "value": 0.24409112586321713,
+                  "wins": 1
+                },
+                "submitted": true
+              }
+            ],
+            "duplicate_experiment_rate": 0.0,
+            "execution_success_rate": 1.0,
+            "experiment_success_rate": 0.0,
+            "hypothesis_quality": 0.5,
+            "improvement_per_gpu_hour": 0.0,
+            "net_validation_gain": 0.0,
+            "tokens": 24600,
+            "total_calls": 12
+          }
+        },
+        "comparable": true,
+        "difference_B_minus_A": {
+          "duplicate_experiment_rate": 0.0,
+          "execution_success_rate": 0.0,
+          "experiment_success_rate": 0.0,
+          "hypothesis_quality": 0.0,
+          "improvement_per_gpu_hour": 0.0,
+          "net_validation_gain": 0.0
+        }
+      },
+      "validation_phase": "PUBLISHED",
+      "validation_reason": "no joint improvement or a guardrail regressed"
+    },
+    "overrun": 0,
+    "report_sha256": "d887957af59a96b5ace8ddba44a23415ea7bf0b566e72baed3478f2cc73dce78",
+    "reserved": 0,
+    "runtime_rechecked_with": "b850a81aa7cc8af01c22b5dbd8e6cf57f30ce7db71ca06466bb3e3412b373b5a",
+    "synthetic": true,
+    "total_calls": 39,
+    "unknown": 0
+  },
+  "offline": true,
+  "posts": 0,
+  "rounds": [
+    {
+      "action_bytes": 10882,
+      "iteration": 1,
+      "legal_ids": [
+        "1",
+        "3",
+        "4"
+      ],
+      "paired_coverage": {
+        "active": 3,
+        "frequency": 3,
+        "gradient_l2": 3,
+        "head_recall": 3,
+        "less_active": 3,
+        "tail_recall": 3
+      },
+      "reflection_bytes": 9510,
+      "selected": 3
+    },
+    {
+      "action_bytes": 11720,
+      "iteration": 2,
+      "legal_ids": [
+        "1",
+        "4"
+      ],
+      "paired_coverage": {
+        "active": 3,
+        "frequency": 3,
+        "gradient_l2": 3,
+        "head_recall": 3,
+        "less_active": 3,
+        "tail_recall": 3
+      },
+      "reflection_bytes": 9547,
+      "selected": 1
+    },
+    {
+      "action_bytes": 12228,
+      "iteration": 3,
+      "legal_ids": [
+        "4"
+      ]
+    }
+  ],
+  "synthetic_r3": {
+    "abstain": "OK",
+    "boolean": "CHANGE_ID_TYPE",
+    "float": "CHANGE_ID_TYPE",
+    "numbered": "OK",
+    "parent": "SAMPLER_UNCHANGED",
+    "repeat": "SAMPLER_UNAVAILABLE",
+    "string": "CHANGE_ID_TYPE",
+    "unknown": "CHANGE_ID_DOMAIN"
+  },
+  "unchanged_db": "573d4ac6ea4441d87526bc0b9a8da36b2f04224cf7b05529dee54d4d06b20b1e"
+}

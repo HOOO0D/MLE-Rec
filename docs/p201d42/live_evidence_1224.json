@@ -1,0 +1,1059 @@
+{
+  "version": "P20.1-D4.2",
+  "batch": "80812df33b60533579e036d8dcfcdc5526d897d11901efe1de0a214c61bc1511",
+  "source": "70f1765e599e7e464be736651ad25108a8216271189b462be75fce28649ccb15",
+  "launcher": "8820fd1761b724dcd4dc0cdba6a5b709af256e8a4e10c01309b82060dc1d5f87",
+  "sealed": true,
+  "totals": {
+    "calls": 10,
+    "known_tokens": 30214,
+    "guarded_cny": 0.079088,
+    "estimated_cny": 0.05475864,
+    "unknown": 0,
+    "overrun": 0,
+    "reserved_calls": 0,
+    "blocked": false,
+    "global_cny": 14.501888,
+    "input_tokens": 27104,
+    "output_tokens": 3110,
+    "cache_hit_tokens": 3584,
+    "cache_miss_tokens": 23520,
+    "sent": 10,
+    "status": {
+      "OK": 10
+    },
+    "cpu_seconds": 364.471,
+    "wall_seconds": 407.55085015296936,
+    "latency_seconds": 21.8604,
+    "models": [
+      "deepseek-flash"
+    ],
+    "by_role": {
+      "main": 10
+    },
+    "bands": {
+      "peak": {
+        "calls": 6,
+        "estimated_cny": 0.03745392,
+        "input_tokens": 13806,
+        "output_tokens": 1732,
+        "cache_hit_tokens": 2048,
+        "cache_miss_tokens": 11758
+      },
+      "off_peak": {
+        "calls": 4,
+        "estimated_cny": 0.01730472,
+        "input_tokens": 13298,
+        "output_tokens": 1378,
+        "cache_hit_tokens": 1536,
+        "cache_miss_tokens": 11762
+      }
+    }
+  },
+  "receipts_sha256": "f14688a3265c02ca19e325891a4aac123da84f9baefa2df61ba07506f2be94f9",
+  "branches": {
+    "main": {
+      "status": "COMPLETED",
+      "champion": 0,
+      "active": null,
+      "archived": 4,
+      "rounds": [
+        {
+          "iteration": 0,
+          "phase": "COMPLETED",
+          "parent": null,
+          "decision": "BASELINE",
+          "failure": null,
+          "exponent": 0.0,
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "PASS"
+          },
+          "failed_checks": {},
+          "calls": [],
+          "per_seed": {
+            "42": {
+              "Hit@10": 0.18404255319148935,
+              "NDCG@10": 0.06473944873295089,
+              "Recall@10": 0.10637453562985479,
+              "frequency": 44.02204043628625,
+              "gradient_mean": 0.03204431138040297,
+              "head": 0.18992932862190812,
+              "tail": 0.031788079470198675
+            },
+            "43": {
+              "Hit@10": 0.18617021276595744,
+              "NDCG@10": 0.06585280584305142,
+              "Recall@10": 0.10635891590678825,
+              "frequency": 43.92205994502084,
+              "gradient_mean": 0.03174302751891015,
+              "head": 0.18462897526501768,
+              "tail": 0.04370860927152318
+            },
+            "44": {
+              "Hit@10": 0.18723404255319148,
+              "NDCG@10": 0.0636817587455196,
+              "Recall@10": 0.11047239108409321,
+              "frequency": 43.81853507138423,
+              "gradient_mean": 0.03180134834758378,
+              "head": 0.18992932862190812,
+              "tail": 0.039735099337748346
+            }
+          },
+          "means": {
+            "Hit@10": 0.18581560283687945,
+            "NDCG@10": 0.06475800444050729,
+            "Recall@10": 0.10773528087357875,
+            "frequency": 43.920878484230435,
+            "gradient_mean": 0.031862895748965635,
+            "head": 0.1881625441696113,
+            "tail": 0.03841059602649007
+          },
+          "action_status": [],
+          "confirm_count": 3
+        },
+        {
+          "iteration": 1,
+          "phase": "COMPLETED",
+          "parent": 0,
+          "decision": "REJECTED",
+          "failure": "PERFORMANCE_FAILURE",
+          "exponent": 0.5,
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "FAIL"
+          },
+          "failed_checks": {
+            "G4": [
+              "paired_search"
+            ]
+          },
+          "calls": [
+            {
+              "id": 1,
+              "stage": "action",
+              "body_sha256": "8944c06995eb9b2901edc865573def2f08bf266427e353bbc516295281ff9e71",
+              "body_bytes": 6586,
+              "status": "OK",
+              "failure_code": null,
+              "http_status": 200,
+              "finish_reason": "stop",
+              "settlement": "ESTIMATED",
+              "input_tokens": 1575,
+              "output_tokens": 50,
+              "cache_hit_tokens": 0,
+              "cache_miss_tokens": 1575,
+              "estimated_cny": 0.00355,
+              "band": "peak",
+              "latency_ms": 792.7,
+              "model": "deepseek-flash",
+              "reported_model": "deepseek-flash",
+              "sent": true,
+              "directory": [],
+              "action": "skills",
+              "result": "EMPTY",
+              "choices": [
+                -1.0,
+                0.5,
+                1.0
+              ],
+              "memory": [],
+              "skills": 0,
+              "cited": [
+                "EV:champion"
+              ],
+              "recent": 0,
+              "memory_available": true
+            },
+            {
+              "id": 2,
+              "stage": "action",
+              "body_sha256": "2f99efc68cb58d66595aa59822d707de9cbb1ea3086b968b867fb10e2ba2afe8",
+              "body_bytes": 6776,
+              "status": "OK",
+              "failure_code": null,
+              "http_status": 200,
+              "finish_reason": "stop",
+              "settlement": "ESTIMATED",
+              "input_tokens": 1650,
+              "output_tokens": 37,
+              "cache_hit_tokens": 512,
+              "cache_miss_tokens": 1138,
+              "estimated_cny": 0.00259248,
+              "band": "peak",
+              "latency_ms": 767.08,
+              "model": "deepseek-flash",
+              "reported_model": "deepseek-flash",
+              "sent": true,
+              "directory": [],
+              "action": "diagnose",
+              "result": "OK",
+              "choices": [
+                -1.0,
+                0.5,
+                1.0
+              ],
+              "memory": [],
+              "skills": 0,
+              "cited": [
+                "EV:champion"
+              ],
+              "recent": 0,
+              "memory_available": true
+            },
+            {
+              "id": 3,
+              "stage": "action",
+              "body_sha256": "a2a96db81d41bbe67775801ab5d81c77c137a7f817164bdd854e8b2d2de43c05",
+              "body_bytes": 11207,
+              "status": "OK",
+              "failure_code": null,
+              "http_status": 200,
+              "finish_reason": "stop",
+              "settlement": "ESTIMATED",
+              "input_tokens": 3123,
+              "output_tokens": 653,
+              "cache_hit_tokens": 512,
+              "cache_miss_tokens": 2611,
+              "estimated_cny": 0.01046648,
+              "band": "peak",
+              "latency_ms": 3018.14,
+              "model": "deepseek-flash",
+              "reported_model": "deepseek-flash",
+              "sent": true,
+              "directory": [],
+              "action": "submit",
+              "result": "SUBMITTED",
+              "choices": [
+                -1.0,
+                0.5,
+                1.0
+              ],
+              "memory": [],
+              "skills": 0,
+              "cited": [
+                "EV:champion",
+                "EV:action:a31c58b64a24cfaf3dfb1622"
+              ],
+              "change_id": 3,
+              "recent": 0,
+              "memory_available": true
+            },
+            {
+              "id": 4,
+              "stage": "reflection",
+              "body_sha256": "bcb24be413a17ff823b26354fc7125e26095d9e1062c1b2fb83e052a41ef6538",
+              "body_bytes": 9401,
+              "status": "OK",
+              "failure_code": null,
+              "http_status": 200,
+              "finish_reason": "stop",
+              "settlement": "ESTIMATED",
+              "input_tokens": 2807,
+              "output_tokens": 277,
+              "cache_hit_tokens": 0,
+              "cache_miss_tokens": 2807,
+              "estimated_cny": 0.00783,
+              "band": "peak",
+              "latency_ms": 2898.03,
+              "model": "deepseek-flash",
+              "reported_model": "deepseek-flash",
+              "sent": true,
+              "feedback_hash": "7e9cf52b91b106b85d2a93a1cd2907c9105f6538d60bd9280b2d6d23c7ffa584",
+              "prior": [],
+              "paired": true,
+              "search_pass": false,
+              "may_learn": false,
+              "evidence": {
+                "1": "EV:LIVE-C_17-0001:all:gates",
+                "2": "EV:LIVE-C_17-0001:all:data",
+                "3": "EV:LIVE-C_17-0001:all:search",
+                "4": "EV:champion"
+              },
+              "diagnostic_count": 0,
+              "recent": 0,
+              "retrieved": false,
+              "paired_diagnostics": {
+                "frequency": [
+                  "42",
+                  "43",
+                  "44"
+                ],
+                "gradient_l2": [
+                  "42",
+                  "43",
+                  "44"
+                ],
+                "head_recall": [
+                  "42",
+                  "43",
+                  "44"
+                ],
+                "tail_recall": [
+                  "42",
+                  "43",
+                  "44"
+                ],
+                "active": [
+                  "42",
+                  "43",
+                  "44"
+                ],
+                "less_active": [
+                  "42",
+                  "43",
+                  "44"
+                ]
+              }
+            }
+          ],
+          "per_seed": {
+            "42": {
+              "Hit@10": 0.17659574468085107,
+              "NDCG@10": 0.05867395429303654,
+              "Recall@10": 0.09931568726781492,
+              "frequency": 83.37663474328279,
+              "gradient_mean": 0.04094591792548597,
+              "head": 0.15371024734982333,
+              "tail": 0.051655629139072845
+            },
+            "43": {
+              "Hit@10": 0.1851063829787234,
+              "NDCG@10": 0.06074256440207406,
+              "Recall@10": 0.10229398851739277,
+              "frequency": 83.29681032189411,
+              "gradient_mean": 0.0405158205325784,
+              "head": 0.16342756183745583,
+              "tail": 0.06754966887417219
+            },
+            "44": {
+              "Hit@10": 0.16702127659574467,
+              "NDCG@10": 0.054513587038482886,
+              "Recall@10": 0.09294157379263762,
+              "frequency": 83.3649623126718,
+              "gradient_mean": 0.04061016360085792,
+              "head": 0.14840989399293286,
+              "tail": 0.04900662251655629
+            }
+          },
+          "means": {
+            "Hit@10": 0.17624113475177305,
+            "NDCG@10": 0.05797670191119783,
+            "Recall@10": 0.09818374985928176,
+            "frequency": 83.34613579261624,
+            "gradient_mean": 0.040690634019640765,
+            "head": 0.15518256772673733,
+            "tail": 0.05607064017660044
+          },
+          "ndcg_delta": {
+            "42": -0.006065494439914346,
+            "43": -0.00511024144097736,
+            "44": -0.00916817170703671
+          },
+          "mean_delta": -0.006781302529309472,
+          "wins": 0,
+          "hypothesis": {
+            "alternative_explanations": [
+              "Uniform sampling already provides sufficient hard negatives, so the exponent change may only alter variance without improving ranking.",
+              "Any gain may come from seed noise rather than the sampling distribution."
+            ],
+            "assumptions": [
+              "Training frequency is a valid proxy for negative hardness.",
+              "The sampler implementation applies the exponent over unseen items as specified.",
+              "Frozen gates and other hyperparameters remain unchanged."
+            ],
+            "evidence_ids": [
+              "EV:champion",
+              "EV:action:a31c58b64a24cfaf3dfb1622"
+            ],
+            "falsification_conditions": [
+              "Search NDCG@10 fails to improve by 0.001 on at least two seeds.",
+              "Mean gradient L2 magnitude does not increase or tail recall degrades materially without compensating Search gain."
+            ],
+            "observation": "Baseline uses uniform negatives (exponent 0.0); head-item recall is high while tail recall is low, and Search NDCG@10 is 0.0648.",
+            "predicted_outcomes": [
+              "Mean gradient L2 magnitude increases modestly versus the uniform baseline.",
+              "Search NDCG@10 improves by at least 0.001 on at least two of three seeds."
+            ],
+            "proposed_intervention": "Set NEGATIVE_SAMPLING_EXPONENT to 0.5 in sampler.json while keeping all other training settings fixed.",
+            "suspected_mechanism": "Sampling negatives proportional to (train frequency + 1)^0.5 increases hard-negative exposure, producing larger informative BPR gradients and better ranking of frequent items without fully collapsing tail coverage.",
+            "target_component": "NEGATIVE_SAMPLING_EXPONENT",
+            "uncertainty": "Moderate: the effect may be small or seed-dependent, and stronger popularity weighting could over-focus on head items and hurt tail or overall Search ranking."
+          },
+          "novelty": {
+            "difference_from_prior_attempts": "No prior experiments are recorded; this is the first test of a non-uniform negative-sampling exponent.",
+            "justification": "The baseline uses exponent 0.0, so exponent 0.5 is a distinct, bounded intervention targeting hard-negative gradient signal.",
+            "related_experiment_ids": []
+          },
+          "skills_used": [],
+          "reflection": {
+            "HYPOTHESIS": "Frequency-proportional hard-negative sampling at exponent 0.5 shifts learning toward frequent items and raises gradient magnitude, but on this dataset it does not improve top-10 ranking; the predicted NDCG@10 gain is contradicted, and the falsification condition on NDCG@10 is met. The gradient-increase prediction is supported, while the tail-recall prediction is contradicted by the observed tail-recall increase.",
+            "INCONCLUSIVE": "Whether a smaller exponent or a different negative-sampling scheme could improve NDCG@10 is untested; no causal claim is made about why the ranking degraded, and the mechanism review is not verifiable.",
+            "INTERPRETATION": "The exponent-0.5 negative-sampling change passed all visible engineering gates but was rejected on performance: paired Search NDCG@10 fell on all three seeds, with mean deltas negative for NDCG@10, Hit@10 and Recall@10. Per-seed diagnostics are present for all three seeds in both measured and parent_by_seed, so the negative result is measured rather than missing. Tail recall rose while head recall fell, and gradient L2 and sampled-negative frequency increased, consistent with the stated mechanism direction but not with the predicted ranking gain.",
+            "OBSERVED_FACT": [
+              "EV:LIVE-C_17-0001:all:gates",
+              "EV:LIVE-C_17-0001:all:data",
+              "EV:LIVE-C_17-0001:all:search",
+              "EV:champion"
+            ]
+          },
+          "cited_experiments": [],
+          "skills": {
+            "candidates": [],
+            "claimed": [],
+            "requested": false,
+            "visible": []
+          },
+          "action_status": [
+            "EMPTY",
+            "OK",
+            "SUBMITTED"
+          ],
+          "confirm_count": 0,
+          "paired_wins": {
+            "Hit@10": 0,
+            "NDCG@10": 0,
+            "Recall@10": 0,
+            "frequency": 3,
+            "gradient_mean": 3,
+            "head": 0,
+            "tail": 3
+          }
+        },
+        {
+          "iteration": 2,
+          "phase": "COMPLETED",
+          "parent": 0,
+          "decision": "REJECTED",
+          "failure": "PERFORMANCE_FAILURE",
+          "exponent": -1.0,
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "FAIL"
+          },
+          "failed_checks": {
+            "G4": [
+              "paired_search"
+            ]
+          },
+          "calls": [
+            {
+              "id": 5,
+              "stage": "action",
+              "body_sha256": "386a037915e271d3df23c33c146356d641fd77f75047ad07eeb657b8f33db747",
+              "body_bytes": 6673,
+              "status": "OK",
+              "failure_code": null,
+              "http_status": 200,
+              "finish_reason": "stop",
+              "settlement": "ESTIMATED",
+              "input_tokens": 1570,
+              "output_tokens": 39,
+              "cache_hit_tokens": 512,
+              "cache_miss_tokens": 1058,
+              "estimated_cny": 0.00244848,
+              "band": "peak",
+              "latency_ms": 678.45,
+              "model": "deepseek-flash",
+              "reported_model": "deepseek-flash",
+              "sent": true,
+              "directory": [
+                "LIVE-C_17-0001"
+              ],
+              "action": "diagnose",
+              "result": "OK",
+              "choices": [
+                -1.0,
+                1.0
+              ],
+              "memory": [],
+              "skills": 0,
+              "cited": [
+                "EV:champion"
+              ],
+              "recent": 0,
+              "memory_available": true
+            },
+            {
+              "id": 6,
+              "stage": "action",
+              "body_sha256": "7db77046f3fdcb4c6d44731fce50124d2ce82f4acbcff9051e593806cde2f171",
+              "body_bytes": 11233,
+              "status": "OK",
+              "failure_code": null,
+              "http_status": 200,
+              "finish_reason": "stop",
+              "settlement": "ESTIMATED",
+              "input_tokens": 3081,
+              "output_tokens": 676,
+              "cache_hit_tokens": 512,
+              "cache_miss_tokens": 2569,
+              "estimated_cny": 0.01056648,
+              "band": "peak",
+              "latency_ms": 2981.92,
+              "model": "deepseek-flash",
+              "reported_model": "deepseek-flash",
+              "sent": true,
+              "directory": [
+                "LIVE-C_17-0001"
+              ],
+              "action": "submit",
+              "result": "SUBMITTED",
+              "choices": [
+                -1.0,
+                1.0
+              ],
+              "memory": [],
+              "skills": 0,
+              "cited": [
+                "EV:champion",
+                "EV:action:6ef7e5dd8722662c1404b099"
+              ],
+              "change_id": 1,
+              "recent": 0,
+              "memory_available": true
+            },
+            {
+              "id": 7,
+              "stage": "reflection",
+              "body_sha256": "6a0503a2f4657b7db8310ba9aa0039d934962e224d524e3a772cca157eacbc79",
+              "body_bytes": 9428,
+              "status": "OK",
+              "failure_code": null,
+              "http_status": 200,
+              "finish_reason": "stop",
+              "settlement": "ESTIMATED",
+              "input_tokens": 2814,
+              "output_tokens": 318,
+              "cache_hit_tokens": 128,
+              "cache_miss_tokens": 2686,
+              "estimated_cny": 0.00396056,
+              "band": "off_peak",
+              "latency_ms": 2166.47,
+              "model": "deepseek-flash",
+              "reported_model": "deepseek-flash",
+              "sent": true,
+              "feedback_hash": "4045d82a054a6ec33aeae91f5ee8cb159d83ea1286af5b609f7fc6b6025efb12",
+              "prior": [],
+              "paired": true,
+              "search_pass": false,
+              "may_learn": false,
+              "evidence": {
+                "1": "EV:LIVE-C_17-0002:all:gates",
+                "2": "EV:LIVE-C_17-0002:all:data",
+                "3": "EV:LIVE-C_17-0002:all:search",
+                "4": "EV:champion"
+              },
+              "diagnostic_count": 0,
+              "recent": 0,
+              "retrieved": false,
+              "paired_diagnostics": {
+                "frequency": [
+                  "42",
+                  "43",
+                  "44"
+                ],
+                "gradient_l2": [
+                  "42",
+                  "43",
+                  "44"
+                ],
+                "head_recall": [
+                  "42",
+                  "43",
+                  "44"
+                ],
+                "tail_recall": [
+                  "42",
+                  "43",
+                  "44"
+                ],
+                "active": [
+                  "42",
+                  "43",
+                  "44"
+                ],
+                "less_active": [
+                  "42",
+                  "43",
+                  "44"
+                ]
+              }
+            }
+          ],
+          "per_seed": {
+            "42": {
+              "Hit@10": 0.14361702127659576,
+              "NDCG@10": 0.043578311047827833,
+              "Recall@10": 0.0742950016886187,
+              "frequency": 7.215604327392037,
+              "gradient_mean": 0.014540766231654659,
+              "head": 0.1431095406360424,
+              "tail": 0.0
+            },
+            "43": {
+              "Hit@10": 0.13936170212765958,
+              "NDCG@10": 0.04407519888765189,
+              "Recall@10": 0.07437014522120905,
+              "frequency": 7.213896426354527,
+              "gradient_mean": 0.014254438144627197,
+              "head": 0.14575971731448764,
+              "tail": 0.0026490066225165563
+            },
+            "44": {
+              "Hit@10": 0.13829787234042554,
+              "NDCG@10": 0.0446536435300497,
+              "Recall@10": 0.06809819317798042,
+              "frequency": 7.221523454819544,
+              "gradient_mean": 0.01411837856294152,
+              "head": 0.14045936395759717,
+              "tail": 0.003973509933774834
+            }
+          },
+          "means": {
+            "Hit@10": 0.14042553191489363,
+            "NDCG@10": 0.04410238448850981,
+            "Recall@10": 0.07225444669593606,
+            "frequency": 7.217008069522035,
+            "gradient_mean": 0.014304527646407793,
+            "head": 0.1431095406360424,
+            "tail": 0.002207505518763797
+          },
+          "ndcg_delta": {
+            "42": -0.021161137685123052,
+            "43": -0.02177760695539953,
+            "44": -0.019028115215469897
+          },
+          "mean_delta": -0.02065561995199749,
+          "wins": 0,
+          "hypothesis": {
+            "alternative_explanations": [
+              "Uniform sampling already provides sufficient negative diversity; changes in NDCG may reflect seed variance rather than sampling distribution.",
+              "Inverse-frequency sampling may hurt popular-item ranking enough to offset tail gains."
+            ],
+            "assumptions": [
+              "Training frequency is a valid proxy for item popularity.",
+              "The sampler applies the exponent only to unseen items and preserves the fixed draw budget."
+            ],
+            "evidence_ids": [
+              "EV:champion",
+              "EV:action:6ef7e5dd8722662c1404b099"
+            ],
+            "falsification_conditions": [
+              "Search NDCG@10 does not improve by at least 0.001 in at least two seeds.",
+              "Sampled negative frequency distribution remains effectively unchanged from uniform sampling."
+            ],
+            "observation": "Baseline uses uniform negative sampling (exponent 0.0); head items dominate recall while tail recall is low, and Search NDCG@10 is about 0.0648.",
+            "predicted_outcomes": [
+              "Negative draws shift toward lower-frequency items, lowering mean sampled item frequency versus baseline.",
+              "Search NDCG@10 improves by at least 0.001 over baseline in at least two of three seeds."
+            ],
+            "proposed_intervention": "Set NEGATIVE_SAMPLING_EXPONENT to -1.0 in sampler.json, keeping all other training and model settings fixed.",
+            "suspected_mechanism": "Negative sampling proportional to (train frequency + 1)^-1 over unseen items will expose the model to harder, less-popular negatives, reducing head-item bias and improving ranking of tail and mid-frequency items.",
+            "target_component": "NEGATIVE_SAMPLING_EXPONENT",
+            "uncertainty": "Inverse-frequency sampling may overemphasize rare items and increase gradient variance, so gains may be seed-dependent or absent on Search NDCG@10."
+          },
+          "novelty": {
+            "difference_from_prior_attempts": "No prior experiment in the visible history tested a nonzero negative-sampling exponent; baseline used exponent 0.0.",
+            "justification": "This is the first legal change to NEGATIVE_SAMPLING_EXPONENT and directly targets popularity bias observed in the baseline diagnostics.",
+            "related_experiment_ids": []
+          },
+          "skills_used": [],
+          "reflection": {
+            "HYPOTHESIS": "The inverse-frequency negative-sampling exponent (-1.0) shifted draws toward lower-frequency items as intended, but this did not improve ranking; it coincided with substantially lower sampled-negative frequency and degraded all measured ranking metrics across seeds. The original prediction of improved NDCG@10 was contradicted, while the predicted shift toward lower-frequency negatives was supported.",
+            "INCONCLUSIVE": "The suspected mechanism of reduced head-item bias improving tail and mid-frequency ranking is not supported by the observed metrics; tail_recall stayed near zero and head_recall fell. No causal claim is made. The mechanism review was NOT_VERIFIABLE, and no embedding or gradient summary arrays were supplied beyond the per-seed diagnostics.",
+            "INTERPRETATION": "The recorded Harness decision for LIVE-C_17-0002 was REJECTED with PERFORMANCE_FAILURE, and Search qualification was not met (search_threshold_met=false, wins=0). All three seeds show lower NDCG@10, Recall@10, and Hit@10 than the parent, with paired deltas negative in every seed. The change also reduced mean sampled-negative frequency from roughly 43.8-44.0 to roughly 7.21-7.22, and reduced gradient_l2 and head_recall while tail_recall remained near zero (0.0-0.004). Engineering gates G0-G3 passed, but that is separate from the recorded Search/Harness rejection.",
+            "OBSERVED_FACT": [
+              "EV:LIVE-C_17-0002:all:gates",
+              "EV:LIVE-C_17-0002:all:data",
+              "EV:LIVE-C_17-0002:all:search",
+              "EV:champion"
+            ]
+          },
+          "cited_experiments": [],
+          "skills": {
+            "candidates": [],
+            "claimed": [],
+            "requested": false,
+            "visible": null
+          },
+          "action_status": [
+            "OK",
+            "SUBMITTED"
+          ],
+          "confirm_count": 0,
+          "paired_wins": {
+            "Hit@10": 0,
+            "NDCG@10": 0,
+            "Recall@10": 0,
+            "frequency": 0,
+            "gradient_mean": 0,
+            "head": 0,
+            "tail": 0
+          }
+        },
+        {
+          "iteration": 3,
+          "phase": "COMPLETED",
+          "parent": 0,
+          "decision": "REJECTED",
+          "failure": "PERFORMANCE_FAILURE",
+          "exponent": 1.0,
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "FAIL"
+          },
+          "failed_checks": {
+            "G4": [
+              "paired_search"
+            ]
+          },
+          "calls": [
+            {
+              "id": 8,
+              "stage": "action",
+              "body_sha256": "2a1dadcee66e847e333f269e6f86716cac07ec60dc1ed99f549a46a6e3f73743",
+              "body_bytes": 6512,
+              "status": "OK",
+              "failure_code": null,
+              "http_status": 200,
+              "finish_reason": "stop",
+              "settlement": "ESTIMATED",
+              "input_tokens": 1521,
+              "output_tokens": 39,
+              "cache_hit_tokens": 768,
+              "cache_miss_tokens": 753,
+              "estimated_cny": 0.00092436,
+              "band": "off_peak",
+              "latency_ms": 1142.93,
+              "model": "deepseek-flash",
+              "reported_model": "deepseek-flash",
+              "sent": true,
+              "directory": [
+                "LIVE-C_17-0001",
+                "LIVE-C_17-0002"
+              ],
+              "action": "diagnose",
+              "result": "OK",
+              "choices": [
+                1.0
+              ],
+              "memory": [],
+              "skills": 0,
+              "cited": [
+                "EV:champion"
+              ],
+              "recent": 0,
+              "memory_available": true
+            },
+            {
+              "id": 9,
+              "stage": "action",
+              "body_sha256": "c641e3a18847d2302a28a4049cb65032feb28faa20206afeb12a394a1ab37194",
+              "body_bytes": 11072,
+              "status": "OK",
+              "failure_code": null,
+              "http_status": 200,
+              "finish_reason": "stop",
+              "settlement": "ESTIMATED",
+              "input_tokens": 3035,
+              "output_tokens": 674,
+              "cache_hit_tokens": 640,
+              "cache_miss_tokens": 2395,
+              "estimated_cny": 0.0051038,
+              "band": "off_peak",
+              "latency_ms": 5333.03,
+              "model": "deepseek-flash",
+              "reported_model": "deepseek-flash",
+              "sent": true,
+              "directory": [
+                "LIVE-C_17-0001",
+                "LIVE-C_17-0002"
+              ],
+              "action": "submit",
+              "result": "SUBMITTED",
+              "choices": [
+                1.0
+              ],
+              "memory": [],
+              "skills": 0,
+              "cited": [
+                "EV:champion",
+                "EV:action:a9c25fc52ef27f0b1d5add37"
+              ],
+              "change_id": 4,
+              "recent": 0,
+              "memory_available": true
+            },
+            {
+              "id": 10,
+              "stage": "reflection",
+              "body_sha256": "eee26956d7bb83c3897aab10c4c6850144458d87d262bd9233b400343ac12b14",
+              "body_bytes": 18104,
+              "status": "OK",
+              "failure_code": null,
+              "http_status": 200,
+              "finish_reason": "stop",
+              "settlement": "ESTIMATED",
+              "input_tokens": 5928,
+              "output_tokens": 347,
+              "cache_hit_tokens": 0,
+              "cache_miss_tokens": 5928,
+              "estimated_cny": 0.007316,
+              "band": "off_peak",
+              "latency_ms": 2081.61,
+              "model": "deepseek-flash",
+              "reported_model": "deepseek-flash",
+              "sent": true,
+              "feedback_hash": "e6e648d07e856d7144973ef74841d6cd53c63c22ca06a0e40145a84987e3de79",
+              "prior": [
+                "LIVE-C_17-0001",
+                "LIVE-C_17-0002"
+              ],
+              "paired": true,
+              "search_pass": false,
+              "may_learn": true,
+              "evidence": {
+                "1": "EV:LIVE-C_17-0003:all:gates",
+                "2": "EV:LIVE-C_17-0001:all:search",
+                "3": "EV:LIVE-C_17-0002:all:search",
+                "4": "EV:LIVE-C_17-0003:all:data",
+                "5": "EV:LIVE-C_17-0003:all:search",
+                "6": "EV:champion"
+              },
+              "diagnostic_count": 0,
+              "recent": 0,
+              "retrieved": false,
+              "paired_diagnostics": {
+                "frequency": [
+                  "42",
+                  "43",
+                  "44"
+                ],
+                "gradient_l2": [
+                  "42",
+                  "43",
+                  "44"
+                ],
+                "head_recall": [
+                  "42",
+                  "43",
+                  "44"
+                ],
+                "tail_recall": [
+                  "42",
+                  "43",
+                  "44"
+                ],
+                "active": [
+                  "42",
+                  "43",
+                  "44"
+                ],
+                "less_active": [
+                  "42",
+                  "43",
+                  "44"
+                ]
+              }
+            }
+          ],
+          "per_seed": {
+            "42": {
+              "Hit@10": 0.15319148936170213,
+              "NDCG@10": 0.04795681689073919,
+              "Recall@10": 0.08467283012495778,
+              "frequency": 125.2246652478496,
+              "gradient_mean": 0.044827203194938596,
+              "head": 0.1068904593639576,
+              "tail": 0.07682119205298013
+            },
+            "43": {
+              "Hit@10": 0.1574468085106383,
+              "NDCG@10": 0.052887809085783805,
+              "Recall@10": 0.08440054035798718,
+              "frequency": 125.28592356123082,
+              "gradient_mean": 0.04446249991988586,
+              "head": 0.11130742049469965,
+              "tail": 0.07019867549668875
+            },
+            "44": {
+              "Hit@10": 0.15,
+              "NDCG@10": 0.04444591508135263,
+              "Recall@10": 0.08143743667679837,
+              "frequency": 125.20310809612485,
+              "gradient_mean": 0.04430450011945691,
+              "head": 0.09982332155477032,
+              "tail": 0.06490066225165562
+            }
+          },
+          "means": {
+            "Hit@10": 0.15354609929078014,
+            "NDCG@10": 0.0484301803526252,
+            "Recall@10": 0.08350360238658111,
+            "frequency": 125.23789896840175,
+            "gradient_mean": 0.04453140107809379,
+            "head": 0.10600706713780918,
+            "tail": 0.0706401766004415
+          },
+          "ndcg_delta": {
+            "42": -0.016782631842211695,
+            "43": -0.012964996757267616,
+            "44": -0.019235843664166967
+          },
+          "mean_delta": -0.01632782408788209,
+          "wins": 0,
+          "hypothesis": {
+            "alternative_explanations": [
+              "Any gain may come from changed effective negative difficulty rather than popularity calibration specifically.",
+              "Seed-level noise could explain differences near the 0.001 threshold."
+            ],
+            "assumptions": [
+              "Training frequency is a valid proxy for item popularity.",
+              "The sampler remains within draw and item limits."
+            ],
+            "evidence_ids": [
+              "EV:champion",
+              "EV:action:a9c25fc52ef27f0b1d5add37"
+            ],
+            "falsification_conditions": [
+              "Search NDCG@10 fails to improve by 0.001 on at least 2 seeds.",
+              "Recall@10 or Hit@10 degrades materially without NDCG@10 gain."
+            ],
+            "observation": "Champion uses uniform negative sampling (exponent 0.0); tail recall is low (about 0.03-0.04) while head recall is about 0.19, and Search NDCG@10 is 0.0648.",
+            "predicted_outcomes": [
+              "Mean sampled negative training frequency increases above the uniform baseline.",
+              "Search NDCG@10 improves by at least 0.001 on at least 2 of 3 seeds."
+            ],
+            "proposed_intervention": "Set NEGATIVE_SAMPLING_EXPONENT from 0.0 to 1.0, sampling unseen items proportional to (training frequency + 1)^1.0 while keeping all other training settings fixed.",
+            "suspected_mechanism": "Uniform negatives rarely expose the model to popular items, so gradients are dominated by easy negatives; raising the sampling exponent to 1.0 weights negatives by training frequency+1, producing harder, more informative negatives and better ranking of plausible items.",
+            "target_component": "NEGATIVE_SAMPLING_EXPONENT",
+            "uncertainty": "The effect may be small or negative if popularity-weighted negatives over-penalize head items and reduce tail coverage; seed variance is also nontrivial."
+          },
+          "novelty": {
+            "difference_from_prior_attempts": "No prior experiment in the visible history tested a nonzero negative sampling exponent; Champion uses exponent 0.0.",
+            "justification": "Directly tests the only legal intervention, popularity-weighted negative sampling, against the uniform baseline.",
+            "related_experiment_ids": []
+          },
+          "skills_used": [],
+          "reflection": {
+            "HYPOTHESIS": "Increasing negative-sampling frequency weighting toward popular items may overemphasize head items and reduce overall ranking quality; the observed head recall rose while tail recall also rose, but aggregate NDCG@10 fell. A different negative-sampling direction or a non-frequency-based hardness signal may be needed, though this is not established by the available evidence.",
+            "INCONCLUSIVE": "Whether any exponent between 0.0 and 0.5, or a different sampler formulation, can improve paired Search NDCG@10 is not established. The causal mechanism for the observed degradation is not verified, and no direct mechanism match was available.",
+            "INTERPRETATION": "The current exponent 1.0 run was rejected by the recorded Harness decision after Search qualification failed: all three paired seeds show lower NDCG@10, Hit@10 and Recall@10 than the champion, with mean NDCG@10 delta -0.0163. The prior exponent 0.5 and -1.0 runs were also rejected with negative paired deltas on all seeds. The predicted increase in sampled negative frequency was observed (about 125 versus about 44 for the parent), but the predicted ranking improvement was contradicted. The mechanism review was NOT_VERIFIABLE and non-binding.",
+            "OBSERVED_FACT": [
+              "EV:LIVE-C_17-0003:all:gates",
+              "EV:LIVE-C_17-0001:all:search",
+              "EV:LIVE-C_17-0002:all:search",
+              "EV:LIVE-C_17-0003:all:data",
+              "EV:LIVE-C_17-0003:all:search",
+              "EV:champion"
+            ],
+            "skill_decision": {
+              "choice": "DECLINE_INDUCTION",
+              "reason": "Both prior exponent changes (0.5 and -1.0) were rejected with negative paired NDCG@10 on all seeds, and the current 1.0 run also failed; no prior record supports a successful induction."
+            }
+          },
+          "cited_experiments": [],
+          "skills": {
+            "candidates": [],
+            "claimed": [],
+            "requested": false,
+            "visible": null
+          },
+          "offline_compatibility": {
+            "eligible": true,
+            "prior": [
+              2,
+              1
+            ]
+          },
+          "action_status": [
+            "OK",
+            "SUBMITTED"
+          ],
+          "confirm_count": 0,
+          "paired_wins": {
+            "Hit@10": 0,
+            "NDCG@10": 0,
+            "Recall@10": 0,
+            "frequency": 3,
+            "gradient_mean": 3,
+            "head": 0,
+            "tail": 3
+          }
+        }
+      ],
+      "reason": "SEARCH_SPACE_EXHAUSTED",
+      "source_sha256": "ad8846a43046acc7ddbdf773a5b77c53fc253000f3ebd68b2155bcfdf5fe1af5",
+      "knowledge_sha256": "755ded8c22ba8644d29e3c8869508138be082e4904f661e634533eec60bd3591"
+    }
+  },
+  "seal": "9f90db12f1c4cfb25a1c5e47c03d008feae7f5622c996842eddb86f701b15e77",
+  "report_sha256": "0e1ec1773e103e3b9f21fb79763f236f817099fb94f199ea3584b258110b6f6e",
+  "outcome": {
+    "induction_basis": "MEASURED",
+    "induction": "DECLINE_INDUCTION",
+    "induction_decision": {
+      "choice": "DECLINE_INDUCTION",
+      "reason": "Both prior exponent changes (0.5 and -1.0) were rejected with negative paired NDCG@10 on all seeds, and the current 1.0 run also failed; no prior record supports a successful induction."
+    },
+    "validation_phase": "NOT_STARTED",
+    "study_decision": "NO_CANDIDATE",
+    "validation_reason": "no eligible induction at the frozen boundary",
+    "validation_comparison": {
+      "arms": {},
+      "comparable": false,
+      "difference_B_minus_A": null
+    },
+    "followup": [],
+    "skill_opportunities": {
+      "declared": 0,
+      "declared_and_measured": 0,
+      "delivered": 0,
+      "measured": 0,
+      "multiple_choices": 0,
+      "remaining_contrasts": 0,
+      "rounds": 0,
+      "status": "NOT_VALIDATED"
+    },
+    "stop_reason": "SEARCH_SPACE_EXHAUSTED"
+  },
+  "control": {
+    "checked_children": 105,
+    "launcher_exit": 0,
+    "automatic_retries": 0,
+    "external_controls_attested": false
+  }
+}
