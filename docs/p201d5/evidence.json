@@ -1,0 +1,457 @@
+{
+  "pin": "b5dfee0ba5da4723a3c1349fe95ed8c54eeda03ebcb63cd5680c62e4e95120c7",
+  "source": "70f1765e599e7e464be736651ad25108a8216271189b462be75fce28649ccb15",
+  "space": "bpr-single-v1",
+  "synthetic": true,
+  "real_posts": 0,
+  "real_cny": 0,
+  "choices": [
+    {
+      "file": "sampler.json",
+      "variable": "NEGATIVE_SAMPLING_EXPONENT",
+      "value": -1.0
+    },
+    {
+      "file": "sampler.json",
+      "variable": "NEGATIVE_SAMPLING_EXPONENT",
+      "value": 0.0
+    },
+    {
+      "file": "sampler.json",
+      "variable": "NEGATIVE_SAMPLING_EXPONENT",
+      "value": 0.5
+    },
+    {
+      "file": "sampler.json",
+      "variable": "NEGATIVE_SAMPLING_EXPONENT",
+      "value": 1.0
+    },
+    {
+      "file": "bpr_mf.py",
+      "variable": "DIM",
+      "value": 16
+    },
+    {
+      "file": "bpr_mf.py",
+      "variable": "DIM",
+      "value": 32
+    },
+    {
+      "file": "bpr_mf.py",
+      "variable": "DIM",
+      "value": 64
+    },
+    {
+      "file": "bpr_mf.py",
+      "variable": "DIM",
+      "value": 96
+    },
+    {
+      "file": "bpr_mf.py",
+      "variable": "INIT_STD",
+      "value": 0.01
+    },
+    {
+      "file": "bpr_mf.py",
+      "variable": "INIT_STD",
+      "value": 0.03
+    },
+    {
+      "file": "bpr_mf.py",
+      "variable": "INIT_STD",
+      "value": 0.05
+    },
+    {
+      "file": "bpr_mf.py",
+      "variable": "INIT_STD",
+      "value": 0.1
+    }
+  ],
+  "batches": {
+    "u5a": {
+      "report": "runs/u5a/test_d5_cycle_False_0/report/development.json",
+      "report_sha256": "6d948914ecc8fdcbae31514138fa1dd1a6c4991307c0d53b6bf14629a6393ee6",
+      "batch": "c6be37e97eaa48d0c3f9b46d6c2ca7b07a427d9e1b4ea9765f55938da735f784",
+      "seal_sha256": "a60f6a5138a8940fe484a1c989e00f75126257252876696bbdf146077fa09511",
+      "simulated_calls": 20,
+      "induction_decision": "REQUEST_INDUCTION",
+      "induction": "INCOMPATIBLE_PAIRED_EVIDENCE",
+      "study_decision": "NO_CANDIDATE",
+      "validation": "NOT_STARTED",
+      "stop_reason": "CONSECUTIVE_UNINFORMATIVE",
+      "skill_opportunities": {
+        "declared": 0,
+        "declared_and_measured": 0,
+        "delivered": 0,
+        "measured": 0,
+        "multiple_choices": 3,
+        "remaining_contrasts": 6,
+        "rounds": 3,
+        "status": "NOT_VALIDATED"
+      },
+      "difference": null,
+      "arms": {
+        "main": {
+          "calls": 20,
+          "rounds": [
+            {
+              "i": 0,
+              "parent": null,
+              "choices": 0,
+              "target": null,
+              "parameters": 1312,
+              "decision": "BASELINE",
+              "search": 3,
+              "confirm": 3,
+              "advice_delivered": false
+            },
+            {
+              "i": 1,
+              "parent": 0,
+              "choices": 9,
+              "target": {
+                "file": "bpr_mf.py",
+                "value": 16,
+                "variable": "DIM"
+              },
+              "parameters": 656,
+              "decision": "REJECTED",
+              "search": 3,
+              "confirm": 0,
+              "advice_delivered": false
+            },
+            {
+              "i": 2,
+              "parent": 0,
+              "choices": 8,
+              "target": {
+                "file": "bpr_mf.py",
+                "value": 0.03,
+                "variable": "INIT_STD"
+              },
+              "parameters": 1312,
+              "decision": "REJECTED",
+              "search": 3,
+              "confirm": 0,
+              "advice_delivered": false
+            },
+            {
+              "i": 3,
+              "parent": 0,
+              "choices": 7,
+              "target": {
+                "file": "sampler.json",
+                "value": 0.5,
+                "variable": "NEGATIVE_SAMPLING_EXPONENT"
+              },
+              "parameters": 1312,
+              "decision": "REJECTED",
+              "search": 3,
+              "confirm": 3,
+              "advice_delivered": false
+            },
+            {
+              "i": 4,
+              "parent": 0,
+              "choices": 6,
+              "target": null,
+              "parameters": 0,
+              "decision": "SKIPPED",
+              "search": 0,
+              "confirm": 0,
+              "advice_delivered": false
+            },
+            {
+              "i": 5,
+              "parent": 0,
+              "choices": 6,
+              "target": null,
+              "parameters": 0,
+              "decision": "SKIPPED",
+              "search": 0,
+              "confirm": 0,
+              "advice_delivered": false
+            },
+            {
+              "i": 6,
+              "parent": 0,
+              "choices": 6,
+              "target": null,
+              "parameters": 0,
+              "decision": "SKIPPED",
+              "search": 0,
+              "confirm": 0,
+              "advice_delivered": false
+            }
+          ],
+          "seeds": [
+            42,
+            43,
+            44
+          ]
+        }
+      }
+    },
+    "u5c": {
+      "report": "runs/u5c/test_d5_cycle_True_0/report/development.json",
+      "report_sha256": "0b70340b76d8f771e7ab95e3309c4106f512d79825d26e246e1823daa613e7aa",
+      "batch": "ffb5eca35cd6ca3ce6625d7c6d5dec833e9282147cfc876e4a02cbd9aed7bb6d",
+      "seal_sha256": "5243741beb03f56f18aba291a92a6ea74acb406832b7ece320d9672531121ef9",
+      "simulated_calls": 45,
+      "induction_decision": "REQUEST_INDUCTION",
+      "induction": "CANDIDATE",
+      "study_decision": "REJECTED",
+      "validation": "PUBLISHED",
+      "stop_reason": "CONSECUTIVE_UNINFORMATIVE",
+      "skill_opportunities": {
+        "declared": 0,
+        "declared_and_measured": 0,
+        "delivered": 0,
+        "measured": 0,
+        "multiple_choices": 3,
+        "remaining_contrasts": 6,
+        "rounds": 3,
+        "status": "NOT_VALIDATED"
+      },
+      "difference": {
+        "duplicate_experiment_rate": 0.0,
+        "execution_success_rate": 0.0,
+        "experiment_success_rate": 0.0,
+        "hypothesis_quality": 0.0,
+        "improvement_per_gpu_hour": 0.0,
+        "net_validation_gain": 0.0
+      },
+      "arms": {
+        "main": {
+          "calls": 21,
+          "rounds": [
+            {
+              "i": 0,
+              "parent": null,
+              "choices": 0,
+              "target": null,
+              "parameters": 1312,
+              "decision": "BASELINE",
+              "search": 3,
+              "confirm": 3,
+              "advice_delivered": false
+            },
+            {
+              "i": 1,
+              "parent": 0,
+              "choices": 9,
+              "target": {
+                "file": "sampler.json",
+                "value": 1.0,
+                "variable": "NEGATIVE_SAMPLING_EXPONENT"
+              },
+              "parameters": 1312,
+              "decision": "REJECTED",
+              "search": 3,
+              "confirm": 0,
+              "advice_delivered": false
+            },
+            {
+              "i": 2,
+              "parent": 0,
+              "choices": 8,
+              "target": {
+                "file": "sampler.json",
+                "value": -1.0,
+                "variable": "NEGATIVE_SAMPLING_EXPONENT"
+              },
+              "parameters": 1312,
+              "decision": "REJECTED",
+              "search": 3,
+              "confirm": 0,
+              "advice_delivered": false
+            },
+            {
+              "i": 3,
+              "parent": 0,
+              "choices": 7,
+              "target": {
+                "file": "bpr_mf.py",
+                "value": 64,
+                "variable": "DIM"
+              },
+              "parameters": 2624,
+              "decision": "REJECTED",
+              "search": 3,
+              "confirm": 3,
+              "advice_delivered": false
+            },
+            {
+              "i": 4,
+              "parent": 0,
+              "choices": 6,
+              "target": null,
+              "parameters": 0,
+              "decision": "SKIPPED",
+              "search": 0,
+              "confirm": 0,
+              "advice_delivered": false
+            },
+            {
+              "i": 5,
+              "parent": 0,
+              "choices": 6,
+              "target": null,
+              "parameters": 0,
+              "decision": "SKIPPED",
+              "search": 0,
+              "confirm": 0,
+              "advice_delivered": false
+            },
+            {
+              "i": 6,
+              "parent": 0,
+              "choices": 6,
+              "target": null,
+              "parameters": 0,
+              "decision": "SKIPPED",
+              "search": 0,
+              "confirm": 0,
+              "advice_delivered": false
+            }
+          ],
+          "seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "A": {
+          "calls": 12,
+          "rounds": [
+            {
+              "i": 0,
+              "parent": null,
+              "choices": 0,
+              "target": null,
+              "parameters": 1312,
+              "decision": "BASELINE",
+              "search": 2,
+              "confirm": 2,
+              "advice_delivered": false
+            },
+            {
+              "i": 1,
+              "parent": 0,
+              "choices": 9,
+              "target": {
+                "file": "bpr_mf.py",
+                "value": 16,
+                "variable": "DIM"
+              },
+              "parameters": 656,
+              "decision": "REJECTED",
+              "search": 2,
+              "confirm": 0,
+              "advice_delivered": false
+            },
+            {
+              "i": 2,
+              "parent": 0,
+              "choices": 8,
+              "target": {
+                "file": "bpr_mf.py",
+                "value": 0.03,
+                "variable": "INIT_STD"
+              },
+              "parameters": 1312,
+              "decision": "REJECTED",
+              "search": 2,
+              "confirm": 0,
+              "advice_delivered": false
+            },
+            {
+              "i": 3,
+              "parent": 0,
+              "choices": 7,
+              "target": {
+                "file": "bpr_mf.py",
+                "value": 64,
+                "variable": "DIM"
+              },
+              "parameters": 2624,
+              "decision": "REJECTED",
+              "search": 2,
+              "confirm": 0,
+              "advice_delivered": false
+            }
+          ],
+          "seeds": [
+            1042,
+            1043
+          ]
+        },
+        "B": {
+          "calls": 12,
+          "rounds": [
+            {
+              "i": 0,
+              "parent": null,
+              "choices": 0,
+              "target": null,
+              "parameters": 1312,
+              "decision": "BASELINE",
+              "search": 2,
+              "confirm": 2,
+              "advice_delivered": false
+            },
+            {
+              "i": 1,
+              "parent": 0,
+              "choices": 9,
+              "target": {
+                "file": "bpr_mf.py",
+                "value": 16,
+                "variable": "DIM"
+              },
+              "parameters": 656,
+              "decision": "REJECTED",
+              "search": 2,
+              "confirm": 0,
+              "advice_delivered": true
+            },
+            {
+              "i": 2,
+              "parent": 0,
+              "choices": 8,
+              "target": {
+                "file": "bpr_mf.py",
+                "value": 0.03,
+                "variable": "INIT_STD"
+              },
+              "parameters": 1312,
+              "decision": "REJECTED",
+              "search": 2,
+              "confirm": 0,
+              "advice_delivered": true
+            },
+            {
+              "i": 3,
+              "parent": 0,
+              "choices": 7,
+              "target": {
+                "file": "bpr_mf.py",
+                "value": 64,
+                "variable": "DIM"
+              },
+              "parameters": 2624,
+              "decision": "REJECTED",
+              "search": 2,
+              "confirm": 0,
+              "advice_delivered": true
+            }
+          ],
+          "seeds": [
+            1042,
+            1043
+          ]
+        }
+      }
+    }
+  }
+}

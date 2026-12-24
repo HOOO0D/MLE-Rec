@@ -1,0 +1,2638 @@
+{
+  "version": "P20.1-D5",
+  "batch": "df9b85ea1eb90ff396b15f4e2a948751012cfdd09dabe68c016edf9b463777e1",
+  "source": "b5dfee0ba5da4723a3c1349fe95ed8c54eeda03ebcb63cd5680c62e4e95120c7",
+  "launcher": "040e3ef5d3094f608769f9612cb10d08a7b3532402d6efbda62778d4a44abab8",
+  "sealed": true,
+  "totals": {
+    "calls": 23,
+    "known_tokens": 75216,
+    "guarded_cny": 0.189768,
+    "estimated_cny": 0.08384528,
+    "unknown": 0,
+    "overrun": 0,
+    "reserved_calls": 0,
+    "blocked": false,
+    "global_cny": 14.501888,
+    "input_tokens": 68660,
+    "output_tokens": 6556,
+    "cache_hit_tokens": 11264,
+    "cache_miss_tokens": 57396,
+    "sent": 23,
+    "status": {
+      "OK": 23
+    },
+    "cpu_seconds": 586.047,
+    "wall_seconds": 663.9022791385651,
+    "latency_seconds": 47.6897,
+    "models": [
+      "deepseek-flash"
+    ],
+    "by_role": {
+      "main": 23
+    },
+    "bands": {
+      "peak": {
+        "calls": 0,
+        "estimated_cny": 0.0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 0
+      },
+      "off_peak": {
+        "calls": 23,
+        "estimated_cny": 0.08384528,
+        "input_tokens": 68660,
+        "output_tokens": 6556,
+        "cache_hit_tokens": 11264,
+        "cache_miss_tokens": 57396
+      }
+    }
+  },
+  "receipts_sha256": "772a036771a0378e3e1ca49ad05f6c3191f686a8c0961f34cdf7b45744fa056b",
+  "branches": {
+    "main": {
+      "status": "COMPLETED",
+      "champion": 4,
+      "active": null,
+      "archived": 7,
+      "rounds": [
+        {
+          "iteration": 0,
+          "phase": "COMPLETED",
+          "parent": null,
+          "decision": "BASELINE",
+          "failure": null,
+          "exponent": 0.0,
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "PASS"
+          },
+          "failed_checks": {},
+          "calls": [],
+          "per_seed": {
+            "42": {
+              "Hit@10": 0.18404255319148935,
+              "NDCG@10": 0.06473944873295089,
+              "Recall@10": 0.10637453562985479,
+              "frequency": 44.02204043628625,
+              "gradient_mean": 0.03204431138040297,
+              "head": 0.18992932862190812,
+              "tail": 0.031788079470198675
+            },
+            "43": {
+              "Hit@10": 0.18617021276595744,
+              "NDCG@10": 0.06585280584305142,
+              "Recall@10": 0.10635891590678825,
+              "frequency": 43.92205994502084,
+              "gradient_mean": 0.03174302751891015,
+              "head": 0.18462897526501768,
+              "tail": 0.04370860927152318
+            },
+            "44": {
+              "Hit@10": 0.18723404255319148,
+              "NDCG@10": 0.0636817587455196,
+              "Recall@10": 0.11047239108409321,
+              "frequency": 43.81853507138423,
+              "gradient_mean": 0.03180134834758378,
+              "head": 0.18992932862190812,
+              "tail": 0.039735099337748346
+            }
+          },
+          "means": {
+            "Hit@10": 0.18581560283687945,
+            "NDCG@10": 0.06475800444050729,
+            "Recall@10": 0.10773528087357875,
+            "frequency": 43.920878484230435,
+            "gradient_mean": 0.031862895748965635,
+            "head": 0.1881625441696113,
+            "tail": 0.03841059602649007
+          },
+          "action_status": [],
+          "confirm_count": 3,
+          "change": null,
+          "settings": {
+            "bpr_mf.py": {
+              "DIM": 32,
+              "INIT_STD": 0.1
+            }
+          },
+          "parameters": 83648,
+          "skill_exposure": false
+        },
+        {
+          "iteration": 1,
+          "phase": "COMPLETED",
+          "parent": 0,
+          "decision": "REJECTED",
+          "failure": "PERFORMANCE_FAILURE",
+          "exponent": 0.5,
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "FAIL"
+          },
+          "failed_checks": {
+            "G4": [
+              "paired_search"
+            ]
+          },
+          "calls": [
+            {
+              "id": 1,
+              "stage": "action",
+              "body_sha256": "9435355d30697f3b9f53f70f632c41281a9b461f4e11057af8d5e58f85787d92",
+              "body_bytes": 7679,
+              "status": "OK",
+              "failure_code": null,
+              "http_status": 200,
+              "finish_reason": "stop",
+              "settlement": "ESTIMATED",
+              "input_tokens": 1887,
+              "output_tokens": 42,
+              "cache_hit_tokens": 0,
+              "cache_miss_tokens": 1887,
+              "estimated_cny": 0.002055,
+              "band": "off_peak",
+              "latency_ms": 1020.36,
+              "model": "deepseek-flash",
+              "reported_model": "deepseek-flash",
+              "sent": true,
+              "directory": [],
+              "action": "diagnose",
+              "result": "OK",
+              "choices": [
+                1,
+                3,
+                4,
+                5,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "memory": [],
+              "skills": 0,
+              "cited": [
+                "EV:champion"
+              ],
+              "tools": [
+                "submit",
+                "abstain",
+                "memory",
+                "diagnose",
+                "compare",
+                "skills"
+              ],
+              "recent": 0,
+              "purpose": "Diagnose the Champion baseline to identify which component limits NDCG@10 before choosing an intervention."
+            },
+            {
+              "id": 2,
+              "stage": "action",
+              "body_sha256": "54452278c26a0c602cb1b18b3e4a58d3fc3e8d31c0726dbc946217925e0f6557",
+              "body_bytes": 12239,
+              "status": "OK",
+              "failure_code": null,
+              "http_status": 200,
+              "finish_reason": "stop",
+              "settlement": "ESTIMATED",
+              "input_tokens": 3392,
+              "output_tokens": 687,
+              "cache_hit_tokens": 512,
+              "cache_miss_tokens": 2880,
+              "estimated_cny": 0.00563824,
+              "band": "off_peak",
+              "latency_ms": 3349.93,
+              "model": "deepseek-flash",
+              "reported_model": "deepseek-flash",
+              "sent": true,
+              "directory": [],
+              "action": "submit",
+              "result": "SUBMITTED",
+              "choices": [
+                1,
+                3,
+                4,
+                5,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "memory": [],
+              "skills": 0,
+              "cited": [
+                "EV:champion",
+                "EV:action:cc28020730cc2b758a714bce"
+              ],
+              "tools": [
+                "submit",
+                "abstain",
+                "memory",
+                "diagnose",
+                "compare",
+                "skills"
+              ],
+              "recent": 0,
+              "purpose": "Test whether frequency-weighted negative sampling improves tail-item recall and paired Search NDCG@10.",
+              "change_id": 3
+            },
+            {
+              "id": 3,
+              "stage": "reflection",
+              "body_sha256": "e06270ee219b9b3b315dd5f3f2f216ae1aa6f67dfb27d13ae711b73a64cdca79",
+              "body_bytes": 9472,
+              "status": "OK",
+              "failure_code": null,
+              "http_status": 200,
+              "finish_reason": "stop",
+              "settlement": "ESTIMATED",
+              "input_tokens": 2833,
+              "output_tokens": 306,
+              "cache_hit_tokens": 0,
+              "cache_miss_tokens": 2833,
+              "estimated_cny": 0.004057,
+              "band": "off_peak",
+              "latency_ms": 3337.88,
+              "model": "deepseek-flash",
+              "reported_model": "deepseek-flash",
+              "sent": true,
+              "feedback_hash": "6ce176249e66af14698eb3a0f2e52198db9f6d2ac8aa9a67a8f21efeb9e9532d",
+              "prior": [],
+              "paired": true,
+              "search_pass": false,
+              "may_learn": false,
+              "evidence": {
+                "1": "EV:LIVE-C_17-0001:all:gates",
+                "2": "EV:LIVE-C_17-0001:all:data",
+                "3": "EV:LIVE-C_17-0001:all:search",
+                "4": "EV:champion"
+              },
+              "diagnostic_count": 0,
+              "recent": 0,
+              "retrieved": false
+            }
+          ],
+          "per_seed": {
+            "42": {
+              "Hit@10": 0.17659574468085107,
+              "NDCG@10": 0.05867395429303654,
+              "Recall@10": 0.09931568726781492,
+              "frequency": 83.37663474328279,
+              "gradient_mean": 0.04094591792548597,
+              "head": 0.15371024734982333,
+              "tail": 0.051655629139072845
+            },
+            "43": {
+              "Hit@10": 0.1851063829787234,
+              "NDCG@10": 0.06074256440207406,
+              "Recall@10": 0.10229398851739277,
+              "frequency": 83.29681032189411,
+              "gradient_mean": 0.0405158205325784,
+              "head": 0.16342756183745583,
+              "tail": 0.06754966887417219
+            },
+            "44": {
+              "Hit@10": 0.16702127659574467,
+              "NDCG@10": 0.054513587038482886,
+              "Recall@10": 0.09294157379263762,
+              "frequency": 83.3649623126718,
+              "gradient_mean": 0.04061016360085792,
+              "head": 0.14840989399293286,
+              "tail": 0.04900662251655629
+            }
+          },
+          "means": {
+            "Hit@10": 0.17624113475177305,
+            "NDCG@10": 0.05797670191119783,
+            "Recall@10": 0.09818374985928176,
+            "frequency": 83.34613579261624,
+            "gradient_mean": 0.040690634019640765,
+            "head": 0.15518256772673733,
+            "tail": 0.05607064017660044
+          },
+          "ndcg_delta": {
+            "42": -0.006065494439914346,
+            "43": -0.00511024144097736,
+            "44": -0.00916817170703671
+          },
+          "mean_delta": -0.006781302529309472,
+          "wins": 0,
+          "hypothesis": {
+            "alternative_explanations": [
+              "Gains could come from random seed variance rather than the sampling exponent.",
+              "Tail recall may remain limited by embedding capacity or initialization rather than negative sampling."
+            ],
+            "assumptions": [
+              "The sampler exponent is applied only to unseen negative items as specified.",
+              "All other training settings remain identical to the Champion."
+            ],
+            "evidence_ids": [
+              "EV:champion",
+              "EV:action:cc28020730cc2b758a714bce"
+            ],
+            "falsification_conditions": [
+              "Search NDCG@10 does not improve by at least 0.001 on at least two seeds.",
+              "Tail recall does not improve or head recall drops materially."
+            ],
+            "observation": "Baseline uses uniform negative sampling (exponent 0.0); tail recall is low (about 0.032-0.044) while head recall is about 0.185-0.190, and Search NDCG@10 is about 0.0648.",
+            "predicted_outcomes": [
+              "Paired Search NDCG@10 increases by at least 0.001 over the Champion on at least two of three seeds.",
+              "Tail-item recall increases relative to the baseline, with no material loss in head recall."
+            ],
+            "proposed_intervention": "Set NEGATIVE_SAMPLING_EXPONENT to 0.5 in sampler.json while keeping DIM, INIT_STD, optimizer, loss, and all other parent settings unchanged.",
+            "suspected_mechanism": "Weighting unseen negatives by training frequency raised to a positive exponent makes frequent items harder negatives, reducing their dominance and forcing the BPR-MF model to better separate less frequent items from popular ones.",
+            "target_component": "NEGATIVE_SAMPLING_EXPONENT",
+            "uncertainty": "The effect may be small or seed-dependent because the sampler changes only negative-item distribution and not the positive-item distribution; too much frequency weighting could also over-penalize head items."
+          },
+          "novelty": {
+            "difference_from_prior_attempts": "No prior experiments are visible; this is the first proposed change from the uniform-sampling Champion.",
+            "justification": "The baseline diagnosis shows a large head-tail recall gap, making frequency-weighted negative sampling a direct and low-cost test of whether negative distribution limits tail performance.",
+            "related_experiment_ids": []
+          },
+          "skills_used": [],
+          "reflection": {
+            "HYPOTHESIS": "A positive frequency exponent may shift the model toward tail items at the cost of head-item ranking and overall NDCG@10; the observed pattern is consistent with a trade-off rather than a net gain, but the mechanism is not directly verified.",
+            "INCONCLUSIVE": "Whether a smaller exponent or a different negative-weighting scheme could improve NDCG@10 while preserving head recall is not established by this single rejected experiment. The mechanism review was NOT_VERIFIABLE, so causal attribution of the tail/head shift to the frequency weighting remains unconfirmed.",
+            "INTERPRETATION": "The tested change (NEGATIVE_SAMPLING_EXPONENT=0.5) was measured on all three seeds and rejected by the Harness with PERFORMANCE_FAILURE; Search threshold was not met (0 wins). Paired NDCG@10, Hit@10 and Recall@10 deltas were negative on every seed, so the predicted improvement was contradicted. Tail recall did rise on all seeds (e.g., seed 42: 0.0318 to 0.0517), but head recall fell on all seeds (e.g., seed 42: 0.1899 to 0.1537), so the prediction of tail gain without material head loss was only partially supported. Engineering gates G0-G3 passed, which is separate from the recorded Harness rejection.",
+            "OBSERVED_FACT": [
+              "EV:LIVE-C_17-0001:all:gates",
+              "EV:LIVE-C_17-0001:all:data",
+              "EV:LIVE-C_17-0001:all:search",
+              "EV:champion"
+            ]
+          },
+          "cited_experiments": [],
+          "skills": {
+            "candidates": [],
+            "claimed": [],
+            "requested": false,
+            "visible": null
+          },
+          "action_status": [
+            "OK",
+            "SUBMITTED"
+          ],
+          "confirm_count": 0,
+          "change": {
+            "file": "sampler.json",
+            "value": 0.5,
+            "variable": "NEGATIVE_SAMPLING_EXPONENT"
+          },
+          "settings": {
+            "bpr_mf.py": {
+              "DIM": 32,
+              "INIT_STD": 0.1
+            }
+          },
+          "parameters": 83648,
+          "skill_exposure": false,
+          "wins_by_metric": {
+            "Hit@10": 0,
+            "NDCG@10": 0,
+            "Recall@10": 0,
+            "frequency": 3,
+            "gradient_mean": 3,
+            "head": 0,
+            "tail": 3
+          },
+          "choices": [
+            1,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "directions": [
+            "DIM",
+            "INIT_STD",
+            "NEGATIVE_SAMPLING_EXPONENT"
+          ],
+          "seeds_ge_0_001": [],
+          "feedback_coverage": {
+            "frequency": [
+              "42",
+              "43",
+              "44"
+            ],
+            "gradient_l2": [
+              "42",
+              "43",
+              "44"
+            ],
+            "head_recall": [
+              "42",
+              "43",
+              "44"
+            ],
+            "tail_recall": [
+              "42",
+              "43",
+              "44"
+            ],
+            "active": [
+              "42",
+              "43",
+              "44"
+            ],
+            "less_active": [
+              "42",
+              "43",
+              "44"
+            ]
+          },
+          "indirect_r3_via_r4": false,
+          "memory_summary_count": 0
+        },
+        {
+          "iteration": 2,
+          "phase": "COMPLETED",
+          "parent": 0,
+          "decision": "REJECTED",
+          "failure": "PERFORMANCE_FAILURE",
+          "exponent": 0.0,
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "FAIL"
+          },
+          "failed_checks": {
+            "G4": [
+              "paired_search"
+            ]
+          },
+          "calls": [
+            {
+              "id": 4,
+              "stage": "action",
+              "body_sha256": "1dbd22e538bd50b652f37b3190eea32c910c9e41b1c9b8c245f96fcecd18a2dd",
+              "body_bytes": 7766,
+              "status": "OK",
+              "failure_code": null,
+              "http_status": 200,
+              "finish_reason": "stop",
+              "settlement": "ESTIMATED",
+              "input_tokens": 1882,
+              "output_tokens": 38,
+              "cache_hit_tokens": 512,
+              "cache_miss_tokens": 1370,
+              "estimated_cny": 0.00153224,
+              "band": "off_peak",
+              "latency_ms": 1344.58,
+              "model": "deepseek-flash",
+              "reported_model": "deepseek-flash",
+              "sent": true,
+              "directory": [
+                "LIVE-C_17-0001"
+              ],
+              "action": "diagnose",
+              "result": "OK",
+              "choices": [
+                1,
+                4,
+                5,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "memory": [],
+              "skills": 0,
+              "cited": [
+                "EV:champion"
+              ],
+              "tools": [
+                "submit",
+                "abstain",
+                "memory",
+                "diagnose",
+                "compare",
+                "skills"
+              ],
+              "recent": 0,
+              "purpose": "Diagnose Champion BPR-MF to identify which parameter change is most informative."
+            },
+            {
+              "id": 5,
+              "stage": "action",
+              "body_sha256": "5b5b9914f5de152ee46da356afb9a073fd3e1c28b9454ea1557d9140b7aa7c25",
+              "body_bytes": 12324,
+              "status": "OK",
+              "failure_code": null,
+              "http_status": 200,
+              "finish_reason": "stop",
+              "settlement": "ESTIMATED",
+              "input_tokens": 3405,
+              "output_tokens": 67,
+              "cache_hit_tokens": 640,
+              "cache_miss_tokens": 2765,
+              "estimated_cny": 0.0030458,
+              "band": "off_peak",
+              "latency_ms": 1374.82,
+              "model": "deepseek-flash",
+              "reported_model": "deepseek-flash",
+              "sent": true,
+              "directory": [
+                "LIVE-C_17-0001"
+              ],
+              "action": "memory",
+              "result": "OK",
+              "choices": [
+                1,
+                4,
+                5,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "memory": [],
+              "skills": 0,
+              "cited": [
+                "EV:champion",
+                "EV:action:68e2e2ff7c6ce1a296b85f3c"
+              ],
+              "tools": [
+                "submit",
+                "abstain",
+                "memory",
+                "diagnose",
+                "compare",
+                "skills"
+              ],
+              "recent": 0,
+              "purpose": "Check prior experiment outcomes relevant to sampling and embedding changes before proposing."
+            },
+            {
+              "id": 6,
+              "stage": "action",
+              "body_sha256": "a0055632dab416c659a9056a08c494f2ba154c3cb30a0330e59f69460a12e57f",
+              "body_bytes": 13111,
+              "status": "OK",
+              "failure_code": null,
+              "http_status": 200,
+              "finish_reason": "stop",
+              "settlement": "ESTIMATED",
+              "input_tokens": 3644,
+              "output_tokens": 608,
+              "cache_hit_tokens": 640,
+              "cache_miss_tokens": 3004,
+              "estimated_cny": 0.0054488,
+              "band": "off_peak",
+              "latency_ms": 3020.31,
+              "model": "deepseek-flash",
+              "reported_model": "deepseek-flash",
+              "sent": true,
+              "directory": [
+                "LIVE-C_17-0001"
+              ],
+              "action": "submit",
+              "result": "SUBMITTED",
+              "choices": [
+                1,
+                4,
+                5,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "memory": [
+                "LIVE-C_17-0001"
+              ],
+              "skills": 0,
+              "cited": [
+                "EV:champion",
+                "EV:action:68e2e2ff7c6ce1a296b85f3c",
+                "EV:memory:a71a66fbdb33f976c7ac"
+              ],
+              "tools": [
+                "submit",
+                "abstain",
+                "memory",
+                "diagnose",
+                "compare",
+                "history",
+                "skills"
+              ],
+              "recent": 0,
+              "purpose": "Test whether a smaller embedding dimension improves paired Search NDCG@10 by reducing overfitting to head items.",
+              "change_id": 5
+            },
+            {
+              "id": 7,
+              "stage": "reflection",
+              "body_sha256": "e7c0ead692487069a45dcc3439c7bd6f4fa96963a15a12765cc42b7cc99221fc",
+              "body_bytes": 9188,
+              "status": "OK",
+              "failure_code": null,
+              "http_status": 200,
+              "finish_reason": "stop",
+              "settlement": "ESTIMATED",
+              "input_tokens": 2768,
+              "output_tokens": 384,
+              "cache_hit_tokens": 128,
+              "cache_miss_tokens": 2640,
+              "estimated_cny": 0.00417856,
+              "band": "off_peak",
+              "latency_ms": 1863.23,
+              "model": "deepseek-flash",
+              "reported_model": "deepseek-flash",
+              "sent": true,
+              "feedback_hash": "31d762e178c7517db775d8457de3e3e01c3816f4267d9bfdd32a24b2a6a6559c",
+              "prior": [],
+              "paired": true,
+              "search_pass": false,
+              "may_learn": false,
+              "evidence": {
+                "1": "EV:LIVE-C_17-0002:all:gates",
+                "2": "EV:LIVE-C_17-0002:all:data",
+                "3": "EV:LIVE-C_17-0002:all:search",
+                "4": "EV:champion"
+              },
+              "diagnostic_count": 0,
+              "recent": 0,
+              "retrieved": false
+            }
+          ],
+          "per_seed": {
+            "42": {
+              "Hit@10": 0.1946808510638298,
+              "NDCG@10": 0.06491891894628886,
+              "Recall@10": 0.11231340763255657,
+              "frequency": 44.02204043628625,
+              "gradient_mean": 0.029446561601188425,
+              "head": 0.2040636042402827,
+              "tail": 0.018543046357615896
+            },
+            "43": {
+              "Hit@10": 0.18723404255319148,
+              "NDCG@10": 0.0652732551435956,
+              "Recall@10": 0.10821470786896319,
+              "frequency": 43.92205994502084,
+              "gradient_mean": 0.029059881007664875,
+              "head": 0.2040636042402827,
+              "tail": 0.026490066225165563
+            },
+            "44": {
+              "Hit@10": 0.1819148936170213,
+              "NDCG@10": 0.05584815816305964,
+              "Recall@10": 0.09830927051671733,
+              "frequency": 43.81853507138423,
+              "gradient_mean": 0.029219699047673253,
+              "head": 0.1881625441696113,
+              "tail": 0.018543046357615896
+            }
+          },
+          "means": {
+            "Hit@10": 0.1879432624113475,
+            "NDCG@10": 0.062013444084314695,
+            "Recall@10": 0.10627912867274569,
+            "frequency": 43.920878484230435,
+            "gradient_mean": 0.029242047218842184,
+            "head": 0.19876325088339222,
+            "tail": 0.02119205298013245
+          },
+          "ndcg_delta": {
+            "42": 0.0001794702133379733,
+            "43": -0.0005795506994558247,
+            "44": -0.007833600582459958
+          },
+          "mean_delta": -0.0027445603561926032,
+          "wins": 1,
+          "hypothesis": {
+            "alternative_explanations": [
+              "Search NDCG@10 may be limited by negative sampling rather than model capacity.",
+              "A smaller dimension could underfit and reduce both head and tail recall."
+            ],
+            "assumptions": [
+              "The frozen gates and paired Search evaluation remain unchanged.",
+              "DIM=16 is a meaningful capacity reduction relative to DIM=32."
+            ],
+            "evidence_ids": [
+              "EV:champion",
+              "EV:action:68e2e2ff7c6ce1a296b85f3c",
+              "EV:memory:a71a66fbdb33f976c7ac"
+            ],
+            "falsification_conditions": [
+              "Search NDCG@10 does not improve by at least 0.001 on at least two seeds.",
+              "Recall@10 or Hit@10 drops materially, indicating underfitting."
+            ],
+            "observation": "Baseline DIM=32 shows low tail recall and modest Search NDCG@10, while positive frequency-weighted negative sampling was rejected.",
+            "predicted_outcomes": [
+              "Search NDCG@10 increases by at least 0.001 over the Champion on at least two seeds.",
+              "Recall@10 and Hit@10 remain stable or improve modestly."
+            ],
+            "proposed_intervention": "Reduce DIM from 32 to 16 in bpr_mf.py while keeping INIT_STD, sampler exponent, optimizer, loss, and all other settings unchanged.",
+            "suspected_mechanism": "A smaller embedding dimension may regularize the BPR-MF model, reducing overfitting to frequent head items and improving generalization on paired Search NDCG@10.",
+            "target_component": "DIM",
+            "uncertainty": "The effect may be small or negative if DIM=32 is already near the capacity optimum for this dataset."
+          },
+          "novelty": {
+            "difference_from_prior_attempts": "The prior attempt changed negative sampling exponent to 0.5 and was rejected; this proposal instead tests model capacity via DIM=16.",
+            "justification": "Capacity regularization is a distinct intervention from negative-sampling reweighting and directly tests whether overfitting limits paired Search NDCG@10.",
+            "related_experiment_ids": [
+              "LIVE-C_17-0001"
+            ]
+          },
+          "skills_used": [],
+          "reflection": {
+            "HYPOTHESIS": "Reducing embedding dimension from 32 to 16 may shift performance toward head items and away from tail items, with inconsistent NDCG@10 effects across seeds; the observed pattern is compatible with reduced capacity rather than improved generalization, but the mechanism remains unverified.",
+            "INCONCLUSIVE": "Whether the head-versus-tail recall shift is caused by the dimension change cannot be determined from these aggregates. The single-seed NDCG@10 decline on seed 44 and the overall mean NDCG@10 decrease (-0.00274) leave the regularization hypothesis unsupported; no claim about causation or about untested dimensions is warranted.",
+            "INTERPRETATION": "The DIM=16 run passed all visible engineering gates (G0-G3) and Search qualification was not met (search_threshold_met=false); the recorded Harness decision is REJECTED with PERFORMANCE_FAILURE. Paired per-seed deltas show NDCG@10 improved on seed 42 (+0.00018) and declined on seeds 43 (-0.00058) and 44 (-0.00783), so the predicted gain of at least 0.001 on at least two seeds was not achieved. Hit@10 and Recall@10 improved on seeds 42 and 43 but dropped on seed 44, so the prediction that secondary metrics remain stable or improve modestly is only partially supported. Tail recall fell on all three seeds relative to parent, while head recall rose on all three, which is consistent with the stated regularization mechanism but does not establish it. Paired diagnostics confirm frequency, gradient_l2, head_recall, tail_recall and activity groups are present for all three seeds in both measured and parent_by_seed, so no per-seed data are missing.",
+            "OBSERVED_FACT": [
+              "EV:LIVE-C_17-0002:all:gates",
+              "EV:LIVE-C_17-0002:all:data",
+              "EV:LIVE-C_17-0002:all:search",
+              "EV:champion"
+            ]
+          },
+          "cited_experiments": [
+            "LIVE-C_17-0001"
+          ],
+          "skills": {
+            "candidates": [],
+            "claimed": [],
+            "requested": false,
+            "visible": null
+          },
+          "action_status": [
+            "OK",
+            "OK",
+            "SUBMITTED"
+          ],
+          "confirm_count": 0,
+          "change": {
+            "file": "bpr_mf.py",
+            "value": 16,
+            "variable": "DIM"
+          },
+          "settings": {
+            "bpr_mf.py": {
+              "DIM": 16,
+              "INIT_STD": 0.1
+            }
+          },
+          "parameters": 41824,
+          "skill_exposure": false,
+          "wins_by_metric": {
+            "Hit@10": 2,
+            "NDCG@10": 1,
+            "Recall@10": 2,
+            "frequency": 0,
+            "gradient_mean": 0,
+            "head": 2,
+            "tail": 0
+          },
+          "choices": [
+            1,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "directions": [
+            "DIM",
+            "INIT_STD",
+            "NEGATIVE_SAMPLING_EXPONENT"
+          ],
+          "seeds_ge_0_001": [],
+          "feedback_coverage": {
+            "frequency": [
+              "42",
+              "43",
+              "44"
+            ],
+            "gradient_l2": [
+              "42",
+              "43",
+              "44"
+            ],
+            "head_recall": [
+              "42",
+              "43",
+              "44"
+            ],
+            "tail_recall": [
+              "42",
+              "43",
+              "44"
+            ],
+            "active": [
+              "42",
+              "43",
+              "44"
+            ],
+            "less_active": [
+              "42",
+              "43",
+              "44"
+            ]
+          },
+          "indirect_r3_via_r4": false,
+          "memory_summary_count": 1
+        },
+        {
+          "iteration": 3,
+          "phase": "COMPLETED",
+          "parent": 0,
+          "decision": "REJECTED",
+          "failure": "PERFORMANCE_FAILURE",
+          "exponent": 0.0,
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "FAIL"
+          },
+          "failed_checks": {
+            "G4": [
+              "paired_search"
+            ]
+          },
+          "calls": [
+            {
+              "id": 8,
+              "stage": "action",
+              "body_sha256": "ed21d32fca544e4e2c9b380a564b6074c16ce2010c1398351d3ed488f6321add",
+              "body_bytes": 7661,
+              "status": "OK",
+              "failure_code": null,
+              "http_status": 200,
+              "finish_reason": "stop",
+              "settlement": "ESTIMATED",
+              "input_tokens": 1853,
+              "output_tokens": 38,
+              "cache_hit_tokens": 896,
+              "cache_miss_tokens": 957,
+              "estimated_cny": 0.00112692,
+              "band": "off_peak",
+              "latency_ms": 737.01,
+              "model": "deepseek-flash",
+              "reported_model": "deepseek-flash",
+              "sent": true,
+              "directory": [
+                "LIVE-C_17-0001",
+                "LIVE-C_17-0002"
+              ],
+              "action": "diagnose",
+              "result": "OK",
+              "choices": [
+                1,
+                4,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "memory": [],
+              "skills": 0,
+              "cited": [
+                "EV:champion"
+              ],
+              "tools": [
+                "submit",
+                "abstain",
+                "memory",
+                "diagnose",
+                "compare",
+                "skills"
+              ],
+              "recent": 0,
+              "purpose": "Diagnose Champion BPR-MF to identify likely bottleneck before choosing one intervention."
+            },
+            {
+              "id": 9,
+              "stage": "action",
+              "body_sha256": "8d873dc7550c14f568d75b6363661ab1af4cef71cf3d125651bd4c4a1a85a443",
+              "body_bytes": 12221,
+              "status": "OK",
+              "failure_code": null,
+              "http_status": 200,
+              "finish_reason": "stop",
+              "settlement": "ESTIMATED",
+              "input_tokens": 3370,
+              "output_tokens": 52,
+              "cache_hit_tokens": 640,
+              "cache_miss_tokens": 2730,
+              "estimated_cny": 0.0029508,
+              "band": "off_peak",
+              "latency_ms": 930.91,
+              "model": "deepseek-flash",
+              "reported_model": "deepseek-flash",
+              "sent": true,
+              "directory": [
+                "LIVE-C_17-0001",
+                "LIVE-C_17-0002"
+              ],
+              "action": "memory",
+              "result": "OK",
+              "choices": [
+                1,
+                4,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "memory": [],
+              "skills": 0,
+              "cited": [
+                "EV:champion",
+                "EV:action:71e1a6cc48d22608b5701d8a"
+              ],
+              "tools": [
+                "submit",
+                "abstain",
+                "memory",
+                "diagnose",
+                "compare",
+                "skills"
+              ],
+              "recent": 0,
+              "purpose": "Check prior experiment outcomes and unresolved questions before choosing an intervention."
+            },
+            {
+              "id": 10,
+              "stage": "action",
+              "body_sha256": "98dedc6fcecec3a17726232ed8ed1ab5fac6124f9a44d92a44dd02fbbc6f052b",
+              "body_bytes": 13643,
+              "status": "OK",
+              "failure_code": null,
+              "http_status": 200,
+              "finish_reason": "stop",
+              "settlement": "ESTIMATED",
+              "input_tokens": 3791,
+              "output_tokens": 660,
+              "cache_hit_tokens": 640,
+              "cache_miss_tokens": 3151,
+              "estimated_cny": 0.0058038,
+              "band": "off_peak",
+              "latency_ms": 2953.09,
+              "model": "deepseek-flash",
+              "reported_model": "deepseek-flash",
+              "sent": true,
+              "directory": [
+                "LIVE-C_17-0001",
+                "LIVE-C_17-0002"
+              ],
+              "action": "submit",
+              "result": "SUBMITTED",
+              "choices": [
+                1,
+                4,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "memory": [
+                "LIVE-C_17-0002",
+                "LIVE-C_17-0001"
+              ],
+              "skills": 0,
+              "cited": [
+                "EV:champion",
+                "EV:action:71e1a6cc48d22608b5701d8a",
+                "EV:memory:917e3a18ffd761e5492c",
+                "EV:memory:a71a66fbdb33f976c7ac"
+              ],
+              "tools": [
+                "submit",
+                "abstain",
+                "memory",
+                "diagnose",
+                "compare",
+                "history",
+                "skills"
+              ],
+              "recent": 0,
+              "purpose": "Test larger embedding capacity to improve paired Search NDCG@10 over the current baseline.",
+              "change_id": 7
+            },
+            {
+              "id": 11,
+              "stage": "reflection",
+              "body_sha256": "5fa453b67c554815b20821698b6f8bc343be973585f8e0393411827d68170778",
+              "body_bytes": 17905,
+              "status": "OK",
+              "failure_code": null,
+              "http_status": 200,
+              "finish_reason": "stop",
+              "settlement": "ESTIMATED",
+              "input_tokens": 5874,
+              "output_tokens": 310,
+              "cache_hit_tokens": 0,
+              "cache_miss_tokens": 5874,
+              "estimated_cny": 0.007114,
+              "band": "off_peak",
+              "latency_ms": 2425.67,
+              "model": "deepseek-flash",
+              "reported_model": "deepseek-flash",
+              "sent": true,
+              "feedback_hash": "a916cfd5314d63666a57556d653442d7f49886f20938c1135f946f4f2fa27bc5",
+              "prior": [
+                "LIVE-C_17-0001",
+                "LIVE-C_17-0002"
+              ],
+              "paired": true,
+              "search_pass": false,
+              "may_learn": true,
+              "evidence": {
+                "1": "EV:LIVE-C_17-0003:all:gates",
+                "2": "EV:LIVE-C_17-0001:all:search",
+                "3": "EV:LIVE-C_17-0002:all:search",
+                "4": "EV:LIVE-C_17-0003:all:data",
+                "5": "EV:LIVE-C_17-0003:all:search",
+                "6": "EV:champion"
+              },
+              "diagnostic_count": 0,
+              "recent": 0,
+              "retrieved": false
+            }
+          ],
+          "per_seed": {
+            "42": {
+              "Hit@10": 0.18829787234042553,
+              "NDCG@10": 0.061352000547769,
+              "Recall@10": 0.10670719351570415,
+              "frequency": 44.02204043628625,
+              "gradient_mean": 0.034170385103692726,
+              "head": 0.1855123674911661,
+              "tail": 0.033112582781456956
+            },
+            "43": {
+              "Hit@10": 0.17446808510638298,
+              "NDCG@10": 0.061641953088350694,
+              "Recall@10": 0.10114150624788923,
+              "frequency": 43.92205994502084,
+              "gradient_mean": 0.03410545908961221,
+              "head": 0.1775618374558304,
+              "tail": 0.030463576158940398
+            },
+            "44": {
+              "Hit@10": 0.16808510638297872,
+              "NDCG@10": 0.05542003919363675,
+              "Recall@10": 0.09265324214792299,
+              "frequency": 43.81853507138423,
+              "gradient_mean": 0.03421386159060387,
+              "head": 0.16519434628975266,
+              "tail": 0.030463576158940398
+            }
+          },
+          "means": {
+            "Hit@10": 0.17695035460992906,
+            "NDCG@10": 0.05947133094325215,
+            "Recall@10": 0.10016731397050545,
+            "frequency": 43.920878484230435,
+            "gradient_mean": 0.03416323526130294,
+            "head": 0.17608951707891637,
+            "tail": 0.031346578366445915
+          },
+          "ndcg_delta": {
+            "42": -0.003387448185181885,
+            "43": -0.0042108527547007266,
+            "44": -0.008261719551882846
+          },
+          "mean_delta": -0.005286673497255152,
+          "wins": 0,
+          "hypothesis": {
+            "alternative_explanations": [
+              "Improved score may reflect seed variance rather than capacity.",
+              "Larger DIM may overfit frequent head items and reduce tail recall.",
+              "Optimization or regularization limits may dominate over embedding capacity."
+            ],
+            "assumptions": [
+              "All non-DIM settings remain identical to the parent.",
+              "The same frozen gates and evaluation protocol are used.",
+              "The three seeds are sufficient to detect the minimum delta."
+            ],
+            "evidence_ids": [
+              "EV:champion",
+              "EV:action:71e1a6cc48d22608b5701d8a",
+              "EV:memory:917e3a18ffd761e5492c",
+              "EV:memory:a71a66fbdb33f976c7ac"
+            ],
+            "falsification_conditions": [
+              "Search NDCG@10 fails to improve by at least 0.001 on at least two seeds.",
+              "Any secondary metric shows a consistent material degradation across seeds."
+            ],
+            "observation": "Baseline DIM=32 yields Search NDCG@10 about 0.0648, with head recall near 0.185-0.190 and tail recall near 0.032-0.044; reducing DIM to 16 was rejected.",
+            "predicted_outcomes": [
+              "Search NDCG@10 increases by at least 0.001 over baseline on at least two of three seeds.",
+              "Recall@10 and Hit@10 do not materially degrade."
+            ],
+            "proposed_intervention": "Set DIM to 64 in bpr_mf.py while keeping INIT_STD, sampler exponent, optimizer, loss, and all other parent settings unchanged.",
+            "suspected_mechanism": "Increasing embedding dimension from 32 to 64 may provide enough capacity to separate head and tail item representations, improving ranking quality without changing the sampler or loss.",
+            "target_component": "DIM",
+            "uncertainty": "The gain may be small or absent because the dataset is small and larger embeddings can overfit; seed variance may exceed the minimum delta."
+          },
+          "novelty": {
+            "difference_from_prior_attempts": "Prior attempts tested a smaller DIM=16 and a positive negative-sampling exponent; this tests larger capacity with the sampler unchanged.",
+            "justification": "The rejected DIM=16 result suggests capacity may be limiting, while the sampler change was harmful; testing DIM=64 isolates capacity under the baseline sampler.",
+            "related_experiment_ids": [
+              "LIVE-C_17-0001",
+              "LIVE-C_17-0002"
+            ]
+          },
+          "skills_used": [],
+          "reflection": {
+            "HYPOTHESIS": "Embedding dimension around 32 may already be near the useful capacity for this BPR-MF setup; both larger (64) and smaller (16) dimensions degraded ranking, and the observed gradient_l2 increase at DIM=64 did not translate into better ranking.",
+            "INCONCLUSIVE": "Whether the degradation is due to overfitting, optimization dynamics, or seed variance cannot be determined from these aggregates; no causal claim is made. The mechanism review was not verifiable, and no direct evidence explains why capacity changes hurt.",
+            "INTERPRETATION": "The DIM=64 change was measured on all three seeds and rejected by the Harness: NDCG@10 fell on every seed (paired deltas negative), with mean NDCG@10 -0.0053, Hit@10 -0.0089 and Recall@10 -0.0076. The prior DIM=16 change was also rejected, and the sampler-exponent change was rejected. All engineering gates passed, so the failure is performance, not measurement. Paired diagnostics are present for all seeds, so no missing-data claim applies.",
+            "OBSERVED_FACT": [
+              "EV:LIVE-C_17-0003:all:gates",
+              "EV:LIVE-C_17-0001:all:search",
+              "EV:LIVE-C_17-0002:all:search",
+              "EV:LIVE-C_17-0003:all:data",
+              "EV:LIVE-C_17-0003:all:search",
+              "EV:champion"
+            ],
+            "skill_decision": {
+              "choice": "DECLINE_INDUCTION",
+              "reason": "Two prior capacity changes (DIM=16 and DIM=64) and a sampler change were all rejected with negative paired NDCG@10; the evidence supports no reusable induction beyond avoiding these settings."
+            }
+          },
+          "cited_experiments": [
+            "LIVE-C_17-0001",
+            "LIVE-C_17-0002"
+          ],
+          "skills": {
+            "candidates": [],
+            "claimed": [],
+            "requested": false,
+            "visible": null
+          },
+          "offline_compatibility": {
+            "eligible": false,
+            "prior": [
+              2,
+              1
+            ]
+          },
+          "action_status": [
+            "OK",
+            "OK",
+            "SUBMITTED"
+          ],
+          "confirm_count": 0,
+          "change": {
+            "file": "bpr_mf.py",
+            "value": 64,
+            "variable": "DIM"
+          },
+          "settings": {
+            "bpr_mf.py": {
+              "DIM": 64,
+              "INIT_STD": 0.1
+            }
+          },
+          "parameters": 167296,
+          "skill_exposure": false,
+          "wins_by_metric": {
+            "Hit@10": 1,
+            "NDCG@10": 0,
+            "Recall@10": 1,
+            "frequency": 0,
+            "gradient_mean": 3,
+            "head": 0,
+            "tail": 1
+          },
+          "choices": [
+            1,
+            4,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "directions": [
+            "DIM",
+            "INIT_STD",
+            "NEGATIVE_SAMPLING_EXPONENT"
+          ],
+          "seeds_ge_0_001": [],
+          "feedback_coverage": {
+            "frequency": [
+              "42",
+              "43",
+              "44"
+            ],
+            "gradient_l2": [
+              "42",
+              "43",
+              "44"
+            ],
+            "head_recall": [
+              "42",
+              "43",
+              "44"
+            ],
+            "tail_recall": [
+              "42",
+              "43",
+              "44"
+            ],
+            "active": [
+              "42",
+              "43",
+              "44"
+            ],
+            "less_active": [
+              "42",
+              "43",
+              "44"
+            ]
+          },
+          "indirect_r3_via_r4": false,
+          "memory_summary_count": 2
+        },
+        {
+          "iteration": 4,
+          "phase": "COMPLETED",
+          "parent": 0,
+          "decision": "PROMOTED",
+          "failure": null,
+          "exponent": 0.0,
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "PASS"
+          },
+          "failed_checks": {},
+          "calls": [
+            {
+              "id": 12,
+              "stage": "action",
+              "body_sha256": "d08f49a883df767e54ae199c51c3bc741927da97a79c8e9059025bfe902e139b",
+              "body_bytes": 7556,
+              "status": "OK",
+              "failure_code": null,
+              "http_status": 200,
+              "finish_reason": "stop",
+              "settlement": "ESTIMATED",
+              "input_tokens": 1824,
+              "output_tokens": 60,
+              "cache_hit_tokens": 896,
+              "cache_miss_tokens": 928,
+              "estimated_cny": 0.00118592,
+              "band": "off_peak",
+              "latency_ms": 1035.53,
+              "model": "deepseek-flash",
+              "reported_model": "deepseek-flash",
+              "sent": true,
+              "directory": [
+                "LIVE-C_17-0001",
+                "LIVE-C_17-0002",
+                "LIVE-C_17-0003"
+              ],
+              "action": "memory",
+              "result": "OK",
+              "choices": [
+                1,
+                4,
+                8,
+                9,
+                10,
+                11
+              ],
+              "memory": [],
+              "skills": 0,
+              "cited": [
+                "EV:champion"
+              ],
+              "tools": [
+                "submit",
+                "abstain",
+                "memory",
+                "diagnose",
+                "compare",
+                "skills"
+              ],
+              "recent": 0,
+              "purpose": "Retrieve prior experiment outcomes relevant to negative sampling and initialization choices."
+            },
+            {
+              "id": 13,
+              "stage": "action",
+              "body_sha256": "2985ccc051d8ede657aeaca9417e6d0ab58ad3d2b06ac6f1cbbac084c3986d46",
+              "body_bytes": 9738,
+              "status": "OK",
+              "failure_code": null,
+              "http_status": 200,
+              "finish_reason": "stop",
+              "settlement": "ESTIMATED",
+              "input_tokens": 2468,
+              "output_tokens": 43,
+              "cache_hit_tokens": 640,
+              "cache_miss_tokens": 1828,
+              "estimated_cny": 0.0020128,
+              "band": "off_peak",
+              "latency_ms": 1217.16,
+              "model": "deepseek-flash",
+              "reported_model": "deepseek-flash",
+              "sent": true,
+              "directory": [
+                "LIVE-C_17-0001",
+                "LIVE-C_17-0002",
+                "LIVE-C_17-0003"
+              ],
+              "action": "diagnose",
+              "result": "OK",
+              "choices": [
+                1,
+                4,
+                8,
+                9,
+                10,
+                11
+              ],
+              "memory": [
+                "LIVE-C_17-0002",
+                "LIVE-C_17-0001",
+                "LIVE-C_17-0003"
+              ],
+              "skills": 0,
+              "cited": [
+                "EV:champion"
+              ],
+              "tools": [
+                "submit",
+                "abstain",
+                "memory",
+                "diagnose",
+                "compare",
+                "history",
+                "skills"
+              ],
+              "recent": 0,
+              "purpose": "Diagnose the Champion baseline to identify which component limits Search NDCG@10 before choosing an intervention."
+            },
+            {
+              "id": 14,
+              "stage": "action",
+              "body_sha256": "dca1695699ee6378b92dc42804002c6e4a16cdce7768115c877d71a27fc725bc",
+              "body_bytes": 14171,
+              "status": "OK",
+              "failure_code": null,
+              "http_status": 200,
+              "finish_reason": "stop",
+              "settlement": "ESTIMATED",
+              "input_tokens": 3947,
+              "output_tokens": 721,
+              "cache_hit_tokens": 640,
+              "cache_miss_tokens": 3307,
+              "estimated_cny": 0.0062038,
+              "band": "off_peak",
+              "latency_ms": 3245.46,
+              "model": "deepseek-flash",
+              "reported_model": "deepseek-flash",
+              "sent": true,
+              "directory": [
+                "LIVE-C_17-0001",
+                "LIVE-C_17-0002",
+                "LIVE-C_17-0003"
+              ],
+              "action": "submit",
+              "result": "SUBMITTED",
+              "choices": [
+                1,
+                4,
+                8,
+                9,
+                10,
+                11
+              ],
+              "memory": [
+                "LIVE-C_17-0002",
+                "LIVE-C_17-0001",
+                "LIVE-C_17-0003"
+              ],
+              "skills": 0,
+              "cited": [
+                "EV:champion",
+                "EV:action:cf38bb4addc8b058fd96d5c6",
+                "EV:memory:71178f36b21c43e01da3",
+                "EV:memory:917e3a18ffd761e5492c",
+                "EV:memory:a71a66fbdb33f976c7ac"
+              ],
+              "tools": [
+                "submit",
+                "abstain",
+                "memory",
+                "diagnose",
+                "compare",
+                "history",
+                "skills"
+              ],
+              "recent": 0,
+              "purpose": "Test smaller initialization scale to reduce head overfitting and improve Search NDCG@10.",
+              "change_id": 10
+            },
+            {
+              "id": 15,
+              "stage": "reflection",
+              "body_sha256": "0a1f7a4890c2c0b69371c97fdfba442a343d29c97e8f850a40d9fccbe392a0d9",
+              "body_bytes": 9411,
+              "status": "OK",
+              "failure_code": null,
+              "http_status": 200,
+              "finish_reason": "stop",
+              "settlement": "ESTIMATED",
+              "input_tokens": 2822,
+              "output_tokens": 320,
+              "cache_hit_tokens": 128,
+              "cache_miss_tokens": 2694,
+              "estimated_cny": 0.00397656,
+              "band": "off_peak",
+              "latency_ms": 3032.64,
+              "model": "deepseek-flash",
+              "reported_model": "deepseek-flash",
+              "sent": true,
+              "feedback_hash": "0af42f1cc14e7bd8859ab8f6def119e1a759138b83ca009de3e26d42b6692bc5",
+              "prior": [],
+              "paired": true,
+              "search_pass": true,
+              "may_learn": false,
+              "evidence": {
+                "1": "EV:LIVE-C_17-0004:all:gates",
+                "2": "EV:LIVE-C_17-0004:all:data",
+                "3": "EV:LIVE-C_17-0004:all:search",
+                "4": "EV:champion"
+              },
+              "diagnostic_count": 0,
+              "recent": 0,
+              "retrieved": false
+            }
+          ],
+          "per_seed": {
+            "42": {
+              "Hit@10": 0.1946808510638298,
+              "NDCG@10": 0.06560075414866931,
+              "Recall@10": 0.11336457277946639,
+              "frequency": 44.02204043628625,
+              "gradient_mean": 0.0311344070202919,
+              "head": 0.196113074204947,
+              "tail": 0.031788079470198675
+            },
+            "43": {
+              "Hit@10": 0.1829787234042553,
+              "NDCG@10": 0.06604027174382068,
+              "Recall@10": 0.10673505572441742,
+              "frequency": 43.92205994502084,
+              "gradient_mean": 0.03079011831762497,
+              "head": 0.19257950530035337,
+              "tail": 0.038410596026490065
+            },
+            "44": {
+              "Hit@10": 0.18829787234042553,
+              "NDCG@10": 0.0666704020221037,
+              "Recall@10": 0.11151426882809862,
+              "frequency": 43.81853507138423,
+              "gradient_mean": 0.030681337574218193,
+              "head": 0.19081272084805653,
+              "tail": 0.039735099337748346
+            }
+          },
+          "means": {
+            "Hit@10": 0.18865248226950357,
+            "NDCG@10": 0.06610380930486456,
+            "Recall@10": 0.11053796577732748,
+            "frequency": 43.920878484230435,
+            "gradient_mean": 0.030868620970711688,
+            "head": 0.19316843345111898,
+            "tail": 0.03664459161147903
+          },
+          "ndcg_delta": {
+            "42": 0.0008613054157184247,
+            "43": 0.0001874659007692625,
+            "44": 0.002988643276584102
+          },
+          "mean_delta": 0.001345804864357263,
+          "wins": 3,
+          "hypothesis": {
+            "alternative_explanations": [
+              "Any gain may reflect random seed variance rather than reduced head overfitting.",
+              "A smaller initialization may slow convergence and reduce tail recall without improving Search NDCG@10."
+            ],
+            "assumptions": [
+              "The frozen gates and evaluation protocol remain unchanged.",
+              "Only INIT_STD changes; all other training and sampler settings match the parent."
+            ],
+            "evidence_ids": [
+              "EV:champion",
+              "EV:action:cf38bb4addc8b058fd96d5c6",
+              "EV:memory:71178f36b21c43e01da3",
+              "EV:memory:917e3a18ffd761e5492c",
+              "EV:memory:a71a66fbdb33f976c7ac"
+            ],
+            "falsification_conditions": [
+              "Search NDCG@10 fails to improve by at least 0.001 on at least two of three seeds.",
+              "Recall@10 or Hit@10 shows a consistent material degradation without NDCG@10 gain."
+            ],
+            "observation": "Baseline DIM=32 with INIT_STD=0.1 yields Search NDCG@10 about 0.0648, head recall near 0.185-0.190, and tail recall near 0.032-0.044; both DIM=16 and DIM=64 were rejected, and positive frequency-weighted negative sampling was rejected.",
+            "predicted_outcomes": [
+              "Search NDCG@10 increases by at least 0.001 over the Champion across at least two seeds.",
+              "Head recall remains stable or decreases slightly while tail recall does not materially degrade."
+            ],
+            "proposed_intervention": "Set INIT_STD to 0.03 in bpr_mf.py while keeping DIM=32, sampler exponent 0.0, optimizer, loss, and all other parent settings unchanged.",
+            "suspected_mechanism": "A smaller initialization standard deviation may reduce early overfitting to frequent head items and produce better-conditioned BPR-MF embeddings, improving ranking on the paired Search evaluation.",
+            "target_component": "INIT_STD",
+            "uncertainty": "The effect may be small or seed-dependent because only initialization scale changes and the baseline already converges; the optimal scale could lie between 0.03 and 0.1."
+          },
+          "novelty": {
+            "difference_from_prior_attempts": "Prior attempts changed DIM to 16 or 64 and changed the negative-sampling exponent to 0.5; this proposal changes only initialization scale.",
+            "justification": "Initialization scale is an untested lever that may regularize head-item overfitting without altering model capacity or sampler distribution.",
+            "related_experiment_ids": [
+              "LIVE-C_17-0001",
+              "LIVE-C_17-0002",
+              "LIVE-C_17-0003"
+            ]
+          },
+          "skills_used": [],
+          "reflection": {
+            "HYPOTHESIS": "A smaller initialization standard deviation may improve BPR-MF ranking by reducing early overfitting to frequent head items and yielding better-conditioned embeddings; the observed head/tail recall pattern is consistent with this mechanism but does not establish it.",
+            "INCONCLUSIVE": "The causal mechanism is not directly verifiable from the supplied aggregates, and the single promoted change does not establish whether the gain generalizes beyond these seeds or persists under further tuning.",
+            "INTERPRETATION": "The INIT_STD=0.03 change was promoted by the recorded Harness decision, with all visible gates passing and Search threshold met. Paired NDCG@10 improved on all three seeds (42, 43, 44), and mean deltas were positive for NDCG@10, Hit@10, and Recall@10. The predicted NDCG@10 gain of at least 0.001 on at least two seeds was supported (seeds 42 and 44; seed 43 was positive but below 0.001). The predicted stability of head recall and non-material degradation of tail recall was supported: head recall changed only slightly, and tail recall was unchanged on seed 42, lower on seed 43, and unchanged on seed 44. The falsification conditions were not met. Paired diagnostics are present for all three seeds across frequency, gradient_l2, head_recall, tail_recall, and activity groups, so no missing per-seed measurement is indicated.",
+            "OBSERVED_FACT": [
+              "EV:LIVE-C_17-0004:all:gates",
+              "EV:LIVE-C_17-0004:all:data",
+              "EV:LIVE-C_17-0004:all:search",
+              "EV:champion"
+            ]
+          },
+          "cited_experiments": [
+            "LIVE-C_17-0001",
+            "LIVE-C_17-0002",
+            "LIVE-C_17-0003"
+          ],
+          "skills": {
+            "candidates": [],
+            "claimed": [],
+            "requested": false,
+            "visible": null
+          },
+          "action_status": [
+            "OK",
+            "OK",
+            "SUBMITTED"
+          ],
+          "confirm_count": 3,
+          "change": {
+            "file": "bpr_mf.py",
+            "value": 0.03,
+            "variable": "INIT_STD"
+          },
+          "settings": {
+            "bpr_mf.py": {
+              "DIM": 32,
+              "INIT_STD": 0.03
+            }
+          },
+          "parameters": 83648,
+          "skill_exposure": false,
+          "wins_by_metric": {
+            "Hit@10": 2,
+            "NDCG@10": 3,
+            "Recall@10": 3,
+            "frequency": 0,
+            "gradient_mean": 0,
+            "head": 3,
+            "tail": 0
+          },
+          "choices": [
+            1,
+            4,
+            8,
+            9,
+            10,
+            11
+          ],
+          "directions": [
+            "DIM",
+            "INIT_STD",
+            "NEGATIVE_SAMPLING_EXPONENT"
+          ],
+          "seeds_ge_0_001": [
+            "44"
+          ],
+          "feedback_coverage": {
+            "frequency": [
+              "42",
+              "43",
+              "44"
+            ],
+            "gradient_l2": [
+              "42",
+              "43",
+              "44"
+            ],
+            "head_recall": [
+              "42",
+              "43",
+              "44"
+            ],
+            "tail_recall": [
+              "42",
+              "43",
+              "44"
+            ],
+            "active": [
+              "42",
+              "43",
+              "44"
+            ],
+            "less_active": [
+              "42",
+              "43",
+              "44"
+            ]
+          },
+          "indirect_r3_via_r4": false,
+          "memory_summary_count": 3
+        },
+        {
+          "iteration": 5,
+          "phase": "COMPLETED",
+          "parent": 4,
+          "decision": "REJECTED",
+          "failure": "PERFORMANCE_FAILURE",
+          "exponent": 0.0,
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "FAIL"
+          },
+          "failed_checks": {
+            "G4": [
+              "paired_search"
+            ]
+          },
+          "calls": [
+            {
+              "id": 16,
+              "stage": "action",
+              "body_sha256": "403d0fd93c4a5c4151ddebd61c654adb39b539e36cb5a95d03ad8fdb881182d5",
+              "body_bytes": 8001,
+              "status": "OK",
+              "failure_code": null,
+              "http_status": 200,
+              "finish_reason": "stop",
+              "settlement": "ESTIMATED",
+              "input_tokens": 1965,
+              "output_tokens": 59,
+              "cache_hit_tokens": 640,
+              "cache_miss_tokens": 1325,
+              "estimated_cny": 0.0015738,
+              "band": "off_peak",
+              "latency_ms": 987.78,
+              "model": "deepseek-flash",
+              "reported_model": "deepseek-flash",
+              "sent": true,
+              "directory": [
+                "LIVE-C_17-0001",
+                "LIVE-C_17-0002",
+                "LIVE-C_17-0003",
+                "LIVE-C_17-0004"
+              ],
+              "action": "memory",
+              "result": "OK",
+              "choices": [
+                1,
+                3,
+                4,
+                5,
+                7,
+                8,
+                9,
+                11,
+                12
+              ],
+              "memory": [],
+              "skills": 0,
+              "cited": [
+                "EV:champion"
+              ],
+              "tools": [
+                "submit",
+                "abstain",
+                "memory",
+                "diagnose",
+                "compare",
+                "skills"
+              ],
+              "recent": 0,
+              "purpose": "Retrieve prior experiment outcomes and unresolved questions before choosing an intervention."
+            },
+            {
+              "id": 17,
+              "stage": "action",
+              "body_sha256": "f7f76b33fcdaa4c252e83d1eb0feeff1065e1fc8f2c8486713853a1e018dfe01",
+              "body_bytes": 10192,
+              "status": "OK",
+              "failure_code": null,
+              "http_status": 200,
+              "finish_reason": "stop",
+              "settlement": "ESTIMATED",
+              "input_tokens": 2634,
+              "output_tokens": 38,
+              "cache_hit_tokens": 640,
+              "cache_miss_tokens": 1994,
+              "estimated_cny": 0.0021588,
+              "band": "off_peak",
+              "latency_ms": 1722.92,
+              "model": "deepseek-flash",
+              "reported_model": "deepseek-flash",
+              "sent": true,
+              "directory": [
+                "LIVE-C_17-0001",
+                "LIVE-C_17-0002",
+                "LIVE-C_17-0003",
+                "LIVE-C_17-0004"
+              ],
+              "action": "diagnose",
+              "result": "OK",
+              "choices": [
+                1,
+                3,
+                4,
+                5,
+                7,
+                8,
+                9,
+                11,
+                12
+              ],
+              "memory": [
+                "LIVE-C_17-0001",
+                "LIVE-C_17-0002",
+                "LIVE-C_17-0004"
+              ],
+              "skills": 0,
+              "cited": [
+                "EV:champion"
+              ],
+              "tools": [
+                "submit",
+                "abstain",
+                "memory",
+                "diagnose",
+                "compare",
+                "history",
+                "skills"
+              ],
+              "recent": 0,
+              "purpose": "Diagnose the promoted initialization change to identify remaining head-tail imbalance and next intervention."
+            },
+            {
+              "id": 18,
+              "stage": "action",
+              "body_sha256": "eb12727de34966ca0d0d6a86fe820d82afddb0df9fe1745d25b1af9227bedf92",
+              "body_bytes": 14681,
+              "status": "OK",
+              "failure_code": null,
+              "http_status": 200,
+              "finish_reason": "stop",
+              "settlement": "ESTIMATED",
+              "input_tokens": 4125,
+              "output_tokens": 706,
+              "cache_hit_tokens": 640,
+              "cache_miss_tokens": 3485,
+              "estimated_cny": 0.0063218,
+              "band": "off_peak",
+              "latency_ms": 3226.15,
+              "model": "deepseek-flash",
+              "reported_model": "deepseek-flash",
+              "sent": true,
+              "directory": [
+                "LIVE-C_17-0001",
+                "LIVE-C_17-0002",
+                "LIVE-C_17-0003",
+                "LIVE-C_17-0004"
+              ],
+              "action": "submit",
+              "result": "SUBMITTED",
+              "choices": [
+                1,
+                3,
+                4,
+                5,
+                7,
+                8,
+                9,
+                11,
+                12
+              ],
+              "memory": [
+                "LIVE-C_17-0001",
+                "LIVE-C_17-0002",
+                "LIVE-C_17-0004"
+              ],
+              "skills": 0,
+              "cited": [
+                "EV:champion",
+                "EV:action:ac9754be55af571239b0ba9e",
+                "EV:memory:76b1e4ecb44423d4d07d",
+                "EV:memory:917e3a18ffd761e5492c",
+                "EV:memory:a71a66fbdb33f976c7ac"
+              ],
+              "tools": [
+                "submit",
+                "abstain",
+                "memory",
+                "diagnose",
+                "compare",
+                "history",
+                "skills"
+              ],
+              "recent": 0,
+              "purpose": "Test whether lowering initialization scale further improves Search NDCG@10 without collapsing tail recall.",
+              "change_id": 9
+            },
+            {
+              "id": 19,
+              "stage": "reflection",
+              "body_sha256": "a62b63651ec1a3cc3fb68003374a47e0cf4158d3855d6d6c28148bec5222a95a",
+              "body_bytes": 9335,
+              "status": "OK",
+              "failure_code": null,
+              "http_status": 200,
+              "finish_reason": "stop",
+              "settlement": "ESTIMATED",
+              "input_tokens": 2785,
+              "output_tokens": 280,
+              "cache_hit_tokens": 128,
+              "cache_miss_tokens": 2657,
+              "estimated_cny": 0.00377956,
+              "band": "off_peak",
+              "latency_ms": 1806.76,
+              "model": "deepseek-flash",
+              "reported_model": "deepseek-flash",
+              "sent": true,
+              "feedback_hash": "61e1c52fee57308b691e8679c7d1f72b0be849ca4e46ac97557b1bd9d254e733",
+              "prior": [],
+              "paired": true,
+              "search_pass": false,
+              "may_learn": false,
+              "evidence": {
+                "1": "EV:LIVE-C_17-0005:all:gates",
+                "2": "EV:LIVE-C_17-0005:all:data",
+                "3": "EV:LIVE-C_17-0005:all:search",
+                "4": "EV:champion"
+              },
+              "diagnostic_count": 0,
+              "recent": 0,
+              "retrieved": false
+            }
+          ],
+          "per_seed": {
+            "42": {
+              "Hit@10": 0.18617021276595744,
+              "NDCG@10": 0.0667320486269108,
+              "Recall@10": 0.10795423843296183,
+              "frequency": 44.02204043628625,
+              "gradient_mean": 0.030785050904120145,
+              "head": 0.1881625441696113,
+              "tail": 0.031788079470198675
+            },
+            "43": {
+              "Hit@10": 0.18936170212765957,
+              "NDCG@10": 0.06493941629453225,
+              "Recall@10": 0.1088500506585613,
+              "frequency": 43.92205994502084,
+              "gradient_mean": 0.030556126622996574,
+              "head": 0.19699646643109542,
+              "tail": 0.03708609271523179
+            },
+            "44": {
+              "Hit@10": 0.19361702127659575,
+              "NDCG@10": 0.06472559029527457,
+              "Recall@10": 0.1099387875717663,
+              "frequency": 43.81853507138423,
+              "gradient_mean": 0.030278056518882043,
+              "head": 0.19434628975265017,
+              "tail": 0.038410596026490065
+            }
+          },
+          "means": {
+            "Hit@10": 0.18971631205673758,
+            "NDCG@10": 0.06546568507223921,
+            "Recall@10": 0.10891435888776314,
+            "frequency": 43.920878484230435,
+            "gradient_mean": 0.030539744681999586,
+            "head": 0.19316843345111898,
+            "tail": 0.03576158940397351
+          },
+          "ndcg_delta": {
+            "42": 0.001131294478241493,
+            "43": -0.0011008554492884376,
+            "44": -0.0019448117268291293
+          },
+          "mean_delta": -0.000638124232625358,
+          "wins": 1,
+          "hypothesis": {
+            "alternative_explanations": [
+              "The observed gain may reflect seed variance rather than initialization scale.",
+              "Tail recall may be limited by uniform negative sampling rather than initialization."
+            ],
+            "assumptions": [
+              "Only INIT_STD changes; all other training settings remain fixed.",
+              "The paired Search evaluation and frozen gates remain unchanged."
+            ],
+            "evidence_ids": [
+              "EV:champion",
+              "EV:action:ac9754be55af571239b0ba9e",
+              "EV:memory:76b1e4ecb44423d4d07d",
+              "EV:memory:917e3a18ffd761e5492c",
+              "EV:memory:a71a66fbdb33f976c7ac"
+            ],
+            "falsification_conditions": [
+              "Search NDCG@10 fails to improve by 0.001 on at least two seeds.",
+              "Tail recall or overall Recall@10 declines materially relative to the champion."
+            ],
+            "observation": "Champion INIT_STD=0.03 improved Search NDCG@10 over 0.1, while DIM=16 and positive frequency-weighted negative sampling were rejected; tail recall remains much lower than head recall.",
+            "predicted_outcomes": [
+              "Search NDCG@10 exceeds the champion by at least 0.001 across at least two seeds.",
+              "Tail recall improves or remains stable while head recall does not materially decline."
+            ],
+            "proposed_intervention": "Set INIT_STD to 0.01 in bpr_mf.py while keeping DIM=32, sampler exponent 0.0, optimizer, loss, and all other parent settings unchanged.",
+            "suspected_mechanism": "A smaller initialization scale may reduce early overfitting to frequent head items and preserve more capacity for less frequent items, improving ranking under the frozen BPR objective.",
+            "target_component": "INIT_STD",
+            "uncertainty": "The gain from 0.1 to 0.03 may be a local optimum; 0.01 could underfit or slow convergence within the fixed epoch budget."
+          },
+          "novelty": {
+            "difference_from_prior_attempts": "Prior attempts tested positive negative-sampling exponents, DIM=16, and INIT_STD=0.03; this tests the untried lower initialization scale 0.01 at the promoted dimension.",
+            "justification": "The promoted 0.03 initialization suggests scale sensitivity, so testing 0.01 is a direct, low-cost follow-up that can distinguish a local optimum from a broader regularization benefit.",
+            "related_experiment_ids": [
+              "LIVE-C_17-0001",
+              "LIVE-C_17-0002",
+              "LIVE-C_17-0004"
+            ]
+          },
+          "skills_used": [],
+          "reflection": {
+            "HYPOTHESIS": "The smaller initialization scale did not produce the predicted broad NDCG@10 gain or stable tail recall; any benefit appears seed-dependent and insufficient to meet the promotion threshold. A different regularization or negative-sampling adjustment may be needed to improve tail ranking without sacrificing overall NDCG@10.",
+            "INCONCLUSIVE": "The suspected mechanism linking smaller initialization to reduced head overfitting and improved tail capacity is not established by these aggregates. The observed mixed seed-level deltas and low tail recall do not identify a causal mechanism, and no direct mechanism match was verifiable.",
+            "INTERPRETATION": "The INIT_STD=0.01 candidate passed all visible engineering gates, but the recorded Harness decision was REJECTED for PERFORMANCE_FAILURE. Mean NDCG@10 declined by 0.000638 and Recall@10 by 0.001624, while Hit@10 rose by 0.001064. Only one seed improved NDCG@10, and the search threshold was not met. Paired diagnostics are present for all three seeds, so the null or zero values are measured rather than missing. The dataset is sparse with a 0.2 head-item ratio and 0.8 tail-item ratio, and tail recall is much lower than head recall.",
+            "OBSERVED_FACT": [
+              "EV:LIVE-C_17-0005:all:gates",
+              "EV:LIVE-C_17-0005:all:data",
+              "EV:LIVE-C_17-0005:all:search",
+              "EV:champion"
+            ]
+          },
+          "cited_experiments": [
+            "LIVE-C_17-0001",
+            "LIVE-C_17-0002",
+            "LIVE-C_17-0004"
+          ],
+          "skills": {
+            "candidates": [],
+            "claimed": [],
+            "requested": false,
+            "visible": null
+          },
+          "action_status": [
+            "OK",
+            "OK",
+            "SUBMITTED"
+          ],
+          "confirm_count": 0,
+          "change": {
+            "file": "bpr_mf.py",
+            "value": 0.01,
+            "variable": "INIT_STD"
+          },
+          "settings": {
+            "bpr_mf.py": {
+              "DIM": 32,
+              "INIT_STD": 0.01
+            }
+          },
+          "parameters": 83648,
+          "skill_exposure": false,
+          "wins_by_metric": {
+            "Hit@10": 2,
+            "NDCG@10": 1,
+            "Recall@10": 1,
+            "frequency": 0,
+            "gradient_mean": 0,
+            "head": 2,
+            "tail": 0
+          },
+          "choices": [
+            1,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9,
+            11,
+            12
+          ],
+          "directions": [
+            "DIM",
+            "INIT_STD",
+            "NEGATIVE_SAMPLING_EXPONENT"
+          ],
+          "seeds_ge_0_001": [
+            "42"
+          ],
+          "feedback_coverage": {
+            "frequency": [
+              "42",
+              "43",
+              "44"
+            ],
+            "gradient_l2": [
+              "42",
+              "43",
+              "44"
+            ],
+            "head_recall": [
+              "42",
+              "43",
+              "44"
+            ],
+            "tail_recall": [
+              "42",
+              "43",
+              "44"
+            ],
+            "active": [
+              "42",
+              "43",
+              "44"
+            ],
+            "less_active": [
+              "42",
+              "43",
+              "44"
+            ]
+          },
+          "indirect_r3_via_r4": true,
+          "memory_summary_count": 3
+        },
+        {
+          "iteration": 6,
+          "phase": "COMPLETED",
+          "parent": 4,
+          "decision": "REJECTED",
+          "failure": "PERFORMANCE_FAILURE",
+          "exponent": 0.0,
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "FAIL"
+          },
+          "failed_checks": {
+            "G4": [
+              "paired_search"
+            ]
+          },
+          "calls": [
+            {
+              "id": 20,
+              "stage": "action",
+              "body_sha256": "187f11e02fe1efa7e57f6a3de2908ae35bb778493eff2cf35568869506e30dad",
+              "body_bytes": 7882,
+              "status": "OK",
+              "failure_code": null,
+              "http_status": 200,
+              "finish_reason": "stop",
+              "settlement": "ESTIMATED",
+              "input_tokens": 1928,
+              "output_tokens": 75,
+              "cache_hit_tokens": 896,
+              "cache_miss_tokens": 1032,
+              "estimated_cny": 0.00134992,
+              "band": "off_peak",
+              "latency_ms": 1041.74,
+              "model": "deepseek-flash",
+              "reported_model": "deepseek-flash",
+              "sent": true,
+              "directory": [
+                "LIVE-C_17-0001",
+                "LIVE-C_17-0002",
+                "LIVE-C_17-0003",
+                "LIVE-C_17-0004",
+                "LIVE-C_17-0005"
+              ],
+              "action": "memory",
+              "result": "OK",
+              "choices": [
+                1,
+                3,
+                4,
+                5,
+                7,
+                8,
+                11,
+                12
+              ],
+              "memory": [],
+              "skills": 0,
+              "cited": [
+                "EV:champion"
+              ],
+              "tools": [
+                "submit",
+                "abstain",
+                "memory",
+                "diagnose",
+                "compare",
+                "skills"
+              ],
+              "recent": 0,
+              "purpose": "Retrieve prior experiment outcomes and unresolved questions relevant to sampler and initialization choices."
+            },
+            {
+              "id": 21,
+              "stage": "action",
+              "body_sha256": "f70ad911b403299b0f54862b1e9078bc766f797f74484b823e6cff84b1d44215",
+              "body_bytes": 10073,
+              "status": "OK",
+              "failure_code": null,
+              "http_status": 200,
+              "finish_reason": "stop",
+              "settlement": "ESTIMATED",
+              "input_tokens": 2594,
+              "output_tokens": 35,
+              "cache_hit_tokens": 640,
+              "cache_miss_tokens": 1954,
+              "estimated_cny": 0.0021068,
+              "band": "off_peak",
+              "latency_ms": 747.42,
+              "model": "deepseek-flash",
+              "reported_model": "deepseek-flash",
+              "sent": true,
+              "directory": [
+                "LIVE-C_17-0001",
+                "LIVE-C_17-0002",
+                "LIVE-C_17-0003",
+                "LIVE-C_17-0004",
+                "LIVE-C_17-0005"
+              ],
+              "action": "diagnose",
+              "result": "OK",
+              "choices": [
+                1,
+                3,
+                4,
+                5,
+                7,
+                8,
+                11,
+                12
+              ],
+              "memory": [
+                "LIVE-C_17-0001",
+                "LIVE-C_17-0002",
+                "LIVE-C_17-0004"
+              ],
+              "skills": 0,
+              "cited": [
+                "EV:champion"
+              ],
+              "tools": [
+                "submit",
+                "abstain",
+                "memory",
+                "diagnose",
+                "compare",
+                "history",
+                "skills"
+              ],
+              "recent": 0,
+              "purpose": "Diagnose the current Champion to identify the most informative next intervention."
+            },
+            {
+              "id": 22,
+              "stage": "action",
+              "body_sha256": "244e8ab68be2bd0adf9ca1e94abd2c49f73aec9228a13bb82785a08c08634b1d",
+              "body_bytes": 14563,
+              "status": "OK",
+              "failure_code": null,
+              "http_status": 200,
+              "finish_reason": "stop",
+              "settlement": "ESTIMATED",
+              "input_tokens": 4083,
+              "output_tokens": 707,
+              "cache_hit_tokens": 640,
+              "cache_miss_tokens": 3443,
+              "estimated_cny": 0.0062838,
+              "band": "off_peak",
+              "latency_ms": 5262.8,
+              "model": "deepseek-flash",
+              "reported_model": "deepseek-flash",
+              "sent": true,
+              "directory": [
+                "LIVE-C_17-0001",
+                "LIVE-C_17-0002",
+                "LIVE-C_17-0003",
+                "LIVE-C_17-0004",
+                "LIVE-C_17-0005"
+              ],
+              "action": "submit",
+              "result": "SUBMITTED",
+              "choices": [
+                1,
+                3,
+                4,
+                5,
+                7,
+                8,
+                11,
+                12
+              ],
+              "memory": [
+                "LIVE-C_17-0001",
+                "LIVE-C_17-0002",
+                "LIVE-C_17-0004"
+              ],
+              "skills": 0,
+              "cited": [
+                "EV:champion",
+                "EV:action:d5787fd981b9aa8050bab09d",
+                "EV:memory:76b1e4ecb44423d4d07d",
+                "EV:memory:917e3a18ffd761e5492c",
+                "EV:memory:a71a66fbdb33f976c7ac"
+              ],
+              "tools": [
+                "submit",
+                "abstain",
+                "memory",
+                "diagnose",
+                "compare",
+                "history",
+                "skills"
+              ],
+              "recent": 0,
+              "purpose": "Test whether a larger embedding dimension improves Search NDCG@10 after the promoted smaller initialization.",
+              "change_id": 7
+            },
+            {
+              "id": 23,
+              "stage": "reflection",
+              "body_sha256": "7f67c480def77864064d070aebf15f705fac66388082314aaf56494c6f04a14f",
+              "body_bytes": 9276,
+              "status": "OK",
+              "failure_code": null,
+              "http_status": 200,
+              "finish_reason": "stop",
+              "settlement": "ESTIMATED",
+              "input_tokens": 2786,
+              "output_tokens": 320,
+              "cache_hit_tokens": 128,
+              "cache_miss_tokens": 2658,
+              "estimated_cny": 0.00394056,
+              "band": "off_peak",
+              "latency_ms": 2005.55,
+              "model": "deepseek-flash",
+              "reported_model": "deepseek-flash",
+              "sent": true,
+              "feedback_hash": "1b817156321036387b7ced69439ffb956f0a3c37878f67775a74ce763659e58a",
+              "prior": [],
+              "paired": true,
+              "search_pass": false,
+              "may_learn": false,
+              "evidence": {
+                "1": "EV:LIVE-C_17-0006:all:gates",
+                "2": "EV:LIVE-C_17-0006:all:data",
+                "3": "EV:LIVE-C_17-0006:all:search",
+                "4": "EV:champion"
+              },
+              "diagnostic_count": 0,
+              "recent": 0,
+              "retrieved": false
+            }
+          ],
+          "per_seed": {
+            "42": {
+              "Hit@10": 0.1925531914893617,
+              "NDCG@10": 0.0646333584532593,
+              "Recall@10": 0.107508020938872,
+              "frequency": 44.02204043628625,
+              "gradient_mean": 0.03302852333445612,
+              "head": 0.18639575971731448,
+              "tail": 0.039735099337748346
+            },
+            "43": {
+              "Hit@10": 0.16808510638297872,
+              "NDCG@10": 0.057130467211352676,
+              "Recall@10": 0.09467114150624789,
+              "frequency": 43.92205994502084,
+              "gradient_mean": 0.03217817075767846,
+              "head": 0.16431095406360424,
+              "tail": 0.039735099337748346
+            },
+            "44": {
+              "Hit@10": 0.16914893617021276,
+              "NDCG@10": 0.056742619663238084,
+              "Recall@10": 0.09363728470111449,
+              "frequency": 43.81853507138423,
+              "gradient_mean": 0.032544248925679586,
+              "head": 0.1696113074204947,
+              "tail": 0.039735099337748346
+            }
+          },
+          "means": {
+            "Hit@10": 0.17659574468085104,
+            "NDCG@10": 0.05950214844261668,
+            "Recall@10": 0.09860548238207813,
+            "frequency": 43.920878484230435,
+            "gradient_mean": 0.03258364767260472,
+            "head": 0.17343934040047115,
+            "tail": 0.039735099337748346
+          },
+          "ndcg_delta": {
+            "42": -0.0009673956954100171,
+            "43": -0.008909804532468008,
+            "44": -0.009927782358865614
+          },
+          "mean_delta": -0.0066016608622478795,
+          "wins": 0,
+          "hypothesis": {
+            "alternative_explanations": [
+              "The prior DIM=64 rejection may reflect initialization-driven overfitting rather than insufficient capacity.",
+              "Any change may be seed noise because the required improvement is only 0.001 NDCG@10."
+            ],
+            "assumptions": [
+              "Only DIM changes; INIT_STD remains 0.03 and negative sampling remains uniform.",
+              "The frozen gates and paired Search evaluation remain unchanged."
+            ],
+            "evidence_ids": [
+              "EV:champion",
+              "EV:action:d5787fd981b9aa8050bab09d",
+              "EV:memory:76b1e4ecb44423d4d07d",
+              "EV:memory:917e3a18ffd761e5492c",
+              "EV:memory:a71a66fbdb33f976c7ac"
+            ],
+            "falsification_conditions": [
+              "Reject if Search NDCG@10 does not improve by at least 0.001 over the champion.",
+              "Reject if fewer than two seeds show improvement or if Recall@10 or Hit@10 degrades materially."
+            ],
+            "observation": "The promoted INIT_STD=0.03 run reaches Search NDCG@10 about 0.0661, while DIM=16 was rejected and DIM=32 remains the champion setting.",
+            "predicted_outcomes": [
+              "Search NDCG@10 should exceed 0.0671 if extra capacity helps under the smaller initialization.",
+              "Recall@10 and Hit@10 should improve or remain stable without a large head-only gain."
+            ],
+            "proposed_intervention": "Increase DIM from 32 to 64 in bpr_mf.py while keeping INIT_STD=0.03, uniform negative sampling, optimizer, loss, and all other settings unchanged.",
+            "suspected_mechanism": "With smaller initialization reducing early overfitting, increasing DIM to 64 may provide enough capacity to separate head and tail item factors and improve ranking.",
+            "target_component": "DIM",
+            "uncertainty": "The gain may be small or absent because DIM=64 was previously rejected under INIT_STD=0.1, and the smaller initialization may not change the capacity tradeoff."
+          },
+          "novelty": {
+            "difference_from_prior_attempts": "This tests DIM=64 specifically after the promoted INIT_STD=0.03 change, whereas prior DIM=64 was evaluated under the older initialization and DIM=16 was rejected.",
+            "justification": "The promoted initialization changes the optimization regime, so the capacity intervention is informative relative to repeating sampler or initialization changes.",
+            "related_experiment_ids": [
+              "LIVE-C_17-0002",
+              "LIVE-C_17-0004"
+            ]
+          },
+          "skills_used": [],
+          "reflection": {
+            "HYPOTHESIS": "Under the smaller initialization, DIM=64 does not improve ranking on this dataset; the extra capacity may add noise or overfit rather than better separate head and tail factors. A smaller capacity or regularization-oriented change may be more promising, but this is untested here.",
+            "INCONCLUSIVE": "Whether the mechanism (capacity separating head and tail factors) is correct cannot be verified from these aggregates; the mechanism review is NOT_VERIFIABLE. It is also inconclusive whether the slight gradient increase or head_recall decrease caused the degradation, and whether any intermediate DIM between 32 and 64 would help.",
+            "INTERPRETATION": "The DIM=64 change was measured on all three seeds and rejected by the Harness (decision REJECTED, PERFORMANCE_FAILURE). Paired deltas are negative on NDCG@10, Recall@10 and Hit@10 for every seed, so the predicted Search NDCG@10 improvement above 0.0671 and the requirement of at least two improving seeds were both contradicted. Engineering gates G0-G3 passed, but Search threshold was not met (search_threshold_met=false, wins=0). Paired diagnostics are present for all seeds, so the negative result is measured, not missing data. Gradient L2 rose slightly versus parent on all seeds, and head_recall fell while tail_recall was roughly flat or slightly higher; these are descriptive co-occurrences only, not causal evidence.",
+            "OBSERVED_FACT": [
+              "EV:LIVE-C_17-0006:all:gates",
+              "EV:LIVE-C_17-0006:all:data",
+              "EV:LIVE-C_17-0006:all:search",
+              "EV:champion"
+            ]
+          },
+          "cited_experiments": [
+            "LIVE-C_17-0001",
+            "LIVE-C_17-0002",
+            "LIVE-C_17-0004"
+          ],
+          "skills": {
+            "candidates": [],
+            "claimed": [],
+            "requested": false,
+            "visible": null
+          },
+          "action_status": [
+            "OK",
+            "OK",
+            "SUBMITTED"
+          ],
+          "confirm_count": 0,
+          "change": {
+            "file": "bpr_mf.py",
+            "value": 64,
+            "variable": "DIM"
+          },
+          "settings": {
+            "bpr_mf.py": {
+              "DIM": 64,
+              "INIT_STD": 0.03
+            }
+          },
+          "parameters": 167296,
+          "skill_exposure": false,
+          "wins_by_metric": {
+            "Hit@10": 0,
+            "NDCG@10": 0,
+            "Recall@10": 0,
+            "frequency": 0,
+            "gradient_mean": 3,
+            "head": 0,
+            "tail": 2
+          },
+          "choices": [
+            1,
+            3,
+            4,
+            5,
+            7,
+            8,
+            11,
+            12
+          ],
+          "directions": [
+            "DIM",
+            "INIT_STD",
+            "NEGATIVE_SAMPLING_EXPONENT"
+          ],
+          "seeds_ge_0_001": [],
+          "feedback_coverage": {
+            "frequency": [
+              "42",
+              "43",
+              "44"
+            ],
+            "gradient_l2": [
+              "42",
+              "43",
+              "44"
+            ],
+            "head_recall": [
+              "42",
+              "43",
+              "44"
+            ],
+            "tail_recall": [
+              "42",
+              "43",
+              "44"
+            ],
+            "active": [
+              "42",
+              "43",
+              "44"
+            ],
+            "less_active": [
+              "42",
+              "43",
+              "44"
+            ]
+          },
+          "indirect_r3_via_r4": true,
+          "memory_summary_count": 3
+        }
+      ],
+      "reason": "iterations",
+      "source_sha256": "ce0a8c9a0562f359faceb660b49c1635b8c5efb85136f7626bc191f96c91d386",
+      "knowledge_sha256": "be8fad9bc49a4de5c56871e5b0f690ab85326c667c97311dff0f15479953a159"
+    }
+  },
+  "seal": "d561edaa3d3021bcec335aeb13144986c41cc9e1e807acfbca898468b2ae3d30",
+  "report_sha256": "b580d1c23cd646a3a332a8bd32477046f52b26b01f1fe29e67f1dd28b93784f1",
+  "outcome": {
+    "induction_basis": "MEASURED",
+    "induction": "DECLINE_INDUCTION",
+    "induction_decision": {
+      "choice": "DECLINE_INDUCTION",
+      "reason": "Two prior capacity changes (DIM=16 and DIM=64) and a sampler change were all rejected with negative paired NDCG@10; the evidence supports no reusable induction beyond avoiding these settings."
+    },
+    "validation_phase": "NOT_STARTED",
+    "study_decision": "NO_CANDIDATE",
+    "validation_reason": "no eligible induction at the frozen boundary",
+    "validation_comparison": {
+      "arms": {},
+      "comparable": false,
+      "difference_B_minus_A": null
+    },
+    "followup": [
+      {
+        "allocated": false,
+        "choices": 6,
+        "claimed": [],
+        "iteration": 4,
+        "measured": true,
+        "submitted": true,
+        "visible": null
+      },
+      {
+        "allocated": false,
+        "choices": 9,
+        "claimed": [],
+        "iteration": 5,
+        "measured": true,
+        "submitted": true,
+        "visible": null
+      },
+      {
+        "allocated": false,
+        "choices": 8,
+        "claimed": [],
+        "iteration": 6,
+        "measured": true,
+        "submitted": true,
+        "visible": null
+      }
+    ],
+    "skill_opportunities": {
+      "declared": 0,
+      "declared_and_measured": 0,
+      "delivered": 0,
+      "measured": 3,
+      "multiple_choices": 3,
+      "remaining_contrasts": 7,
+      "rounds": 3,
+      "status": "NOT_VALIDATED"
+    },
+    "stop_reason": "iterations"
+  },
+  "control": {
+    "checked_children": 159,
+    "launcher_exit": 0,
+    "automatic_retries": 0,
+    "external_controls_attested": false
+  },
+  "tool_counts": {
+    "diagnose": 6,
+    "submit": 6,
+    "memory": 5
+  }
+}
