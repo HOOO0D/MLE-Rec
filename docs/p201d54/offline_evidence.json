@@ -1,0 +1,350 @@
+{
+  "candidate": "4ec987f599ec4e11ab9c8b9a7eb8a846b7330b3236086ee1b57406d4c8df3034",
+  "replay": [
+    {
+      "batch": "fe56fd1d9ceebd0b4b1e9fbd1c9e82daea423ae7f497bb098739b6773f519572",
+      "original_code": "PREDICTION_VERDICT",
+      "iteration": 4,
+      "context": "b6b4ff539dcdc6670682123b23175ed5533c69a24676e9d34c14668ce222e3bb",
+      "synthetic_error": {
+        "prediction_verdict": "PREDICTION_VERDICT_MISSING"
+      },
+      "control": "COMPLETE",
+      "synthetic_audit": {
+        "version": "component-assessment-v2",
+        "status": "PARTIAL",
+        "parts": {
+          "reflection": {
+            "status": "VALID",
+            "sha256": "8692ce03cd5ac617d5beb2fbd79b8a6f9c74753ede63ac84e6673407b545c0dd"
+          },
+          "prediction_verdict": {
+            "status": "INVALID",
+            "code": "PREDICTION_VERDICT_MISSING"
+          },
+          "negative_evidence": {
+            "status": "NOT_APPLICABLE"
+          },
+          "skill_decision": {
+            "status": "NOT_APPLICABLE"
+          }
+        }
+      }
+    },
+    {
+      "batch": "25d28fd9499127ad712368fd936e7e0e8682a2f43844eff04413aa2adf77ffe5",
+      "original_code": "NEGATIVE_EVIDENCE",
+      "iteration": 3,
+      "context": "095ad3ec1fca20ea8331eed83409f8f185cf595291f3d7e944a9721286ab3e6c",
+      "synthetic_error": {
+        "negative_evidence": "NEGATIVE_EVIDENCE_LABEL_ENUM"
+      },
+      "control": "COMPLETE",
+      "synthetic_audit": {
+        "version": "component-assessment-v2",
+        "status": "PARTIAL",
+        "parts": {
+          "reflection": {
+            "status": "VALID",
+            "sha256": "e31ef56ea89634d75364102e2fa3c5a56c718de37b9186e8ba0f67edee89eab8"
+          },
+          "prediction_verdict": {
+            "status": "VALID",
+            "sha256": "a5fafaa214fa671c293071b6dac23e4c0f0bd9fe935f3d65c96c16bacf6ae345"
+          },
+          "negative_evidence": {
+            "status": "INVALID",
+            "code": "NEGATIVE_EVIDENCE_LABEL_ENUM"
+          },
+          "skill_decision": {
+            "status": "VALID",
+            "sha256": "15b8a5dba5f136db3e138070a624e8c53fcb22ce8602a99d0a7cd26ac6fbc599"
+          }
+        }
+      }
+    }
+  ],
+  "offline_root": "t54a12c43",
+  "campaigns": [
+    {
+      "path": "test_d54_partial_resume0",
+      "batch": "6a1c895940fda1dc728d885421de89fef13fbcaa43bbc4b081140b45a12ce527",
+      "seal": "b8641552ff3b4ded375d82d4e68263a3c250399d4122162b4d05d5129085ba76",
+      "report_sha256": "9680bc6761bac567742168e50bc39cc844161d22ebe06b5cb3a24d8e367620bf",
+      "simulated": 46,
+      "windows": [
+        "INCOMPLETE_ASSESSMENT",
+        "CANDIDATE"
+      ],
+      "validation": "PUBLISHED",
+      "decision": "REJECTED",
+      "records": [
+        {
+          "i": 1,
+          "decision": "REJECTED",
+          "reflection_calls": 1,
+          "status": "PARTIAL",
+          "errors": {
+            "prediction_verdict": "PREDICTION_VERDICT_MISSING"
+          },
+          "archived": true,
+          "induction_authorized": false
+        },
+        {
+          "i": 2,
+          "decision": "REJECTED",
+          "reflection_calls": 1,
+          "status": "COMPLETE",
+          "errors": {},
+          "archived": true,
+          "induction_authorized": false
+        },
+        {
+          "i": 3,
+          "decision": "REJECTED",
+          "reflection_calls": 1,
+          "status": "PARTIAL",
+          "errors": {
+            "negative_evidence": "NEGATIVE_EVIDENCE_LABEL_ENUM"
+          },
+          "archived": true,
+          "induction_authorized": false
+        },
+        {
+          "i": 4,
+          "decision": "SKIPPED",
+          "reflection_calls": 0,
+          "status": "NO_REFLECTION",
+          "errors": {},
+          "archived": true,
+          "induction_authorized": false
+        },
+        {
+          "i": 5,
+          "decision": "SKIPPED",
+          "reflection_calls": 1,
+          "status": "COMPLETE",
+          "errors": {},
+          "archived": true,
+          "induction_authorized": true
+        },
+        {
+          "i": 6,
+          "decision": "SKIPPED",
+          "reflection_calls": 0,
+          "status": "NO_REFLECTION",
+          "errors": {},
+          "archived": true,
+          "induction_authorized": false
+        }
+      ]
+    },
+    {
+      "path": "test_d5_cycle_False_0",
+      "batch": "fd9ef84ae2b10b6dd17e980bec598cc66a15c6a230dccec8a230dcbe9972d7dd",
+      "seal": "3eaee375eb268f9e99fc20508b51018f5ba049e6356ee56cd48bd6025299369a",
+      "report_sha256": "d435ddb4a1c56d304b3933175e3892df47bbcba214d6865598ba8f6c2ba65f3d",
+      "simulated": 20,
+      "windows": [
+        "INCOMPATIBLE_PAIRED_EVIDENCE",
+        "INCOMPATIBLE_PAIRED_EVIDENCE"
+      ],
+      "validation": "NOT_STARTED",
+      "decision": "NO_CANDIDATE",
+      "records": [
+        {
+          "i": 1,
+          "decision": "REJECTED",
+          "reflection_calls": 1,
+          "status": "COMPLETE",
+          "errors": {},
+          "archived": true,
+          "induction_authorized": false
+        },
+        {
+          "i": 2,
+          "decision": "REJECTED",
+          "reflection_calls": 1,
+          "status": "COMPLETE",
+          "errors": {},
+          "archived": true,
+          "induction_authorized": false
+        },
+        {
+          "i": 3,
+          "decision": "REJECTED",
+          "reflection_calls": 1,
+          "status": "COMPLETE",
+          "errors": {},
+          "archived": true,
+          "induction_authorized": true
+        },
+        {
+          "i": 4,
+          "decision": "SKIPPED",
+          "reflection_calls": 0,
+          "status": "NO_REFLECTION",
+          "errors": {},
+          "archived": true,
+          "induction_authorized": false
+        },
+        {
+          "i": 5,
+          "decision": "SKIPPED",
+          "reflection_calls": 0,
+          "status": "NO_REFLECTION",
+          "errors": {},
+          "archived": true,
+          "induction_authorized": false
+        },
+        {
+          "i": 6,
+          "decision": "SKIPPED",
+          "reflection_calls": 0,
+          "status": "NO_REFLECTION",
+          "errors": {},
+          "archived": true,
+          "induction_authorized": false
+        }
+      ]
+    },
+    {
+      "path": "test_d5_cycle_True_0",
+      "batch": "9e99d22c1231809186840dfa2ff3ac9fecfa1a46dab0147092976c28123d5578",
+      "seal": "0dd7f3c99a04a195e8f81a1538e644a4b3850bf969874d2e31929d40dc751f07",
+      "report_sha256": "516c0dad37f6d42ee446843f7dce60a90e0304bb5c29782acfcad1d4191ad39a",
+      "simulated": 45,
+      "windows": [
+        "CANDIDATE",
+        "GENERATION_USED"
+      ],
+      "validation": "PUBLISHED",
+      "decision": "REJECTED",
+      "records": [
+        {
+          "i": 1,
+          "decision": "REJECTED",
+          "reflection_calls": 1,
+          "status": "COMPLETE",
+          "errors": {},
+          "archived": true,
+          "induction_authorized": false
+        },
+        {
+          "i": 2,
+          "decision": "REJECTED",
+          "reflection_calls": 1,
+          "status": "COMPLETE",
+          "errors": {},
+          "archived": true,
+          "induction_authorized": false
+        },
+        {
+          "i": 3,
+          "decision": "REJECTED",
+          "reflection_calls": 1,
+          "status": "COMPLETE",
+          "errors": {},
+          "archived": true,
+          "induction_authorized": true
+        },
+        {
+          "i": 4,
+          "decision": "SKIPPED",
+          "reflection_calls": 0,
+          "status": "NO_REFLECTION",
+          "errors": {},
+          "archived": true,
+          "induction_authorized": false
+        },
+        {
+          "i": 5,
+          "decision": "SKIPPED",
+          "reflection_calls": 0,
+          "status": "NO_REFLECTION",
+          "errors": {},
+          "archived": true,
+          "induction_authorized": false
+        },
+        {
+          "i": 6,
+          "decision": "SKIPPED",
+          "reflection_calls": 0,
+          "status": "NO_REFLECTION",
+          "errors": {},
+          "archived": true,
+          "induction_authorized": false
+        }
+      ]
+    },
+    {
+      "path": "test_d52_late_cycle0",
+      "batch": "b60fe928d003258d95eaecf446f3bfc5c7585ee9e7e217bdf168d09a60b6bc0f",
+      "seal": "e0815c56ad95f5ce3d8145f0cba87ad6f56cdfb89833ad119b20739ba0fe515d",
+      "report_sha256": "be71ba30afa53e57f8b2ee06d3b818cdd7b014c69d1b5c578c621357ecd867fc",
+      "simulated": 46,
+      "windows": [
+        "DECLINE_INDUCTION",
+        "CANDIDATE"
+      ],
+      "validation": "PUBLISHED",
+      "decision": "REJECTED",
+      "records": [
+        {
+          "i": 1,
+          "decision": "REJECTED",
+          "reflection_calls": 1,
+          "status": "COMPLETE",
+          "errors": {},
+          "archived": true,
+          "induction_authorized": false
+        },
+        {
+          "i": 2,
+          "decision": "REJECTED",
+          "reflection_calls": 1,
+          "status": "COMPLETE",
+          "errors": {},
+          "archived": true,
+          "induction_authorized": false
+        },
+        {
+          "i": 3,
+          "decision": "REJECTED",
+          "reflection_calls": 1,
+          "status": "COMPLETE",
+          "errors": {},
+          "archived": true,
+          "induction_authorized": false
+        },
+        {
+          "i": 4,
+          "decision": "SKIPPED",
+          "reflection_calls": 0,
+          "status": "NO_REFLECTION",
+          "errors": {},
+          "archived": true,
+          "induction_authorized": false
+        },
+        {
+          "i": 5,
+          "decision": "SKIPPED",
+          "reflection_calls": 1,
+          "status": "COMPLETE",
+          "errors": {},
+          "archived": true,
+          "induction_authorized": true
+        },
+        {
+          "i": 6,
+          "decision": "SKIPPED",
+          "reflection_calls": 0,
+          "status": "NO_REFLECTION",
+          "errors": {},
+          "archived": true,
+          "induction_authorized": false
+        }
+      ]
+    }
+  ]
+}

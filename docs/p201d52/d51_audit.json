@@ -1,0 +1,235 @@
+{
+  "batch": "df9b85ea1eb90ff396b15f4e2a948751012cfdd09dabe68c016edf9b463777e1",
+  "receipt_sha256": "561afe923597c7c489a7933edb20bf1bc99d7a0e83b1a972d3a35e7e56353caa",
+  "mapping": "manual, pinned D5 primary predictions",
+  "rounds": [
+    {
+      "iteration": 1,
+      "parent": 0,
+      "rule": "NDCG@10 SEEDS_GE 0.001 2",
+      "decision": "REJECTED",
+      "primary": "Paired Search NDCG@10 increases by at least 0.001 over the Champion on at least two of three seeds.",
+      "verdict": "CONTRADICTED",
+      "qualifying": [],
+      "positive": [],
+      "mean_score": 0.05797670191119783,
+      "mean_delta": -0.006781302529309472,
+      "head": {
+        "up": [],
+        "down": [
+          "42",
+          "43",
+          "44"
+        ],
+        "flat": [],
+        "missing": [],
+        "mean": -0.03297997644287396
+      },
+      "tail": {
+        "up": [
+          "42",
+          "43",
+          "44"
+        ],
+        "down": [],
+        "flat": [],
+        "missing": [],
+        "mean": 0.017660044150110372
+      },
+      "mechanism": "NOT_VERIFIABLE"
+    },
+    {
+      "iteration": 2,
+      "parent": 0,
+      "rule": "NDCG@10 SEEDS_GE 0.001 2",
+      "decision": "REJECTED",
+      "primary": "Search NDCG@10 increases by at least 0.001 over the Champion on at least two seeds.",
+      "verdict": "CONTRADICTED",
+      "qualifying": [],
+      "positive": [
+        "42"
+      ],
+      "mean_score": 0.062013444084314695,
+      "mean_delta": -0.0027445603561926032,
+      "head": {
+        "up": [
+          "42",
+          "43"
+        ],
+        "down": [
+          "44"
+        ],
+        "flat": [],
+        "missing": [],
+        "mean": 0.01060070671378093
+      },
+      "tail": {
+        "up": [],
+        "down": [
+          "42",
+          "43",
+          "44"
+        ],
+        "flat": [],
+        "missing": [],
+        "mean": -0.017218543046357615
+      },
+      "mechanism": "NOT_VERIFIABLE"
+    },
+    {
+      "iteration": 3,
+      "parent": 0,
+      "rule": "NDCG@10 SEEDS_GE 0.001 2",
+      "decision": "REJECTED",
+      "primary": "Search NDCG@10 increases by at least 0.001 over baseline on at least two of three seeds.",
+      "verdict": "CONTRADICTED",
+      "qualifying": [],
+      "positive": [],
+      "mean_score": 0.05947133094325215,
+      "mean_delta": -0.005286673497255152,
+      "head": {
+        "up": [],
+        "down": [
+          "42",
+          "43",
+          "44"
+        ],
+        "flat": [],
+        "missing": [],
+        "mean": -0.012073027090694919
+      },
+      "tail": {
+        "up": [
+          "42"
+        ],
+        "down": [
+          "43",
+          "44"
+        ],
+        "flat": [],
+        "missing": [],
+        "mean": -0.00706401766004415
+      },
+      "mechanism": "NOT_VERIFIABLE"
+    },
+    {
+      "iteration": 4,
+      "parent": 0,
+      "rule": "NDCG@10 SEEDS_GE 0.001 2",
+      "decision": "PROMOTED",
+      "primary": "Search NDCG@10 increases by at least 0.001 over the Champion across at least two seeds.",
+      "verdict": "CONTRADICTED",
+      "qualifying": [
+        "44"
+      ],
+      "positive": [
+        "42",
+        "43",
+        "44"
+      ],
+      "mean_score": 0.06610380930486456,
+      "mean_delta": 0.001345804864357263,
+      "head": {
+        "up": [
+          "42",
+          "43",
+          "44"
+        ],
+        "down": [],
+        "flat": [],
+        "missing": [],
+        "mean": 0.005005889281507664
+      },
+      "tail": {
+        "up": [],
+        "down": [
+          "43"
+        ],
+        "flat": [
+          "42",
+          "44"
+        ],
+        "missing": [],
+        "mean": -0.0017660044150110386
+      },
+      "mechanism": "NOT_VERIFIABLE"
+    },
+    {
+      "iteration": 5,
+      "parent": 4,
+      "rule": "NDCG@10 SEEDS_GE 0.001 2",
+      "decision": "REJECTED",
+      "primary": "Search NDCG@10 exceeds the champion by at least 0.001 across at least two seeds.",
+      "verdict": "CONTRADICTED",
+      "qualifying": [
+        "42"
+      ],
+      "positive": [
+        "42"
+      ],
+      "mean_score": 0.06546568507223921,
+      "mean_delta": -0.000638124232625358,
+      "head": {
+        "up": [
+          "43",
+          "44"
+        ],
+        "down": [
+          "42"
+        ],
+        "flat": [],
+        "missing": [],
+        "mean": 0.0
+      },
+      "tail": {
+        "up": [],
+        "down": [
+          "43",
+          "44"
+        ],
+        "flat": [
+          "42"
+        ],
+        "missing": [],
+        "mean": -0.0008830022075055182
+      },
+      "mechanism": "NOT_VERIFIABLE"
+    },
+    {
+      "iteration": 6,
+      "parent": 4,
+      "rule": "NDCG@10 MEAN_GT 0.0671",
+      "decision": "REJECTED",
+      "primary": "Search NDCG@10 should exceed 0.0671 if extra capacity helps under the smaller initialization.",
+      "verdict": "CONTRADICTED",
+      "qualifying": null,
+      "positive": [],
+      "mean_score": 0.05950214844261668,
+      "mean_delta": -0.0066016608622478795,
+      "head": {
+        "up": [],
+        "down": [
+          "42",
+          "43",
+          "44"
+        ],
+        "flat": [],
+        "missing": [],
+        "mean": -0.019729093050647822
+      },
+      "tail": {
+        "up": [
+          "42",
+          "43"
+        ],
+        "down": [],
+        "flat": [
+          "44"
+        ],
+        "missing": [],
+        "mean": 0.003090507726269317
+      },
+      "mechanism": "NOT_VERIFIABLE"
+    }
+  ]
+}

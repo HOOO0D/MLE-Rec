@@ -1,0 +1,1598 @@
+{
+  "stage": "P20.1-D5.2",
+  "batch": "0d77863ed39f0131d819808d88bdca2ebc5caa4c824f9fd04acbe07eebed226e",
+  "date": "2026-12-25",
+  "source": "64e2862dd3fa26eff24015336f7481cbf18199687f21abb491ad795c14bbb940",
+  "launcher_sha256": "3066a1228a3dbc25fc6ee090146a748d0b95369bf8f66d5ed23cc3fb0ba50d35",
+  "status": "COMPLETED",
+  "reason": "iterations",
+  "champion": 4,
+  "totals": {
+    "calls": 21,
+    "known_tokens": 79851,
+    "reserved_calls": 0,
+    "reserved_tokens": 0,
+    "guarded_cny": 0.198648,
+    "unknown": 0,
+    "overrun": 0,
+    "estimated_cny": 0.17581792,
+    "blocked": false,
+    "input_tokens": 73360,
+    "output_tokens": 6491,
+    "cache_hit_tokens": 11648,
+    "cache_miss_tokens": 61712,
+    "bands": {
+      "peak": 21
+    },
+    "statuses": {
+      "OK": 21
+    },
+    "reported_models": {
+      "deepseek-flash": 21
+    },
+    "roles": {
+      "main": {
+        "cpu_seconds": 543.4077579999976,
+        "wall_seconds": 619.9413077831268,
+        "calls": 21
+      }
+    },
+    "sent": 21
+  },
+  "receipts_sha256": "8ee6d1ebad3a95036bec683aef890c3280486ccd45821c7d9d563cbc26361ae4",
+  "rounds": [
+    {
+      "iteration": 0,
+      "phase": "COMPLETED",
+      "parent": null,
+      "decision": "BASELINE",
+      "failure": null,
+      "change": null,
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "PASS"
+      },
+      "confirm_count": 3,
+      "per_seed": {
+        "42": {
+          "NDCG@10": 0.06473944873295089,
+          "Recall@10": 0.10637453562985479,
+          "Hit@10": 0.18404255319148935
+        },
+        "43": {
+          "NDCG@10": 0.06585280584305142,
+          "Recall@10": 0.10635891590678825,
+          "Hit@10": 0.18617021276595744
+        },
+        "44": {
+          "NDCG@10": 0.0636817587455196,
+          "Recall@10": 0.11047239108409321,
+          "Hit@10": 0.18723404255319148
+        }
+      },
+      "means": {
+        "NDCG@10": 0.06475800444050729,
+        "Recall@10": 0.10773528087357875,
+        "Hit@10": 0.18581560283687945
+      },
+      "parameters": 83648,
+      "tools": [],
+      "cited": null,
+      "calls": 0
+    },
+    {
+      "iteration": 1,
+      "phase": "COMPLETED",
+      "parent": 0,
+      "decision": "REJECTED",
+      "failure": "PERFORMANCE_FAILURE",
+      "change": {
+        "file": "sampler.json",
+        "value": 0.5,
+        "variable": "NEGATIVE_SAMPLING_EXPONENT"
+      },
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "FAIL"
+      },
+      "confirm_count": 0,
+      "per_seed": {
+        "42": {
+          "NDCG@10": 0.05867395429303654,
+          "Recall@10": 0.09931568726781492,
+          "Hit@10": 0.17659574468085107
+        },
+        "43": {
+          "NDCG@10": 0.06074256440207406,
+          "Recall@10": 0.10229398851739277,
+          "Hit@10": 0.1851063829787234
+        },
+        "44": {
+          "NDCG@10": 0.054513587038482886,
+          "Recall@10": 0.09294157379263762,
+          "Hit@10": 0.16702127659574467
+        }
+      },
+      "means": {
+        "NDCG@10": 0.05797670191119783,
+        "Recall@10": 0.09818374985928176,
+        "Hit@10": 0.17624113475177305
+      },
+      "parameters": 83648,
+      "tools": [
+        "diagnose",
+        "submit"
+      ],
+      "cited": [],
+      "calls": 3,
+      "predictions": [
+        "NDCG@10 MEAN_GT 0.06475800444050729",
+        "Search NDCG@10 improves on at least two paired seeds with mean gain at least 0.001.",
+        "Recall@10 and Hit@10 remain stable or improve modestly."
+      ],
+      "falsification": [
+        "Paired mean Search NDCG@10 gain is below 0.001 or fewer than two seeds improve.",
+        "Search NDCG@10 mean is not greater than the baseline value."
+      ],
+      "mechanism": "Weighting unseen negatives by training frequency with exponent 0.5 will expose the model to harder popular negatives, improving ranking discrimination while preserving some tail coverage.",
+      "reflection": "CONTRADICTED: the primary forecast failed. Search NDCG@10 mean was 0.05798 versus baseline 0.06476, a paired mean delta of -0.00678, below the +0.001 requirement; all three seeds declined and zero seeds improved. Recall@10 and Hit@10 also declined on all seeds, contradicting the stability/modest-improvement prediction. Tail recall rose on all seeds while head recall fell on all seeds, but the stated falsification conditions were met and the Harness decision was REJECTED with PERFORMANCE_FAILURE. Search qualification was not met (search_threshold_met false), distinct from the recorded Harness decision.",
+      "induction": null,
+      "skip": null,
+      "online": {
+        "complete": true,
+        "consistency": "MISMATCH",
+        "decision": "REJECTED",
+        "directions": {
+          "Hit@10": {
+            "down": [
+              "42",
+              "43",
+              "44"
+            ],
+            "flat": [],
+            "mean": -0.009574468085106378,
+            "missing": [],
+            "up": []
+          },
+          "NDCG@10": {
+            "down": [
+              "42",
+              "43",
+              "44"
+            ],
+            "flat": [],
+            "mean": -0.006781302529309472,
+            "missing": [],
+            "up": []
+          },
+          "Recall@10": {
+            "down": [
+              "42",
+              "43",
+              "44"
+            ],
+            "flat": [],
+            "mean": -0.009551531014296977,
+            "missing": [],
+            "up": []
+          },
+          "head_recall": {
+            "down": [
+              "42",
+              "43",
+              "44"
+            ],
+            "flat": [],
+            "mean": -0.03297997644287396,
+            "missing": [],
+            "up": []
+          },
+          "tail_recall": {
+            "down": [],
+            "flat": [],
+            "mean": 0.017660044150110372,
+            "missing": [],
+            "up": [
+              "42",
+              "43",
+              "44"
+            ]
+          }
+        },
+        "mean_delta": -0.006781302529309472,
+        "mean_score": 0.05797670191119783,
+        "mechanism": "NOT_VERIFIABLE",
+        "paired_delta": {
+          "Hit@10": {
+            "42": -0.007446808510638281,
+            "43": -0.001063829787234044,
+            "44": -0.02021276595744681
+          },
+          "NDCG@10": {
+            "42": -0.006065494439914346,
+            "43": -0.00511024144097736,
+            "44": -0.00916817170703671
+          },
+          "Recall@10": {
+            "42": -0.007058848362039863,
+            "43": -0.004064927389395484,
+            "44": -0.017530817291455586
+          },
+          "head_recall": {
+            "42": -0.036219081272084785,
+            "43": -0.02120141342756185,
+            "44": -0.041519434628975255
+          },
+          "tail_recall": {
+            "42": 0.01986754966887417,
+            "43": 0.023841059602649005,
+            "44": 0.009271523178807944
+          }
+        },
+        "positive_seeds": [],
+        "qualifying_seeds": null,
+        "reason": "UNSTRUCTURED_OR_MISSING",
+        "reported": "CONTRADICTED",
+        "verdict": "INSUFFICIENT_EVIDENCE"
+      },
+      "offline_mean_gt": {
+        "threshold": "0.06475800444050729",
+        "mean": "0.05797670191119783",
+        "verdict": "CONTRADICTED"
+      },
+      "prior_shown": []
+    },
+    {
+      "iteration": 2,
+      "phase": "COMPLETED",
+      "parent": 0,
+      "decision": "REJECTED",
+      "failure": "PERFORMANCE_FAILURE",
+      "change": {
+        "file": "sampler.json",
+        "value": -1.0,
+        "variable": "NEGATIVE_SAMPLING_EXPONENT"
+      },
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "FAIL"
+      },
+      "confirm_count": 0,
+      "per_seed": {
+        "42": {
+          "NDCG@10": 0.043578311047827833,
+          "Recall@10": 0.0742950016886187,
+          "Hit@10": 0.14361702127659576
+        },
+        "43": {
+          "NDCG@10": 0.04407519888765189,
+          "Recall@10": 0.07437014522120905,
+          "Hit@10": 0.13936170212765958
+        },
+        "44": {
+          "NDCG@10": 0.0446536435300497,
+          "Recall@10": 0.06809819317798042,
+          "Hit@10": 0.13829787234042554
+        }
+      },
+      "means": {
+        "NDCG@10": 0.04410238448850981,
+        "Recall@10": 0.07225444669593606,
+        "Hit@10": 0.14042553191489363
+      },
+      "parameters": 83648,
+      "tools": [
+        "diagnose",
+        "submit"
+      ],
+      "cited": [],
+      "calls": 3,
+      "predictions": [
+        "NDCG@10 MEAN_GT 0.06475800444050729",
+        "Tail recall should increase relative to baseline if popularity bias is reduced.",
+        "Search NDCG@10 should improve on at least two of three seeds."
+      ],
+      "falsification": [
+        "Reject if paired mean Search NDCG@10 is not greater than the baseline value or fewer than two seeds improve.",
+        "Reject if tail recall does not increase and head recall materially degrades."
+      ],
+      "mechanism": "Uniform negative sampling over-samples frequent items, so BPR gradients are dominated by popular negatives and under-represent rare items; weighting unseen negatives by (frequency+1)^-1 should reduce this bias and improve tail-item ranking.",
+      "reflection": "SUPPORTED: the recorded Harness decision is REJECTED for LIVE-C_17-0002 (PERFORMANCE_FAILURE), and the paired deltas are negative on all three seeds for NDCG@10, Hit@10, Recall@10, head_recall and tail_recall. CONTRADICTED: the forecast that Search NDCG@10 would exceed the baseline mean and improve on at least two of three seeds; the observed mean NDCG@10 is 0.0441 versus baseline 0.0648, with zero positive seeds. CONTRADICTED: the forecast that tail recall should increase; tail recall fell on every seed (mean delta about -0.0362), while head recall also degraded (mean delta about -0.0451). The stated falsification conditions are therefore met on both counts. INSUFFICIENT_EVIDENCE: the suspected popularity-bias mechanism is marked NOT_VERIFIABLE, and the prediction audit reports UNSTRUCTURED_OR_MISSING with qualifying_seeds null, so no mechanism claim is supported. Engineering gates G0-G3 all PASS, which is distinct from the Search qualification and the recorded rejection.",
+      "induction": null,
+      "skip": null,
+      "online": {
+        "complete": true,
+        "consistency": "MISMATCH",
+        "decision": "REJECTED",
+        "directions": {
+          "Hit@10": {
+            "down": [
+              "42",
+              "43",
+              "44"
+            ],
+            "flat": [],
+            "mean": -0.0453900709219858,
+            "missing": [],
+            "up": []
+          },
+          "NDCG@10": {
+            "down": [
+              "42",
+              "43",
+              "44"
+            ],
+            "flat": [],
+            "mean": -0.02065561995199749,
+            "missing": [],
+            "up": []
+          },
+          "Recall@10": {
+            "down": [
+              "42",
+              "43",
+              "44"
+            ],
+            "flat": [],
+            "mean": -0.03548083417764269,
+            "missing": [],
+            "up": []
+          },
+          "head_recall": {
+            "down": [
+              "42",
+              "43",
+              "44"
+            ],
+            "flat": [],
+            "mean": -0.0450530035335689,
+            "missing": [],
+            "up": []
+          },
+          "tail_recall": {
+            "down": [
+              "42",
+              "43",
+              "44"
+            ],
+            "flat": [],
+            "mean": -0.03620309050772627,
+            "missing": [],
+            "up": []
+          }
+        },
+        "mean_delta": -0.02065561995199749,
+        "mean_score": 0.04410238448850981,
+        "mechanism": "NOT_VERIFIABLE",
+        "paired_delta": {
+          "Hit@10": {
+            "42": -0.04042553191489359,
+            "43": -0.04680851063829786,
+            "44": -0.048936170212765945
+          },
+          "NDCG@10": {
+            "42": -0.021161137685123052,
+            "43": -0.02177760695539953,
+            "44": -0.019028115215469897
+          },
+          "Recall@10": {
+            "42": -0.03207953394123608,
+            "43": -0.031988770685579204,
+            "44": -0.042374197906112784
+          },
+          "head_recall": {
+            "42": -0.046819787985865724,
+            "43": -0.038869257950530034,
+            "44": -0.049469964664310945
+          },
+          "tail_recall": {
+            "42": -0.031788079470198675,
+            "43": -0.04105960264900663,
+            "44": -0.03576158940397351
+          }
+        },
+        "positive_seeds": [],
+        "qualifying_seeds": null,
+        "reason": "UNSTRUCTURED_OR_MISSING",
+        "reported": "SUPPORTED",
+        "verdict": "INSUFFICIENT_EVIDENCE"
+      },
+      "offline_mean_gt": {
+        "threshold": "0.06475800444050729",
+        "mean": "0.04410238448850981",
+        "verdict": "CONTRADICTED"
+      },
+      "prior_shown": []
+    },
+    {
+      "iteration": 3,
+      "phase": "COMPLETED",
+      "parent": 0,
+      "decision": "REJECTED",
+      "failure": "PERFORMANCE_FAILURE",
+      "change": {
+        "file": "bpr_mf.py",
+        "value": 64,
+        "variable": "DIM"
+      },
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "FAIL"
+      },
+      "confirm_count": 0,
+      "per_seed": {
+        "42": {
+          "NDCG@10": 0.061352000547769,
+          "Recall@10": 0.10670719351570415,
+          "Hit@10": 0.18829787234042553
+        },
+        "43": {
+          "NDCG@10": 0.061641953088350694,
+          "Recall@10": 0.10114150624788923,
+          "Hit@10": 0.17446808510638298
+        },
+        "44": {
+          "NDCG@10": 0.05542003919363675,
+          "Recall@10": 0.09265324214792299,
+          "Hit@10": 0.16808510638297872
+        }
+      },
+      "means": {
+        "NDCG@10": 0.05947133094325215,
+        "Recall@10": 0.10016731397050545,
+        "Hit@10": 0.17695035460992906
+      },
+      "parameters": 167296,
+      "tools": [
+        "memory",
+        "diagnose",
+        "submit"
+      ],
+      "cited": [
+        "LIVE-C_17-0001",
+        "LIVE-C_17-0002"
+      ],
+      "calls": 4,
+      "predictions": [
+        "NDCG@10 MEAN_GT 0.064758",
+        "Search NDCG@10 should increase modestly on average across seeds, with at least two seeds showing positive paired gains."
+      ],
+      "falsification": [
+        "Reject if paired mean Search NDCG@10 does not exceed the baseline by at least 0.001 or fewer than two seeds improve."
+      ],
+      "mechanism": "Increasing embedding dimension from 32 to 64 expands the model's capacity to represent user-item interactions and may improve ranking quality, especially for less frequent items, without changing the sampler or optimization objective.",
+      "reflection": "SUPPORTED: the primary forecast is contradicted by the recorded Harness result. DIM=64 produced mean paired NDCG@10 delta -0.00529, with all three seeds negative and zero positive seeds, so the stated falsification condition was met and the experiment was REJECTED. Search qualification was also false; this is distinct from the recorded Harness decision. Head recall fell on all seeds, while tail recall rose only on seed 42 and fell on 43 and 44. The mechanism claim is not verifiable from these aggregates.",
+      "induction": {
+        "choice": "DECLINE_INDUCTION",
+        "reason": "The current DIM=64 result was rejected and contradicted its forecast; the two prior records are also rejected sampler changes, so no earlier record supports inducing a reusable skill."
+      },
+      "skip": null,
+      "online": {
+        "complete": true,
+        "consistency": "MISMATCH",
+        "decision": "REJECTED",
+        "directions": {
+          "Hit@10": {
+            "down": [
+              "43",
+              "44"
+            ],
+            "flat": [],
+            "mean": -0.008865248226950348,
+            "missing": [],
+            "up": [
+              "42"
+            ]
+          },
+          "NDCG@10": {
+            "down": [
+              "42",
+              "43",
+              "44"
+            ],
+            "flat": [],
+            "mean": -0.005286673497255152,
+            "missing": [],
+            "up": []
+          },
+          "Recall@10": {
+            "down": [
+              "43",
+              "44"
+            ],
+            "flat": [],
+            "mean": -0.007567966903073292,
+            "missing": [],
+            "up": [
+              "42"
+            ]
+          },
+          "head_recall": {
+            "down": [
+              "42",
+              "43",
+              "44"
+            ],
+            "flat": [],
+            "mean": -0.012073027090694919,
+            "missing": [],
+            "up": []
+          },
+          "tail_recall": {
+            "down": [
+              "43",
+              "44"
+            ],
+            "flat": [],
+            "mean": -0.00706401766004415,
+            "missing": [],
+            "up": [
+              "42"
+            ]
+          }
+        },
+        "mean_delta": -0.005286673497255152,
+        "mean_score": 0.05947133094325215,
+        "mechanism": "NOT_VERIFIABLE",
+        "paired_delta": {
+          "Hit@10": {
+            "42": 0.004255319148936176,
+            "43": -0.011702127659574457,
+            "44": -0.019148936170212766
+          },
+          "NDCG@10": {
+            "42": -0.003387448185181885,
+            "43": -0.0042108527547007266,
+            "44": -0.008261719551882846
+          },
+          "Recall@10": {
+            "42": 0.0003326578858493662,
+            "43": -0.005217409658899025,
+            "44": -0.017819148936170218
+          },
+          "head_recall": {
+            "42": -0.004416961130742025,
+            "43": -0.007067137809187274,
+            "44": -0.02473498233215546
+          },
+          "tail_recall": {
+            "42": 0.0013245033112582807,
+            "43": -0.013245033112582783,
+            "44": -0.009271523178807948
+          }
+        },
+        "positive_seeds": [],
+        "qualifying_seeds": null,
+        "reported": "SUPPORTED",
+        "required": null,
+        "rule": "MEAN_GT",
+        "threshold": 0.064758,
+        "verdict": "CONTRADICTED"
+      },
+      "offline_mean_gt": {
+        "threshold": "0.064758",
+        "mean": "0.05947133094325215",
+        "verdict": "CONTRADICTED"
+      },
+      "prior_shown": [
+        1,
+        2
+      ]
+    },
+    {
+      "iteration": 4,
+      "phase": "COMPLETED",
+      "parent": 0,
+      "decision": "PROMOTED",
+      "failure": null,
+      "change": {
+        "file": "bpr_mf.py",
+        "value": 0.03,
+        "variable": "INIT_STD"
+      },
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "PASS"
+      },
+      "confirm_count": 3,
+      "per_seed": {
+        "42": {
+          "NDCG@10": 0.06560075414866931,
+          "Recall@10": 0.11336457277946639,
+          "Hit@10": 0.1946808510638298
+        },
+        "43": {
+          "NDCG@10": 0.06604027174382068,
+          "Recall@10": 0.10673505572441742,
+          "Hit@10": 0.1829787234042553
+        },
+        "44": {
+          "NDCG@10": 0.0666704020221037,
+          "Recall@10": 0.11151426882809862,
+          "Hit@10": 0.18829787234042553
+        }
+      },
+      "means": {
+        "NDCG@10": 0.06610380930486456,
+        "Recall@10": 0.11053796577732748,
+        "Hit@10": 0.18865248226950357
+      },
+      "parameters": 83648,
+      "tools": [
+        "diagnose",
+        "memory",
+        "submit"
+      ],
+      "cited": [
+        "LIVE-C_17-0001",
+        "LIVE-C_17-0002",
+        "LIVE-C_17-0003"
+      ],
+      "calls": 4,
+      "predictions": [
+        "NDCG@10 MEAN_GT 0.06475800444050729",
+        "Search NDCG@10 improves on at least two of three paired seeds.",
+        "Tail recall may increase modestly while head recall remains stable."
+      ],
+      "falsification": [
+        "Paired mean Search NDCG@10 is not greater than the Champion value.",
+        "Fewer than two seeds show positive paired NDCG@10 gains.",
+        "Recall@10 or Hit@10 shows a material degradation without compensating NDCG@10 gain."
+      ],
+      "mechanism": "Reducing INIT_STD from 0.1 to 0.03 lowers initial embedding scale, reducing early popularity-dominated gradients and improving optimization toward less frequent items while preserving DIM and uniform sampling.",
+      "reflection": "SUPPORTED for the primary forecast: paired mean Search NDCG@10 rose by 0.001346 to 0.066104, above the Champion 0.064758, and all three paired seeds (42, 43, 44) showed positive NDCG@10 gains, meeting the stated falsification conditions. Recall@10 and Hit@10 also improved on mean. The tail-recall prediction was not supported: tail recall was flat on seeds 42 and 44 and decreased on seed 43, while head recall increased on all three seeds. The recorded Harness decision is PROMOTED, and the visible engineering gates G0-G3 passed; this is distinct from the prediction audit, which reports INSUFFICIENT_EVIDENCE with mechanism NOT_VERIFIABLE. No mismatch with the stated falsification conditions is observed.",
+      "induction": null,
+      "skip": null,
+      "online": {
+        "complete": true,
+        "consistency": "MISMATCH",
+        "decision": "PROMOTED",
+        "directions": {
+          "Hit@10": {
+            "down": [
+              "43"
+            ],
+            "flat": [],
+            "mean": 0.0028368794326241176,
+            "missing": [],
+            "up": [
+              "42",
+              "44"
+            ]
+          },
+          "NDCG@10": {
+            "down": [],
+            "flat": [],
+            "mean": 0.001345804864357263,
+            "missing": [],
+            "up": [
+              "42",
+              "43",
+              "44"
+            ]
+          },
+          "Recall@10": {
+            "down": [],
+            "flat": [],
+            "mean": 0.0028026849037487284,
+            "missing": [],
+            "up": [
+              "42",
+              "43",
+              "44"
+            ]
+          },
+          "head_recall": {
+            "down": [],
+            "flat": [],
+            "mean": 0.005005889281507664,
+            "missing": [],
+            "up": [
+              "42",
+              "43",
+              "44"
+            ]
+          },
+          "tail_recall": {
+            "down": [
+              "43"
+            ],
+            "flat": [
+              "42",
+              "44"
+            ],
+            "mean": -0.0017660044150110386,
+            "missing": [],
+            "up": []
+          }
+        },
+        "mean_delta": 0.001345804864357263,
+        "mean_score": 0.06610380930486456,
+        "mechanism": "NOT_VERIFIABLE",
+        "paired_delta": {
+          "Hit@10": {
+            "42": 0.010638297872340441,
+            "43": -0.0031914893617021323,
+            "44": 0.001063829787234044
+          },
+          "NDCG@10": {
+            "42": 0.0008613054157184247,
+            "43": 0.0001874659007692625,
+            "44": 0.002988643276584102
+          },
+          "Recall@10": {
+            "42": 0.006990037149611605,
+            "43": 0.00037613981762917026,
+            "44": 0.0010418777440054094
+          },
+          "head_recall": {
+            "42": 0.0061837455830388854,
+            "43": 0.00795053003533569,
+            "44": 0.0008833922261484162
+          },
+          "tail_recall": {
+            "42": 0.0,
+            "43": -0.005298013245033116,
+            "44": 0.0
+          }
+        },
+        "positive_seeds": [
+          "42",
+          "43",
+          "44"
+        ],
+        "qualifying_seeds": null,
+        "reason": "UNSTRUCTURED_OR_MISSING",
+        "reported": "SUPPORTED",
+        "verdict": "INSUFFICIENT_EVIDENCE"
+      },
+      "offline_mean_gt": {
+        "threshold": "0.06475800444050729",
+        "mean": "0.06610380930486456",
+        "verdict": "SUPPORTED"
+      },
+      "prior_shown": []
+    },
+    {
+      "iteration": 5,
+      "phase": "COMPLETED",
+      "parent": 4,
+      "decision": "REJECTED",
+      "failure": "PERFORMANCE_FAILURE",
+      "change": {
+        "file": "bpr_mf.py",
+        "value": 0.05,
+        "variable": "INIT_STD"
+      },
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "FAIL"
+      },
+      "confirm_count": 0,
+      "per_seed": {
+        "42": {
+          "NDCG@10": 0.06611068290059445,
+          "Recall@10": 0.10948328267477203,
+          "Hit@10": 0.18936170212765957
+        },
+        "43": {
+          "NDCG@10": 0.06432075084487796,
+          "Recall@10": 0.10380108071597434,
+          "Hit@10": 0.1819148936170213
+        },
+        "44": {
+          "NDCG@10": 0.0650141168125649,
+          "Recall@10": 0.11100726106045254,
+          "Hit@10": 0.18829787234042553
+        }
+      },
+      "means": {
+        "NDCG@10": 0.0651485168526791,
+        "Recall@10": 0.10809720815039964,
+        "Hit@10": 0.18652482269503545
+      },
+      "parameters": 83648,
+      "tools": [
+        "diagnose",
+        "submit"
+      ],
+      "cited": [],
+      "calls": 3,
+      "predictions": [
+        "NDCG@10 MEAN_GT 0.06610380930486456",
+        "Search NDCG@10 improves on at least two of three seeds relative to the champion.",
+        "Recall@10 and Hit@10 remain stable or improve modestly."
+      ],
+      "falsification": [
+        "Paired mean Search NDCG@10 is not greater than the champion by the required margin.",
+        "Fewer than two seeds show positive paired NDCG@10 gains.",
+        "Secondary metrics degrade materially without a primary-metric gain."
+      ],
+      "mechanism": "A larger initialization scale increases early embedding separation and gradient signal for BPR dot-product ranking, allowing the model to escape near-symmetric low-rank states and improve top-10 ranking before Adam adapts.",
+      "reflection": "CONTRADICTED: the primary forecast that INIT_STD=0.05 would raise mean Search NDCG@10 above 0.06610380930486456 failed; measured mean was 0.0651485168526791 (delta -0.0009552924521854614). Only seed 42 improved (paired NDCG@10 +0.00050992875192514), while seeds 43 and 44 declined, so the requirement of at least two positive seeds was not met. Recall@10 fell on all three seeds and Hit@10 fell on two with one flat, matching the stated falsification conditions. The recorded Harness decision was REJECTED, consistent with search_threshold_met=false and one win. Tail recall rose on all seeds while head recall fell on all seeds, but this does not establish a mechanism.",
+      "induction": {
+        "choice": "DECLINE_INDUCTION",
+        "reason": "Prior records show only one promoted INIT_STD change (0.03) and three rejected changes; the current 0.05 result is excluded, so no prior evidence supports inducing a general rule."
+      },
+      "skip": null,
+      "online": {
+        "complete": true,
+        "consistency": "MISMATCH",
+        "decision": "REJECTED",
+        "directions": {
+          "Hit@10": {
+            "down": [
+              "42",
+              "43"
+            ],
+            "flat": [
+              "44"
+            ],
+            "mean": -0.002127659574468079,
+            "missing": [],
+            "up": []
+          },
+          "NDCG@10": {
+            "down": [
+              "43",
+              "44"
+            ],
+            "flat": [],
+            "mean": -0.0009552924521854614,
+            "missing": [],
+            "up": [
+              "42"
+            ]
+          },
+          "Recall@10": {
+            "down": [
+              "42",
+              "43",
+              "44"
+            ],
+            "flat": [],
+            "mean": -0.00244075762692784,
+            "missing": [],
+            "up": []
+          },
+          "head_recall": {
+            "down": [
+              "42",
+              "43",
+              "44"
+            ],
+            "flat": [],
+            "mean": -0.005300353356890469,
+            "missing": [],
+            "up": []
+          },
+          "tail_recall": {
+            "down": [],
+            "flat": [],
+            "mean": 0.003532008830022075,
+            "missing": [],
+            "up": [
+              "42",
+              "43",
+              "44"
+            ]
+          }
+        },
+        "mean_delta": -0.0009552924521854614,
+        "mean_score": 0.0651485168526791,
+        "mechanism": "NOT_VERIFIABLE",
+        "paired_delta": {
+          "Hit@10": {
+            "42": -0.0053191489361702204,
+            "43": -0.0010638297872340163,
+            "44": 0.0
+          },
+          "NDCG@10": {
+            "42": 0.00050992875192514,
+            "43": -0.001719520898942728,
+            "44": -0.0016562852095387964
+          },
+          "Recall@10": {
+            "42": -0.00388129010469436,
+            "43": -0.002933975008443085,
+            "44": -0.0005070077676460755
+          },
+          "head_recall": {
+            "42": -0.0061837455830388854,
+            "43": -0.0061837455830388854,
+            "44": -0.003533568904593637
+          },
+          "tail_recall": {
+            "42": 0.0013245033112582807,
+            "43": 0.00794701986754967,
+            "44": 0.0013245033112582738
+          }
+        },
+        "positive_seeds": [
+          "42"
+        ],
+        "qualifying_seeds": null,
+        "reason": "UNSTRUCTURED_OR_MISSING",
+        "reported": "CONTRADICTED",
+        "verdict": "INSUFFICIENT_EVIDENCE"
+      },
+      "offline_mean_gt": {
+        "threshold": "0.06610380930486456",
+        "mean": "0.0651485168526791",
+        "verdict": "CONTRADICTED"
+      },
+      "prior_shown": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "iteration": 6,
+      "phase": "COMPLETED",
+      "parent": 4,
+      "decision": "REJECTED",
+      "failure": "PERFORMANCE_FAILURE",
+      "change": {
+        "file": "bpr_mf.py",
+        "value": 0.01,
+        "variable": "INIT_STD"
+      },
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "FAIL"
+      },
+      "confirm_count": 0,
+      "per_seed": {
+        "42": {
+          "NDCG@10": 0.0667320486269108,
+          "Recall@10": 0.10795423843296183,
+          "Hit@10": 0.18617021276595744
+        },
+        "43": {
+          "NDCG@10": 0.06493941629453225,
+          "Recall@10": 0.1088500506585613,
+          "Hit@10": 0.18936170212765957
+        },
+        "44": {
+          "NDCG@10": 0.06472559029527457,
+          "Recall@10": 0.1099387875717663,
+          "Hit@10": 0.19361702127659575
+        }
+      },
+      "means": {
+        "NDCG@10": 0.06546568507223921,
+        "Recall@10": 0.10891435888776314,
+        "Hit@10": 0.18971631205673758
+      },
+      "parameters": 83648,
+      "tools": [
+        "diagnose",
+        "memory",
+        "submit"
+      ],
+      "cited": [
+        "LIVE-C_17-0002",
+        "LIVE-C_17-0004",
+        "LIVE-C_17-0005"
+      ],
+      "calls": 4,
+      "predictions": [
+        "NDCG@10 MEAN_GT 0.0665",
+        "Tail recall increases relative to the champion across seeds.",
+        "Search NDCG@10 improves on at least two of three seeds."
+      ],
+      "falsification": [
+        "Paired mean Search NDCG@10 is not greater than 0.0665.",
+        "Fewer than two seeds show NDCG@10 improvement over the champion.",
+        "Tail recall does not increase relative to the champion."
+      ],
+      "mechanism": "Smaller initial embeddings reduce early score variance and popularity dominance, allowing BPR gradients to better separate less frequent items and improving tail recall and NDCG@10.",
+      "reflection": "CONTRADICTED: the primary forecast that INIT_STD=0.01 would raise paired mean Search NDCG@10 above 0.0665 is contradicted; measured mean NDCG@10 was 0.065466 (delta -0.000638), below both the 0.0665 threshold and the champion. The prediction of improvement on at least two of three seeds is also contradicted: only seed 42 improved, while seeds 43 and 44 declined. The predicted tail-recall increase is contradicted: tail recall was flat on seed 42 and lower on seeds 43 and 44, with mean delta -0.000883. All three stated falsification conditions are therefore met. The recorded Harness decision is REJECTED with PERFORMANCE_FAILURE, and search_threshold_met is false; this is distinct from the engineering gates G0-G3, which all passed. The mechanism is NOT_VERIFIABLE and no causal claim is supported.",
+      "induction": null,
+      "skip": null,
+      "online": {
+        "complete": true,
+        "consistency": "MATCH",
+        "decision": "REJECTED",
+        "directions": {
+          "Hit@10": {
+            "down": [
+              "42"
+            ],
+            "flat": [],
+            "mean": 0.001063829787234044,
+            "missing": [],
+            "up": [
+              "43",
+              "44"
+            ]
+          },
+          "NDCG@10": {
+            "down": [
+              "43",
+              "44"
+            ],
+            "flat": [],
+            "mean": -0.000638124232625358,
+            "missing": [],
+            "up": [
+              "42"
+            ]
+          },
+          "Recall@10": {
+            "down": [
+              "42",
+              "44"
+            ],
+            "flat": [],
+            "mean": -0.001623606889564334,
+            "missing": [],
+            "up": [
+              "43"
+            ]
+          },
+          "head_recall": {
+            "down": [
+              "42"
+            ],
+            "flat": [],
+            "mean": 0.0,
+            "missing": [],
+            "up": [
+              "43",
+              "44"
+            ]
+          },
+          "tail_recall": {
+            "down": [
+              "43",
+              "44"
+            ],
+            "flat": [
+              "42"
+            ],
+            "mean": -0.0008830022075055182,
+            "missing": [],
+            "up": []
+          }
+        },
+        "mean_delta": -0.000638124232625358,
+        "mean_score": 0.06546568507223921,
+        "mechanism": "NOT_VERIFIABLE",
+        "paired_delta": {
+          "Hit@10": {
+            "42": -0.008510638297872353,
+            "43": 0.0063829787234042645,
+            "44": 0.0053191489361702204
+          },
+          "NDCG@10": {
+            "42": 0.001131294478241493,
+            "43": -0.0011008554492884376,
+            "44": -0.0019448117268291293
+          },
+          "Recall@10": {
+            "42": -0.005410334346504564,
+            "43": 0.0021149949341438823,
+            "44": -0.00157548125633232
+          },
+          "head_recall": {
+            "42": -0.00795053003533569,
+            "43": 0.004416961130742053,
+            "44": 0.003533568904593637
+          },
+          "tail_recall": {
+            "42": 0.0,
+            "43": -0.0013245033112582738,
+            "44": -0.0013245033112582807
+          }
+        },
+        "positive_seeds": [
+          "42"
+        ],
+        "qualifying_seeds": null,
+        "reported": "CONTRADICTED",
+        "required": null,
+        "rule": "MEAN_GT",
+        "threshold": 0.0665,
+        "verdict": "CONTRADICTED"
+      },
+      "offline_mean_gt": {
+        "threshold": "0.0665",
+        "mean": "0.06546568507223921",
+        "verdict": "CONTRADICTED"
+      },
+      "prior_shown": []
+    }
+  ],
+  "report_sha256": "20c33d4bee8520d24088a7a7e64af64ae8afde6f4d9575ba8eab0901aaef8f0f",
+  "sealed_sha256": "851996278c531164685a5478c1a6cabb8f7d33543a3aa5136283b09e2fa17d01",
+  "outcome": {
+    "induction_windows": [
+      {
+        "decision": {
+          "choice": "DECLINE_INDUCTION",
+          "reason": "The current DIM=64 result was rejected and contradicted its forecast; the two prior records are also rejected sampler changes, so no earlier record supports inducing a reusable skill."
+        },
+        "iteration": 3,
+        "status": "DECLINE_INDUCTION"
+      },
+      {
+        "decision": {
+          "choice": "DECLINE_INDUCTION",
+          "reason": "Prior records show only one promoted INIT_STD change (0.03) and three rejected changes; the current 0.05 result is excluded, so no prior evidence supports inducing a general rule."
+        },
+        "iteration": 5,
+        "status": "DECLINE_INDUCTION"
+      }
+    ],
+    "validation_phase": "NOT_STARTED",
+    "study_decision": "NO_CANDIDATE",
+    "skill_opportunities": {
+      "declared": 0,
+      "declared_and_measured": 0,
+      "delivered": 0,
+      "measured": 1,
+      "multiple_choices": 1,
+      "remaining_contrasts": 7,
+      "rounds": 1,
+      "status": "NOT_VALIDATED"
+    },
+    "followup": [
+      {
+        "allocated": false,
+        "choices": 8,
+        "claimed": [],
+        "iteration": 6,
+        "measured": true,
+        "submitted": true,
+        "visible": null
+      }
+    ]
+  },
+  "preseal_eligibility": [
+    {
+      "iteration": 3,
+      "prior": [
+        1,
+        2
+      ],
+      "groups": [
+        [
+          1,
+          2
+        ]
+      ],
+      "compatible": true,
+      "context_sha256": "61b78ab160db401c094debf4ff5bea305bd34d3a2ec235ee409e39b80f708e94"
+    },
+    {
+      "iteration": 5,
+      "prior": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "groups": [
+        [
+          1,
+          2
+        ]
+      ],
+      "compatible": true,
+      "context_sha256": "961be83f8b7083b651347662c191600153596c1a583517d54fcc57fe1f9ed89e"
+    }
+  ],
+  "start": {
+    "exit": 0,
+    "posts": 21,
+    "checked_children": 169,
+    "baseline_match": true
+  },
+  "models": {
+    "profile": "deepseek-flash",
+    "calls": [
+      {
+        "role": "main",
+        "id": 1,
+        "iteration": 1,
+        "operation": "research_action_enhanced",
+        "http_status": 200,
+        "finish_reason": "stop",
+        "latency_ms": 775.35,
+        "input_tokens": 1995,
+        "output_tokens": 46,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 1995,
+        "estimated_cny": 0.004358,
+        "status": "OK",
+        "failure_code": null,
+        "settlement": "ESTIMATED",
+        "band": "peak"
+      },
+      {
+        "role": "main",
+        "id": 2,
+        "iteration": 1,
+        "operation": "research_action_enhanced",
+        "http_status": 200,
+        "finish_reason": "stop",
+        "latency_ms": 2925.73,
+        "input_tokens": 3498,
+        "output_tokens": 573,
+        "cache_hit_tokens": 640,
+        "cache_miss_tokens": 2858,
+        "estimated_cny": 0.0103256,
+        "status": "OK",
+        "failure_code": null,
+        "settlement": "ESTIMATED",
+        "band": "peak"
+      },
+      {
+        "role": "main",
+        "id": 3,
+        "iteration": 1,
+        "operation": "reflect_enhanced",
+        "http_status": 200,
+        "finish_reason": "stop",
+        "latency_ms": 1776.22,
+        "input_tokens": 3359,
+        "output_tokens": 298,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 3359,
+        "estimated_cny": 0.009102,
+        "status": "OK",
+        "failure_code": null,
+        "settlement": "ESTIMATED",
+        "band": "peak"
+      },
+      {
+        "role": "main",
+        "id": 4,
+        "iteration": 2,
+        "operation": "research_action_enhanced",
+        "http_status": 200,
+        "finish_reason": "stop",
+        "latency_ms": 766.6,
+        "input_tokens": 1990,
+        "output_tokens": 45,
+        "cache_hit_tokens": 640,
+        "cache_miss_tokens": 1350,
+        "estimated_cny": 0.0030856,
+        "status": "OK",
+        "failure_code": null,
+        "settlement": "ESTIMATED",
+        "band": "peak"
+      },
+      {
+        "role": "main",
+        "id": 5,
+        "iteration": 2,
+        "operation": "research_action_enhanced",
+        "http_status": 200,
+        "finish_reason": "stop",
+        "latency_ms": 3517.31,
+        "input_tokens": 3498,
+        "output_tokens": 676,
+        "cache_hit_tokens": 640,
+        "cache_miss_tokens": 2858,
+        "estimated_cny": 0.0111496,
+        "status": "OK",
+        "failure_code": null,
+        "settlement": "ESTIMATED",
+        "band": "peak"
+      },
+      {
+        "role": "main",
+        "id": 6,
+        "iteration": 2,
+        "operation": "reflect_enhanced",
+        "http_status": 200,
+        "finish_reason": "stop",
+        "latency_ms": 2488.16,
+        "input_tokens": 3405,
+        "output_tokens": 388,
+        "cache_hit_tokens": 256,
+        "cache_miss_tokens": 3149,
+        "estimated_cny": 0.00941224,
+        "status": "OK",
+        "failure_code": null,
+        "settlement": "ESTIMATED",
+        "band": "peak"
+      },
+      {
+        "role": "main",
+        "id": 7,
+        "iteration": 3,
+        "operation": "research_action_enhanced",
+        "http_status": 200,
+        "finish_reason": "stop",
+        "latency_ms": 881.77,
+        "input_tokens": 1941,
+        "output_tokens": 59,
+        "cache_hit_tokens": 896,
+        "cache_miss_tokens": 1045,
+        "estimated_cny": 0.00259784,
+        "status": "OK",
+        "failure_code": null,
+        "settlement": "ESTIMATED",
+        "band": "peak"
+      },
+      {
+        "role": "main",
+        "id": 8,
+        "iteration": 3,
+        "operation": "research_action_enhanced",
+        "http_status": 200,
+        "finish_reason": "stop",
+        "latency_ms": 868.18,
+        "input_tokens": 2366,
+        "output_tokens": 43,
+        "cache_hit_tokens": 768,
+        "cache_miss_tokens": 1598,
+        "estimated_cny": 0.00357072,
+        "status": "OK",
+        "failure_code": null,
+        "settlement": "ESTIMATED",
+        "band": "peak"
+      },
+      {
+        "role": "main",
+        "id": 9,
+        "iteration": 3,
+        "operation": "research_action_enhanced",
+        "http_status": 200,
+        "finish_reason": "stop",
+        "latency_ms": 3231.56,
+        "input_tokens": 3840,
+        "output_tokens": 637,
+        "cache_hit_tokens": 640,
+        "cache_miss_tokens": 3200,
+        "estimated_cny": 0.0115216,
+        "status": "OK",
+        "failure_code": null,
+        "settlement": "ESTIMATED",
+        "band": "peak"
+      },
+      {
+        "role": "main",
+        "id": 10,
+        "iteration": 3,
+        "operation": "reflect_enhanced",
+        "http_status": 200,
+        "finish_reason": "stop",
+        "latency_ms": 3604.88,
+        "input_tokens": 6448,
+        "output_tokens": 274,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 6448,
+        "estimated_cny": 0.015088,
+        "status": "OK",
+        "failure_code": null,
+        "settlement": "ESTIMATED",
+        "band": "peak"
+      },
+      {
+        "role": "main",
+        "id": 11,
+        "iteration": 4,
+        "operation": "research_action_enhanced",
+        "http_status": 200,
+        "finish_reason": "stop",
+        "latency_ms": 1065.34,
+        "input_tokens": 1912,
+        "output_tokens": 43,
+        "cache_hit_tokens": 1024,
+        "cache_miss_tokens": 888,
+        "estimated_cny": 0.00216096,
+        "status": "OK",
+        "failure_code": null,
+        "settlement": "ESTIMATED",
+        "band": "peak"
+      },
+      {
+        "role": "main",
+        "id": 12,
+        "iteration": 4,
+        "operation": "research_action_enhanced",
+        "http_status": 200,
+        "finish_reason": "stop",
+        "latency_ms": 1184.56,
+        "input_tokens": 3426,
+        "output_tokens": 80,
+        "cache_hit_tokens": 768,
+        "cache_miss_tokens": 2658,
+        "estimated_cny": 0.00598672,
+        "status": "OK",
+        "failure_code": null,
+        "settlement": "ESTIMATED",
+        "band": "peak"
+      },
+      {
+        "role": "main",
+        "id": 13,
+        "iteration": 4,
+        "operation": "research_action_enhanced",
+        "http_status": 200,
+        "finish_reason": "stop",
+        "latency_ms": 3709.03,
+        "input_tokens": 3978,
+        "output_tokens": 729,
+        "cache_hit_tokens": 768,
+        "cache_miss_tokens": 3210,
+        "estimated_cny": 0.01228272,
+        "status": "OK",
+        "failure_code": null,
+        "settlement": "ESTIMATED",
+        "band": "peak"
+      },
+      {
+        "role": "main",
+        "id": 14,
+        "iteration": 4,
+        "operation": "reflect_enhanced",
+        "http_status": 200,
+        "finish_reason": "stop",
+        "latency_ms": 2371.22,
+        "input_tokens": 3366,
+        "output_tokens": 332,
+        "cache_hit_tokens": 256,
+        "cache_miss_tokens": 3110,
+        "estimated_cny": 0.00888624,
+        "status": "OK",
+        "failure_code": null,
+        "settlement": "ESTIMATED",
+        "band": "peak"
+      },
+      {
+        "role": "main",
+        "id": 15,
+        "iteration": 5,
+        "operation": "research_action_enhanced",
+        "http_status": 200,
+        "finish_reason": "stop",
+        "latency_ms": 980.7,
+        "input_tokens": 2073,
+        "output_tokens": 43,
+        "cache_hit_tokens": 768,
+        "cache_miss_tokens": 1305,
+        "estimated_cny": 0.00298472,
+        "status": "OK",
+        "failure_code": null,
+        "settlement": "ESTIMATED",
+        "band": "peak"
+      },
+      {
+        "role": "main",
+        "id": 16,
+        "iteration": 5,
+        "operation": "research_action_enhanced",
+        "http_status": 200,
+        "finish_reason": "stop",
+        "latency_ms": 3640.37,
+        "input_tokens": 3601,
+        "output_tokens": 695,
+        "cache_hit_tokens": 768,
+        "cache_miss_tokens": 2833,
+        "estimated_cny": 0.01125672,
+        "status": "OK",
+        "failure_code": null,
+        "settlement": "ESTIMATED",
+        "band": "peak"
+      },
+      {
+        "role": "main",
+        "id": 17,
+        "iteration": 5,
+        "operation": "reflect_enhanced",
+        "http_status": 200,
+        "finish_reason": "stop",
+        "latency_ms": 2067.47,
+        "input_tokens": 9484,
+        "output_tokens": 336,
+        "cache_hit_tokens": 256,
+        "cache_miss_tokens": 9228,
+        "estimated_cny": 0.02115424,
+        "status": "OK",
+        "failure_code": null,
+        "settlement": "ESTIMATED",
+        "band": "peak"
+      },
+      {
+        "role": "main",
+        "id": 18,
+        "iteration": 6,
+        "operation": "research_action_enhanced",
+        "http_status": 200,
+        "finish_reason": "stop",
+        "latency_ms": 1014.44,
+        "input_tokens": 2036,
+        "output_tokens": 35,
+        "cache_hit_tokens": 896,
+        "cache_miss_tokens": 1140,
+        "estimated_cny": 0.00259584,
+        "status": "OK",
+        "failure_code": null,
+        "settlement": "ESTIMATED",
+        "band": "peak"
+      },
+      {
+        "role": "main",
+        "id": 19,
+        "iteration": 6,
+        "operation": "research_action_enhanced",
+        "http_status": 200,
+        "finish_reason": "stop",
+        "latency_ms": 1056.66,
+        "input_tokens": 3567,
+        "output_tokens": 60,
+        "cache_hit_tokens": 768,
+        "cache_miss_tokens": 2799,
+        "estimated_cny": 0.00610872,
+        "status": "OK",
+        "failure_code": null,
+        "settlement": "ESTIMATED",
+        "band": "peak"
+      },
+      {
+        "role": "main",
+        "id": 20,
+        "iteration": 6,
+        "operation": "research_action_enhanced",
+        "http_status": 200,
+        "finish_reason": "stop",
+        "latency_ms": 6030.11,
+        "input_tokens": 4195,
+        "output_tokens": 726,
+        "cache_hit_tokens": 768,
+        "cache_miss_tokens": 3427,
+        "estimated_cny": 0.01269272,
+        "status": "OK",
+        "failure_code": null,
+        "settlement": "ESTIMATED",
+        "band": "peak"
+      },
+      {
+        "role": "main",
+        "id": 21,
+        "iteration": 6,
+        "operation": "reflect_enhanced",
+        "http_status": 200,
+        "finish_reason": "stop",
+        "latency_ms": 2243.2,
+        "input_tokens": 3382,
+        "output_tokens": 373,
+        "cache_hit_tokens": 128,
+        "cache_miss_tokens": 3254,
+        "estimated_cny": 0.00949712,
+        "status": "OK",
+        "failure_code": null,
+        "settlement": "ESTIMATED",
+        "band": "peak"
+      }
+    ]
+  }
+}

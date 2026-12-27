@@ -1,0 +1,156 @@
+{
+  "candidate": "48678823411c9b590f836f0ef5862a56d296ed7708bb5c0534f72dbb976cdc60",
+  "receipt_sha256": "09839fd1cb5bf185146ebe1ec89ddb50361ff2a1d28e4042535c8a938be75a89",
+  "batch": "0d77863ed39f0131d819808d88bdca2ebc5caa4c824f9fd04acbe07eebed226e",
+  "historical_source": "64e2862dd3fa26eff24015336f7481cbf18199687f21abb491ad795c14bbb940",
+  "comparison": "offline replay of the original primary rules only",
+  "forecasts": [
+    {
+      "iteration": 1,
+      "parent": 0,
+      "rule": "NDCG@10 MEAN_GT 0.06475800444050729",
+      "mean": 0.05797670191119783,
+      "old_verdict": "INSUFFICIENT_EVIDENCE",
+      "old_reason": "UNSTRUCTURED_OR_MISSING",
+      "old_prefix": "CONTRADICTED",
+      "old_consistency": "MISMATCH",
+      "replay_verdict": "CONTRADICTED",
+      "reported": null,
+      "consistency": "UNREPORTED",
+      "decision": "REJECTED"
+    },
+    {
+      "iteration": 2,
+      "parent": 0,
+      "rule": "NDCG@10 MEAN_GT 0.06475800444050729",
+      "mean": 0.04410238448850981,
+      "old_verdict": "INSUFFICIENT_EVIDENCE",
+      "old_reason": "UNSTRUCTURED_OR_MISSING",
+      "old_prefix": "SUPPORTED",
+      "old_consistency": "MISMATCH",
+      "replay_verdict": "CONTRADICTED",
+      "reported": null,
+      "consistency": "UNREPORTED",
+      "decision": "REJECTED"
+    },
+    {
+      "iteration": 3,
+      "parent": 0,
+      "rule": "NDCG@10 MEAN_GT 0.064758",
+      "mean": 0.05947133094325215,
+      "old_verdict": "CONTRADICTED",
+      "old_reason": null,
+      "old_prefix": "SUPPORTED",
+      "old_consistency": "MISMATCH",
+      "replay_verdict": "CONTRADICTED",
+      "reported": null,
+      "consistency": "UNREPORTED",
+      "decision": "REJECTED"
+    },
+    {
+      "iteration": 4,
+      "parent": 0,
+      "rule": "NDCG@10 MEAN_GT 0.06475800444050729",
+      "mean": 0.06610380930486456,
+      "old_verdict": "INSUFFICIENT_EVIDENCE",
+      "old_reason": "UNSTRUCTURED_OR_MISSING",
+      "old_prefix": "SUPPORTED",
+      "old_consistency": "MISMATCH",
+      "replay_verdict": "SUPPORTED",
+      "reported": null,
+      "consistency": "UNREPORTED",
+      "decision": "PROMOTED"
+    },
+    {
+      "iteration": 5,
+      "parent": 4,
+      "rule": "NDCG@10 MEAN_GT 0.06610380930486456",
+      "mean": 0.0651485168526791,
+      "old_verdict": "INSUFFICIENT_EVIDENCE",
+      "old_reason": "UNSTRUCTURED_OR_MISSING",
+      "old_prefix": "CONTRADICTED",
+      "old_consistency": "MISMATCH",
+      "replay_verdict": "CONTRADICTED",
+      "reported": null,
+      "consistency": "UNREPORTED",
+      "decision": "REJECTED"
+    },
+    {
+      "iteration": 6,
+      "parent": 4,
+      "rule": "NDCG@10 MEAN_GT 0.0665",
+      "mean": 0.06546568507223921,
+      "old_verdict": "CONTRADICTED",
+      "old_reason": null,
+      "old_prefix": "CONTRADICTED",
+      "old_consistency": "MATCH",
+      "replay_verdict": "CONTRADICTED",
+      "reported": null,
+      "consistency": "UNREPORTED",
+      "decision": "REJECTED"
+    }
+  ],
+  "windows": [
+    {
+      "iteration": 3,
+      "prior": [
+        1,
+        2
+      ],
+      "negative_iterations": [
+        1,
+        2
+      ],
+      "compatible_groups": [
+        [
+          1,
+          2
+        ]
+      ],
+      "decision": {
+        "choice": "DECLINE_INDUCTION",
+        "reason": "The current DIM=64 result was rejected and contradicted its forecast; the two prior records are also rejected sampler changes, so no earlier record supports inducing a reusable skill."
+      },
+      "negative_evidence_scope": "UNREPORTED",
+      "cited_in_proposal": [
+        "LIVE-C_17-0001",
+        "LIVE-C_17-0002"
+      ],
+      "tool_calls": [
+        "memory",
+        "diagnose",
+        "submit"
+      ]
+    },
+    {
+      "iteration": 5,
+      "prior": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "negative_iterations": [
+        1,
+        2,
+        3
+      ],
+      "compatible_groups": [
+        [
+          1,
+          2
+        ]
+      ],
+      "decision": {
+        "choice": "DECLINE_INDUCTION",
+        "reason": "Prior records show only one promoted INIT_STD change (0.03) and three rejected changes; the current 0.05 result is excluded, so no prior evidence supports inducing a general rule."
+      },
+      "negative_evidence_scope": "UNREPORTED",
+      "cited_in_proposal": [],
+      "tool_calls": [
+        "diagnose",
+        "submit"
+      ]
+    }
+  ]
+}

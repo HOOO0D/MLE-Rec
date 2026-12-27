@@ -1,0 +1,309 @@
+{
+  "source_pin": "48678823411c9b590f836f0ef5862a56d296ed7708bb5c0534f72dbb976cdc60",
+  "base": "64e2862dd3fa26eff24015336f7481cbf18199687f21abb491ad795c14bbb940",
+  "real_api_posts": 0,
+  "real_cost_cny": 0,
+  "experiments": [
+    {
+      "root": "t53321777/test_d5_cycle_False_0",
+      "report_sha256": "c9266f6e4c353f67493f140b12d019bdf8bc16583899b8e7498492de5b33a664",
+      "seal_sha256": "f77ec865114af92181d40f1c38daee51db3ac598b1f075bd646a002e95967840",
+      "calls": 20,
+      "roles": {
+        "main": 20
+      },
+      "phase": "NOT_STARTED",
+      "decision": "NO_CANDIDATE",
+      "windows": [
+        {
+          "decision": {
+            "choice": "REQUEST_INDUCTION",
+            "reason": "Review matched prior outcomes."
+          },
+          "iteration": 3,
+          "status": "INCOMPATIBLE_PAIRED_EVIDENCE"
+        },
+        {
+          "decision": null,
+          "iteration": 5,
+          "status": "INCOMPATIBLE_PAIRED_EVIDENCE"
+        }
+      ],
+      "rounds": [
+        {
+          "iteration": 1,
+          "decision": "REJECTED",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "reported": "CONTRADICTED",
+          "consistency": "MISMATCH",
+          "reason": "UNRECOGNIZED_RULE",
+          "negative_evidence": null,
+          "induction": null
+        },
+        {
+          "iteration": 2,
+          "decision": "REJECTED",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "reported": "CONTRADICTED",
+          "consistency": "MISMATCH",
+          "reason": "UNRECOGNIZED_RULE",
+          "negative_evidence": null,
+          "induction": null
+        },
+        {
+          "iteration": 3,
+          "decision": "REJECTED",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "reported": "CONTRADICTED",
+          "consistency": "MISMATCH",
+          "reason": "UNRECOGNIZED_RULE",
+          "negative_evidence": {
+            "iterations": [
+              1,
+              2
+            ],
+            "reason": "The observed effects may depend on these training conditions.",
+            "scope": "LOCAL_ONLY"
+          },
+          "induction": "REQUEST_INDUCTION"
+        },
+        {
+          "iteration": 4,
+          "decision": "SKIPPED",
+          "verdict": null,
+          "reported": null,
+          "consistency": null,
+          "reason": null,
+          "negative_evidence": null,
+          "induction": null
+        },
+        {
+          "iteration": 5,
+          "decision": "SKIPPED",
+          "verdict": null,
+          "reported": null,
+          "consistency": null,
+          "reason": null,
+          "negative_evidence": null,
+          "induction": null
+        },
+        {
+          "iteration": 6,
+          "decision": "SKIPPED",
+          "verdict": null,
+          "reported": null,
+          "consistency": null,
+          "reason": null,
+          "negative_evidence": null,
+          "induction": null
+        }
+      ]
+    },
+    {
+      "root": "t53321777/test_d5_cycle_True_0",
+      "report_sha256": "2cc23ee0b5bf95666be75cf571e7d641fb9c51f1a2a3603decf98ce052fdab42",
+      "seal_sha256": "7c7281b5a4034784b260262aae283e72531b1b3cb204a4db13584ae0e0d32ec6",
+      "calls": 45,
+      "roles": {
+        "main": 21,
+        "A": 12,
+        "B": 12
+      },
+      "phase": "PUBLISHED",
+      "decision": "REJECTED",
+      "windows": [
+        {
+          "decision": {
+            "choice": "REQUEST_INDUCTION",
+            "reason": "Review matched prior outcomes."
+          },
+          "iteration": 3,
+          "status": "CANDIDATE"
+        },
+        {
+          "decision": null,
+          "iteration": 5,
+          "status": "GENERATION_USED"
+        }
+      ],
+      "rounds": [
+        {
+          "iteration": 1,
+          "decision": "REJECTED",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "reported": "CONTRADICTED",
+          "consistency": "MISMATCH",
+          "reason": "UNRECOGNIZED_RULE",
+          "negative_evidence": null,
+          "induction": null
+        },
+        {
+          "iteration": 2,
+          "decision": "REJECTED",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "reported": "CONTRADICTED",
+          "consistency": "MISMATCH",
+          "reason": "UNRECOGNIZED_RULE",
+          "negative_evidence": null,
+          "induction": null
+        },
+        {
+          "iteration": 3,
+          "decision": "REJECTED",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "reported": "CONTRADICTED",
+          "consistency": "MISMATCH",
+          "reason": "UNRECOGNIZED_RULE",
+          "negative_evidence": {
+            "iterations": [
+              1,
+              2
+            ],
+            "reason": "The observed effects may depend on these training conditions.",
+            "scope": "LOCAL_ONLY"
+          },
+          "induction": "REQUEST_INDUCTION"
+        },
+        {
+          "iteration": 4,
+          "decision": "SKIPPED",
+          "verdict": null,
+          "reported": null,
+          "consistency": null,
+          "reason": null,
+          "negative_evidence": null,
+          "induction": null
+        },
+        {
+          "iteration": 5,
+          "decision": "SKIPPED",
+          "verdict": null,
+          "reported": null,
+          "consistency": null,
+          "reason": null,
+          "negative_evidence": null,
+          "induction": null
+        },
+        {
+          "iteration": 6,
+          "decision": "SKIPPED",
+          "verdict": null,
+          "reported": null,
+          "consistency": null,
+          "reason": null,
+          "negative_evidence": null,
+          "induction": null
+        }
+      ]
+    },
+    {
+      "root": "t536569d6/test_d52_late_cycle0",
+      "report_sha256": "720a715bb7b424e226ef0c46b1a8ae35c826776334d908be4132fe0ff55dbf05",
+      "seal_sha256": "85cec7dedc7a5065dca669463cf1215b99b0507ee5af76e2b01a60797c5cf28e",
+      "calls": 46,
+      "roles": {
+        "main": 22,
+        "A": 12,
+        "B": 12
+      },
+      "phase": "PUBLISHED",
+      "decision": "REJECTED",
+      "windows": [
+        {
+          "decision": {
+            "choice": "DECLINE_INDUCTION",
+            "reason": "No matching prior target."
+          },
+          "iteration": 3,
+          "status": "DECLINE_INDUCTION"
+        },
+        {
+          "decision": {
+            "choice": "REQUEST_INDUCTION",
+            "reason": "Review matched prior outcomes."
+          },
+          "iteration": 5,
+          "status": "CANDIDATE"
+        }
+      ],
+      "rounds": [
+        {
+          "iteration": 1,
+          "decision": "REJECTED",
+          "verdict": "CONTRADICTED",
+          "reported": "CONTRADICTED",
+          "consistency": "MATCH",
+          "reason": null,
+          "negative_evidence": null,
+          "induction": null
+        },
+        {
+          "iteration": 2,
+          "decision": "REJECTED",
+          "verdict": "CONTRADICTED",
+          "reported": "CONTRADICTED",
+          "consistency": "MATCH",
+          "reason": null,
+          "negative_evidence": null,
+          "induction": null
+        },
+        {
+          "iteration": 3,
+          "decision": "REJECTED",
+          "verdict": "CONTRADICTED",
+          "reported": "CONTRADICTED",
+          "consistency": "MATCH",
+          "reason": null,
+          "negative_evidence": {
+            "iterations": [
+              1,
+              2
+            ],
+            "reason": "The failures suggest a conditional caution pending further evidence.",
+            "scope": "REUSABLE"
+          },
+          "induction": "DECLINE_INDUCTION"
+        },
+        {
+          "iteration": 4,
+          "decision": "SKIPPED",
+          "verdict": null,
+          "reported": null,
+          "consistency": null,
+          "reason": null,
+          "negative_evidence": null,
+          "induction": null
+        },
+        {
+          "iteration": 5,
+          "decision": "SKIPPED",
+          "verdict": null,
+          "reported": null,
+          "consistency": null,
+          "reason": null,
+          "negative_evidence": {
+            "iterations": [
+              1,
+              2,
+              3
+            ],
+            "reason": "The observed effects may depend on these training conditions.",
+            "scope": "LOCAL_ONLY"
+          },
+          "induction": "REQUEST_INDUCTION"
+        },
+        {
+          "iteration": 6,
+          "decision": "SKIPPED",
+          "verdict": null,
+          "reported": null,
+          "consistency": null,
+          "reason": null,
+          "negative_evidence": null,
+          "induction": null
+        }
+      ]
+    }
+  ],
+  "replay_sha256": "38cc3e5bb67b7fa9fc78b9d68b66e5e038a6d78e4ea6584bd961e0c002ee4a7e"
+}

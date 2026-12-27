@@ -1,0 +1,250 @@
+{
+  "candidate": "d52-64e2862dd3",
+  "source_pin": "64e2862dd3fa26eff24015336f7481cbf18199687f21abb491ad795c14bbb940",
+  "base": "b5dfee0ba5da4723a3c1349fe95ed8c54eeda03ebcb63cd5680c62e4e95120c7",
+  "simulation": true,
+  "real_requests": 0,
+  "estimated_real_cny": 0,
+  "branches": [
+    {
+      "root": "runs/t524afe53/test_d5_cycle_False_0",
+      "report_sha256": "e70000110a0ec749cdb3b8304bef71f118133cbaa93f289fd0811da81ee070f3",
+      "seal_sha256": "8530a1592772c05e21787213a69eaa2e2d2323abe45e8a225993eafa7e38d2c9",
+      "batch": "685c769f56399d4a30ce19b161b0e9ec9e20e9fd490ed1d679af73918293e3be",
+      "windows": [
+        {
+          "decision": {
+            "choice": "REQUEST_INDUCTION",
+            "reason": "Review matched prior outcomes."
+          },
+          "iteration": 3,
+          "status": "INCOMPATIBLE_PAIRED_EVIDENCE"
+        },
+        {
+          "decision": null,
+          "iteration": 5,
+          "status": "INCOMPATIBLE_PAIRED_EVIDENCE"
+        }
+      ],
+      "trials": [
+        {
+          "i": 1,
+          "decision": "REJECTED",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "consistency": "UNREPORTED",
+          "support": []
+        },
+        {
+          "i": 2,
+          "decision": "REJECTED",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "consistency": "UNREPORTED",
+          "support": []
+        },
+        {
+          "i": 3,
+          "decision": "REJECTED",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "consistency": "UNREPORTED",
+          "support": []
+        },
+        {
+          "i": 4,
+          "decision": "SKIPPED",
+          "verdict": null,
+          "consistency": null,
+          "support": []
+        },
+        {
+          "i": 5,
+          "decision": "SKIPPED",
+          "verdict": null,
+          "consistency": null,
+          "support": []
+        },
+        {
+          "i": 6,
+          "decision": "SKIPPED",
+          "verdict": null,
+          "consistency": null,
+          "support": []
+        }
+      ],
+      "calls": 20,
+      "role_calls": {
+        "main": 20
+      },
+      "phase": "NOT_STARTED",
+      "decision": "NO_CANDIDATE",
+      "followup": [
+        6
+      ],
+      "activation": "NOT_VALIDATED"
+    },
+    {
+      "root": "runs/t524afe53/test_d5_cycle_True_0",
+      "report_sha256": "22c21421b9d445563aa6ff27d247c4455835f4db66d1a1da1f507a30618ab660",
+      "seal_sha256": "32095dd7eeb88ae46c9c6ae2bf1e2afb6d7ec795f5fad394448d7d305183d59e",
+      "batch": "323e38b0cb70339c0bfd446a68f668eb6dda72a3c54a9a0a0c9a923abf6ccc46",
+      "windows": [
+        {
+          "decision": {
+            "choice": "REQUEST_INDUCTION",
+            "reason": "Review matched prior outcomes."
+          },
+          "iteration": 3,
+          "status": "CANDIDATE"
+        },
+        {
+          "decision": null,
+          "iteration": 5,
+          "status": "GENERATION_USED"
+        }
+      ],
+      "trials": [
+        {
+          "i": 1,
+          "decision": "REJECTED",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "consistency": "UNREPORTED",
+          "support": []
+        },
+        {
+          "i": 2,
+          "decision": "REJECTED",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "consistency": "UNREPORTED",
+          "support": []
+        },
+        {
+          "i": 3,
+          "decision": "REJECTED",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "consistency": "UNREPORTED",
+          "support": [
+            1,
+            2
+          ]
+        },
+        {
+          "i": 4,
+          "decision": "SKIPPED",
+          "verdict": null,
+          "consistency": null,
+          "support": []
+        },
+        {
+          "i": 5,
+          "decision": "SKIPPED",
+          "verdict": null,
+          "consistency": null,
+          "support": []
+        },
+        {
+          "i": 6,
+          "decision": "SKIPPED",
+          "verdict": null,
+          "consistency": null,
+          "support": []
+        }
+      ],
+      "calls": 45,
+      "role_calls": {
+        "main": 21,
+        "A": 12,
+        "B": 12
+      },
+      "phase": "PUBLISHED",
+      "decision": "REJECTED",
+      "followup": [
+        4,
+        5,
+        6
+      ],
+      "activation": "NOT_VALIDATED"
+    },
+    {
+      "root": "runs/t523cfd39/test_d52_late_cycle0",
+      "report_sha256": "14839e82cfec7866ec96e476f1db29f6f40eddcfc8c93529912dfdff3041edef",
+      "seal_sha256": "61967a4b299a264dea42d8ea42650121138210d8b6a4e01f45ecbf95ccc89ade",
+      "batch": "479da5255940cdc1d50fba94704330211696d47647d40bd0655b0c4dd5920a4f",
+      "windows": [
+        {
+          "decision": {
+            "choice": "DECLINE_INDUCTION",
+            "reason": "No matching prior target."
+          },
+          "iteration": 3,
+          "status": "DECLINE_INDUCTION"
+        },
+        {
+          "decision": {
+            "choice": "REQUEST_INDUCTION",
+            "reason": "Review matched prior outcomes."
+          },
+          "iteration": 5,
+          "status": "CANDIDATE"
+        }
+      ],
+      "trials": [
+        {
+          "i": 1,
+          "decision": "REJECTED",
+          "verdict": "CONTRADICTED",
+          "consistency": "UNREPORTED",
+          "support": []
+        },
+        {
+          "i": 2,
+          "decision": "REJECTED",
+          "verdict": "CONTRADICTED",
+          "consistency": "UNREPORTED",
+          "support": []
+        },
+        {
+          "i": 3,
+          "decision": "REJECTED",
+          "verdict": "SUPPORTED",
+          "consistency": "UNREPORTED",
+          "support": []
+        },
+        {
+          "i": 4,
+          "decision": "SKIPPED",
+          "verdict": null,
+          "consistency": null,
+          "support": []
+        },
+        {
+          "i": 5,
+          "decision": "SKIPPED",
+          "verdict": null,
+          "consistency": null,
+          "support": [
+            2,
+            3
+          ]
+        },
+        {
+          "i": 6,
+          "decision": "SKIPPED",
+          "verdict": null,
+          "consistency": null,
+          "support": []
+        }
+      ],
+      "calls": 46,
+      "role_calls": {
+        "main": 22,
+        "A": 12,
+        "B": 12
+      },
+      "phase": "PUBLISHED",
+      "decision": "REJECTED",
+      "followup": [
+        6
+      ],
+      "activation": "NOT_VALIDATED"
+    }
+  ]
+}
