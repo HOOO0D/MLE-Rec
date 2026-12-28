@@ -1,0 +1,1501 @@
+{
+  "0209b4e4a3": {
+    "cited": [
+      "LIVE-C_17-0001"
+    ],
+    "decision": {
+      "change": {
+        "file": "bpr_mf.py",
+        "value": 16,
+        "variable": "DIM"
+      },
+      "experiment_plan": {
+        "controlled_variables": [
+          "dataset",
+          "optimizer",
+          "loss",
+          "regularization",
+          "batch_size",
+          "negative sampling exponent",
+          "initialization standard deviation"
+        ],
+        "diagnostic_targets": [
+          "Champion LIVE-C_17-0000",
+          "Rejected experiment LIVE-C_17-0001"
+        ],
+        "estimated_cost": "One training run across three seeds within the remaining budget.",
+        "failure_criteria": "Paired mean NDCG@10 is non-positive or fewer than two seeds improve.",
+        "primary_metric": "NDCG@10",
+        "secondary_metrics": [
+          "Recall@10",
+          "Hit@10"
+        ],
+        "success_criteria": "Paired mean NDCG@10 exceeds the champion by at least 0.001 with at least two seed wins."
+      },
+      "hypothesis": {
+        "alternative_explanations": [
+          "The prior negative result may reflect sampler noise rather than capacity effects.",
+          "A larger dimension could instead improve representation capacity and ranking."
+        ],
+        "assumptions": [
+          "The frozen training and evaluation protocol is unchanged.",
+          "The three seeds provide a meaningful paired comparison."
+        ],
+        "falsification_conditions": [
+          "Reject if paired NDCG@10 mean delta is not positive or fewer than two seeds improve.",
+          "Reject if secondary metrics show no consistent improvement."
+        ],
+        "observation": "The champion uses DIM=32 and NDCG@10 0.064758; the prior sampler-exponent change was rejected with paired delta -0.006781.",
+        "predicted_outcomes": [
+          "NDCG@10 MEAN_GT 0.06475800444050729",
+          "Recall@10 and Hit@10 should move in the same direction as NDCG@10 if the mechanism holds."
+        ],
+        "proposed_intervention": "Reduce DIM from 32 to 16 while keeping all other settings unchanged.",
+        "suspected_mechanism": "Lower embedding dimension may reduce variance and overfitting on MovieLens-100K, improving ranking generalization under the frozen BPR objective.",
+        "target_component": "DIM",
+        "uncertainty": "The effect may be small or negative if DIM=32 is already near the capacity optimum; seed variance could obscure a modest gain."
+      },
+      "novelty_check": {
+        "difference_from_prior_attempts": "Prior attempt changed NEGATIVE_SAMPLING_EXPONENT; this proposal changes embedding capacity via DIM.",
+        "justification": "Capacity reduction is a distinct, low-cost test of overfitting versus representation capacity.",
+        "related_experiment_ids": [
+          "LIVE-C_17-0001"
+        ]
+      },
+      "status": "PROPOSED"
+    },
+    "evidence": {
+      "LIVE-C_17-0001": {
+        "change": {
+          "file": "sampler.json",
+          "value": 0.5,
+          "variable": "NEGATIVE_SAMPLING_EXPONENT"
+        },
+        "decision": "REJECTED",
+        "paired_delta": -0.006781302529309472,
+        "prediction": "NDCG@10 MEAN_GT 0.06475800444050729"
+      }
+    },
+    "measurements": {},
+    "parent": {
+      "experiment_id": "LIVE-C_17-0000",
+      "primary_metric": 0.06475800444050729,
+      "secondary_metrics": {
+        "Hit@10": 0.18581560283687945,
+        "Recall@10": 0.10773528087357875
+      }
+    },
+    "purpose": "Test whether a smaller embedding dimension reduces overfitting and improves paired NDCG@10 relative to the current champion.",
+    "settings": {
+      "parent": {
+        "exponent": 0.0,
+        "version": "p7-sampler-v1"
+      },
+      "settings": {
+        "bpr_mf.py": {
+          "DIM": 32,
+          "INIT_STD": 0.1
+        }
+      }
+    }
+  },
+  "06b4c1178a": {
+    "cited": [
+      "LIVE-C_17-0002"
+    ],
+    "decision": {
+      "change": {
+        "file": "sampler.json",
+        "value": 0.5,
+        "variable": "NEGATIVE_SAMPLING_EXPONENT"
+      },
+      "experiment_plan": {
+        "controlled_variables": [
+          "DIM 32",
+          "INIT_STD 0.1",
+          "softplus loss with margin 0",
+          "no regularization",
+          "Adam optimizer",
+          "batch size 1024",
+          "random seeds 42, 43, 44"
+        ],
+        "diagnostic_targets": [
+          "Champion LIVE-C_17-0000",
+          "Previous DIM-16 experiment LIVE-C_17-0002"
+        ],
+        "estimated_cost": "One training run per seed across three seeds, within the remaining budget.",
+        "failure_criteria": "Paired mean NDCG@10 is at or below the Champion value or fewer than two seeds improve.",
+        "primary_metric": "NDCG@10",
+        "secondary_metrics": [
+          "Recall@10",
+          "Hit@10"
+        ],
+        "success_criteria": "Paired mean NDCG@10 exceeds 0.06475800444050729 with at least two of three seeds improving."
+      },
+      "hypothesis": {
+        "alternative_explanations": [
+          "Any change in NDCG@10 could reflect seed variance rather than the sampling distribution.",
+          "Popularity weighting may overemphasize head items and reduce Recall@10 on tail items."
+        ],
+        "assumptions": [
+          "Training frequency is a stable proxy for negative difficulty.",
+          "The sampler exponent is applied consistently across seeds and does not alter the evaluation protocol."
+        ],
+        "falsification_conditions": [
+          "Reject if paired mean NDCG@10 is not greater than the Champion value or fewer than two seeds improve.",
+          "Reject if Recall@10 or Hit@10 shows a consistent material decline."
+        ],
+        "observation": "Champion uses uniform negative sampling with NDCG@10 0.06476; reducing DIM to 16 lowered NDCG@10 by 0.00274.",
+        "predicted_outcomes": [
+          "NDCG@10 MEAN_GT 0.06475800444050729",
+          "Recall@10 and Hit@10 should not decline materially if the mechanism is correct."
+        ],
+        "proposed_intervention": "Set NEGATIVE_SAMPLING_EXPONENT to 0.5 while keeping DIM 32, INIT_STD 0.1, softplus loss, and no regularization unchanged.",
+        "suspected_mechanism": "Weighting unseen items by (training frequency + 1)^0.5 concentrates negatives on popular items, sharpening discrimination among frequently exposed candidates and reducing easy-negative gradients.",
+        "target_component": "NEGATIVE_SAMPLING_EXPONENT",
+        "uncertainty": "The gain may be small or seed-dependent because MovieLens-100K has many sparse items and the exponent only mildly reweights negatives."
+      },
+      "novelty_check": {
+        "difference_from_prior_attempts": "Prior attempt changed embedding dimension to 16; this changes only the negative-sampling exponent to 0.5.",
+        "justification": "The sampler exponent is an untested lever in the legal change set and directly targets negative difficulty without changing model capacity.",
+        "related_experiment_ids": [
+          "LIVE-C_17-0002"
+        ]
+      },
+      "status": "PROPOSED"
+    },
+    "evidence": {
+      "LIVE-C_17-0002": {
+        "change": {
+          "file": "bpr_mf.py",
+          "value": 16,
+          "variable": "DIM"
+        },
+        "decision": "REJECTED",
+        "paired_delta": -0.0027445603561926032,
+        "prediction": "NDCG@10 MEAN_GT 0.06475800444050729"
+      }
+    },
+    "measurements": {},
+    "parent": {
+      "experiment_id": "LIVE-C_17-0000",
+      "primary_metric": 0.06475800444050729,
+      "secondary_metrics": {
+        "Hit@10": 0.18581560283687945,
+        "Recall@10": 0.10773528087357875
+      }
+    },
+    "purpose": "Test whether popularity-weighted negative sampling improves ranking over uniform negatives.",
+    "settings": {
+      "parent": {
+        "exponent": 0.0,
+        "version": "p7-sampler-v1"
+      },
+      "settings": {
+        "bpr_mf.py": {
+          "DIM": 32,
+          "INIT_STD": 0.1
+        }
+      }
+    }
+  },
+  "1d75eb8f4f": {
+    "cited": [
+      "LIVE-C_17-0004"
+    ],
+    "decision": {
+      "change": {
+        "file": "bpr_mf.py",
+        "value": 64,
+        "variable": "DIM"
+      },
+      "experiment_plan": {
+        "controlled_variables": [
+          "dataset",
+          "batch_size",
+          "optimizer",
+          "loss",
+          "regularization",
+          "negative sampling exponent",
+          "INIT_STD"
+        ],
+        "diagnostic_targets": [
+          "Champion"
+        ],
+        "estimated_cost": "One training run across the standard three seeds within the remaining budget.",
+        "failure_criteria": "Paired mean NDCG@10 gain is below 0.001 or fewer than two seeds improve.",
+        "primary_metric": "NDCG@10",
+        "secondary_metrics": [
+          "Recall@10",
+          "Hit@10"
+        ],
+        "success_criteria": "Paired mean NDCG@10 gain is at least 0.001 with at least two of three seeds improving."
+      },
+      "hypothesis": {
+        "alternative_explanations": [
+          "Any improvement could reflect seed variance rather than capacity gains.",
+          "A larger dimension may help only with stronger regularization or different initialization."
+        ],
+        "assumptions": [
+          "The frozen training and evaluation protocol remains unchanged.",
+          "The current initialization and optimizer settings remain stable at DIM 64."
+        ],
+        "falsification_conditions": [
+          "Reject if paired mean NDCG@10 gain is below 0.001 or fewer than two seeds improve.",
+          "Reject if secondary ranking metrics consistently degrade."
+        ],
+        "observation": "The champion uses DIM 32 with INIT_STD 0.03 and achieved NDCG@10 0.06610; the previous initialization change produced a small paired gain of 0.00135.",
+        "predicted_outcomes": [
+          "NDCG@10 MEAN_GT 0.0665",
+          "Recall@10 and Hit@10 should improve modestly if the capacity mechanism holds."
+        ],
+        "proposed_intervention": "Set DIM to 64 while keeping INIT_STD 0.03 and all other parent settings unchanged.",
+        "suspected_mechanism": "Increasing embedding dimension from 32 to 64 may increase representational capacity for user-item preference structure and improve ranking, provided optimization remains stable.",
+        "target_component": "DIM",
+        "uncertainty": "The gain may be small or absent because MovieLens-100K has limited users and items, and higher dimension can increase overfitting or optimization variance."
+      },
+      "novelty_check": {
+        "difference_from_prior_attempts": "This tests embedding capacity via DIM 64, whereas the prior promoted attempt changed initialization standard deviation.",
+        "justification": "DIM is an untested legal intervention and directly probes whether the current model is capacity-limited.",
+        "related_experiment_ids": [
+          "LIVE-C_17-0004"
+        ]
+      },
+      "status": "PROPOSED"
+    },
+    "evidence": {
+      "LIVE-C_17-0004": {
+        "change": {
+          "file": "bpr_mf.py",
+          "value": 0.03,
+          "variable": "INIT_STD"
+        },
+        "decision": "PROMOTED",
+        "paired_delta": 0.001345804864357263,
+        "prediction": "NDCG@10 MEAN_GT 0.06475800444050729"
+      }
+    },
+    "measurements": {},
+    "parent": {
+      "experiment_id": "LIVE-C_17-0004",
+      "primary_metric": 0.06610380930486456,
+      "secondary_metrics": {
+        "Hit@10": 0.18865248226950357,
+        "Recall@10": 0.11053796577732748
+      }
+    },
+    "purpose": "Test whether a larger embedding dimension improves paired Search NDCG@10 over the current champion.",
+    "settings": {
+      "parent": {
+        "exponent": 0.0,
+        "version": "p7-sampler-v1"
+      },
+      "settings": {
+        "bpr_mf.py": {
+          "DIM": 32,
+          "INIT_STD": 0.03
+        }
+      }
+    }
+  },
+  "32aea079e2": {
+    "cited": [
+      "LIVE-C_17-0002"
+    ],
+    "decision": {
+      "change": {
+        "file": "bpr_mf.py",
+        "value": 0.03,
+        "variable": "INIT_STD"
+      },
+      "experiment_plan": {
+        "controlled_variables": [
+          "DIM",
+          "NEGATIVE_SAMPLING_EXPONENT",
+          "loss",
+          "regularization",
+          "optimizer",
+          "batch_size",
+          "dataset",
+          "random_seeds"
+        ],
+        "diagnostic_targets": [
+          "Champion",
+          "Previous INIT_STD experiment"
+        ],
+        "estimated_cost": "One standard training and evaluation run across the three fixed seeds.",
+        "failure_criteria": "Paired NDCG@10 gain is below 0.001 or fewer than 2 seeds improve.",
+        "primary_metric": "NDCG@10",
+        "secondary_metrics": [
+          "Recall@10",
+          "Hit@10"
+        ],
+        "success_criteria": "Paired NDCG@10 exceeds the champion by at least 0.001 with at least 2 seed wins."
+      },
+      "hypothesis": {
+        "alternative_explanations": [
+          "The prior small gain was noise rather than evidence of an initialization effect.",
+          "Changing initialization may mainly alter optimization speed without changing final ranking quality."
+        ],
+        "assumptions": [
+          "The training pipeline and evaluation protocol remain unchanged.",
+          "The initialization change is the only intervention."
+        ],
+        "falsification_conditions": [
+          "Reject if paired NDCG@10 does not exceed the champion by the required margin or fails the seed-win gate.",
+          "Reject if secondary ranking metrics consistently worsen."
+        ],
+        "observation": "The previous INIT_STD change from 0.1 to 0.05 was rejected despite a small positive paired delta, while the current champion uses INIT_STD 0.1.",
+        "predicted_outcomes": [
+          "NDCG@10 MEAN_GT 0.06475800444050729",
+          "Recall@10 and Hit@10 should move in the same direction if ranking quality improves."
+        ],
+        "proposed_intervention": "Set INIT_STD to 0.03 while keeping all other settings unchanged.",
+        "suspected_mechanism": "A smaller initialization may reduce early embedding variance and overfitting in BPR-MF, improving ranking generalization.",
+        "target_component": "INIT_STD",
+        "uncertainty": "The effect may be small or seed-dependent, and the prior 0.05 result does not establish monotonic improvement."
+      },
+      "novelty_check": {
+        "difference_from_prior_attempts": "This tests a lower initialization scale than the rejected 0.05 attempt and the champion's 0.1 setting.",
+        "justification": "The prior 0.05 result was rejected, so a distinct lower initialization value is informative about whether the direction is beneficial.",
+        "related_experiment_ids": [
+          "LIVE-C_17-0002"
+        ]
+      },
+      "status": "PROPOSED"
+    },
+    "evidence": {
+      "LIVE-C_17-0002": {
+        "change": {
+          "file": "bpr_mf.py",
+          "value": 0.05,
+          "variable": "INIT_STD"
+        },
+        "decision": "REJECTED",
+        "paired_delta": 0.0003905124121718016,
+        "prediction": "NDCG@10 MEAN_GT 0.06475800444050729"
+      }
+    },
+    "measurements": {},
+    "parent": {
+      "experiment_id": "LIVE-C_17-0000",
+      "primary_metric": 0.06475800444050729,
+      "secondary_metrics": {
+        "Hit@10": 0.18581560283687945,
+        "Recall@10": 0.10773528087357875
+      }
+    },
+    "purpose": "Test whether a smaller embedding initialization reduces overfitting and improves paired NDCG@10.",
+    "settings": {
+      "parent": {
+        "exponent": 0.0,
+        "version": "p7-sampler-v1"
+      },
+      "settings": {
+        "bpr_mf.py": {
+          "DIM": 32,
+          "INIT_STD": 0.1
+        }
+      }
+    }
+  },
+  "365ff6d70b": {
+    "cited": [
+      "LIVE-C_17-0004"
+    ],
+    "decision": {
+      "change": {
+        "file": "bpr_mf.py",
+        "value": 64,
+        "variable": "DIM"
+      },
+      "experiment_plan": {
+        "controlled_variables": [
+          "dataset",
+          "optimizer",
+          "loss",
+          "regularization",
+          "negative sampling exponent",
+          "initialization standard deviation",
+          "batch size"
+        ],
+        "diagnostic_targets": [
+          "LIVE-C_17-0003"
+        ],
+        "estimated_cost": "One training run across three seeds.",
+        "failure_criteria": "Paired mean NDCG@10 does not exceed the champion or loses on most seeds.",
+        "primary_metric": "NDCG@10",
+        "secondary_metrics": [
+          "Recall@10",
+          "Hit@10"
+        ],
+        "success_criteria": "Paired mean NDCG@10 exceeds the champion by at least 0.001 with at least two seed wins."
+      },
+      "hypothesis": {
+        "alternative_explanations": [
+          "The previous rejection reflects sampling sensitivity rather than insufficient model capacity.",
+          "Any improvement may come from optimization variance rather than representation capacity."
+        ],
+        "assumptions": [
+          "All other training settings remain fixed.",
+          "The same seeds and evaluation protocol are used."
+        ],
+        "falsification_conditions": [
+          "No paired NDCG@10 improvement over the champion across seeds.",
+          "A decrease in NDCG@10 or secondary ranking metrics."
+        ],
+        "observation": "The champion uses DIM 32 and the previous negative-sampling exponent change reduced NDCG@10 by 0.0065, so sampling changes alone did not help.",
+        "predicted_outcomes": [
+          "NDCG@10 MEAN_GT 0.06610380930486456",
+          "Recall@10 and Hit@10 should improve if the larger capacity helps ranking."
+        ],
+        "proposed_intervention": "Set DIM to 64 while keeping all other parent settings unchanged.",
+        "suspected_mechanism": "Increasing embedding capacity from 32 to 64 may better separate users and items in the MovieLens-100K interaction space, improving ranking quality.",
+        "target_component": "DIM",
+        "uncertainty": "The gain may be small or absent if the dataset is already saturated at DIM 32, and larger embeddings may overfit."
+      },
+      "novelty_check": {
+        "difference_from_prior_attempts": "This tests embedding capacity rather than the previously rejected negative-sampling exponent change.",
+        "justification": "DIM 64 is an untried legal intervention that directly probes model capacity while holding sampling fixed.",
+        "related_experiment_ids": [
+          "LIVE-C_17-0004"
+        ]
+      },
+      "status": "PROPOSED"
+    },
+    "evidence": {
+      "LIVE-C_17-0004": {
+        "change": {
+          "file": "sampler.json",
+          "value": 0.5,
+          "variable": "NEGATIVE_SAMPLING_EXPONENT"
+        },
+        "decision": "REJECTED",
+        "paired_delta": -0.006533972823452842,
+        "prediction": "NDCG@10 MEAN_GT 0.06610380930486456"
+      }
+    },
+    "measurements": {},
+    "parent": {
+      "experiment_id": "LIVE-C_17-0003",
+      "primary_metric": 0.06610380930486456,
+      "secondary_metrics": {
+        "Hit@10": 0.18865248226950357,
+        "Recall@10": 0.11053796577732748
+      }
+    },
+    "purpose": "Test whether a larger embedding dimension improves paired Search NDCG@10 over the current champion.",
+    "settings": {
+      "parent": {
+        "exponent": 0.0,
+        "version": "p7-sampler-v1"
+      },
+      "settings": {
+        "bpr_mf.py": {
+          "DIM": 32,
+          "INIT_STD": 0.03
+        }
+      }
+    }
+  },
+  "3c0828ce53": {
+    "cited": [
+      "LIVE-C_17-0003"
+    ],
+    "decision": {
+      "change": {
+        "file": "sampler.json",
+        "value": 0.5,
+        "variable": "NEGATIVE_SAMPLING_EXPONENT"
+      },
+      "experiment_plan": {
+        "controlled_variables": [
+          "DIM=32",
+          "INIT_STD=0.03",
+          "softplus loss with margin 0.0",
+          "no regularization",
+          "Adam optimizer",
+          "batch size 1024",
+          "evaluation protocol and seeds 42,43,44"
+        ],
+        "diagnostic_targets": [
+          "Champion NDCG@10 and paired seed deltas",
+          "Recall@10 and Hit@10 changes",
+          "Training loss and ranking margin behavior"
+        ],
+        "estimated_cost": "One training run per seed across three seeds under the existing budget.",
+        "failure_criteria": "Paired mean NDCG@10 does not exceed the champion or fewer than two seeds improve.",
+        "primary_metric": "NDCG@10",
+        "secondary_metrics": [
+          "Recall@10",
+          "Hit@10"
+        ],
+        "success_criteria": "Paired mean NDCG@10 exceeds the champion by at least 0.001 with at least two of three seeds improving."
+      },
+      "hypothesis": {
+        "alternative_explanations": [
+          "Gains may come from random seed variance rather than the sampling distribution.",
+          "Uniform negatives may already be sufficient for this small MovieLens-100K item catalog."
+        ],
+        "assumptions": [
+          "The sampler exponent is applied consistently across training seeds.",
+          "The frozen evaluation protocol and candidate set remain unchanged.",
+          "The champion's uniform sampler is a valid baseline for a single-variable comparison."
+        ],
+        "falsification_conditions": [
+          "Reject if paired mean NDCG@10 is not greater than the champion mean.",
+          "Reject if fewer than two of three seeds show positive paired gains.",
+          "Reject if Recall@10 or Hit@10 materially degrades without NDCG@10 improvement."
+        ],
+        "observation": "The champion uses uniform negative sampling (exponent 0.0) and reaches NDCG@10 0.06610; the previous INIT_STD change produced a small positive paired delta of 0.00135.",
+        "predicted_outcomes": [
+          "NDCG@10 MEAN_GT 0.06610380930486456",
+          "Recall@10 and Hit@10 should remain stable or improve modestly if harder negatives sharpen ranking.",
+          "If the exponent is too aggressive, top-10 metrics may decline despite stronger training margins."
+        ],
+        "proposed_intervention": "Set NEGATIVE_SAMPLING_EXPONENT to 0.5 while keeping DIM, INIT_STD, loss, regularization, and all other settings unchanged.",
+        "suspected_mechanism": "Weighting unseen items by training-frequency exponent 0.5 will emphasize harder, more popular negatives, sharpening the BPR ranking margin and improving top-10 ranking quality.",
+        "target_component": "NEGATIVE_SAMPLING_EXPONENT",
+        "uncertainty": "The optimal exponent is unknown; too much popularity weighting may reduce coverage and hurt Recall@10 or Hit@10."
+      },
+      "novelty_check": {
+        "difference_from_prior_attempts": "This is the first proposed change to negative sampling; prior attempts only varied initialization standard deviation.",
+        "justification": "Sampling distribution is a distinct lever from initialization and directly affects the BPR negative set.",
+        "related_experiment_ids": [
+          "LIVE-C_17-0003"
+        ]
+      },
+      "status": "PROPOSED"
+    },
+    "evidence": {
+      "LIVE-C_17-0003": {
+        "change": {
+          "file": "bpr_mf.py",
+          "value": 0.03,
+          "variable": "INIT_STD"
+        },
+        "decision": "PROMOTED",
+        "paired_delta": 0.001345804864357263,
+        "prediction": "NDCG@10 MEAN_GT 0.06475800444050729"
+      }
+    },
+    "measurements": {},
+    "parent": {
+      "experiment_id": "LIVE-C_17-0003",
+      "primary_metric": 0.06610380930486456,
+      "secondary_metrics": {
+        "Hit@10": 0.18865248226950357,
+        "Recall@10": 0.11053796577732748
+      }
+    },
+    "purpose": "Test whether stronger negative sampling exponent improves paired NDCG@10 over the current champion.",
+    "settings": {
+      "parent": {
+        "exponent": 0.0,
+        "version": "p7-sampler-v1"
+      },
+      "settings": {
+        "bpr_mf.py": {
+          "DIM": 32,
+          "INIT_STD": 0.03
+        }
+      }
+    }
+  },
+  "439372193b": {
+    "cited": [
+      "LIVE-C_17-0003"
+    ],
+    "decision": {
+      "change": {
+        "file": "bpr_mf.py",
+        "value": 0.03,
+        "variable": "INIT_STD"
+      },
+      "experiment_plan": {
+        "controlled_variables": [
+          "DIM",
+          "negative sampling exponent",
+          "loss",
+          "regularization",
+          "optimizer",
+          "batch size",
+          "dataset split",
+          "random seeds"
+        ],
+        "diagnostic_targets": [
+          "Champion LIVE-C_17-0000",
+          "Rejected sampler experiment LIVE-C_17-0003"
+        ],
+        "estimated_cost": "One three-seed BPR-MF training run under the frozen protocol.",
+        "failure_criteria": "Paired mean NDCG@10 is at or below the Champion or fewer than two seeds improve.",
+        "primary_metric": "NDCG@10",
+        "secondary_metrics": [
+          "Recall@10",
+          "Hit@10"
+        ],
+        "success_criteria": "Paired mean NDCG@10 exceeds the Champion by at least 0.001 with at least two of three seeds improving."
+      },
+      "hypothesis": {
+        "alternative_explanations": [
+          "Any gain may reflect seed variance rather than reduced overfitting.",
+          "A smaller initialization may slow learning and reduce ranking quality."
+        ],
+        "assumptions": [
+          "The frozen training protocol and evaluation gates remain unchanged.",
+          "Initialization scale is the only manipulated factor."
+        ],
+        "falsification_conditions": [
+          "Reject if paired mean NDCG@10 is not above the Champion or fewer than two seeds improve.",
+          "Reject if secondary ranking metrics show no consistent improvement."
+        ],
+        "observation": "The Champion uses DIM 32 with INIT_STD 0.1, while the only prior sampler change at exponent 0.5 reduced paired NDCG@10 by about 0.0068.",
+        "predicted_outcomes": [
+          "NDCG@10 MEAN_GT 0.06475800444050729",
+          "Recall@10 and Hit@10 should move in the same direction as NDCG@10 if the mechanism holds."
+        ],
+        "proposed_intervention": "Set INIT_STD to 0.03 while keeping DIM, sampler exponent, loss, regularization, and optimizer unchanged.",
+        "suspected_mechanism": "Lower initialization variance may reduce early overfitting and improve generalization of BPR-MF embeddings on MovieLens-100K.",
+        "target_component": "INIT_STD",
+        "uncertainty": "The effect may be small or seed-dependent because initialization interacts with Adam and the fixed training budget."
+      },
+      "novelty_check": {
+        "difference_from_prior_attempts": "Prior attempt changed the negative sampling exponent; this proposal changes only initialization scale.",
+        "justification": "Initialization scale is an untested legal intervention and directly targets embedding variance without altering sampling or model capacity.",
+        "related_experiment_ids": [
+          "LIVE-C_17-0003"
+        ]
+      },
+      "status": "PROPOSED"
+    },
+    "evidence": {
+      "LIVE-C_17-0003": {
+        "change": {
+          "file": "sampler.json",
+          "value": 0.5,
+          "variable": "NEGATIVE_SAMPLING_EXPONENT"
+        },
+        "decision": "REJECTED",
+        "paired_delta": -0.006781302529309472,
+        "prediction": "NDCG@10 MEAN_GT 0.06475800444050729"
+      }
+    },
+    "measurements": {},
+    "parent": {
+      "experiment_id": "LIVE-C_17-0000",
+      "primary_metric": 0.06475800444050729,
+      "secondary_metrics": {
+        "Hit@10": 0.18581560283687945,
+        "Recall@10": 0.10773528087357875
+      }
+    },
+    "purpose": "Test whether smaller embedding initialization reduces overfitting and improves paired NDCG@10.",
+    "settings": {
+      "parent": {
+        "exponent": 0.0,
+        "version": "p7-sampler-v1"
+      },
+      "settings": {
+        "bpr_mf.py": {
+          "DIM": 32,
+          "INIT_STD": 0.1
+        }
+      }
+    }
+  },
+  "5a6f76c6bb": {
+    "cited": [
+      "LIVE-C_17-0004"
+    ],
+    "decision": {
+      "change": {
+        "file": "bpr_mf.py",
+        "value": 0.03,
+        "variable": "INIT_STD"
+      },
+      "experiment_plan": {
+        "controlled_variables": [
+          "DIM=32",
+          "NEGATIVE_SAMPLING_EXPONENT=0.0",
+          "loss=softplus margin 0.0",
+          "regularization=none",
+          "optimizer=Adam",
+          "batch_size=1024"
+        ],
+        "diagnostic_targets": [
+          "Champion",
+          "LIVE-C_17-0004"
+        ],
+        "estimated_cost": "One short BPR-MF training run across the three frozen seeds.",
+        "failure_criteria": "Paired mean gain is below 0.001 or fewer than two seeds improve.",
+        "primary_metric": "NDCG@10",
+        "secondary_metrics": [
+          "Recall@10",
+          "Hit@10"
+        ],
+        "success_criteria": "Paired mean NDCG@10 exceeds the Champion by at least 0.001 with at least two seed wins."
+      },
+      "hypothesis": {
+        "alternative_explanations": [
+          "The prior gain was noise rather than an initialization effect.",
+          "Sampling or optimization noise dominates small initialization changes."
+        ],
+        "assumptions": [
+          "The training protocol and evaluation gates remain frozen.",
+          "Only INIT_STD changes from the Champion."
+        ],
+        "falsification_conditions": [
+          "Reject if paired mean NDCG@10 does not exceed the Champion by the required margin or fewer than two seeds improve."
+        ],
+        "observation": "The prior INIT_STD change to 0.05 produced a small positive paired delta but was rejected, while the Champion uses 0.1.",
+        "predicted_outcomes": [
+          "NDCG@10 MEAN_GT 0.06475800444050729",
+          "Recall@10 and Hit@10 should move in the same direction as NDCG@10 if ranking improves."
+        ],
+        "proposed_intervention": "Set INIT_STD to 0.03 while keeping all other settings unchanged.",
+        "suspected_mechanism": "Lower initialization variance may reduce early overfitting in BPR-MF and yield better ranking generalization at DIM 32.",
+        "target_component": "INIT_STD",
+        "uncertainty": "The effect may be small and seed-dependent; 0.03 could underfit relative to 0.05 or 0.1."
+      },
+      "novelty_check": {
+        "difference_from_prior_attempts": "This tests a lower initialization scale than the attempted 0.05 and the Champion 0.1.",
+        "justification": "The prior small positive delta suggests initialization scale may matter, but the direction and magnitude remain unresolved.",
+        "related_experiment_ids": [
+          "LIVE-C_17-0004"
+        ]
+      },
+      "status": "PROPOSED"
+    },
+    "evidence": {
+      "LIVE-C_17-0004": {
+        "change": {
+          "file": "bpr_mf.py",
+          "value": 0.05,
+          "variable": "INIT_STD"
+        },
+        "decision": "REJECTED",
+        "paired_delta": 0.0003905124121718016,
+        "prediction": "NDCG@10 MEAN_GT 0.06475800444050729"
+      }
+    },
+    "measurements": {},
+    "parent": {
+      "experiment_id": "LIVE-C_17-0000",
+      "primary_metric": 0.06475800444050729,
+      "secondary_metrics": {
+        "Hit@10": 0.18581560283687945,
+        "Recall@10": 0.10773528087357875
+      }
+    },
+    "purpose": "Test whether a smaller embedding initialization reduces overfitting and improves paired Search NDCG@10.",
+    "settings": {
+      "parent": {
+        "exponent": 0.0,
+        "version": "p7-sampler-v1"
+      },
+      "settings": {
+        "bpr_mf.py": {
+          "DIM": 32,
+          "INIT_STD": 0.1
+        }
+      }
+    }
+  },
+  "5aa931484d": {
+    "cited": [
+      "LIVE-C_17-0001"
+    ],
+    "decision": {
+      "change": {
+        "file": "bpr_mf.py",
+        "value": 16,
+        "variable": "DIM"
+      },
+      "experiment_plan": {
+        "controlled_variables": [
+          "INIT_STD",
+          "negative sampling exponent",
+          "loss",
+          "regularization",
+          "optimizer",
+          "batch size"
+        ],
+        "diagnostic_targets": [
+          "Champion DIM=32",
+          "Rejected DIM=64 experiment"
+        ],
+        "estimated_cost": "One short training run across three seeds.",
+        "failure_criteria": "Paired mean NDCG@10 does not exceed Champion or fewer than two seeds improve.",
+        "primary_metric": "NDCG@10",
+        "secondary_metrics": [
+          "Recall@10",
+          "Hit@10"
+        ],
+        "success_criteria": "Paired mean NDCG@10 exceeds Champion by at least 0.001 with at least two seed wins."
+      },
+      "hypothesis": {
+        "alternative_explanations": [
+          "The DIM=64 degradation may reflect optimization instability rather than capacity overfitting.",
+          "Smaller DIM may underfit and reduce ranking quality."
+        ],
+        "assumptions": [
+          "Only DIM changes; initialization, loss, regularization, and sampler remain fixed.",
+          "The paired evaluation protocol is comparable across seeds."
+        ],
+        "falsification_conditions": [
+          "Paired NDCG@10 mean is not greater than the Champion value.",
+          "Fewer than two seeds show positive paired gains."
+        ],
+        "observation": "Champion uses DIM=32; increasing DIM to 64 reduced paired NDCG@10 by about 0.0053, suggesting larger capacity may overfit.",
+        "predicted_outcomes": [
+          "NDCG@10 MEAN_GT 0.06475800444050729",
+          "Recall@10 and Hit@10 should not materially decrease if the capacity constraint helps."
+        ],
+        "proposed_intervention": "Set DIM to 16 while keeping all other parent settings unchanged.",
+        "suspected_mechanism": "Lower embedding dimension constrains model capacity, reducing overfitting on MovieLens-100K and improving ranking generalization.",
+        "target_component": "DIM",
+        "uncertainty": "The optimal dimension may lie between 16 and 32, and gains may be seed-dependent."
+      },
+      "novelty_check": {
+        "difference_from_prior_attempts": "Prior attempt increased DIM to 64 and was rejected; this tests the opposite direction, DIM=16.",
+        "justification": "The negative DIM=64 result motivates testing reduced capacity rather than further expansion.",
+        "related_experiment_ids": [
+          "LIVE-C_17-0001"
+        ]
+      },
+      "status": "PROPOSED"
+    },
+    "evidence": {
+      "LIVE-C_17-0001": {
+        "change": {
+          "file": "bpr_mf.py",
+          "value": 64,
+          "variable": "DIM"
+        },
+        "decision": "REJECTED",
+        "paired_delta": -0.005286673497255152,
+        "prediction": "NDCG@10 MEAN_GT 0.06475800444050729"
+      }
+    },
+    "measurements": {},
+    "parent": {
+      "experiment_id": "LIVE-C_17-0000",
+      "primary_metric": 0.06475800444050729,
+      "secondary_metrics": {
+        "Hit@10": 0.18581560283687945,
+        "Recall@10": 0.10773528087357875
+      }
+    },
+    "purpose": "Test whether smaller embedding dimension reduces overfitting and improves paired NDCG@10.",
+    "settings": {
+      "parent": {
+        "exponent": 0.0,
+        "version": "p7-sampler-v1"
+      },
+      "settings": {
+        "bpr_mf.py": {
+          "DIM": 32,
+          "INIT_STD": 0.1
+        }
+      }
+    }
+  },
+  "662e923138": {
+    "cited": [
+      "LIVE-C_17-0005"
+    ],
+    "decision": {
+      "change": {
+        "file": "bpr_mf.py",
+        "value": 64,
+        "variable": "DIM"
+      },
+      "experiment_plan": {
+        "controlled_variables": [
+          "INIT_STD=0.03",
+          "NEGATIVE_SAMPLING_EXPONENT=0.0",
+          "loss=softplus",
+          "regularization=none",
+          "optimizer=Adam",
+          "batch_size=1024"
+        ],
+        "diagnostic_targets": [
+          "Champion LIVE-C_17-0005"
+        ],
+        "estimated_cost": "One training run across 3 seeds within the remaining budget.",
+        "failure_criteria": "Paired mean NDCG@10 gain below 0.001 or fewer than 2 seeds improving.",
+        "primary_metric": "NDCG@10",
+        "secondary_metrics": [
+          "Recall@10",
+          "Hit@10"
+        ],
+        "success_criteria": "Paired mean NDCG@10 gain at least 0.001 with at least 2 of 3 seeds improving."
+      },
+      "hypothesis": {
+        "alternative_explanations": [
+          "Any gain could reflect optimization variance rather than capacity.",
+          "Sampler changes could matter more than embedding dimension."
+        ],
+        "assumptions": [
+          "The training budget and optimizer remain fixed.",
+          "The dataset is small enough that DIM=64 is computationally feasible."
+        ],
+        "falsification_conditions": [
+          "Reject if paired mean NDCG@10 gain is below 0.001 or fewer than 2 seeds improve."
+        ],
+        "observation": "The champion uses DIM=32 with INIT_STD=0.03 and achieves NDCG@10 0.06610; the previous change to INIT_STD improved paired NDCG@10 by 0.00135.",
+        "predicted_outcomes": [
+          "NDCG@10 MEAN_GT 0.06610380930486456",
+          "Recall@10 and Hit@10 should increase if ranking capacity improves."
+        ],
+        "proposed_intervention": "Set DIM to 64 in bpr_mf.py, leaving all other settings unchanged.",
+        "suspected_mechanism": "Increasing embedding dimension from 32 to 64 may reduce underfitting and improve ranking separation for MovieLens-100K, while keeping the same initialization and sampler.",
+        "target_component": "DIM",
+        "uncertainty": "Higher dimension may overfit or slow convergence under the fixed budget, so the gain may be small or negative."
+      },
+      "novelty_check": {
+        "difference_from_prior_attempts": "Prior attempts changed INIT_STD; this tests embedding capacity via DIM=64.",
+        "justification": "DIM is an untested editable capacity parameter and directly probes underfitting versus overfitting.",
+        "related_experiment_ids": [
+          "LIVE-C_17-0005"
+        ]
+      },
+      "status": "PROPOSED"
+    },
+    "evidence": {
+      "LIVE-C_17-0005": {
+        "change": {
+          "file": "bpr_mf.py",
+          "value": 0.03,
+          "variable": "INIT_STD"
+        },
+        "decision": "PROMOTED",
+        "paired_delta": 0.001345804864357263,
+        "prediction": "NDCG@10 MEAN_GT 0.06475800444050729"
+      }
+    },
+    "measurements": {},
+    "parent": {
+      "experiment_id": "LIVE-C_17-0005",
+      "primary_metric": 0.06610380930486456,
+      "secondary_metrics": {
+        "Hit@10": 0.18865248226950357,
+        "Recall@10": 0.11053796577732748
+      }
+    },
+    "purpose": "Test whether larger embedding capacity improves NDCG@10 beyond the current champion.",
+    "settings": {
+      "parent": {
+        "exponent": 0.0,
+        "version": "p7-sampler-v1"
+      },
+      "settings": {
+        "bpr_mf.py": {
+          "DIM": 32,
+          "INIT_STD": 0.03
+        }
+      }
+    }
+  },
+  "6890cb514b": {
+    "cited": [
+      "LIVE-C_17-0001"
+    ],
+    "decision": {
+      "change": {
+        "file": "bpr_mf.py",
+        "value": 0.05,
+        "variable": "INIT_STD"
+      },
+      "experiment_plan": {
+        "controlled_variables": [
+          "DIM",
+          "NEGATIVE_SAMPLING_EXPONENT",
+          "optimizer",
+          "loss",
+          "regularization",
+          "batch_size",
+          "dataset",
+          "seeds"
+        ],
+        "diagnostic_targets": [
+          "Champion LIVE-C_17-0000",
+          "Rejected experiment LIVE-C_17-0001"
+        ],
+        "estimated_cost": "One training run across three frozen seeds within the remaining budget.",
+        "failure_criteria": "Paired mean NDCG@10 is not positive or fewer than 2 seeds improve.",
+        "primary_metric": "NDCG@10",
+        "secondary_metrics": [
+          "Recall@10",
+          "Hit@10"
+        ],
+        "success_criteria": "Paired mean NDCG@10 exceeds the champion by at least 0.001 with at least 2 of 3 seeds improving."
+      },
+      "hypothesis": {
+        "alternative_explanations": [
+          "Sampler weighting rather than initialization drives the observed ranking behavior.",
+          "Any gain may be seed noise rather than a systematic initialization effect."
+        ],
+        "assumptions": [
+          "Only INIT_STD changes; DIM, sampler, optimizer, loss, and regularization remain fixed.",
+          "The three frozen seeds provide a valid paired comparison."
+        ],
+        "falsification_conditions": [
+          "Reject if paired NDCG@10 mean delta is not positive or fewer than 2 seeds improve.",
+          "Reject if Recall@10 and Hit@10 show no consistent improvement."
+        ],
+        "observation": "The champion uses DIM 32 and INIT_STD 0.1; the previous sampler-exponent change was rejected with paired NDCG@10 delta -0.00678.",
+        "predicted_outcomes": [
+          "NDCG@10 MEAN_GT 0.06475800444050729",
+          "Recall@10 and Hit@10 should move in the same direction if the mechanism is real."
+        ],
+        "proposed_intervention": "Reduce INIT_STD from 0.1 to 0.05 while keeping all other parent settings unchanged.",
+        "suspected_mechanism": "Lower initialization variance may reduce early embedding overfitting and yield better generalization under the frozen BPR objective.",
+        "target_component": "INIT_STD",
+        "uncertainty": "The effect may be small or absent because BPR training can adapt embeddings quickly; the optimal scale is unknown."
+      },
+      "novelty_check": {
+        "difference_from_prior_attempts": "The prior attempt changed NEGATIVE_SAMPLING_EXPONENT to 0.5 and was rejected; this proposal changes only INIT_STD to 0.05.",
+        "justification": "Initialization scale is an untested editable factor and directly targets early overfitting without altering the sampler.",
+        "related_experiment_ids": [
+          "LIVE-C_17-0001"
+        ]
+      },
+      "status": "PROPOSED"
+    },
+    "evidence": {
+      "LIVE-C_17-0001": {
+        "change": {
+          "file": "sampler.json",
+          "value": 0.5,
+          "variable": "NEGATIVE_SAMPLING_EXPONENT"
+        },
+        "decision": "REJECTED",
+        "paired_delta": -0.006781302529309472,
+        "prediction": "NDCG@10 MEAN_GT 0.06475800444050729"
+      }
+    },
+    "measurements": {},
+    "parent": {
+      "experiment_id": "LIVE-C_17-0000",
+      "primary_metric": 0.06475800444050729,
+      "secondary_metrics": {
+        "Hit@10": 0.18581560283687945,
+        "Recall@10": 0.10773528087357875
+      }
+    },
+    "purpose": "Test whether smaller embedding initialization improves paired NDCG@10 by reducing early overfitting in BPR-MF.",
+    "settings": {
+      "parent": {
+        "exponent": 0.0,
+        "version": "p7-sampler-v1"
+      },
+      "settings": {
+        "bpr_mf.py": {
+          "DIM": 32,
+          "INIT_STD": 0.1
+        }
+      }
+    }
+  },
+  "70a1a28a22": {
+    "cited": [
+      "LIVE-C_17-0005"
+    ],
+    "decision": {
+      "change": {
+        "file": "bpr_mf.py",
+        "value": 16,
+        "variable": "DIM"
+      },
+      "experiment_plan": {
+        "controlled_variables": [
+          "dataset",
+          "batch_size",
+          "optimizer",
+          "loss",
+          "regularization",
+          "negative sampling exponent",
+          "initialization standard deviation"
+        ],
+        "diagnostic_targets": [
+          "Champion DIM=32",
+          "Rejected DIM=64 experiment"
+        ],
+        "estimated_cost": "One training run across three seeds using the existing budget.",
+        "failure_criteria": "Paired mean NDCG@10 delta is at most 0.001 or fewer than 2 seeds improve.",
+        "primary_metric": "NDCG@10",
+        "secondary_metrics": [
+          "Recall@10",
+          "Hit@10"
+        ],
+        "success_criteria": "Paired mean NDCG@10 exceeds the Champion by at least 0.001 with at least 2 seed wins."
+      },
+      "hypothesis": {
+        "alternative_explanations": [
+          "The prior DIM=64 rejection may reflect optimization variance rather than a monotonic capacity effect.",
+          "Sampling and initialization may dominate the observed performance differences."
+        ],
+        "assumptions": [
+          "All other training settings remain identical to the Champion.",
+          "The three specified random seeds provide a valid paired comparison."
+        ],
+        "falsification_conditions": [
+          "Reject if paired mean NDCG@10 delta is not greater than 0.001 or if fewer than 2 seeds improve over the Champion."
+        ],
+        "observation": "The current Champion uses DIM=32 and achieved NDCG@10 0.0661, while increasing DIM to 64 was rejected with a paired delta of -0.0066.",
+        "predicted_outcomes": [
+          "NDCG@10 MEAN_GT 0.06610380930486456",
+          "Recall@10 and Hit@10 should move in the same direction as NDCG@10 if the capacity mechanism is correct."
+        ],
+        "proposed_intervention": "Reduce DIM from 32 to 16 while keeping all other settings unchanged.",
+        "suspected_mechanism": "Lower embedding dimension may reduce overfitting and improve generalization on MovieLens-100K, increasing paired Search NDCG@10.",
+        "target_component": "DIM",
+        "uncertainty": "The effect may be small or negative if DIM=32 is already near the optimum or if reduced capacity underfits."
+      },
+      "novelty_check": {
+        "difference_from_prior_attempts": "This tests a smaller embedding dimension than the Champion, whereas the prior attempted dimension change increased DIM to 64.",
+        "justification": "The prior DIM=64 result suggests testing the opposite direction to determine whether reduced capacity improves generalization.",
+        "related_experiment_ids": [
+          "LIVE-C_17-0005"
+        ]
+      },
+      "status": "PROPOSED"
+    },
+    "evidence": {
+      "LIVE-C_17-0005": {
+        "change": {
+          "file": "bpr_mf.py",
+          "value": 64,
+          "variable": "DIM"
+        },
+        "decision": "REJECTED",
+        "paired_delta": -0.0066016608622478795,
+        "prediction": "NDCG@10 MEAN_GT 0.06610380930486456"
+      }
+    },
+    "measurements": {},
+    "parent": {
+      "experiment_id": "LIVE-C_17-0003",
+      "primary_metric": 0.06610380930486456,
+      "secondary_metrics": {
+        "Hit@10": 0.18865248226950357,
+        "Recall@10": 0.11053796577732748
+      }
+    },
+    "purpose": "Test whether a smaller embedding dimension improves paired Search NDCG@10 by reducing overfitting.",
+    "settings": {
+      "parent": {
+        "exponent": 0.0,
+        "version": "p7-sampler-v1"
+      },
+      "settings": {
+        "bpr_mf.py": {
+          "DIM": 32,
+          "INIT_STD": 0.03
+        }
+      }
+    }
+  },
+  "7cfacc4386": {
+    "cited": [
+      "LIVE-C_17-0005"
+    ],
+    "decision": {
+      "change": {
+        "file": "sampler.json",
+        "value": 0.5,
+        "variable": "NEGATIVE_SAMPLING_EXPONENT"
+      },
+      "experiment_plan": {
+        "controlled_variables": [
+          "DIM",
+          "INIT_STD",
+          "loss",
+          "regularization",
+          "optimizer",
+          "batch_size",
+          "random_seeds"
+        ],
+        "diagnostic_targets": [
+          "Champion LIVE-C_17-0004",
+          "Previous DIM-64 experiment LIVE-C_17-0005"
+        ],
+        "estimated_cost": "One training run per seed across three seeds under the existing budget.",
+        "failure_criteria": "Paired mean NDCG@10 is not above 0.0665 or fewer than two seeds improve.",
+        "primary_metric": "NDCG@10",
+        "secondary_metrics": [
+          "Recall@10",
+          "Hit@10"
+        ],
+        "success_criteria": "Paired mean NDCG@10 exceeds 0.0665 with at least two seed wins and positive secondary-metric movement."
+      },
+      "hypothesis": {
+        "alternative_explanations": [
+          "Any gain could reflect seed variance rather than the sampling distribution.",
+          "Uniform sampling may already be near-optimal for this dataset and embedding size."
+        ],
+        "assumptions": [
+          "The sampler exponent is applied consistently across training seeds.",
+          "The frozen evaluation protocol and all other hyperparameters remain unchanged."
+        ],
+        "falsification_conditions": [
+          "Reject if paired mean NDCG@10 gain is not positive or fewer than two seeds improve.",
+          "Reject if secondary metrics show no consistent improvement."
+        ],
+        "observation": "Champion uses uniform negative sampling with DIM 32 and INIT_STD 0.03; increasing DIM to 64 reduced paired NDCG@10 by about 0.0066.",
+        "predicted_outcomes": [
+          "NDCG@10 MEAN_GT 0.0665",
+          "Recall@10 and Hit@10 should move in the same direction as NDCG@10 if ranking improves."
+        ],
+        "proposed_intervention": "Set NEGATIVE_SAMPLING_EXPONENT to 0.5 while keeping all other parent settings unchanged.",
+        "suspected_mechanism": "Weighting unseen negatives by training frequency may emphasize hard popular negatives, improving ranking discrimination without changing model capacity.",
+        "target_component": "NEGATIVE_SAMPLING_EXPONENT",
+        "uncertainty": "The effect may be small or negative if popularity weighting overemphasizes easy or noisy negatives."
+      },
+      "novelty_check": {
+        "difference_from_prior_attempts": "Prior attempts changed embedding dimension; this tests negative-sampling frequency weighting instead.",
+        "justification": "The sampler exponent is an untested lever in the legal change set and directly targets negative distribution.",
+        "related_experiment_ids": [
+          "LIVE-C_17-0004",
+          "LIVE-C_17-0005"
+        ]
+      },
+      "status": "PROPOSED"
+    },
+    "evidence": {
+      "LIVE-C_17-0005": {
+        "change": {
+          "file": "bpr_mf.py",
+          "value": 64,
+          "variable": "DIM"
+        },
+        "decision": "REJECTED",
+        "paired_delta": -0.0066016608622478795,
+        "prediction": "NDCG@10 MEAN_GT 0.0665"
+      }
+    },
+    "measurements": {},
+    "parent": {
+      "experiment_id": "LIVE-C_17-0004",
+      "primary_metric": 0.06610380930486456,
+      "secondary_metrics": {
+        "Hit@10": 0.18865248226950357,
+        "Recall@10": 0.11053796577732748
+      }
+    },
+    "purpose": "Test whether frequency-weighted negative sampling improves paired Search NDCG@10 over uniform sampling.",
+    "settings": {
+      "parent": {
+        "exponent": 0.0,
+        "version": "p7-sampler-v1"
+      },
+      "settings": {
+        "bpr_mf.py": {
+          "DIM": 32,
+          "INIT_STD": 0.03
+        }
+      }
+    }
+  },
+  "99d8417b27": {
+    "cited": [
+      "LIVE-C_17-0002"
+    ],
+    "decision": {
+      "change": {
+        "file": "bpr_mf.py",
+        "value": 64,
+        "variable": "DIM"
+      },
+      "experiment_plan": {
+        "controlled_variables": [
+          "dataset",
+          "batch_size",
+          "optimizer",
+          "loss",
+          "regularization",
+          "negative sampling exponent",
+          "INIT_STD"
+        ],
+        "diagnostic_targets": [
+          "Champion"
+        ],
+        "estimated_cost": "One training run across three seeds within the remaining budget.",
+        "failure_criteria": "Paired mean NDCG@10 is not above the Champion or fewer than two seeds improve.",
+        "primary_metric": "NDCG@10",
+        "secondary_metrics": [
+          "Recall@10",
+          "Hit@10"
+        ],
+        "success_criteria": "Paired mean NDCG@10 exceeds the Champion by at least 0.001 with at least two seed wins."
+      },
+      "hypothesis": {
+        "alternative_explanations": [
+          "The DIM=16 loss may reflect optimization instability rather than capacity limits.",
+          "Sampling or regularization may dominate ranking quality more than embedding dimension."
+        ],
+        "assumptions": [
+          "All other training settings remain identical to the Champion.",
+          "The three seeds provide a valid paired comparison."
+        ],
+        "falsification_conditions": [
+          "Paired mean NDCG@10 delta is not positive or fewer than two seeds improve over the Champion.",
+          "Secondary metrics do not improve consistently."
+        ],
+        "observation": "The Champion uses DIM=32 and achieves NDCG@10 0.064758; reducing DIM to 16 was rejected with paired delta -0.002745, suggesting capacity may matter.",
+        "predicted_outcomes": [
+          "NDCG@10 MEAN_GT 0.06475800444050729",
+          "Recall@10 and Hit@10 should increase if capacity is limiting."
+        ],
+        "proposed_intervention": "Increase DIM from 32 to 64 while keeping all other settings unchanged.",
+        "suspected_mechanism": "A larger embedding dimension increases representational capacity for user-item interactions, potentially improving ranking quality on MovieLens-100K.",
+        "target_component": "DIM",
+        "uncertainty": "Gains may be small or absent due to overfitting or optimization variance; the prior DIM reduction result does not guarantee a symmetric gain."
+      },
+      "novelty_check": {
+        "difference_from_prior_attempts": "Prior attempt reduced DIM to 16 and was rejected; this tests the opposite direction, DIM=64.",
+        "justification": "The rejected DIM=16 result suggests capacity may be limiting, making DIM=64 a distinct and informative test.",
+        "related_experiment_ids": [
+          "LIVE-C_17-0002"
+        ]
+      },
+      "status": "PROPOSED"
+    },
+    "evidence": {
+      "LIVE-C_17-0002": {
+        "change": {
+          "file": "bpr_mf.py",
+          "value": 16,
+          "variable": "DIM"
+        },
+        "decision": "REJECTED",
+        "paired_delta": -0.0027445603561926032,
+        "prediction": "NDCG@10 MEAN_GT 0.06475800444050729"
+      }
+    },
+    "measurements": {},
+    "parent": {
+      "experiment_id": "LIVE-C_17-0000",
+      "primary_metric": 0.06475800444050729,
+      "secondary_metrics": {
+        "Hit@10": 0.18581560283687945,
+        "Recall@10": 0.10773528087357875
+      }
+    },
+    "purpose": "Test whether increasing embedding dimension from 32 to 64 improves paired Search NDCG@10 over the Champion.",
+    "settings": {
+      "parent": {
+        "exponent": 0.0,
+        "version": "p7-sampler-v1"
+      },
+      "settings": {
+        "bpr_mf.py": {
+          "DIM": 32,
+          "INIT_STD": 0.1
+        }
+      }
+    }
+  },
+  "f295ea92ef": {
+    "cited": [
+      "LIVE-C_17-0003"
+    ],
+    "decision": {
+      "change": {
+        "file": "bpr_mf.py",
+        "value": 0.05,
+        "variable": "INIT_STD"
+      },
+      "experiment_plan": {
+        "controlled_variables": [
+          "DIM=32",
+          "negative sampling exponent=0.0",
+          "loss=softplus",
+          "regularization=none",
+          "optimizer=Adam",
+          "batch size and evaluation protocol unchanged"
+        ],
+        "diagnostic_targets": [
+          "Champion LIVE-C_17-0000",
+          "Previous DIM=64 experiment LIVE-C_17-0003"
+        ],
+        "estimated_cost": "One short BPR-MF training run across the three fixed seeds.",
+        "failure_criteria": "Paired mean NDCG@10 does not exceed the Champion by 0.001 or fewer than two seeds improve.",
+        "primary_metric": "NDCG@10",
+        "secondary_metrics": [
+          "Recall@10",
+          "Hit@10"
+        ],
+        "success_criteria": "Paired mean NDCG@10 exceeds the Champion by at least 0.001 with at least two positive seed gains."
+      },
+      "hypothesis": {
+        "alternative_explanations": [
+          "Any gain may reflect optimization noise rather than reduced overfitting.",
+          "A larger dimension may have failed for reasons unrelated to initialization scale."
+        ],
+        "assumptions": [
+          "The training protocol and evaluation seeds remain fixed.",
+          "INIT_STD affects only embedding initialization and not the objective or sampler."
+        ],
+        "falsification_conditions": [
+          "Reject if paired mean NDCG@10 is not greater than the Champion by the required margin.",
+          "Reject if fewer than two seeds show a positive paired gain.",
+          "Reject if secondary metrics materially degrade."
+        ],
+        "observation": "The Champion uses DIM=32 with INIT_STD=0.1, while increasing DIM to 64 reduced paired NDCG@10 by about 0.0053.",
+        "predicted_outcomes": [
+          "NDCG@10 MEAN_GT 0.06475800444050729",
+          "Recall@10 and Hit@10 should improve or remain stable if ranking generalization improves.",
+          "The paired gain should be positive across at least two seeds if the mechanism is robust."
+        ],
+        "proposed_intervention": "Set INIT_STD to 0.05 while keeping DIM=32 and all other settings unchanged.",
+        "suspected_mechanism": "A smaller initialization scale may reduce early embedding variance and overfitting in BPR-MF, improving ranking generalization without changing model capacity.",
+        "target_component": "INIT_STD",
+        "uncertainty": "The effect may be small or absent because Adam can adapt quickly and initialization may matter less than sampling or regularization."
+      },
+      "novelty_check": {
+        "difference_from_prior_attempts": "Prior attempts changed embedding dimension or sampling; this tests initialization scale at the Champion dimension.",
+        "justification": "The previous larger-dimension attempt underperformed, so a lower-variance initialization is a distinct and low-cost test of overfitting sensitivity.",
+        "related_experiment_ids": [
+          "LIVE-C_17-0003"
+        ]
+      },
+      "status": "PROPOSED"
+    },
+    "evidence": {
+      "LIVE-C_17-0003": {
+        "change": {
+          "file": "bpr_mf.py",
+          "value": 64,
+          "variable": "DIM"
+        },
+        "decision": "REJECTED",
+        "paired_delta": -0.005286673497255152,
+        "prediction": "NDCG@10 MEAN_GT 0.06475800444050729"
+      }
+    },
+    "measurements": {},
+    "parent": {
+      "experiment_id": "LIVE-C_17-0000",
+      "primary_metric": 0.06475800444050729,
+      "secondary_metrics": {
+        "Hit@10": 0.18581560283687945,
+        "Recall@10": 0.10773528087357875
+      }
+    },
+    "purpose": "Test whether smaller embedding initialization reduces overfitting and improves paired NDCG@10.",
+    "settings": {
+      "parent": {
+        "exponent": 0.0,
+        "version": "p7-sampler-v1"
+      },
+      "settings": {
+        "bpr_mf.py": {
+          "DIM": 32,
+          "INIT_STD": 0.1
+        }
+      }
+    }
+  }
+}

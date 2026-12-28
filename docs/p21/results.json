@@ -1,0 +1,579 @@
+{
+  "batches": [
+    {
+      "tag": "C-first",
+      "batch": "b3a5b229b1f1344981c3e2004e5c652a4a648f06efa5ed8028e88fbb7d02dfb0",
+      "status": "PAUSED",
+      "completed": 0,
+      "remainder": [],
+      "calls": 3,
+      "tokens": 6745,
+      "cny": "0.00826448"
+    },
+    {
+      "tag": "C-second",
+      "batch": "f789d277348c62b5c79621eb5696edb44ccf09c2f2aa076640d8e09a40f28eb6",
+      "status": "PAUSED",
+      "completed": 2,
+      "remainder": [
+        "PROPOSAL"
+      ],
+      "calls": 9,
+      "tokens": 17597,
+      "cny": "0.02058624"
+    },
+    {
+      "tag": "D3",
+      "batch": "d4b95374cb9f6362b50f5d1a15e98d0868ce2ca92b415dbb4f60a9983f953cab",
+      "status": "COMPLETED",
+      "completed": 3,
+      "remainder": [],
+      "calls": 12,
+      "tokens": 23556,
+      "cny": "0.05724696"
+    },
+    {
+      "tag": "D4-first",
+      "batch": "cf3d453c7647217c2e834bd98f30924cbb4fa03061f486add970931f1f356e0d",
+      "status": "INTERRUPTED",
+      "completed": 1,
+      "remainder": [
+        "VERIFICATION"
+      ],
+      "calls": 6,
+      "tokens": 14652,
+      "cny": "0.01816028"
+    },
+    {
+      "tag": "D4-second",
+      "batch": "25a3657f3857f3642d58b1746807b6086504c053a41b18dabfa3dbb77eb497c4",
+      "status": "PAUSED",
+      "completed": 2,
+      "remainder": [
+        "PROPOSAL"
+      ],
+      "calls": 11,
+      "tokens": 28525,
+      "cny": "0.03376948"
+    },
+    {
+      "tag": "D4.1",
+      "batch": "0ce8b634747c273a9a9db3c9164a916e98d0014ca15effcf60a45310f215f1e5",
+      "status": "PAUSED",
+      "completed": 2,
+      "remainder": [
+        "PROPOSAL"
+      ],
+      "calls": 11,
+      "tokens": 27937,
+      "cny": "0.03145404"
+    },
+    {
+      "tag": "D4.2",
+      "batch": "80812df33b60533579e036d8dcfcdc5526d897d11901efe1de0a214c61bc1511",
+      "status": "COMPLETED",
+      "completed": 3,
+      "remainder": [],
+      "calls": 10,
+      "tokens": 30214,
+      "cny": "0.05475864"
+    },
+    {
+      "tag": "D5",
+      "batch": "df9b85ea1eb90ff396b15f4e2a948751012cfdd09dabe68c016edf9b463777e1",
+      "status": "COMPLETED",
+      "completed": 6,
+      "remainder": [],
+      "calls": 23,
+      "tokens": 75216,
+      "cny": "0.08384528"
+    },
+    {
+      "tag": "D5.2",
+      "batch": "0d77863ed39f0131d819808d88bdca2ebc5caa4c824f9fd04acbe07eebed226e",
+      "status": "COMPLETED",
+      "completed": 6,
+      "remainder": [],
+      "calls": 21,
+      "tokens": 79851,
+      "cny": "0.17581792"
+    },
+    {
+      "tag": "D5.3",
+      "batch": "fe56fd1d9ceebd0b4b1e9fbd1c9e82daea423ae7f497bb098739b6773f519572",
+      "status": "PAUSED",
+      "completed": 3,
+      "remainder": [
+        "REFLECTION"
+      ],
+      "calls": 12,
+      "tokens": 43086,
+      "cny": "0.09976928"
+    },
+    {
+      "tag": "D5.3.1",
+      "batch": "25d28fd9499127ad712368fd936e7e0e8682a2f43844eff04413aa2adf77ffe5",
+      "status": "PAUSED",
+      "completed": 2,
+      "remainder": [
+        "REFLECTION"
+      ],
+      "calls": 10,
+      "tokens": 36636,
+      "cny": "0.08041368"
+    },
+    {
+      "tag": "D5.4",
+      "batch": "52cd7d6827977e5732594c62f04f133a8ccb6bcb700087f39f0700489a394c06",
+      "status": "COMPLETED",
+      "completed": 6,
+      "remainder": [],
+      "calls": 19,
+      "tokens": 72176,
+      "cny": "0.1567472"
+    }
+  ],
+  "indicators": {
+    "history_opportunities": 15,
+    "memory_rounds": 9,
+    "memory_and_citation": 9,
+    "cited_immediate_prior": 8,
+    "windows_reached": 8,
+    "declined": 7,
+    "declined_with_group": 5,
+    "forecast_attempts": 13,
+    "forecast_valid": 11,
+    "forecast_supported": 2,
+    "forecast_match": 11
+  },
+  "totals": {
+    "completed": 36,
+    "decisions": {
+      "REJECTED": 32,
+      "PROMOTED": 4
+    },
+    "calls": 147,
+    "tokens": 456191,
+    "estimated_cny": "0.82083348"
+  },
+  "full": [
+    {
+      "tag": "D5",
+      "timeline": [
+        {
+          "i": 1,
+          "parent": 0,
+          "variable": "NEGATIVE_SAMPLING_EXPONENT",
+          "value": 0.5,
+          "memory": false,
+          "cited": [],
+          "decision": "REJECTED",
+          "delta": -0.006781302529309472
+        },
+        {
+          "i": 2,
+          "parent": 0,
+          "variable": "DIM",
+          "value": 16,
+          "memory": true,
+          "cited": [
+            1
+          ],
+          "decision": "REJECTED",
+          "delta": -0.0027445603561926032
+        },
+        {
+          "i": 3,
+          "parent": 0,
+          "variable": "DIM",
+          "value": 64,
+          "memory": true,
+          "cited": [
+            1,
+            2
+          ],
+          "decision": "REJECTED",
+          "delta": -0.005286673497255152
+        },
+        {
+          "i": 4,
+          "parent": 0,
+          "variable": "INIT_STD",
+          "value": 0.03,
+          "memory": true,
+          "cited": [
+            1,
+            2,
+            3
+          ],
+          "decision": "PROMOTED",
+          "delta": 0.001345804864357263
+        },
+        {
+          "i": 5,
+          "parent": 4,
+          "variable": "INIT_STD",
+          "value": 0.01,
+          "memory": true,
+          "cited": [
+            1,
+            2,
+            4
+          ],
+          "decision": "REJECTED",
+          "delta": -0.000638124232625358
+        },
+        {
+          "i": 6,
+          "parent": 4,
+          "variable": "DIM",
+          "value": 64,
+          "memory": true,
+          "cited": [
+            1,
+            2,
+            4
+          ],
+          "decision": "REJECTED",
+          "delta": -0.0066016608622478795
+        }
+      ],
+      "rounds_citing_history": 5,
+      "switches": 3,
+      "first_promotion": 4
+    },
+    {
+      "tag": "D5.2",
+      "timeline": [
+        {
+          "i": 1,
+          "parent": 0,
+          "variable": "NEGATIVE_SAMPLING_EXPONENT",
+          "value": 0.5,
+          "memory": false,
+          "cited": [],
+          "decision": "REJECTED",
+          "delta": -0.006781302529309472
+        },
+        {
+          "i": 2,
+          "parent": 0,
+          "variable": "NEGATIVE_SAMPLING_EXPONENT",
+          "value": -1.0,
+          "memory": false,
+          "cited": [],
+          "decision": "REJECTED",
+          "delta": -0.02065561995199749
+        },
+        {
+          "i": 3,
+          "parent": 0,
+          "variable": "DIM",
+          "value": 64,
+          "memory": true,
+          "cited": [
+            1,
+            2
+          ],
+          "decision": "REJECTED",
+          "delta": -0.005286673497255152
+        },
+        {
+          "i": 4,
+          "parent": 0,
+          "variable": "INIT_STD",
+          "value": 0.03,
+          "memory": true,
+          "cited": [
+            1,
+            2,
+            3
+          ],
+          "decision": "PROMOTED",
+          "delta": 0.001345804864357263
+        },
+        {
+          "i": 5,
+          "parent": 4,
+          "variable": "INIT_STD",
+          "value": 0.05,
+          "memory": false,
+          "cited": [],
+          "decision": "REJECTED",
+          "delta": -0.0009552924521854614
+        },
+        {
+          "i": 6,
+          "parent": 4,
+          "variable": "INIT_STD",
+          "value": 0.01,
+          "memory": true,
+          "cited": [
+            2,
+            4,
+            5
+          ],
+          "decision": "REJECTED",
+          "delta": -0.000638124232625358
+        }
+      ],
+      "rounds_citing_history": 3,
+      "switches": 2,
+      "first_promotion": 4
+    },
+    {
+      "tag": "D5.4",
+      "timeline": [
+        {
+          "i": 1,
+          "parent": 0,
+          "variable": "NEGATIVE_SAMPLING_EXPONENT",
+          "value": 0.5,
+          "memory": false,
+          "cited": [],
+          "decision": "REJECTED",
+          "delta": -0.006781302529309472
+        },
+        {
+          "i": 2,
+          "parent": 0,
+          "variable": "DIM",
+          "value": 16,
+          "memory": true,
+          "cited": [
+            1
+          ],
+          "decision": "REJECTED",
+          "delta": -0.0027445603561926032
+        },
+        {
+          "i": 3,
+          "parent": 0,
+          "variable": "NEGATIVE_SAMPLING_EXPONENT",
+          "value": 1.0,
+          "memory": false,
+          "cited": [],
+          "decision": "REJECTED",
+          "delta": -0.01632782408788209
+        },
+        {
+          "i": 4,
+          "parent": 0,
+          "variable": "NEGATIVE_SAMPLING_EXPONENT",
+          "value": -1.0,
+          "memory": false,
+          "cited": [],
+          "decision": "REJECTED",
+          "delta": -0.02065561995199749
+        },
+        {
+          "i": 5,
+          "parent": 0,
+          "variable": "INIT_STD",
+          "value": 0.03,
+          "memory": false,
+          "cited": [],
+          "decision": "PROMOTED",
+          "delta": 0.001345804864357263
+        },
+        {
+          "i": 6,
+          "parent": 5,
+          "variable": "INIT_STD",
+          "value": 0.05,
+          "memory": false,
+          "cited": [],
+          "decision": "REJECTED",
+          "delta": -0.0009552924521854614
+        }
+      ],
+      "rounds_citing_history": 1,
+      "switches": 3,
+      "first_promotion": 5
+    }
+  ],
+  "distinct_intervention_paths": 9,
+  "tools": {
+    "diagnose": 18,
+    "submit": 18,
+    "memory": 9
+  },
+  "explicit_windows": [
+    {
+      "tag": "D4.2",
+      "i": 3,
+      "choice": "DECLINE_INDUCTION",
+      "grouped_prior": [
+        [
+          1,
+          2
+        ]
+      ],
+      "scope": null
+    },
+    {
+      "tag": "D5",
+      "i": 3,
+      "choice": "DECLINE_INDUCTION",
+      "grouped_prior": [],
+      "scope": null
+    },
+    {
+      "tag": "D5.2",
+      "i": 3,
+      "choice": "DECLINE_INDUCTION",
+      "grouped_prior": [
+        [
+          1,
+          2
+        ]
+      ],
+      "scope": null
+    },
+    {
+      "tag": "D5.2",
+      "i": 5,
+      "choice": "DECLINE_INDUCTION",
+      "grouped_prior": [
+        [
+          1,
+          2
+        ]
+      ],
+      "scope": null
+    },
+    {
+      "tag": "D5.3",
+      "i": 3,
+      "choice": "DECLINE_INDUCTION",
+      "grouped_prior": [
+        [
+          1,
+          2
+        ]
+      ],
+      "scope": "LOCAL_ONLY"
+    },
+    {
+      "tag": "D5.3.1",
+      "i": 3,
+      "choice": "INVALID_RESPONSE",
+      "grouped_prior": [
+        [
+          1,
+          2
+        ]
+      ],
+      "scope": null
+    },
+    {
+      "tag": "D5.4",
+      "i": 3,
+      "choice": "DECLINE_INDUCTION",
+      "grouped_prior": [],
+      "scope": "LOCAL_ONLY"
+    },
+    {
+      "tag": "D5.4",
+      "i": 5,
+      "choice": "DECLINE_INDUCTION",
+      "grouped_prior": [
+        [
+          1,
+          3,
+          4
+        ]
+      ],
+      "scope": "LOCAL_ONLY"
+    }
+  ],
+  "structured_forecasts": [
+    {
+      "tag": "D5.3",
+      "i": 1,
+      "result": "CONTRADICTED",
+      "reported": "CONTRADICTED",
+      "match": true
+    },
+    {
+      "tag": "D5.3",
+      "i": 2,
+      "result": "CONTRADICTED",
+      "reported": "CONTRADICTED",
+      "match": true
+    },
+    {
+      "tag": "D5.3",
+      "i": 3,
+      "result": "SUPPORTED",
+      "reported": "SUPPORTED",
+      "match": true
+    },
+    {
+      "tag": "D5.3",
+      "i": 4,
+      "result": "INVALID_RESPONSE"
+    },
+    {
+      "tag": "D5.3.1",
+      "i": 1,
+      "result": "CONTRADICTED",
+      "reported": "CONTRADICTED",
+      "match": true
+    },
+    {
+      "tag": "D5.3.1",
+      "i": 2,
+      "result": "CONTRADICTED",
+      "reported": "CONTRADICTED",
+      "match": true
+    },
+    {
+      "tag": "D5.3.1",
+      "i": 3,
+      "result": "INVALID_RESPONSE"
+    },
+    {
+      "tag": "D5.4",
+      "i": 1,
+      "result": "CONTRADICTED",
+      "reported": "CONTRADICTED",
+      "match": true
+    },
+    {
+      "tag": "D5.4",
+      "i": 2,
+      "result": "CONTRADICTED",
+      "reported": "CONTRADICTED",
+      "match": true
+    },
+    {
+      "tag": "D5.4",
+      "i": 3,
+      "result": "CONTRADICTED",
+      "reported": "CONTRADICTED",
+      "match": true
+    },
+    {
+      "tag": "D5.4",
+      "i": 4,
+      "result": "CONTRADICTED",
+      "reported": "CONTRADICTED",
+      "match": true
+    },
+    {
+      "tag": "D5.4",
+      "i": 5,
+      "result": "SUPPORTED",
+      "reported": "SUPPORTED",
+      "match": true
+    },
+    {
+      "tag": "D5.4",
+      "i": 6,
+      "result": "CONTRADICTED",
+      "reported": "CONTRADICTED",
+      "match": true
+    }
+  ]
+}

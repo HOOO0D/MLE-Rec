@@ -1,0 +1,66 @@
+{
+  "candidate": "a131143e56a95714a2edcaf6be3286983c57837f117510b66fff70504d1c9437",
+  "batch": "fbbcc4e59e9e4d010cd9f85d9cd37ab5663cdcd3111aafda4194048c1b7e93ac",
+  "status": "PAUSED",
+  "db": "7ca33131a34e00a7c5ddeb6ed9a5573bff414b395fcf7b179d220a5da3efab08",
+  "receipts_digest": "dcc09bcc3a7af71f2a998271150cb2e4932c93e456574fa50964e86553ac428b",
+  "tokens": {
+    "input_tokens": 26523,
+    "output_tokens": 1854,
+    "cache_miss_tokens": 23963,
+    "cache_hit_tokens": 2560
+  },
+  "bands": {
+    "off_peak": 4,
+    "peak": 5
+  },
+  "posts": 9,
+  "totals": {
+    "calls": 9,
+    "known_tokens": 28377,
+    "reserved_calls": 0,
+    "reserved_tokens": 0,
+    "reserved_cny": 0.0,
+    "guarded_cny": 0.067878,
+    "pending": 0,
+    "unknown": 0,
+    "overrun": 0,
+    "known_estimated_cny": 0.05010104,
+    "estimated_cny": 0.05010104,
+    "actual_cny": null
+  },
+  "failure": {
+    "round": 2,
+    "phase": "PROPOSAL",
+    "code": "PRIOR_EXPERIMENT",
+    "settlement": "ESTIMATED",
+    "attempted_training": 0
+  },
+  "round1": {
+    "change": {
+      "file": "sampler.json",
+      "value": 0.5,
+      "variable": "NEGATIVE_SAMPLING_EXPONENT"
+    },
+    "delta": -0.006781302529309472,
+    "decision": "REJECTED",
+    "prediction": "CONTRADICTED"
+  },
+  "round2_checks": [
+    {
+      "checks": {
+        "cited": true,
+        "delta": true,
+        "direction": true,
+        "parent": true,
+        "prediction": true,
+        "promotion": true,
+        "reference": true,
+        "unique": true
+      },
+      "correct": true,
+      "evidence_id": "EV:action:fd2651d7556f5c57d91d0702",
+      "experiment": "LIVE-C_17-0001"
+    }
+  ]
+}

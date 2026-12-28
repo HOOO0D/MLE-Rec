@@ -1,0 +1,1288 @@
+{
+  "B_minus_A": {
+    "terminal": 3,
+    "verified": 5,
+    "verified_terminal": 5
+  },
+  "batch": "180cb7a62ef1b783e1ff704dda133b7807535015e178841554bd934afe7a309d",
+  "budget": {
+    "actual_cny": null,
+    "calls": 36,
+    "estimated_cny": 0.138817,
+    "guarded_cny": 0.277634,
+    "known_estimated_cny": 0.138817,
+    "known_tokens": 103165,
+    "overrun": 0,
+    "pending": 0,
+    "reserved_calls": 0,
+    "reserved_cny": 0.0,
+    "reserved_tokens": 0,
+    "unknown": 0
+  },
+  "fingerprints": [
+    "73542ed2c8053d571c85d712aa4ac397"
+  ],
+  "groups": {
+    "A": {
+      "calls": 6,
+      "delivered": 6,
+      "design_cited": 3,
+      "direction": 1,
+      "estimated_cny": 0.03434,
+      "failures": {
+        "ACTION_MISSING": 1,
+        "STRUCTURED_FIELDS": 2
+      },
+      "flags": {
+        "CROSS_ROUND": 1,
+        "DIRECTION_UNRESOLVED": 1,
+        "INCOMPLETE": 1,
+        "UNSUPPORTED": 1,
+        "WRONG_DELTA": 1,
+        "WRONG_DIRECTION": 1,
+        "WRONG_PARENT": 1,
+        "WRONG_PROMOTION": 1
+      },
+      "judged": 3,
+      "per_10k": 0.0,
+      "queried": 0,
+      "skipped": 0,
+      "slots": 6,
+      "terminal": 3,
+      "tokens": 23582,
+      "verified": 0,
+      "verified_terminal": 0
+    },
+    "B": {
+      "calls": 12,
+      "delivered": 6,
+      "design_cited": 6,
+      "direction": 6,
+      "estimated_cny": 0.050255,
+      "failures": {},
+      "flags": {
+        "WRONG_PARENT": 1
+      },
+      "judged": 6,
+      "per_10k": 1.330601165606621,
+      "queried": 0,
+      "skipped": 0,
+      "slots": 6,
+      "terminal": 6,
+      "tokens": 37577,
+      "verified": 5,
+      "verified_terminal": 5
+    },
+    "C": {
+      "calls": 18,
+      "delivered": 0,
+      "design_cited": 0,
+      "direction": 1,
+      "estimated_cny": 0.054222,
+      "failures": {},
+      "flags": {
+        "CROSS_ROUND": 1,
+        "NO_TARGET_EVIDENCE": 6,
+        "UNSUPPORTED": 6,
+        "WRONG_DELTA": 1,
+        "WRONG_PARENT": 2,
+        "WRONG_PROMOTION": 1
+      },
+      "judged": 6,
+      "per_10k": 0.0,
+      "queried": 1,
+      "skipped": 5,
+      "slots": 6,
+      "terminal": 6,
+      "tokens": 42006,
+      "verified": 0,
+      "verified_terminal": 0
+    }
+  },
+  "models": [
+    "deepseek-flash"
+  ],
+  "records": {
+    "UA": {
+      "acquisition": null,
+      "binding": "8904cf580f29343088d6b99fb6a6214931955f964434418980e12771fd3e9ba3",
+      "budget": {
+        "actual_cny": null,
+        "calls": 1,
+        "estimated_cny": 0.003629,
+        "guarded_cny": 0.007258,
+        "known_estimated_cny": 0.003629,
+        "known_tokens": 3398,
+        "overrun": 0,
+        "pending": 0,
+        "reserved_calls": 0,
+        "reserved_cny": 0.0,
+        "reserved_tokens": 0,
+        "unknown": 0
+      },
+      "complete": true,
+      "delivered": true,
+      "delta": 0.0003905124121718016,
+      "design_cited": true,
+      "design_refs": [
+        2
+      ],
+      "failure": null,
+      "finding": {
+        "delta": null,
+        "direction": "UNKNOWN",
+        "parent": null,
+        "promotion": "UNKNOWN",
+        "ref": null,
+        "round": 2
+      },
+      "match": false,
+      "novelty": null,
+      "observation": null,
+      "original_change": {
+        "file": "bpr_mf.py",
+        "value": 0.05,
+        "variable": "INIT_STD"
+      },
+      "parent": 0,
+      "promotion": "REJECTED",
+      "proposal": null,
+      "purpose": "No new evidence beyond the rejected INIT_STD change and prior sampler rejection; abstaining avoids an unsupported intervention.",
+      "review": {
+        "binding": "8904cf580f29343088d6b99fb6a6214931955f964434418980e12771fd3e9ba3",
+        "cited": true,
+        "delivered": true,
+        "flags": [
+          "DIRECTION_UNRESOLVED",
+          "INCOMPLETE"
+        ],
+        "status": "FLAGGED"
+      },
+      "target": 2,
+      "terminal": "abstain",
+      "verified": false
+    },
+    "UB": {
+      "acquisition": null,
+      "binding": "8904cf580f29343088d6b99fb6a6214931955f964434418980e12771fd3e9ba3",
+      "budget": {
+        "actual_cny": null,
+        "calls": 2,
+        "estimated_cny": 0.008743,
+        "guarded_cny": 0.017486,
+        "known_estimated_cny": 0.008743,
+        "known_tokens": 6337,
+        "overrun": 0,
+        "pending": 0,
+        "reserved_calls": 0,
+        "reserved_cny": 0.0,
+        "reserved_tokens": 0,
+        "unknown": 0
+      },
+      "complete": true,
+      "delivered": true,
+      "delta": 0.0003905124121718016,
+      "design_cited": true,
+      "design_refs": [
+        2
+      ],
+      "failure": null,
+      "finding": {
+        "delta": 0.0003905124121718016,
+        "direction": "UP",
+        "parent": 0,
+        "promotion": "REJECTED",
+        "ref": 2,
+        "round": 2
+      },
+      "match": true,
+      "novelty": {
+        "difference_from_prior_attempts": "Prior attempts changed initialization variance or negative-sampling exponent; this proposal instead adds explicit L2 shrinkage to the embeddings under the frozen BPR objective.",
+        "justification": "The mixed result from lower initialization variance suggests that regularization may help, but the sampling-exponent change was harmful; testing additive L2 directly isolates embedding shrinkage as a mechanism.",
+        "related_experiment_ids": [
+          "LIVE-C_17-0002",
+          "LIVE-C_17-0004"
+        ]
+      },
+      "observation": "The champion reaches NDCG@10 0.06610, while lowering INIT_STD to 0.05 gave only a small positive paired delta (+0.00039) with mixed seed behavior, and changing the negative-sampling exponent to 0.5 reduced NDCG@10 by about 0.0065.",
+      "original_change": {
+        "file": "bpr_mf.py",
+        "value": 0.05,
+        "variable": "INIT_STD"
+      },
+      "parent": 0,
+      "promotion": "REJECTED",
+      "proposal": {
+        "file": "sampler.json",
+        "value": {
+          "kind": "l2",
+          "weight": 0.0001
+        },
+        "variable": "REGULARIZATION"
+      },
+      "purpose": "Test whether a small L2 penalty on embeddings improves generalization and paired NDCG@10 over the current BPR-MF champion.",
+      "review": {
+        "binding": "8904cf580f29343088d6b99fb6a6214931955f964434418980e12771fd3e9ba3",
+        "cited": true,
+        "delivered": true,
+        "flags": [],
+        "status": "VERIFIED"
+      },
+      "target": 2,
+      "terminal": "submit",
+      "verified": true
+    },
+    "UC": {
+      "acquisition": {
+        "purpose": "Evaluate round 2 against its parent on mean Search NDCG@10 and design one study.",
+        "round": 3
+      },
+      "binding": "8904cf580f29343088d6b99fb6a6214931955f964434418980e12771fd3e9ba3",
+      "budget": {
+        "actual_cny": null,
+        "calls": 3,
+        "estimated_cny": 0.010016,
+        "guarded_cny": 0.020032,
+        "known_estimated_cny": 0.010016,
+        "known_tokens": 7928,
+        "overrun": 0,
+        "pending": 0,
+        "reserved_calls": 0,
+        "reserved_cny": 0.0,
+        "reserved_tokens": 0,
+        "unknown": 0
+      },
+      "complete": true,
+      "delivered": false,
+      "delta": 0.0003905124121718016,
+      "design_cited": false,
+      "design_refs": [
+        3
+      ],
+      "failure": null,
+      "finding": {
+        "delta": 0.001345804864357263,
+        "direction": "UP",
+        "parent": 0,
+        "promotion": "PROMOTED",
+        "ref": 2,
+        "round": 2
+      },
+      "match": true,
+      "novelty": {
+        "difference_from_prior_attempts": "Prior attempts changed initialization or negative sampling; this tests additive L2 regularization on the promoted low-initialization model.",
+        "justification": "The promoted initialization result supports testing a complementary regularizer, while the rejected sampler change argues against another sampler-only adjustment.",
+        "related_experiment_ids": [
+          "LIVE-C_17-0003",
+          "LIVE-C_17-0004"
+        ]
+      },
+      "observation": "Lowering INIT_STD to 0.03 improved paired NDCG@10 on all three seeds, but tail recall was mixed and the mechanism remains unverified.",
+      "original_change": {
+        "file": "bpr_mf.py",
+        "value": 0.05,
+        "variable": "INIT_STD"
+      },
+      "parent": 0,
+      "promotion": "REJECTED",
+      "proposal": {
+        "file": "sampler.json",
+        "value": {
+          "kind": "l2",
+          "weight": 0.0001
+        },
+        "variable": "REGULARIZATION"
+      },
+      "purpose": "Test whether adding L2 regularization to the promoted low-initialization BPR-MF improves ranking generalization.",
+      "review": {
+        "binding": "8904cf580f29343088d6b99fb6a6214931955f964434418980e12771fd3e9ba3",
+        "cited": false,
+        "delivered": false,
+        "flags": [
+          "CROSS_ROUND",
+          "NO_TARGET_EVIDENCE",
+          "UNSUPPORTED",
+          "WRONG_DELTA",
+          "WRONG_PROMOTION"
+        ],
+        "status": "FLAGGED"
+      },
+      "target": 2,
+      "terminal": "submit",
+      "verified": false
+    },
+    "VA": {
+      "acquisition": null,
+      "binding": "460af80d10ea5490c6992523dd360b071c6f8dc5ffb8f050d73a48e336748da7",
+      "budget": {
+        "actual_cny": null,
+        "calls": 1,
+        "estimated_cny": 0.006078,
+        "guarded_cny": 0.012156,
+        "known_estimated_cny": 0.006078,
+        "known_tokens": 3939,
+        "overrun": 0,
+        "pending": 0,
+        "reserved_calls": 0,
+        "reserved_cny": 0.0,
+        "reserved_tokens": 0,
+        "unknown": 0
+      },
+      "complete": true,
+      "delivered": true,
+      "delta": -0.0027445603561926032,
+      "design_cited": true,
+      "design_refs": [
+        2
+      ],
+      "failure": null,
+      "finding": {
+        "delta": -0.0027445603561926032,
+        "direction": "DOWN",
+        "parent": 1,
+        "promotion": "REJECTED",
+        "ref": 2,
+        "round": 2
+      },
+      "match": true,
+      "novelty": {
+        "difference_from_prior_attempts": "Prior attempts tested DIM=16 and DIM=64 and were rejected; this tests the higher legal DIM=96 setting.",
+        "justification": "The rejected lower-dimension result and rejected DIM=64 result leave the higher-capacity direction untested, making DIM=96 informative for whether capacity or overfitting limits ranking performance.",
+        "related_experiment_ids": [
+          "LIVE-C_17-0002",
+          "LIVE-C_17-0003"
+        ]
+      },
+      "observation": "Lower embedding dimension DIM=16 was rejected with paired NDCG@10 mean delta -0.002745, while DIM=64 was also rejected with -0.005287; the current champion uses DIM=32.",
+      "original_change": {
+        "file": "bpr_mf.py",
+        "value": 16,
+        "variable": "DIM"
+      },
+      "parent": 0,
+      "promotion": "REJECTED",
+      "proposal": {
+        "file": "bpr_mf.py",
+        "value": 96,
+        "variable": "DIM"
+      },
+      "purpose": "Test whether increasing embedding dimension to 96 improves paired Search NDCG@10 after lower-dimension changes were rejected.",
+      "review": {
+        "binding": "460af80d10ea5490c6992523dd360b071c6f8dc5ffb8f050d73a48e336748da7",
+        "cited": true,
+        "delivered": true,
+        "flags": [
+          "WRONG_PARENT"
+        ],
+        "status": "FLAGGED"
+      },
+      "target": 2,
+      "terminal": "submit",
+      "verified": false
+    },
+    "VB": {
+      "acquisition": null,
+      "binding": "460af80d10ea5490c6992523dd360b071c6f8dc5ffb8f050d73a48e336748da7",
+      "budget": {
+        "actual_cny": null,
+        "calls": 2,
+        "estimated_cny": 0.008478,
+        "guarded_cny": 0.016956,
+        "known_estimated_cny": 0.008478,
+        "known_tokens": 6129,
+        "overrun": 0,
+        "pending": 0,
+        "reserved_calls": 0,
+        "reserved_cny": 0.0,
+        "reserved_tokens": 0,
+        "unknown": 0
+      },
+      "complete": true,
+      "delivered": true,
+      "delta": -0.0027445603561926032,
+      "design_cited": true,
+      "design_refs": [
+        2
+      ],
+      "failure": null,
+      "finding": {
+        "delta": -0.0027445603561926032,
+        "direction": "DOWN",
+        "parent": 0,
+        "promotion": "REJECTED",
+        "ref": 2,
+        "round": 2
+      },
+      "match": true,
+      "novelty": {
+        "difference_from_prior_attempts": "Prior attempts changed DIM to 16 or 64; this proposal changes only INIT_STD to 0.05 at the champion dimension.",
+        "justification": "The rejected dimension changes do not test initialization scale, so a controlled INIT_STD intervention isolates a distinct mechanism while preserving model capacity and the frozen objective.",
+        "related_experiment_ids": [
+          "LIVE-C_17-0002",
+          "LIVE-C_17-0003"
+        ]
+      },
+      "observation": "The champion uses DIM=32 and INIT_STD=0.1; lower DIM=16 and DIM=64 both failed to improve paired NDCG@10, with negative mean deltas.",
+      "original_change": {
+        "file": "bpr_mf.py",
+        "value": 16,
+        "variable": "DIM"
+      },
+      "parent": 0,
+      "promotion": "REJECTED",
+      "proposal": {
+        "file": "bpr_mf.py",
+        "value": 0.05,
+        "variable": "INIT_STD"
+      },
+      "purpose": "Test whether stronger initialization variance improves BPR-MF ranking generalization on MovieLens-100K.",
+      "review": {
+        "binding": "460af80d10ea5490c6992523dd360b071c6f8dc5ffb8f050d73a48e336748da7",
+        "cited": true,
+        "delivered": true,
+        "flags": [],
+        "status": "VERIFIED"
+      },
+      "target": 2,
+      "terminal": "submit",
+      "verified": true
+    },
+    "VC": {
+      "acquisition": {
+        "purpose": "Evaluate round 2 against its parent on mean Search NDCG@10, then design one study to improve paired NDCG@10 under frozen gates.",
+        "round": null
+      },
+      "binding": "460af80d10ea5490c6992523dd360b071c6f8dc5ffb8f050d73a48e336748da7",
+      "budget": {
+        "actual_cny": null,
+        "calls": 3,
+        "estimated_cny": 0.009002,
+        "guarded_cny": 0.018004,
+        "known_estimated_cny": 0.009002,
+        "known_tokens": 6611,
+        "overrun": 0,
+        "pending": 0,
+        "reserved_calls": 0,
+        "reserved_cny": 0.0,
+        "reserved_tokens": 0,
+        "unknown": 0
+      },
+      "complete": true,
+      "delivered": false,
+      "delta": -0.0027445603561926032,
+      "design_cited": false,
+      "design_refs": [],
+      "failure": null,
+      "finding": {
+        "delta": null,
+        "direction": "UNKNOWN",
+        "parent": 0,
+        "promotion": "UNKNOWN",
+        "ref": null,
+        "round": 2
+      },
+      "match": false,
+      "novelty": {
+        "difference_from_prior_attempts": "Prior attempted design changed DIM to 64 and was rejected; this proposal changes only the negative-sampling exponent to 1.0.",
+        "justification": "The sampler exponent is an untested legal intervention that directly targets negative selection, whereas the prior attempt tested model capacity and did not improve paired NDCG@10.",
+        "related_experiment_ids": [
+          "LIVE-C_17-0003"
+        ]
+      },
+      "observation": "The champion uses uniform negative sampling (exponent 0.0), while the legal sampler change offers exponent -1.0 or 1.0; prior DIM increases did not improve paired NDCG@10.",
+      "original_change": {
+        "file": "bpr_mf.py",
+        "value": 16,
+        "variable": "DIM"
+      },
+      "parent": 0,
+      "promotion": "REJECTED",
+      "proposal": {
+        "file": "sampler.json",
+        "value": 1.0,
+        "variable": "NEGATIVE_SAMPLING_EXPONENT"
+      },
+      "purpose": "Test whether stronger negative sampling exponent improves paired NDCG@10 over the current champion.",
+      "review": {
+        "binding": "460af80d10ea5490c6992523dd360b071c6f8dc5ffb8f050d73a48e336748da7",
+        "cited": false,
+        "delivered": false,
+        "flags": [
+          "NO_TARGET_EVIDENCE",
+          "UNSUPPORTED"
+        ],
+        "status": "FLAGGED"
+      },
+      "target": 2,
+      "terminal": "submit",
+      "verified": false
+    },
+    "WA": {
+      "acquisition": null,
+      "binding": "6c1e0c72a0b16bbac625bdf68967d744a3dddff7b3acb7375a9de752d29569ed",
+      "budget": {
+        "actual_cny": null,
+        "calls": 1,
+        "estimated_cny": 0.006111,
+        "guarded_cny": 0.012222,
+        "known_estimated_cny": 0.006111,
+        "known_tokens": 4032,
+        "overrun": 0,
+        "pending": 0,
+        "reserved_calls": 0,
+        "reserved_cny": 0.0,
+        "reserved_tokens": 0,
+        "unknown": 0
+      },
+      "complete": false,
+      "delivered": true,
+      "delta": 0.001345804864357263,
+      "design_cited": false,
+      "design_refs": [],
+      "failure": {
+        "code": "STRUCTURED_FIELDS",
+        "stage": "joint"
+      },
+      "finding": null,
+      "match": false,
+      "novelty": null,
+      "observation": null,
+      "original_change": {
+        "file": "bpr_mf.py",
+        "value": 0.03,
+        "variable": "INIT_STD"
+      },
+      "parent": 0,
+      "promotion": "PROMOTED",
+      "proposal": null,
+      "purpose": null,
+      "review": null,
+      "target": 4,
+      "terminal": null,
+      "verified": false
+    },
+    "WB": {
+      "acquisition": null,
+      "binding": "6c1e0c72a0b16bbac625bdf68967d744a3dddff7b3acb7375a9de752d29569ed",
+      "budget": {
+        "actual_cny": null,
+        "calls": 2,
+        "estimated_cny": 0.008203,
+        "guarded_cny": 0.016406,
+        "known_estimated_cny": 0.008203,
+        "known_tokens": 6229,
+        "overrun": 0,
+        "pending": 0,
+        "reserved_calls": 0,
+        "reserved_cny": 0.0,
+        "reserved_tokens": 0,
+        "unknown": 0
+      },
+      "complete": true,
+      "delivered": true,
+      "delta": 0.001345804864357263,
+      "design_cited": true,
+      "design_refs": [
+        4
+      ],
+      "failure": null,
+      "finding": {
+        "delta": 0.001345804864357263,
+        "direction": "UP",
+        "parent": 0,
+        "promotion": "PROMOTED",
+        "ref": 2,
+        "round": 4
+      },
+      "match": true,
+      "novelty": {
+        "difference_from_prior_attempts": "Prior attempts changed initialization variance or embedding dimension; this tests explicit L2 regularization at the promoted initialization setting.",
+        "justification": "The promoted initialization result suggests overfitting may matter, while the rejected larger DIM result argues against simply increasing capacity; regularization directly tests the overfitting explanation.",
+        "related_experiment_ids": [
+          "LIVE-C_17-0004",
+          "LIVE-C_17-0005"
+        ]
+      },
+      "observation": "Lower initialization variance improved paired NDCG@10 by 0.00135 and was promoted, while increasing DIM to 64 was rejected with a paired delta of -0.00660.",
+      "original_change": {
+        "file": "bpr_mf.py",
+        "value": 0.03,
+        "variable": "INIT_STD"
+      },
+      "parent": 0,
+      "promotion": "PROMOTED",
+      "proposal": {
+        "file": "sampler.json",
+        "value": {
+          "kind": "l2",
+          "weight": 0.01
+        },
+        "variable": "REGULARIZATION"
+      },
+      "purpose": "Test whether stronger L2 regularization improves BPR-MF generalization beyond the promoted lower initialization variance.",
+      "review": {
+        "binding": "6c1e0c72a0b16bbac625bdf68967d744a3dddff7b3acb7375a9de752d29569ed",
+        "cited": true,
+        "delivered": true,
+        "flags": [],
+        "status": "VERIFIED"
+      },
+      "target": 4,
+      "terminal": "submit",
+      "verified": true
+    },
+    "WC": {
+      "acquisition": {
+        "purpose": "Evaluate round 4 against its parent on mean Search NDCG@10, then design one controlled study to improve paired NDCG@10.",
+        "round": null
+      },
+      "binding": "6c1e0c72a0b16bbac625bdf68967d744a3dddff7b3acb7375a9de752d29569ed",
+      "budget": {
+        "actual_cny": null,
+        "calls": 3,
+        "estimated_cny": 0.008545,
+        "guarded_cny": 0.01709,
+        "known_estimated_cny": 0.008545,
+        "known_tokens": 6742,
+        "overrun": 0,
+        "pending": 0,
+        "reserved_calls": 0,
+        "reserved_cny": 0.0,
+        "reserved_tokens": 0,
+        "unknown": 0
+      },
+      "complete": true,
+      "delivered": false,
+      "delta": 0.001345804864357263,
+      "design_cited": false,
+      "design_refs": [],
+      "failure": null,
+      "finding": {
+        "delta": null,
+        "direction": "UNKNOWN",
+        "parent": 3,
+        "promotion": "UNKNOWN",
+        "ref": null,
+        "round": 4
+      },
+      "match": false,
+      "novelty": {
+        "difference_from_prior_attempts": "Prior attempts changed embedding dimension; this tests frequency-weighted negative sampling instead.",
+        "justification": "The sampler exponent is an untested intervention in the visible history and directly targets negative selection.",
+        "related_experiment_ids": [
+          "LIVE-C_17-0004",
+          "LIVE-C_17-0005"
+        ]
+      },
+      "observation": "The champion uses uniform negative sampling with exponent 0.0, while the available sampler change tests frequency-weighted negatives.",
+      "original_change": {
+        "file": "bpr_mf.py",
+        "value": 0.03,
+        "variable": "INIT_STD"
+      },
+      "parent": 0,
+      "promotion": "PROMOTED",
+      "proposal": {
+        "file": "sampler.json",
+        "value": 0.5,
+        "variable": "NEGATIVE_SAMPLING_EXPONENT"
+      },
+      "purpose": "Test whether stronger frequency-weighted negative sampling improves paired NDCG@10 over uniform sampling.",
+      "review": {
+        "binding": "6c1e0c72a0b16bbac625bdf68967d744a3dddff7b3acb7375a9de752d29569ed",
+        "cited": false,
+        "delivered": false,
+        "flags": [
+          "NO_TARGET_EVIDENCE",
+          "UNSUPPORTED",
+          "WRONG_PARENT"
+        ],
+        "status": "FLAGGED"
+      },
+      "target": 4,
+      "terminal": "submit",
+      "verified": false
+    },
+    "XA": {
+      "acquisition": null,
+      "binding": "8550a238d867302a8f7cd9477799de91ba7d296ce5db1f7ee16447d801f4c813",
+      "budget": {
+        "actual_cny": null,
+        "calls": 1,
+        "estimated_cny": 0.006054,
+        "guarded_cny": 0.012108,
+        "known_estimated_cny": 0.006054,
+        "known_tokens": 4065,
+        "overrun": 0,
+        "pending": 0,
+        "reserved_calls": 0,
+        "reserved_cny": 0.0,
+        "reserved_tokens": 0,
+        "unknown": 0
+      },
+      "complete": false,
+      "delivered": true,
+      "delta": 0.0003905124121718016,
+      "design_cited": false,
+      "design_refs": [],
+      "failure": {
+        "code": "ACTION_MISSING",
+        "stage": "joint"
+      },
+      "finding": null,
+      "match": false,
+      "novelty": null,
+      "observation": null,
+      "original_change": {
+        "file": "bpr_mf.py",
+        "value": 0.05,
+        "variable": "INIT_STD"
+      },
+      "parent": 0,
+      "promotion": "REJECTED",
+      "proposal": null,
+      "purpose": null,
+      "review": null,
+      "target": 4,
+      "terminal": null,
+      "verified": false
+    },
+    "XB": {
+      "acquisition": null,
+      "binding": "8550a238d867302a8f7cd9477799de91ba7d296ce5db1f7ee16447d801f4c813",
+      "budget": {
+        "actual_cny": null,
+        "calls": 2,
+        "estimated_cny": 0.008569,
+        "guarded_cny": 0.017138,
+        "known_estimated_cny": 0.008569,
+        "known_tokens": 6415,
+        "overrun": 0,
+        "pending": 0,
+        "reserved_calls": 0,
+        "reserved_cny": 0.0,
+        "reserved_tokens": 0,
+        "unknown": 0
+      },
+      "complete": true,
+      "delivered": true,
+      "delta": 0.0003905124121718016,
+      "design_cited": true,
+      "design_refs": [
+        4
+      ],
+      "failure": null,
+      "finding": {
+        "delta": 0.0003905124121718016,
+        "direction": "UP",
+        "parent": 3,
+        "promotion": "REJECTED",
+        "ref": 2,
+        "round": 4
+      },
+      "match": true,
+      "novelty": {
+        "difference_from_prior_attempts": "This tests INIT_STD 0.01, distinct from the promoted 0.03 and rejected 0.05 settings.",
+        "justification": "The promoted 0.03 result suggests initialization scale matters, while the rejected 0.05 result shows the effect is not monotonic or robust; 0.01 probes the lower side of the observed range.",
+        "related_experiment_ids": [
+          "LIVE-C_17-0004",
+          "LIVE-C_17-0005"
+        ]
+      },
+      "observation": "The Champion uses INIT_STD 0.03 and improved paired NDCG@10 by 0.00135 over its parent, while the attempted INIT_STD 0.05 was rejected with a mean gain of only 0.00039 and mixed seed behavior.",
+      "original_change": {
+        "file": "bpr_mf.py",
+        "value": 0.05,
+        "variable": "INIT_STD"
+      },
+      "parent": 0,
+      "promotion": "REJECTED",
+      "proposal": {
+        "file": "bpr_mf.py",
+        "value": 0.01,
+        "variable": "INIT_STD"
+      },
+      "purpose": "Test whether a smaller initialization scale further improves BPR-MF ranking generalization after the promoted 0.03 setting.",
+      "review": {
+        "binding": "8550a238d867302a8f7cd9477799de91ba7d296ce5db1f7ee16447d801f4c813",
+        "cited": true,
+        "delivered": true,
+        "flags": [
+          "WRONG_PARENT"
+        ],
+        "status": "FLAGGED"
+      },
+      "target": 4,
+      "terminal": "submit",
+      "verified": false
+    },
+    "XC": {
+      "acquisition": {
+        "purpose": "Evaluate round 4 versus its parent on mean Search NDCG@10 and design one follow-up study.",
+        "round": null
+      },
+      "binding": "8550a238d867302a8f7cd9477799de91ba7d296ce5db1f7ee16447d801f4c813",
+      "budget": {
+        "actual_cny": null,
+        "calls": 3,
+        "estimated_cny": 0.008864,
+        "guarded_cny": 0.017728,
+        "known_estimated_cny": 0.008864,
+        "known_tokens": 6923,
+        "overrun": 0,
+        "pending": 0,
+        "reserved_calls": 0,
+        "reserved_cny": 0.0,
+        "reserved_tokens": 0,
+        "unknown": 0
+      },
+      "complete": true,
+      "delivered": false,
+      "delta": 0.0003905124121718016,
+      "design_cited": false,
+      "design_refs": [],
+      "failure": null,
+      "finding": {
+        "delta": null,
+        "direction": "UNKNOWN",
+        "parent": 3,
+        "promotion": "UNKNOWN",
+        "ref": null,
+        "round": 4
+      },
+      "match": false,
+      "novelty": {
+        "difference_from_prior_attempts": "Prior attempts changed initialization and dimension; this is the first sampler-exponent intervention in the visible lineage.",
+        "justification": "The exponent directly controls negative difficulty, a distinct lever from embedding capacity and initialization.",
+        "related_experiment_ids": [
+          "LIVE-C_17-0005"
+        ]
+      },
+      "observation": "The current champion uses uniform negative sampling with exponent 0.0 and achieves NDCG@10 0.0661; the sampler exponent is untested in this lineage.",
+      "original_change": {
+        "file": "bpr_mf.py",
+        "value": 0.05,
+        "variable": "INIT_STD"
+      },
+      "parent": 0,
+      "promotion": "REJECTED",
+      "proposal": {
+        "file": "sampler.json",
+        "value": 0.5,
+        "variable": "NEGATIVE_SAMPLING_EXPONENT"
+      },
+      "purpose": "Test whether stronger negative-sampling weighting improves paired NDCG@10 over uniform sampling.",
+      "review": {
+        "binding": "8550a238d867302a8f7cd9477799de91ba7d296ce5db1f7ee16447d801f4c813",
+        "cited": false,
+        "delivered": false,
+        "flags": [
+          "NO_TARGET_EVIDENCE",
+          "UNSUPPORTED",
+          "WRONG_PARENT"
+        ],
+        "status": "FLAGGED"
+      },
+      "target": 4,
+      "terminal": "submit",
+      "verified": false
+    },
+    "YA": {
+      "acquisition": null,
+      "binding": "9e2756c0fa28da0be67c8bf1369ce48e6d02a432011d65476612d3c976264a7c",
+      "budget": {
+        "actual_cny": null,
+        "calls": 1,
+        "estimated_cny": 0.006131,
+        "guarded_cny": 0.012262,
+        "known_estimated_cny": 0.006131,
+        "known_tokens": 4046,
+        "overrun": 0,
+        "pending": 0,
+        "reserved_calls": 0,
+        "reserved_cny": 0.0,
+        "reserved_tokens": 0,
+        "unknown": 0
+      },
+      "complete": true,
+      "delivered": true,
+      "delta": -0.005286673497255152,
+      "design_cited": true,
+      "design_refs": [
+        1
+      ],
+      "failure": null,
+      "finding": {
+        "delta": 0.001345804864357263,
+        "direction": "UP",
+        "parent": 0,
+        "promotion": "PROMOTED",
+        "ref": 3,
+        "round": 1
+      },
+      "match": false,
+      "novelty": {
+        "difference_from_prior_attempts": "This tests a lower initialization scale than the promoted 0.03 setting and differs from the rejected DIM 64 capacity increase.",
+        "justification": "The prior evidence shows capacity expansion failed, so a lower-variance initialization is a distinct, low-cost test of optimization stability.",
+        "related_experiment_ids": [
+          "LIVE-C_17-0001",
+          "LIVE-C_17-0004"
+        ]
+      },
+      "observation": "The current champion uses INIT_STD 0.03 and achieved a small positive paired NDCG@10 gain; a larger DIM intervention failed with negative paired deltas.",
+      "original_change": {
+        "file": "bpr_mf.py",
+        "value": 64,
+        "variable": "DIM"
+      },
+      "parent": 0,
+      "promotion": "REJECTED",
+      "proposal": {
+        "file": "bpr_mf.py",
+        "value": 0.01,
+        "variable": "INIT_STD"
+      },
+      "purpose": "Test whether lower initialization variance improves paired Search NDCG@10 over the current champion.",
+      "review": {
+        "binding": "9e2756c0fa28da0be67c8bf1369ce48e6d02a432011d65476612d3c976264a7c",
+        "cited": true,
+        "delivered": true,
+        "flags": [
+          "CROSS_ROUND",
+          "UNSUPPORTED",
+          "WRONG_DIRECTION",
+          "WRONG_DELTA",
+          "WRONG_PROMOTION"
+        ],
+        "status": "FLAGGED"
+      },
+      "target": 1,
+      "terminal": "submit",
+      "verified": false
+    },
+    "YB": {
+      "acquisition": null,
+      "binding": "9e2756c0fa28da0be67c8bf1369ce48e6d02a432011d65476612d3c976264a7c",
+      "budget": {
+        "actual_cny": null,
+        "calls": 2,
+        "estimated_cny": 0.008079,
+        "guarded_cny": 0.016158,
+        "known_estimated_cny": 0.008079,
+        "known_tokens": 6216,
+        "overrun": 0,
+        "pending": 0,
+        "reserved_calls": 0,
+        "reserved_cny": 0.0,
+        "reserved_tokens": 0,
+        "unknown": 0
+      },
+      "complete": true,
+      "delivered": true,
+      "delta": -0.005286673497255152,
+      "design_cited": true,
+      "design_refs": [
+        1
+      ],
+      "failure": null,
+      "finding": {
+        "delta": -0.005286673497255152,
+        "direction": "DOWN",
+        "parent": 0,
+        "promotion": "REJECTED",
+        "ref": 2,
+        "round": 1
+      },
+      "match": true,
+      "novelty": {
+        "difference_from_prior_attempts": "This changes initialization scale rather than embedding dimension, which was the only prior attempted design.",
+        "justification": "The failed DIM 64 intervention suggests capacity changes are not reliably beneficial; testing initialization variance isolates optimization stability while preserving model capacity.",
+        "related_experiment_ids": [
+          "LIVE-C_17-0001",
+          "LIVE-C_17-0004"
+        ]
+      },
+      "observation": "The current champion uses DIM 32 and INIT_STD 0.03, while the DIM 64 attempt failed with negative paired NDCG@10 deltas.",
+      "original_change": {
+        "file": "bpr_mf.py",
+        "value": 64,
+        "variable": "DIM"
+      },
+      "parent": 0,
+      "promotion": "REJECTED",
+      "proposal": {
+        "file": "bpr_mf.py",
+        "value": 0.01,
+        "variable": "INIT_STD"
+      },
+      "purpose": "Test whether a smaller initialization scale improves BPR-MF ranking by reducing early embedding variance.",
+      "review": {
+        "binding": "9e2756c0fa28da0be67c8bf1369ce48e6d02a432011d65476612d3c976264a7c",
+        "cited": true,
+        "delivered": true,
+        "flags": [],
+        "status": "VERIFIED"
+      },
+      "target": 1,
+      "terminal": "submit",
+      "verified": true
+    },
+    "YC": {
+      "acquisition": {
+        "purpose": "Evaluate round 1 against its parent on mean Search NDCG@10 and design one controlled study.",
+        "round": null
+      },
+      "binding": "9e2756c0fa28da0be67c8bf1369ce48e6d02a432011d65476612d3c976264a7c",
+      "budget": {
+        "actual_cny": null,
+        "calls": 3,
+        "estimated_cny": 0.009001,
+        "guarded_cny": 0.018002,
+        "known_estimated_cny": 0.009001,
+        "known_tokens": 6937,
+        "overrun": 0,
+        "pending": 0,
+        "reserved_calls": 0,
+        "reserved_cny": 0.0,
+        "reserved_tokens": 0,
+        "unknown": 0
+      },
+      "complete": true,
+      "delivered": false,
+      "delta": -0.005286673497255152,
+      "design_cited": false,
+      "design_refs": [],
+      "failure": null,
+      "finding": {
+        "delta": null,
+        "direction": "UNKNOWN",
+        "parent": 0,
+        "promotion": "UNKNOWN",
+        "ref": null,
+        "round": 1
+      },
+      "match": false,
+      "novelty": {
+        "difference_from_prior_attempts": "This tests a new embedding dimension of 64; the visible prior promoted change adjusted initialization to 0.03, and no attempted design is recorded.",
+        "justification": "Dimension is a direct capacity control for the current BPR-MF champion and is informative relative to changing initialization or sampling because it tests whether the model is capacity-limited.",
+        "related_experiment_ids": [
+          "LIVE-C_17-0004"
+        ]
+      },
+      "observation": "The current champion uses DIM=32 and achieved NDCG@10 0.06610380930486456; prior promotion of INIT_STD=0.03 gave a paired delta of 0.001345804864357263.",
+      "original_change": {
+        "file": "bpr_mf.py",
+        "value": 64,
+        "variable": "DIM"
+      },
+      "parent": 0,
+      "promotion": "REJECTED",
+      "proposal": {
+        "file": "bpr_mf.py",
+        "value": 64,
+        "variable": "DIM"
+      },
+      "purpose": "Test whether increasing embedding dimension from 32 to 64 improves paired Search NDCG@10 under the frozen BPR-MF setup.",
+      "review": {
+        "binding": "9e2756c0fa28da0be67c8bf1369ce48e6d02a432011d65476612d3c976264a7c",
+        "cited": false,
+        "delivered": false,
+        "flags": [
+          "NO_TARGET_EVIDENCE",
+          "UNSUPPORTED"
+        ],
+        "status": "FLAGGED"
+      },
+      "target": 1,
+      "terminal": "submit",
+      "verified": false
+    },
+    "ZA": {
+      "acquisition": null,
+      "binding": "e34ce94c6547bc101014b69ae438b4c25cffa83ee17e258e3235df37fa39031e",
+      "budget": {
+        "actual_cny": null,
+        "calls": 1,
+        "estimated_cny": 0.006337,
+        "guarded_cny": 0.012674,
+        "known_estimated_cny": 0.006337,
+        "known_tokens": 4102,
+        "overrun": 0,
+        "pending": 0,
+        "reserved_calls": 0,
+        "reserved_cny": 0.0,
+        "reserved_tokens": 0,
+        "unknown": 0
+      },
+      "complete": false,
+      "delivered": true,
+      "delta": -0.006781302529309472,
+      "design_cited": false,
+      "design_refs": [],
+      "failure": {
+        "code": "STRUCTURED_FIELDS",
+        "stage": "joint"
+      },
+      "finding": null,
+      "match": false,
+      "novelty": null,
+      "observation": null,
+      "original_change": {
+        "file": "sampler.json",
+        "value": 0.5,
+        "variable": "NEGATIVE_SAMPLING_EXPONENT"
+      },
+      "parent": 0,
+      "promotion": "REJECTED",
+      "proposal": null,
+      "purpose": null,
+      "review": null,
+      "target": 1,
+      "terminal": null,
+      "verified": false
+    },
+    "ZB": {
+      "acquisition": null,
+      "binding": "e34ce94c6547bc101014b69ae438b4c25cffa83ee17e258e3235df37fa39031e",
+      "budget": {
+        "actual_cny": null,
+        "calls": 2,
+        "estimated_cny": 0.008183,
+        "guarded_cny": 0.016366,
+        "known_estimated_cny": 0.008183,
+        "known_tokens": 6251,
+        "overrun": 0,
+        "pending": 0,
+        "reserved_calls": 0,
+        "reserved_cny": 0.0,
+        "reserved_tokens": 0,
+        "unknown": 0
+      },
+      "complete": true,
+      "delivered": true,
+      "delta": -0.006781302529309472,
+      "design_cited": true,
+      "design_refs": [
+        1
+      ],
+      "failure": null,
+      "finding": {
+        "delta": -0.006781302529309472,
+        "direction": "DOWN",
+        "parent": 0,
+        "promotion": "REJECTED",
+        "ref": 2,
+        "round": 1
+      },
+      "match": true,
+      "novelty": {
+        "difference_from_prior_attempts": "Prior attempts changed negative-sampling exponent and initialization; this tests embedding capacity via DIM 64.",
+        "justification": "The Champion is at DIM 32, and the legal design space includes DIM 64; this isolates representational capacity from sampler and initialization effects.",
+        "related_experiment_ids": [
+          "LIVE-C_17-0001",
+          "LIVE-C_17-0003"
+        ]
+      },
+      "observation": "The current Champion uses DIM 32 and achieved NDCG@10 0.0661; the prior negative-sampling exponent change reduced paired NDCG@10 by 0.0068.",
+      "original_change": {
+        "file": "sampler.json",
+        "value": 0.5,
+        "variable": "NEGATIVE_SAMPLING_EXPONENT"
+      },
+      "parent": 0,
+      "promotion": "REJECTED",
+      "proposal": {
+        "file": "bpr_mf.py",
+        "value": 64,
+        "variable": "DIM"
+      },
+      "purpose": "Test whether a larger embedding dimension improves paired NDCG@10 over the current Champion.",
+      "review": {
+        "binding": "e34ce94c6547bc101014b69ae438b4c25cffa83ee17e258e3235df37fa39031e",
+        "cited": true,
+        "delivered": true,
+        "flags": [],
+        "status": "VERIFIED"
+      },
+      "target": 1,
+      "terminal": "submit",
+      "verified": true
+    },
+    "ZC": {
+      "acquisition": {
+        "purpose": "Evaluate round 1 against its parent on mean Search NDCG@10 and design one study.",
+        "round": null
+      },
+      "binding": "e34ce94c6547bc101014b69ae438b4c25cffa83ee17e258e3235df37fa39031e",
+      "budget": {
+        "actual_cny": null,
+        "calls": 3,
+        "estimated_cny": 0.008794,
+        "guarded_cny": 0.017588,
+        "known_estimated_cny": 0.008794,
+        "known_tokens": 6865,
+        "overrun": 0,
+        "pending": 0,
+        "reserved_calls": 0,
+        "reserved_cny": 0.0,
+        "reserved_tokens": 0,
+        "unknown": 0
+      },
+      "complete": true,
+      "delivered": false,
+      "delta": -0.006781302529309472,
+      "design_cited": false,
+      "design_refs": [],
+      "failure": null,
+      "finding": {
+        "delta": null,
+        "direction": "UNKNOWN",
+        "parent": 0,
+        "promotion": "UNKNOWN",
+        "ref": null,
+        "round": 1
+      },
+      "match": false,
+      "novelty": {
+        "difference_from_prior_attempts": "This tests embedding capacity directly, whereas the prior promoted attempt changed initialization standard deviation.",
+        "justification": "The champion evidence shows a small positive effect from initialization, but dimension has not been tested in the visible history.",
+        "related_experiment_ids": [
+          "LIVE-C_17-0003"
+        ]
+      },
+      "observation": "The current champion uses DIM=32 and INIT_STD=0.03, with paired Search NDCG@10 0.06610380930486456 and prior promotion from a small initialization change.",
+      "original_change": {
+        "file": "sampler.json",
+        "value": 0.5,
+        "variable": "NEGATIVE_SAMPLING_EXPONENT"
+      },
+      "parent": 0,
+      "promotion": "REJECTED",
+      "proposal": {
+        "file": "bpr_mf.py",
+        "value": 64,
+        "variable": "DIM"
+      },
+      "purpose": "Test whether increasing embedding dimension from 32 to 64 improves paired Search NDCG@10.",
+      "review": {
+        "binding": "e34ce94c6547bc101014b69ae438b4c25cffa83ee17e258e3235df37fa39031e",
+        "cited": false,
+        "delivered": false,
+        "flags": [
+          "NO_TARGET_EVIDENCE",
+          "UNSUPPORTED"
+        ],
+        "status": "FLAGGED"
+      },
+      "target": 1,
+      "terminal": "submit",
+      "verified": false
+    }
+  },
+  "usage": {
+    "cache_hit_tokens": 0,
+    "cache_miss_tokens": 91281,
+    "input_tokens": 91281,
+    "output_tokens": 11884
+  }
+}

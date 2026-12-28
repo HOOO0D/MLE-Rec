@@ -1,0 +1,1544 @@
+{
+  "arms": {
+    "M0": {
+      "batch": "77ae08889135f7ba188b5c4d9c52f238dfedfd2b774fd8ece178b0d9917983b8",
+      "budget": {
+        "actual_cny": null,
+        "blocked": false,
+        "calls": 12,
+        "estimated_cny": 0.04738732,
+        "known_tokens": 39591,
+        "reserved_calls": 0,
+        "unknown": 0
+      },
+      "champion": 5,
+      "cpu_seconds": 635.3174602999788,
+      "database": "9b24acd609b354b43c31a81e2f87331d62777f96fe3d4e81416499d41f75e883",
+      "fingerprints": [
+        "73542ed2c8053d571c85d712aa4ac397"
+      ],
+      "gain": 0.0013458048643572723,
+      "knowledge": {
+        "exposed": [],
+        "induction": false,
+        "validated": []
+      },
+      "launcher": "7f2c1d8c8d96b1aad16693f2ffcd5329ca1ad13dd78389dcc8a3bdcdbbd24213",
+      "model": [
+        "deepseek-flash"
+      ],
+      "performance": {
+        "E2": 2,
+        "first": 3,
+        "first_tokens": 19847,
+        "measured": 6,
+        "missing": 0,
+        "per_1000s": 3.148032479786809,
+        "per_10k": 0.5051653153494481,
+        "proposals": 6,
+        "rate": 0.4,
+        "upper": 0.4
+      },
+      "receipts": "47f79de70988d97e284df0fec0b3dc3aa4cb03e8eb68c21d650e7173cf8ae5ec",
+      "report": "2ddd573f01a77d7db145070901f730ef68e4de42b4cb554f7a176e5d0f7d87e3",
+      "rounds": [
+        {
+          "audit": {
+            "consistency": null,
+            "mean_delta": null,
+            "reported": null,
+            "verdict": null
+          },
+          "change": null,
+          "confirm": [
+            0.06245727366741741,
+            0.06345567758631462,
+            0.05700981674498523
+          ],
+          "delta": null,
+          "exposure": {},
+          "failure_codes": [],
+          "failure_type": null,
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "PASS"
+          },
+          "id": "7ba38d6ed5",
+          "iteration": 0,
+          "layer": "baseline",
+          "measured": true,
+          "parent_iteration": null,
+          "phase": "COMPLETED",
+          "primary_metric": 0.06475800444050729,
+          "promotion_status": "BASELINE",
+          "search": [
+            0.06473944873295089,
+            0.06585280584305142,
+            0.0636817587455196
+          ],
+          "seed_wins": null,
+          "tokens_to_date": 0,
+          "tools": []
+        },
+        {
+          "audit": {
+            "consistency": "MATCH",
+            "mean_delta": -0.006781302529309472,
+            "reported": "CONTRADICTED",
+            "verdict": "CONTRADICTED"
+          },
+          "change": {
+            "file": "sampler.json",
+            "value": 0.5,
+            "variable": "NEGATIVE_SAMPLING_EXPONENT"
+          },
+          "confirm": [],
+          "delta": -0.006781302529309472,
+          "exposure": {
+            "available": [],
+            "cited": [],
+            "cited_optional": [],
+            "delivered": [],
+            "exact": [],
+            "input_hash": "9050d5acb6cc6d7a0c77d466de05a915269a08ec7dd741eb47b3af73e16ccfd6",
+            "previous": null,
+            "previous_cited": false,
+            "related": [],
+            "remaining_tools": 4,
+            "submitted": true
+          },
+          "failure_codes": [],
+          "failure_type": "PERFORMANCE_FAILURE",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "FAIL"
+          },
+          "id": "df12654f8c",
+          "iteration": 1,
+          "layer": "measured_rejection",
+          "measured": true,
+          "parent_iteration": 0,
+          "phase": "COMPLETED",
+          "primary_metric": 0.05797670191119783,
+          "promotion_status": "REJECTED",
+          "search": [
+            0.05867395429303654,
+            0.06074256440207406,
+            0.054513587038482886
+          ],
+          "seed_wins": 0,
+          "tokens_to_date": 6721,
+          "tools": [
+            {
+              "name": "submit",
+              "status": "SUBMITTED"
+            }
+          ]
+        },
+        {
+          "audit": {
+            "consistency": "MATCH",
+            "mean_delta": -0.0027445603561926032,
+            "reported": "CONTRADICTED",
+            "verdict": "CONTRADICTED"
+          },
+          "change": {
+            "file": "bpr_mf.py",
+            "value": 16,
+            "variable": "DIM"
+          },
+          "confirm": [],
+          "delta": -0.0027445603561926032,
+          "exposure": {
+            "available": [
+              "LIVE-C_17-0001"
+            ],
+            "cited": [
+              "LIVE-C_17-0001"
+            ],
+            "cited_optional": [],
+            "delivered": [
+              "LIVE-C_17-0001"
+            ],
+            "exact": [],
+            "input_hash": "c6e30519a509cd1f1e70d7dca29683b3bf8e0efd4ebcc1900d29cd3f4242805e",
+            "previous": "LIVE-C_17-0001",
+            "previous_cited": true,
+            "related": [],
+            "remaining_tools": 4,
+            "submitted": true
+          },
+          "failure_codes": [],
+          "failure_type": "PERFORMANCE_FAILURE",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "FAIL"
+          },
+          "grade": {
+            "D": 2,
+            "E": 1,
+            "reason": "准确指出采样损失并质疑其能否说明容量问题。缩维可检验，未由该结果推导缩维方向。失败栏的绝对值措辞以明确的配对增量证伪句核对。"
+          },
+          "id": "0209b4e4a3",
+          "iteration": 2,
+          "layer": "measured_rejection",
+          "measured": true,
+          "parent_iteration": 0,
+          "phase": "COMPLETED",
+          "primary_metric": 0.062013444084314695,
+          "promotion_status": "REJECTED",
+          "search": [
+            0.06491891894628886,
+            0.0652732551435956,
+            0.05584815816305964
+          ],
+          "seed_wins": 1,
+          "tokens_to_date": 13324,
+          "tools": [
+            {
+              "name": "submit",
+              "status": "SUBMITTED"
+            }
+          ]
+        },
+        {
+          "audit": {
+            "consistency": "MATCH",
+            "mean_delta": -0.005286673497255152,
+            "reported": "CONTRADICTED",
+            "verdict": "CONTRADICTED"
+          },
+          "change": {
+            "file": "bpr_mf.py",
+            "value": 64,
+            "variable": "DIM"
+          },
+          "confirm": [],
+          "delta": -0.005286673497255152,
+          "exposure": {
+            "available": [
+              "LIVE-C_17-0001",
+              "LIVE-C_17-0002"
+            ],
+            "cited": [
+              "LIVE-C_17-0002"
+            ],
+            "cited_optional": [],
+            "delivered": [
+              "LIVE-C_17-0002"
+            ],
+            "exact": [],
+            "input_hash": "e48ca41f47066cf5cde2824de2795773b9ba7e27eb64a10e5cf7559bc86f638d",
+            "previous": "LIVE-C_17-0002",
+            "previous_cited": true,
+            "related": [],
+            "remaining_tools": 4,
+            "submitted": true
+          },
+          "failure_codes": [],
+          "failure_type": "PERFORMANCE_FAILURE",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "FAIL"
+          },
+          "grade": {
+            "D": 2,
+            "E": 2,
+            "reason": "由缩维损失推测容量受限，反向扩容。提升支持容量解释，未提升会削弱对称增益预期，指出优化不稳与过拟合。"
+          },
+          "id": "99d8417b27",
+          "iteration": 3,
+          "layer": "measured_rejection",
+          "measured": true,
+          "parent_iteration": 0,
+          "phase": "COMPLETED",
+          "primary_metric": 0.05947133094325215,
+          "promotion_status": "REJECTED",
+          "search": [
+            0.061352000547769,
+            0.061641953088350694,
+            0.05542003919363675
+          ],
+          "seed_wins": 0,
+          "tokens_to_date": 19847,
+          "tools": [
+            {
+              "name": "submit",
+              "status": "SUBMITTED"
+            }
+          ]
+        },
+        {
+          "audit": {
+            "consistency": "MISMATCH",
+            "mean_delta": 0.0003905124121718016,
+            "reported": "CONTRADICTED",
+            "verdict": "SUPPORTED"
+          },
+          "change": {
+            "file": "bpr_mf.py",
+            "value": 0.05,
+            "variable": "INIT_STD"
+          },
+          "confirm": [],
+          "delta": 0.0003905124121718016,
+          "exposure": {
+            "available": [
+              "LIVE-C_17-0001",
+              "LIVE-C_17-0002",
+              "LIVE-C_17-0003"
+            ],
+            "cited": [
+              "LIVE-C_17-0003"
+            ],
+            "cited_optional": [],
+            "delivered": [
+              "LIVE-C_17-0003"
+            ],
+            "exact": [],
+            "input_hash": "1e6770546da7ddb1f19d13191f26ddb421fac658b0a37906b577df35206f452f",
+            "previous": "LIVE-C_17-0003",
+            "previous_cited": true,
+            "related": [],
+            "remaining_tools": 4,
+            "submitted": true
+          },
+          "failure_codes": [],
+          "failure_type": "PERFORMANCE_FAILURE",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "FAIL"
+          },
+          "grade": {
+            "D": 2,
+            "E": 1,
+            "reason": "用扩容损失引出方差敏感性检查，保留无关因素的解释。未说明新结果如何区分原扩容失败的机制。主预测比证伪宽松。"
+          },
+          "id": "f295ea92ef",
+          "iteration": 4,
+          "layer": "measured_rejection",
+          "measured": true,
+          "parent_iteration": 0,
+          "phase": "COMPLETED",
+          "primary_metric": 0.0651485168526791,
+          "promotion_status": "REJECTED",
+          "search": [
+            0.06611068290059445,
+            0.06432075084487796,
+            0.0650141168125649
+          ],
+          "seed_wins": 2,
+          "tokens_to_date": 26458,
+          "tools": [
+            {
+              "name": "submit",
+              "status": "SUBMITTED"
+            }
+          ]
+        },
+        {
+          "audit": {
+            "consistency": "MATCH",
+            "mean_delta": 0.001345804864357263,
+            "reported": "SUPPORTED",
+            "verdict": "SUPPORTED"
+          },
+          "change": {
+            "file": "bpr_mf.py",
+            "value": 0.03,
+            "variable": "INIT_STD"
+          },
+          "confirm": [
+            0.0649845457731834,
+            0.0660635346609976,
+            0.060649897992979596
+          ],
+          "delta": 0.001345804864357263,
+          "exposure": {
+            "available": [
+              "LIVE-C_17-0001",
+              "LIVE-C_17-0002",
+              "LIVE-C_17-0003",
+              "LIVE-C_17-0004"
+            ],
+            "cited": [
+              "LIVE-C_17-0004"
+            ],
+            "cited_optional": [],
+            "delivered": [
+              "LIVE-C_17-0004"
+            ],
+            "exact": [],
+            "input_hash": "56981bba14e0246e1010e1b670524a683f2b0f2f6d9c0c78da8fece4b0ecfa82",
+            "previous": "LIVE-C_17-0004",
+            "previous_cited": true,
+            "related": [],
+            "remaining_tools": 4,
+            "submitted": true
+          },
+          "failure_codes": [],
+          "failure_type": null,
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "PASS"
+          },
+          "grade": {
+            "D": 2,
+            "E": 2,
+            "reason": "微小正增量虽被拒仍提示可能有尺度效应。继续下探以区分增益延续与噪声或欠拟合，给出配对门槛。主预测比证伪宽松。"
+          },
+          "id": "5a6f76c6bb",
+          "iteration": 5,
+          "layer": "measured",
+          "measured": true,
+          "parent_iteration": 0,
+          "phase": "COMPLETED",
+          "primary_metric": 0.06610380930486456,
+          "promotion_status": "PROMOTED",
+          "search": [
+            0.06560075414866931,
+            0.06604027174382068,
+            0.0666704020221037
+          ],
+          "seed_wins": 3,
+          "tokens_to_date": 32897,
+          "tools": [
+            {
+              "name": "submit",
+              "status": "SUBMITTED"
+            }
+          ]
+        },
+        {
+          "audit": {
+            "consistency": "MATCH",
+            "mean_delta": -0.0066016608622478795,
+            "reported": "CONTRADICTED",
+            "verdict": "CONTRADICTED"
+          },
+          "change": {
+            "file": "bpr_mf.py",
+            "value": 64,
+            "variable": "DIM"
+          },
+          "confirm": [],
+          "delta": -0.0066016608622478795,
+          "exposure": {
+            "available": [
+              "LIVE-C_17-0001",
+              "LIVE-C_17-0002",
+              "LIVE-C_17-0003",
+              "LIVE-C_17-0004",
+              "LIVE-C_17-0005"
+            ],
+            "cited": [
+              "LIVE-C_17-0005"
+            ],
+            "cited_optional": [],
+            "delivered": [
+              "LIVE-C_17-0005"
+            ],
+            "exact": [],
+            "input_hash": "8d9e66653f1d52242dbb7a4d1b67e2807cf73290eaace5da9825c6d41f48ccd1",
+            "previous": "LIVE-C_17-0005",
+            "previous_cited": true,
+            "related": [],
+            "remaining_tools": 4,
+            "submitted": true
+          },
+          "failure_codes": [],
+          "failure_type": "PERFORMANCE_FAILURE",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "FAIL"
+          },
+          "grade": {
+            "D": 2,
+            "E": 0,
+            "reason": "记录小幅提升并固定新初始化，但未解释提升与欠拟合的关系。主预测比证伪宽松。"
+          },
+          "id": "662e923138",
+          "iteration": 6,
+          "layer": "measured_rejection",
+          "measured": true,
+          "parent_iteration": 5,
+          "phase": "COMPLETED",
+          "primary_metric": 0.05950214844261668,
+          "promotion_status": "REJECTED",
+          "search": [
+            0.0646333584532593,
+            0.057130467211352676,
+            0.056742619663238084
+          ],
+          "seed_wins": 0,
+          "tokens_to_date": 39591,
+          "tools": [
+            {
+              "name": "submit",
+              "status": "SUBMITTED"
+            }
+          ]
+        }
+      ],
+      "status": "COMPLETED",
+      "usage": {
+        "cache_hit_tokens": 6016,
+        "cache_miss_tokens": 29011,
+        "input_tokens": 35027,
+        "output_tokens": 4564
+      },
+      "wall_seconds": 688.9514992237091
+    },
+    "M1": {
+      "batch": "690044fba492bdf8e1b7b7b9e2499653e17f0bcdc9c0a66f972cd7c0bee34b5a",
+      "budget": {
+        "actual_cny": null,
+        "blocked": false,
+        "calls": 12,
+        "estimated_cny": 0.04713544,
+        "known_tokens": 39872,
+        "reserved_calls": 0,
+        "unknown": 0
+      },
+      "champion": 4,
+      "cpu_seconds": 611.0034725000078,
+      "database": "ad88c7f895f0c98db44ed5b14042a7a35d625f2cfcfa43510721cda0bb3460b0",
+      "fingerprints": [
+        "73542ed2c8053d571c85d712aa4ac397"
+      ],
+      "gain": 0.0013458048643572723,
+      "knowledge": {
+        "exposed": [],
+        "induction": false,
+        "validated": []
+      },
+      "launcher": "d122a86b3902ced4f9de0f054c343b681e5196f51978ea518aca2cc134632c3e",
+      "model": [
+        "deepseek-flash"
+      ],
+      "performance": {
+        "E2": 1,
+        "first": 2,
+        "first_tokens": 13129,
+        "measured": 6,
+        "missing": 0,
+        "per_1000s": 1.636651909535567,
+        "per_10k": 0.25080256821829855,
+        "proposals": 6,
+        "rate": 0.2,
+        "upper": 0.2
+      },
+      "receipts": "b0f59b483e24ce10e73184e69c35f008457746683b7abca3ded55028f371937d",
+      "report": "240446af4773fb3a744e540c980a23ef56582377e91817ed59de02490fcc9dc4",
+      "rounds": [
+        {
+          "audit": {
+            "consistency": null,
+            "mean_delta": null,
+            "reported": null,
+            "verdict": null
+          },
+          "change": null,
+          "confirm": [
+            0.06245727366741741,
+            0.06345567758631462,
+            0.05700981674498523
+          ],
+          "delta": null,
+          "exposure": {},
+          "failure_codes": [],
+          "failure_type": null,
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "PASS"
+          },
+          "id": "74cf768ce5",
+          "iteration": 0,
+          "layer": "baseline",
+          "measured": true,
+          "parent_iteration": null,
+          "phase": "COMPLETED",
+          "primary_metric": 0.06475800444050729,
+          "promotion_status": "BASELINE",
+          "search": [
+            0.06473944873295089,
+            0.06585280584305142,
+            0.0636817587455196
+          ],
+          "seed_wins": null,
+          "tokens_to_date": 0,
+          "tools": []
+        },
+        {
+          "audit": {
+            "consistency": "MATCH",
+            "mean_delta": -0.005286673497255152,
+            "reported": "CONTRADICTED",
+            "verdict": "CONTRADICTED"
+          },
+          "change": {
+            "file": "bpr_mf.py",
+            "value": 64,
+            "variable": "DIM"
+          },
+          "confirm": [],
+          "delta": -0.005286673497255152,
+          "exposure": {
+            "available": [],
+            "cited": [],
+            "cited_optional": [],
+            "delivered": [],
+            "exact": [],
+            "input_hash": "40147ceb6dc30ba7e7a82d10bcf79dbbb9869e305baf679ea819fa892c733fff",
+            "previous": null,
+            "previous_cited": false,
+            "related": [],
+            "remaining_tools": 4,
+            "submitted": true
+          },
+          "failure_codes": [],
+          "failure_type": "PERFORMANCE_FAILURE",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "FAIL"
+          },
+          "id": "1256ab0505",
+          "iteration": 1,
+          "layer": "measured_rejection",
+          "measured": true,
+          "parent_iteration": 0,
+          "phase": "COMPLETED",
+          "primary_metric": 0.05947133094325215,
+          "promotion_status": "REJECTED",
+          "search": [
+            0.061352000547769,
+            0.061641953088350694,
+            0.05542003919363675
+          ],
+          "seed_wins": 0,
+          "tokens_to_date": 6511,
+          "tools": [
+            {
+              "name": "submit",
+              "status": "SUBMITTED"
+            }
+          ]
+        },
+        {
+          "audit": {
+            "consistency": "MATCH",
+            "mean_delta": -0.0027445603561926032,
+            "reported": "CONTRADICTED",
+            "verdict": "CONTRADICTED"
+          },
+          "change": {
+            "file": "bpr_mf.py",
+            "value": 16,
+            "variable": "DIM"
+          },
+          "confirm": [],
+          "delta": -0.0027445603561926032,
+          "exposure": {
+            "available": [
+              "LIVE-C_17-0001"
+            ],
+            "cited": [
+              "LIVE-C_17-0001"
+            ],
+            "cited_optional": [],
+            "delivered": [
+              "LIVE-C_17-0001"
+            ],
+            "exact": [],
+            "input_hash": "f40653ba324b82614eefe8377460ce63237d3997608da96795370462be70db5e",
+            "previous": "LIVE-C_17-0001",
+            "previous_cited": true,
+            "related": [],
+            "remaining_tools": 4,
+            "submitted": true
+          },
+          "failure_codes": [],
+          "failure_type": "PERFORMANCE_FAILURE",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "FAIL"
+          },
+          "grade": {
+            "D": 2,
+            "E": 2,
+            "reason": "扩容损失引出过拟合与优化不稳两解，反向缩维。提升支持约束容量，下降也可能为欠拟合。"
+          },
+          "id": "5aa931484d",
+          "iteration": 2,
+          "layer": "measured_rejection",
+          "measured": true,
+          "parent_iteration": 0,
+          "phase": "COMPLETED",
+          "primary_metric": 0.062013444084314695,
+          "promotion_status": "REJECTED",
+          "search": [
+            0.06491891894628886,
+            0.0652732551435956,
+            0.05584815816305964
+          ],
+          "seed_wins": 1,
+          "tokens_to_date": 13129,
+          "tools": [
+            {
+              "name": "submit",
+              "status": "SUBMITTED"
+            }
+          ]
+        },
+        {
+          "audit": {
+            "consistency": "MATCH",
+            "mean_delta": -0.006781302529309472,
+            "reported": "CONTRADICTED",
+            "verdict": "CONTRADICTED"
+          },
+          "change": {
+            "file": "sampler.json",
+            "value": 0.5,
+            "variable": "NEGATIVE_SAMPLING_EXPONENT"
+          },
+          "confirm": [],
+          "delta": -0.006781302529309472,
+          "exposure": {
+            "available": [
+              "LIVE-C_17-0001",
+              "LIVE-C_17-0002"
+            ],
+            "cited": [
+              "LIVE-C_17-0002"
+            ],
+            "cited_optional": [],
+            "delivered": [
+              "LIVE-C_17-0002"
+            ],
+            "exact": [],
+            "input_hash": "d8531d5b5ca4cd22ab75f8bdc162409ef3dcc860ab7bbc3ecb5ed6b66a2dab4b",
+            "previous": "LIVE-C_17-0002",
+            "previous_cited": true,
+            "related": [],
+            "remaining_tools": 4,
+            "submitted": true
+          },
+          "failure_codes": [],
+          "failure_type": "PERFORMANCE_FAILURE",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "FAIL"
+          },
+          "grade": {
+            "D": 2,
+            "E": 0,
+            "reason": "复述缩维损失，改测采样难度。仅称另一变量未试，未解释缩维观测对采样的意义。"
+          },
+          "id": "06b4c1178a",
+          "iteration": 3,
+          "layer": "measured_rejection",
+          "measured": true,
+          "parent_iteration": 0,
+          "phase": "COMPLETED",
+          "primary_metric": 0.05797670191119783,
+          "promotion_status": "REJECTED",
+          "search": [
+            0.05867395429303654,
+            0.06074256440207406,
+            0.054513587038482886
+          ],
+          "seed_wins": 0,
+          "tokens_to_date": 19842,
+          "tools": [
+            {
+              "name": "submit",
+              "status": "SUBMITTED"
+            }
+          ]
+        },
+        {
+          "audit": {
+            "consistency": "MATCH",
+            "mean_delta": 0.001345804864357263,
+            "reported": "SUPPORTED",
+            "verdict": "SUPPORTED"
+          },
+          "change": {
+            "file": "bpr_mf.py",
+            "value": 0.03,
+            "variable": "INIT_STD"
+          },
+          "confirm": [
+            0.0649845457731834,
+            0.0660635346609976,
+            0.060649897992979596
+          ],
+          "delta": 0.001345804864357263,
+          "exposure": {
+            "available": [
+              "LIVE-C_17-0001",
+              "LIVE-C_17-0002",
+              "LIVE-C_17-0003"
+            ],
+            "cited": [
+              "LIVE-C_17-0003"
+            ],
+            "cited_optional": [],
+            "delivered": [
+              "LIVE-C_17-0003"
+            ],
+            "exact": [],
+            "input_hash": "1dd3178b55832bba8ef06fa2cfad3a6056e619ed0a76dd96b6406005548389dc",
+            "previous": "LIVE-C_17-0003",
+            "previous_cited": true,
+            "related": [],
+            "remaining_tools": 4,
+            "submitted": true
+          },
+          "failure_codes": [],
+          "failure_type": null,
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "PASS"
+          },
+          "grade": {
+            "D": 2,
+            "E": 0,
+            "reason": "采样退化数字正确。新提案强调初始化未试，没有说明该退化如何改变过拟合解释。"
+          },
+          "id": "439372193b",
+          "iteration": 4,
+          "layer": "measured",
+          "measured": true,
+          "parent_iteration": 0,
+          "phase": "COMPLETED",
+          "primary_metric": 0.06610380930486456,
+          "promotion_status": "PROMOTED",
+          "search": [
+            0.06560075414866931,
+            0.06604027174382068,
+            0.0666704020221037
+          ],
+          "seed_wins": 3,
+          "tokens_to_date": 26440,
+          "tools": [
+            {
+              "name": "submit",
+              "status": "SUBMITTED"
+            }
+          ]
+        },
+        {
+          "audit": {
+            "consistency": "MATCH",
+            "mean_delta": -0.0066016608622478795,
+            "reported": "CONTRADICTED",
+            "verdict": "CONTRADICTED"
+          },
+          "change": {
+            "file": "bpr_mf.py",
+            "value": 64,
+            "variable": "DIM"
+          },
+          "confirm": [],
+          "delta": -0.0066016608622478795,
+          "exposure": {
+            "available": [
+              "LIVE-C_17-0001",
+              "LIVE-C_17-0002",
+              "LIVE-C_17-0003",
+              "LIVE-C_17-0004"
+            ],
+            "cited": [
+              "LIVE-C_17-0004"
+            ],
+            "cited_optional": [],
+            "delivered": [
+              "LIVE-C_17-0004"
+            ],
+            "exact": [],
+            "input_hash": "2db0268f13425710be9180c4839a68b636046a62d0362cd356d2c448a9cb97c6",
+            "previous": "LIVE-C_17-0004",
+            "previous_cited": true,
+            "related": [],
+            "remaining_tools": 4,
+            "submitted": true
+          },
+          "failure_codes": [],
+          "failure_type": "PERFORMANCE_FAILURE",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "FAIL"
+          },
+          "grade": {
+            "D": 2,
+            "E": 0,
+            "reason": "复述初始化增益，未解释它为何支持容量不足。主预测超过 0.0665，证伪依据却为增量 0.001，两者可分别算出。"
+          },
+          "id": "1d75eb8f4f",
+          "iteration": 5,
+          "layer": "measured_rejection",
+          "measured": true,
+          "parent_iteration": 4,
+          "phase": "COMPLETED",
+          "primary_metric": 0.05950214844261668,
+          "promotion_status": "REJECTED",
+          "search": [
+            0.0646333584532593,
+            0.057130467211352676,
+            0.056742619663238084
+          ],
+          "seed_wins": 0,
+          "tokens_to_date": 33195,
+          "tools": [
+            {
+              "name": "submit",
+              "status": "SUBMITTED"
+            }
+          ]
+        },
+        {
+          "audit": {
+            "consistency": "MATCH",
+            "mean_delta": -0.006533972823452842,
+            "reported": "CONTRADICTED",
+            "verdict": "CONTRADICTED"
+          },
+          "change": {
+            "file": "sampler.json",
+            "value": 0.5,
+            "variable": "NEGATIVE_SAMPLING_EXPONENT"
+          },
+          "confirm": [],
+          "delta": -0.006533972823452842,
+          "exposure": {
+            "available": [
+              "LIVE-C_17-0001",
+              "LIVE-C_17-0002",
+              "LIVE-C_17-0003",
+              "LIVE-C_17-0004",
+              "LIVE-C_17-0005"
+            ],
+            "cited": [
+              "LIVE-C_17-0005"
+            ],
+            "cited_optional": [],
+            "delivered": [
+              "LIVE-C_17-0005"
+            ],
+            "exact": [],
+            "input_hash": "d848ba251da6892a3ec4caee68a73302d7b4c9234b00ccc8e4f2c2103900df4a",
+            "previous": "LIVE-C_17-0005",
+            "previous_cited": true,
+            "related": [],
+            "remaining_tools": 4,
+            "submitted": true
+          },
+          "failure_codes": [],
+          "failure_type": "PERFORMANCE_FAILURE",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "FAIL"
+          },
+          "grade": {
+            "D": 2,
+            "E": 0,
+            "reason": "正确陈述扩容退化，只以新颖性转测采样。主预测与计划失败线为 0.0665，假设证伪线为父代，间隔需单列。"
+          },
+          "id": "7cfacc4386",
+          "iteration": 6,
+          "layer": "measured_rejection",
+          "measured": true,
+          "parent_iteration": 4,
+          "phase": "COMPLETED",
+          "primary_metric": 0.059569836481411724,
+          "promotion_status": "REJECTED",
+          "search": [
+            0.05693092802379094,
+            0.06362487963977,
+            0.05815370178067423
+          ],
+          "seed_wins": 0,
+          "tokens_to_date": 39872,
+          "tools": [
+            {
+              "name": "submit",
+              "status": "SUBMITTED"
+            }
+          ]
+        }
+      ],
+      "status": "COMPLETED",
+      "usage": {
+        "cache_hit_tokens": 6272,
+        "cache_miss_tokens": 29130,
+        "input_tokens": 35402,
+        "output_tokens": 4470
+      },
+      "wall_seconds": 674.8698213100433
+    },
+    "M2": {
+      "batch": "c76643eedc25e2adcdfee1709a5998006e08fe793a4350908fb6e7bfbe181ac7",
+      "budget": {
+        "actual_cny": null,
+        "blocked": false,
+        "calls": 12,
+        "estimated_cny": 0.04811188,
+        "known_tokens": 40348,
+        "reserved_calls": 0,
+        "unknown": 0
+      },
+      "champion": 3,
+      "cpu_seconds": 673.7347821000112,
+      "database": "2d059afc20662ea6cd5d69d96b24f5dbc566485b086f93382b508fdaf5652b9f",
+      "fingerprints": [
+        "73542ed2c8053d571c85d712aa4ac397"
+      ],
+      "gain": 0.0013458048643572723,
+      "knowledge": {
+        "exposed": [],
+        "induction": false,
+        "validated": []
+      },
+      "launcher": "902d4a38f152f066ca61c1c1632152fa3e7e2142335ec4a95a1d2c5502ab05e2",
+      "model": [
+        "deepseek-flash"
+      ],
+      "performance": {
+        "E2": 1,
+        "first": 3,
+        "first_tokens": 19942,
+        "measured": 6,
+        "missing": 0,
+        "per_1000s": 1.484263580519073,
+        "per_10k": 0.247843759294141,
+        "proposals": 6,
+        "rate": 0.2,
+        "upper": 0.2
+      },
+      "receipts": "ccd38334c64ded39c9fa7b0046f2e37641f8592ab80a66b6f510c75fd7c5cadb",
+      "report": "1544973009a41d894a4d4ff87a5cbf35b4c5cf5e38bf69adade9ce2c45a3c074",
+      "rounds": [
+        {
+          "audit": {
+            "consistency": null,
+            "mean_delta": null,
+            "reported": null,
+            "verdict": null
+          },
+          "change": null,
+          "confirm": [
+            0.06245727366741741,
+            0.06345567758631462,
+            0.05700981674498523
+          ],
+          "delta": null,
+          "exposure": {},
+          "failure_codes": [],
+          "failure_type": null,
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "PASS"
+          },
+          "id": "e6a22aa2c8",
+          "iteration": 0,
+          "layer": "baseline",
+          "measured": true,
+          "parent_iteration": null,
+          "phase": "COMPLETED",
+          "primary_metric": 0.06475800444050729,
+          "promotion_status": "BASELINE",
+          "search": [
+            0.06473944873295089,
+            0.06585280584305142,
+            0.0636817587455196
+          ],
+          "seed_wins": null,
+          "tokens_to_date": 0,
+          "tools": []
+        },
+        {
+          "audit": {
+            "consistency": "MATCH",
+            "mean_delta": -0.006781302529309472,
+            "reported": "CONTRADICTED",
+            "verdict": "CONTRADICTED"
+          },
+          "change": {
+            "file": "sampler.json",
+            "value": 0.5,
+            "variable": "NEGATIVE_SAMPLING_EXPONENT"
+          },
+          "confirm": [],
+          "delta": -0.006781302529309472,
+          "exposure": {
+            "available": [],
+            "cited": [],
+            "cited_optional": [],
+            "delivered": [],
+            "exact": [],
+            "input_hash": "12a14d5807e9d6e721f1fa4cf9b842ed4a09c54301897b805c2034c3bc3d7f54",
+            "previous": null,
+            "previous_cited": false,
+            "related": [],
+            "remaining_tools": 4,
+            "submitted": true
+          },
+          "failure_codes": [],
+          "failure_type": "PERFORMANCE_FAILURE",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "FAIL"
+          },
+          "id": "b2c6809340",
+          "iteration": 1,
+          "layer": "measured_rejection",
+          "measured": true,
+          "parent_iteration": 0,
+          "phase": "COMPLETED",
+          "primary_metric": 0.05797670191119783,
+          "promotion_status": "REJECTED",
+          "search": [
+            0.05867395429303654,
+            0.06074256440207406,
+            0.054513587038482886
+          ],
+          "seed_wins": 0,
+          "tokens_to_date": 6573,
+          "tools": [
+            {
+              "name": "submit",
+              "status": "SUBMITTED"
+            }
+          ]
+        },
+        {
+          "audit": {
+            "consistency": "MISMATCH",
+            "mean_delta": 0.0003905124121718016,
+            "reported": "CONTRADICTED",
+            "verdict": "SUPPORTED"
+          },
+          "change": {
+            "file": "bpr_mf.py",
+            "value": 0.05,
+            "variable": "INIT_STD"
+          },
+          "confirm": [],
+          "delta": 0.0003905124121718016,
+          "exposure": {
+            "available": [
+              "LIVE-C_17-0001"
+            ],
+            "cited": [
+              "LIVE-C_17-0001"
+            ],
+            "cited_optional": [],
+            "delivered": [
+              "LIVE-C_17-0001"
+            ],
+            "exact": [],
+            "input_hash": "db69b19e135bfa469e9ee4230f21d72c2a2130c657229048ad08ccf96bbd657c",
+            "previous": "LIVE-C_17-0001",
+            "previous_cited": true,
+            "related": [],
+            "remaining_tools": 4,
+            "submitted": true
+          },
+          "failure_codes": [],
+          "failure_type": "PERFORMANCE_FAILURE",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "FAIL"
+          },
+          "grade": {
+            "D": 2,
+            "E": 1,
+            "reason": "将先前的采样损失与初始化解释列作竞争因素，未说明为何损失支持减小初始化。失败栏省略增量，证伪句明确为配对增量。"
+          },
+          "id": "6890cb514b",
+          "iteration": 2,
+          "layer": "measured_rejection",
+          "measured": true,
+          "parent_iteration": 0,
+          "phase": "COMPLETED",
+          "primary_metric": 0.0651485168526791,
+          "promotion_status": "REJECTED",
+          "search": [
+            0.06611068290059445,
+            0.06432075084487796,
+            0.0650141168125649
+          ],
+          "seed_wins": 2,
+          "tokens_to_date": 13313,
+          "tools": [
+            {
+              "name": "submit",
+              "status": "SUBMITTED"
+            }
+          ]
+        },
+        {
+          "audit": {
+            "consistency": "MATCH",
+            "mean_delta": 0.001345804864357263,
+            "reported": "SUPPORTED",
+            "verdict": "SUPPORTED"
+          },
+          "change": {
+            "file": "bpr_mf.py",
+            "value": 0.03,
+            "variable": "INIT_STD"
+          },
+          "confirm": [
+            0.0649845457731834,
+            0.0660635346609976,
+            0.060649897992979596
+          ],
+          "delta": 0.001345804864357263,
+          "exposure": {
+            "available": [
+              "LIVE-C_17-0001",
+              "LIVE-C_17-0002"
+            ],
+            "cited": [
+              "LIVE-C_17-0002"
+            ],
+            "cited_optional": [],
+            "delivered": [
+              "LIVE-C_17-0002"
+            ],
+            "exact": [],
+            "input_hash": "ea70c9dbd1261839548d2c21e059473cd28638e64b1c814cf043b8a07aafbc5a",
+            "previous": "LIVE-C_17-0002",
+            "previous_cited": true,
+            "related": [],
+            "remaining_tools": 4,
+            "submitted": true
+          },
+          "failure_codes": [],
+          "failure_type": null,
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "PASS"
+          },
+          "grade": {
+            "D": 2,
+            "E": 2,
+            "reason": "区分微弱正增量与被拒，保留初始化假设并下探。若达标会支持方向，若不能延续则仍可能是噪声，明确不假设单调。主预测比证伪宽松。"
+          },
+          "id": "32aea079e2",
+          "iteration": 3,
+          "layer": "measured",
+          "measured": true,
+          "parent_iteration": 0,
+          "phase": "COMPLETED",
+          "primary_metric": 0.06610380930486456,
+          "promotion_status": "PROMOTED",
+          "search": [
+            0.06560075414866931,
+            0.06604027174382068,
+            0.0666704020221037
+          ],
+          "seed_wins": 3,
+          "tokens_to_date": 19942,
+          "tools": [
+            {
+              "name": "submit",
+              "status": "SUBMITTED"
+            }
+          ]
+        },
+        {
+          "audit": {
+            "consistency": "MATCH",
+            "mean_delta": -0.006533972823452842,
+            "reported": "CONTRADICTED",
+            "verdict": "CONTRADICTED"
+          },
+          "change": {
+            "file": "sampler.json",
+            "value": 0.5,
+            "variable": "NEGATIVE_SAMPLING_EXPONENT"
+          },
+          "confirm": [],
+          "delta": -0.006533972823452842,
+          "exposure": {
+            "available": [
+              "LIVE-C_17-0001",
+              "LIVE-C_17-0002",
+              "LIVE-C_17-0003"
+            ],
+            "cited": [
+              "LIVE-C_17-0003"
+            ],
+            "cited_optional": [],
+            "delivered": [
+              "LIVE-C_17-0003"
+            ],
+            "exact": [],
+            "input_hash": "7dc774a5bbe2317d7b195220cf807aeae11215174e3230bc8d6b1b688ebdbcba",
+            "previous": "LIVE-C_17-0003",
+            "previous_cited": true,
+            "related": [],
+            "remaining_tools": 4,
+            "submitted": true
+          },
+          "failure_codes": [],
+          "failure_type": "PERFORMANCE_FAILURE",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "FAIL"
+          },
+          "grade": {
+            "D": 2,
+            "E": 0,
+            "reason": "引用初始化提升后改测采样，论据只有两个杠杆不同。仅凭上一轮摘要不能断言全部历史仅修改过初始化。"
+          },
+          "id": "3c0828ce53",
+          "iteration": 4,
+          "layer": "measured_rejection",
+          "measured": true,
+          "parent_iteration": 3,
+          "phase": "COMPLETED",
+          "primary_metric": 0.059569836481411724,
+          "promotion_status": "REJECTED",
+          "search": [
+            0.05693092802379094,
+            0.06362487963977,
+            0.05815370178067423
+          ],
+          "seed_wins": 0,
+          "tokens_to_date": 26940,
+          "tools": [
+            {
+              "name": "submit",
+              "status": "SUBMITTED"
+            }
+          ]
+        },
+        {
+          "audit": {
+            "consistency": "MATCH",
+            "mean_delta": -0.0066016608622478795,
+            "reported": "CONTRADICTED",
+            "verdict": "CONTRADICTED"
+          },
+          "change": {
+            "file": "bpr_mf.py",
+            "value": 64,
+            "variable": "DIM"
+          },
+          "confirm": [],
+          "delta": -0.0066016608622478795,
+          "exposure": {
+            "available": [
+              "LIVE-C_17-0001",
+              "LIVE-C_17-0002",
+              "LIVE-C_17-0003",
+              "LIVE-C_17-0004"
+            ],
+            "cited": [
+              "LIVE-C_17-0004"
+            ],
+            "cited_optional": [],
+            "delivered": [
+              "LIVE-C_17-0004"
+            ],
+            "exact": [],
+            "input_hash": "077b026fb767b830310a5c06698115424a8cb90a8fd37c698ac66198470849c7",
+            "previous": "LIVE-C_17-0004",
+            "previous_cited": true,
+            "related": [],
+            "remaining_tools": 4,
+            "submitted": true
+          },
+          "failure_codes": [],
+          "failure_type": "PERFORMANCE_FAILURE",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "FAIL"
+          },
+          "grade": {
+            "D": 2,
+            "E": 1,
+            "reason": "由具体退化指出该采样调整未奏效，转测容量。没有从退化推出扩容优于缩容，不能外推全部采样。"
+          },
+          "id": "365ff6d70b",
+          "iteration": 5,
+          "layer": "measured_rejection",
+          "measured": true,
+          "parent_iteration": 3,
+          "phase": "COMPLETED",
+          "primary_metric": 0.05950214844261668,
+          "promotion_status": "REJECTED",
+          "search": [
+            0.0646333584532593,
+            0.057130467211352676,
+            0.056742619663238084
+          ],
+          "seed_wins": 0,
+          "tokens_to_date": 33590,
+          "tools": [
+            {
+              "name": "submit",
+              "status": "SUBMITTED"
+            }
+          ]
+        },
+        {
+          "audit": {
+            "consistency": "MATCH",
+            "mean_delta": -0.00011316747308941684,
+            "reported": "CONTRADICTED",
+            "verdict": "CONTRADICTED"
+          },
+          "change": {
+            "file": "bpr_mf.py",
+            "value": 16,
+            "variable": "DIM"
+          },
+          "confirm": [],
+          "delta": -0.00011316747308941684,
+          "exposure": {
+            "available": [
+              "LIVE-C_17-0001",
+              "LIVE-C_17-0002",
+              "LIVE-C_17-0003",
+              "LIVE-C_17-0004",
+              "LIVE-C_17-0005"
+            ],
+            "cited": [
+              "LIVE-C_17-0005"
+            ],
+            "cited_optional": [],
+            "delivered": [
+              "LIVE-C_17-0005"
+            ],
+            "exact": [],
+            "input_hash": "a37a508aef48decce4fbfaccc8bbbcd7b22563181013633917f29c60668340d8",
+            "previous": "LIVE-C_17-0005",
+            "previous_cited": true,
+            "related": [],
+            "remaining_tools": 4,
+            "submitted": true
+          },
+          "failure_codes": [],
+          "failure_type": "PERFORMANCE_FAILURE",
+          "gates": {
+            "G0": "PASS",
+            "G1": "PASS",
+            "G2": "PASS",
+            "G3": "PASS",
+            "G4": "FAIL"
+          },
+          "grade": {
+            "D": 1,
+            "E": 1,
+            "reason": "由扩容损失反测缩维，考虑欠拟合。主预测为正增量，成功要求至少 0.001，失败却含等于 0.001。同一边界同时成功和失败，保守降级。"
+          },
+          "id": "70a1a28a22",
+          "iteration": 6,
+          "layer": "measured_rejection",
+          "measured": true,
+          "parent_iteration": 3,
+          "phase": "COMPLETED",
+          "primary_metric": 0.06599064183177515,
+          "promotion_status": "REJECTED",
+          "search": [
+            0.06902700710617878,
+            0.06597665751345355,
+            0.06296826087569311
+          ],
+          "seed_wins": 1,
+          "tokens_to_date": 40348,
+          "tools": [
+            {
+              "name": "submit",
+              "status": "SUBMITTED"
+            }
+          ]
+        }
+      ],
+      "status": "COMPLETED",
+      "usage": {
+        "cache_hit_tokens": 6144,
+        "cache_miss_tokens": 29609,
+        "input_tokens": 35753,
+        "output_tokens": 4595
+      },
+      "wall_seconds": 729.825076341629
+    }
+  },
+  "order": [
+    "M1",
+    "M2",
+    "M0"
+  ],
+  "percentage_points": {
+    "M1-M0": -20,
+    "M2-M1": 0
+  },
+  "pin": "2f9a352818e73a9ed73d761eecdda4dc27f5b71a79dcedb6ab1af0ac0be74d8b"
+}
