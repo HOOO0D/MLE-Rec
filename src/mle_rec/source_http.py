@@ -156,7 +156,7 @@ def papers(raw, limit):
     return list(found.values())[:limit]
 
 
-def article(raw, pmcid):
+def _article(raw, pmcid):
     # JATS only. Never resolve external DTDs, XInclude or entity definitions.
     text = raw.decode("utf-8")
     require("<!ENTITY" not in text.upper() and "\x00" not in text, "unsafe article XML")
@@ -170,9 +170,16 @@ def article(raw, pmcid):
             "article identity changed")
     links = [a.get("{http://www.w3.org/1999/xlink}href", "")
              for a in meta.findall("./permissions/license")]
-    if not links or not all(re.fullmatch(
-            r"https?://creativecommons\.org/(licenses/by/[34]\.0|publicdomain/zero/1\.0)/?", url)
-            for url in links):
+    return root, meta, links
+
+
+def _permitted(url):
+    return re.fullmatch(r"https?://creativecommons\.org/(licenses/by/[34]\.0|publicdomain/zero/1\.0)/?", url)
+
+
+def article(raw, pmcid):
+    root, _, links = _article(raw, pmcid)
+    if not links or not all(_permitted(url) for url in links):
         return [], "metadata_only"
     # Text paragraphs only. Exclude separately attributed tables/figures/media.
     paragraphs = []
@@ -189,12 +196,56 @@ def article(raw, pmcid):
     return paragraphs, links[0]
 
 
+def paper_excerpt(raw, pmcid, start):
+    """P20.1: one complete JATS paragraph. Count all section paragraphs, even ineligible ones."""
+    root, meta, links = _article(raw, pmcid)
+    require(len(links) == 1 and _permitted(links[0]) and len(root.findall("body")) == 1
+            and len(root.findall("./front/article-meta")) == len(meta.findall("permissions")) == 1,
+            "unapproved or ambiguous paper permissions or body")
+    ids = [a.text for a in meta.findall("article-id") if a.get("pub-id-type") in ("pmc", "pmcid")]
+    require(all(i in (pmcid, pmcid[3:]) for i in ids), "ambiguous paper identity")
+    versions = meta.findall("article-version")
+    require(len(versions) <= 1, "ambiguous article version")
+
+    def text(node):
+        return " ".join("".join(node.itertext()).split())
+
+    def paragraphs(node, sections=(), restricted=False):
+        require(len(sections) <= 12, "section nesting too deep")
+        restricted |= node.find("permissions") is not None
+        for child in node:
+            if child.tag == "sec":
+                title = child.find("title")
+                part = dict(id=child.get("id"), title=text(title) if title is not None else None)
+                yield from paragraphs(child, (*sections, part), restricted)
+            elif child.tag == "p":
+                yield child, list(sections), restricted
+
+    for n, (p, sections, restricted) in enumerate(paragraphs(root.find("body")), 1):
+        if n != start:
+            continue
+        require(not restricted and all(x.tag in {"p", "italic", "bold", "sup", "sub", "xref",
+                "underline", "sc", "named-content", "styled-content"} for x in p.iter()),
+                "not a plain article paragraph")
+        excerpt = text(p)
+        require(0 < len(excerpt) <= 768, "missing or oversized article paragraph")
+        # Never substitute the publication's first page for an unknown excerpt page.
+        return excerpt, links[0], dict(sections=sections, paragraph=n, paragraph_id=p.get("id"),
+            page=p.get("page"), article_version=text(versions[0]) if versions else None,
+            normalization="jats-itertext-collapse-space-v1", start=0, end=len(excerpt))
+    raise ValueError("paragraph not found")
+
+
+def search_path(request):
+    return REST + "search?" + urlencode(dict(query=f"({request['query']}) AND OPEN_ACCESS:Y",
+                         format="json", resultType="core", pageSize=request["limit"]))
+
+
 def search(request, get):
     query = request["query"]
     source = request["source"]
     if source == "europepmc":
-        path = REST + "search?" + urlencode(dict(query=f"({query}) AND OPEN_ACCESS:Y",
-                              format="json", resultType="core", pageSize=request["limit"]))
+        path = search_path(request)
         return papers(get(PMC, path, "search"), request["limit"])
     key, kind = TECH[source]
     raw = get(RAW, "/"+key, "tech")

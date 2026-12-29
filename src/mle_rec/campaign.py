@@ -71,6 +71,20 @@ class CampaignSpec:
         if self.stage!="BENCHMARK":
             require((self.stage == "OFFLINE") == (task.provider in ("mock", "offline_reply")), "provider/stage mismatch")
         provider = settings() if task.provider=="openai_compatible" else dict(model=task.provider)
+        if task.provider == "deepseek":
+            from .live_budget import design
+            arm = (state.get("study") or {}).get("comparison") or {}
+            runtime = arm.get("runtime") or {}
+            require(self.stage == "BENCHMARK" and arm.get("protocol") == "p7-v15" and
+                    runtime.get("version") == "p201-a" and runtime["budget"] == design(
+                         runtime["unit"], runtime.get("research_space"), runtime.get("memory_condition")) and
+                    self.api_retries == self.invalid_retries == 0, "frozen DeepSeek budget required")
+            limit = runtime["budget"]["roles"][arm["role"]]
+            require(task.max_iterations == limit["rounds"] and task.llm_call_budget == limit["calls"] and
+                    task.gpu_budget["campaign_seconds"] == limit["cpu_seconds"] and
+                    self.max_wall_seconds == limit["wall_seconds"] and self.max_api_estimated_cost is None and
+                    self.max_api_tokens_if_supported in (None, limit["tokens"]), "unexpected DeepSeek limits")
+            provider = runtime["provider"]
         require(self.max_api_estimated_cost is None or provider.get("usd_per_million"),
                 "local cost cap requires explicit provider prices")
         return dict(**asdict(self), campaign_id=task.campaign_id, backbone=task.backbone_name,
@@ -88,7 +102,8 @@ class CampaignSpec:
             max_iterations=task.max_iterations, max_api_calls=task.llm_call_budget,
             max_gpu_seconds=task.gpu_budget["campaign_seconds"], max_repair_attempts=task.max_repairs,
             skill_distill_interval=task.distill_interval, task_fingerprint=state["protocol_hash"],
-            accounting="local estimates, no provider account cap", evaluation="validation only")
+            accounting=("receipt-based CNY estimates; no provider account cap" if task.provider == "deepseek"
+                        else "local estimates, no provider account cap"), evaluation="validation only")
 
 
 def initialize(root, db, task, state, config):
@@ -188,14 +203,26 @@ def check(manager):
         require(spec["comparison_hash"]==digest(s["study"]), "study policy changed")
     if manager.task.provider == "openai_compatible":
         require(digest(settings()) == spec["provider_fingerprint"], "provider fingerprint changed")
+    if manager.task.provider == "deepseek":
+        from . import live_budget
+        require(spec["stage"] == "BENCHMARK" and
+                digest(s["study"]["comparison"]["runtime"]["provider"]) == spec["provider_fingerprint"],
+                "changed DeepSeek provider")
+        live_budget.check(manager)
 
 
 def wall(state):
-    return max(0, state["started_at"] + state["campaign"]["max_wall_seconds"] - time.time())
+    deadline = state["started_at"] + state["campaign"]["max_wall_seconds"]
+    return max(0, min(deadline, state.get("main_deadline", deadline)) - time.time())
 
 
 def accounting(rows):
     calls = [c for r in rows for c in r.get("llm_calls", [])]
+    if calls and calls[0].get("currency") == "CNY":
+        from .live_budget import totals
+        bill = totals(calls)
+        return dict(calls=len(calls), tokens=bill["known_tokens"], currency="CNY", cny=bill, estimated_usd=None,
+                    missing_tokens=bill["reserved_calls"], missing_cost=bill["reserved_calls"])
     return dict(calls=len(calls), tokens=sum((c.get("input_tokens") or 0) +
                 (c.get("output_tokens") or 0) for c in calls),
                 estimated_usd=(None if any(c.get("estimated_usd") is None for c in calls) else
@@ -221,6 +248,10 @@ def exhausted(s, rows, *, reserve=False):
     spec = s["campaign"]
     if not wall(s):
         return "MAX_WALL_SECONDS"
+    arm = (s.get("study") or {}).get("comparison") or {}
+    if (arm.get("runtime") or {}).get("version") == "p201-a":
+        from . import live_budget
+        return live_budget.exhausted(s, rows, reserve)
     if s["calls"] >= spec["max_api_calls"]:
         return "MAX_API_CALLS"
     usage = accounting(rows)
@@ -251,6 +282,10 @@ def call_key(row, op):
 
 def invoke(manager, row, op, action):
     s = manager.state
+    if manager.task.provider == "deepseek":
+        from . import live_budget
+        require(s.get("campaign", {}).get("stage") == "BENCHMARK", "DeepSeek requires a frozen study")
+        return live_budget.invoke(manager, row, op, action)
     if "campaign" not in s:
         manager.charge_call(row, op)
         return action()
@@ -340,6 +375,10 @@ def boundary(manager, iteration):
     spec = s["campaign"]
     benchmark = (spec["stage"]=="BENCHMARK" and spec["skill_mode"]!="STATIC"
                  and iteration==spec["skill_distill_interval"]+1)
+    if (s.get("study") or {}).get("comparison", {}).get("runtime", {}).get("research_space"):
+        from .learned import cutoff
+        benchmark = (spec["stage"] == "BENCHMARK" and spec["skill_mode"] == "LEARNED_V1"
+                     and iteration == cutoff(manager.db.history()) + 1)
     if not benchmark and iteration not in spec["activation_boundaries"]:
         return
     library = manager.memory.skills
@@ -356,6 +395,14 @@ def boundary(manager, iteration):
         report = manager.db.db.execute("SELECT report FROM mem.studies WHERE id=? AND skill=? AND version=?",
                 (studies[-1],skill["skill_id"],skill["version"])).fetchone()
         if report and json.loads(report[0])["decision"] == "VALIDATED":
+            if manager.task.provider == "deepseek":
+                arm = s["study"]["comparison"]
+                runtime = arm["runtime"]
+                require(arm["role"] == "main" and runtime["unit"] == "LIVE-C" and benchmark and
+                        skill.get("strategy") == "LEARNED_V1" and skill.get("runtime_sha256") == digest(runtime)
+                        and skill["synthetic"] is (not runtime["live"]) and skill["iteration"] == iteration - 1 and
+                        skill["campaign"] == manager.task.campaign_id, "unauthorized skill snapshot")
+                library._runtime_study(skill, json.loads(report[0]), "PUBLISHED")
             old[skill["skill_id"]] = library.advice(skill)
             s["used_studies"].append(studies[-1])
     s["skill_snapshot"] = list(old.values())
@@ -374,7 +421,7 @@ def review(manager, row):
     for name, flag, limit in (
         ("infrastructure", kind in ("API_FAILURE","INFRASTRUCTURE_FAILURE"), spec["max_consecutive_failures"]),
         ("invalid", kind == "INVALID_RESPONSE", spec["max_invalid"]),
-        ("failures", bool(kind and kind != "PERFORMANCE_FAILURE"), spec["max_consecutive_failures"]),
+        ("failures", bool(kind and kind not in ("PERFORMANCE_FAILURE", "DUPLICATE_EXPERIMENT")), spec["max_consecutive_failures"]),
         ("uninformative", not row["trials"], spec["max_uninformative"])):
         counters[name] = counters.get(name,0)+1 if flag else 0
         if counters[name] >= limit:

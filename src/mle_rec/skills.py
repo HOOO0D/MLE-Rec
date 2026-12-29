@@ -143,7 +143,18 @@ class SkillLibrary:
                         (report["study_id"], skill["skill_id"], skill["version"], dump(report)))
         self._outcome(skill, report)
 
+    @staticmethod
+    def _runtime_study(skill, report, phase):
+        if "runtime_sha256" in skill:
+            require(report.get("cycle") == "p201-cycle-v1" and report.get("phase") == phase
+                    and report.get("runtime_sha256") == skill["runtime_sha256"]
+                    and report.get("synthetic") is skill["synthetic"]
+                    and report.get("batch") == skill["group"] and report.get("scope") == skill["scope"]
+                    and report.get("content_hash") == skill["content_hash"] and report.get("held_out_seeds") is True,
+                    "mismatched LIVE-C study")
+
     def _outcome(self, skill, report):
+        self._runtime_study(skill, report, "DECIDED")
         if skill.get("strategy") == "LEARNED_V1" and report["decision"] == "INCONCLUSIVE":
             return
         skill["validation_ids"].append(report["study_id"])
@@ -163,6 +174,7 @@ class SkillLibrary:
             row = self.db.execute("SELECT report FROM mem.studies WHERE id=? AND skill=? AND version=?",
                                   (skill["validation_ids"][-1], sid, version)).fetchone()
             report = json.loads(row[0]) if row else {}
+            self._runtime_study(skill, report, "ACTIVATED")
             require(report.get("decision") == "VALIDATED" and report.get("held_out_seeds")
                     and report.get("content_hash") == skill["content_hash"], "study integrity")
         for old in self.list(skill["scope"], "ACTIVE"):

@@ -43,6 +43,14 @@ def edit(code: bytes, name: str, value: float) -> bytes:
     return result
 
 
+def git_environment():
+    """Repository snapshots are local operations. Do not pass provider or user settings."""
+    keys = ("PATH", "SYSTEMROOT", "WINDIR", "TEMP", "TMP", "TMPDIR", "PATHEXT", "COMSPEC")
+    return dict({k: os.environ[k] for k in keys if k in os.environ},
+                GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull,
+                GIT_TERMINAL_PROMPT="0", GIT_ALLOW_PROTOCOL="file")
+
+
 class Workspace:
     def __init__(self, root: Path, task: TaskSpec):
         self.root, self.task = root, task
@@ -77,8 +85,7 @@ class Workspace:
                 "unexpected source content")
 
     def git(self, source: Path, *args: str) -> str:
-        env = {k: v for k, v in os.environ.items() if not k.startswith(("GIT_", "MLE_REC_"))}
-        env.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull)
+        env = git_environment()
         command = ["git", "-c", "user.name=MLE-Rec", "-c", "user.email=harness@localhost",
                    "-c", "core.autocrlf=false", "--git-dir", str(self.root / "versions.git"),
                    "--work-tree", str(source), *args]
@@ -108,7 +115,7 @@ class Workspace:
                 compile(content, name, "exec")
             target.write_bytes(content)
         self.verify(source, before)
-        if self.sampling and change:
+        if self.sampling and change and change["file"] == sampling.FILE:
             (source / sampling.FILE).write_bytes(sampling.artifact(self.method(experiment, parent)))
         elif self.generated and change and change["file"] == scoring.FILE:
             (source / scoring.FILE).write_bytes(scoring.encode(change["value"]) + b"\n")
@@ -137,6 +144,8 @@ class Workspace:
         if self.sampling:
             spec = self.method(experiment, parent)
             result.update(method=spec, method_sha256=sampling.method_hash(spec))
+            if change and change["variable"] == "score":
+                result["parent_score_spec"] = sampling.score_spec(parent["method"])
         if self.generated:
             spec = self.score_spec(source)
             result.update(score_spec=spec, score_sha256=scoring.sha(spec))
@@ -149,6 +158,14 @@ class Workspace:
         sampling.verify_method(Path(parent["source"]),parent["method"],parent["method_sha256"])
         require(row["parent_commit"]==parent["git_commit"] and
                 row["parent_method_sha256"]==parent["method_sha256"], "parent method integrity")
+        from . import ablation
+        require(row.get("research_space") == parent.get("research_space"), "parent research space drift")
+        if row.get("research_space") == ablation.BPR_SPACE:
+            change = row["change"]
+            require(sampling.encode(row["structured_proposal"]["change"]) == sampling.encode(change),
+                    "BPR change integrity")
+            return ablation.transition(change, parent["method"], parent["numeric_settings"],
+                                       parent["sampling_contrast"], self.task.training_config)
         expected = sampling.change_for(row["structured_proposal"]["change"],parent["method"])
         require(parent["sampling_contrast"] and sampling.encode(row["change"])==sampling.encode(expected),
                 "sampling change integrity")
@@ -156,6 +173,8 @@ class Workspace:
 
     def check_method(self, row, parent):
         require(self.method(row,parent)==row["method"], "inherited method integrity")
+        if (row.get("change") or {}).get("variable") == "score":
+            require(row["parent_score_spec"] == sampling.score_spec(parent["method"]), "score parent drift")
         sampling.verify_method(Path(row["source"]),row["method"],row["method_sha256"])
 
     def score_spec(self, source):

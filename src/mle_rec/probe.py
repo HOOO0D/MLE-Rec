@@ -111,6 +111,23 @@ def run(entry, model, request: dict, count: int) -> dict:
                 fn = {"mse": F.mse_loss, "cross_entropy": F.cross_entropy,
                       "bce_logits": F.binary_cross_entropy_with_logits}[ref]
                 expected = fn(prediction, batch["target"])
+                if hasattr(entry, "design"):
+                    if ref != "bce_logits" or not request.get("sampling"):
+                        raise ValueError("unbound objective")
+                    objective, reg = entry.design["loss"], entry.design["reg"]
+                    shifted = prediction - objective["margin"]
+                    if objective["kind"] == "softplus":
+                        expected = fn(shifted, batch["target"])
+                    else:
+                        residual = torch.clamp_min(-shifted, 0.)
+                        expected = residual.pow(2 if objective["kind"] == "squared_hinge" else 1).mean()
+                    if reg["weight"]:
+                        u, pos, neg = args
+                        vectors = torch.cat((model.user_embedding.weight[u], model.item_embedding.weight[pos],
+                                             model.item_embedding.weight[neg]), dim=1)
+                        power = 1 if reg["kind"] == "l1" else 2
+                        expected = expected + reg["weight"] * vectors.abs().pow(power).sum() / len(u)
+                    ref = "independent pair loss and embedding penalty"
                 check("loss_definition", torch.allclose(expected, loss), f"reference {ref}")
             else:
                 check("loss_definition", None, "no trusted reference loss")
@@ -125,7 +142,7 @@ def run(entry, model, request: dict, count: int) -> dict:
                   "NaN/Inf check on gradients")
             check("nonzero_gradient", any(torch.count_nonzero(g).item() for g in grads),
                   "at least one gradient must be nonzero")
-            if request.get("binding"):
+            if request.get("binding") or hasattr(entry, "design"):
                 check("both_embeddings", all(torch.count_nonzero(g).item() for g in grads),
                       "both embeddings must have nonzero gradients")
                 users, pos, neg = args

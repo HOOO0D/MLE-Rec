@@ -101,6 +101,7 @@ class TaskSpec:
             location = f" at line {mark.line + 1}, column {mark.column + 1}" if mark else ""
             raise ValueError("invalid task YAML" + location) from None
         require(isinstance(raw, dict), "expected a YAML mapping")
+        require(raw.get("provider") != "deepseek", "DeepSeek requires a frozen p201-a assignment")
         for key in ("source_dir", "train_entrypoint", "evaluation_entrypoint",
                     "dataset_path", "validation_path", "confirmation_path"):
             if raw.get(key):
@@ -125,7 +126,15 @@ class TaskSpec:
         require(re.fullmatch(r"[A-Za-z0-9][a-zA-Z0-9_-]{0,79}", self.campaign_id),
                 "invalid campaign_id")
         require(self.adapter in ("torch", "mock"), "unknown adapter")
-        require(self.provider in ("mock", "openai_compatible", "local_policy", "offline_reply"), "unknown provider")
+        if self.provider == "deepseek":
+            from . import sampling, scoring
+            require(self.mutation_mode in (scoring.VERSION, sampling.VERSION) and self.adapter == "torch"
+                    and self.task_type == "next_rating_basket" and self.dataset_name in ("synthetic", "MovieLens-100K")
+                    and self.training_config.get("device") == "cpu" and self.confirmation_path
+                    and self.context_bytes == 65536 and self.distill_interval == 3,
+                    "DeepSeek is restricted to CPU P7 runtime assignments")
+        else:
+            require(self.provider in ("mock", "openai_compatible", "local_policy", "offline_reply"), "unknown provider")
         require(self.metric_direction in ("maximize", "minimize"), "invalid direction")
         for names in (self.secondary_metrics, self.protected_files, self.random_seeds):
             require(isinstance(names, list) and len(set(names)) == len(names), "expected unique list")
@@ -176,8 +185,9 @@ class TaskSpec:
         serialized = dump(asdict(self))
         require(not re.search(r'"[^"]*(?:api_key|password|secret|access_token)"\s*:',
                               serialized, re.I), "secrets forbidden in tasks")
-        key = os.environ.get("MLE_REC_API_KEY")
-        require(not key or key not in serialized, "API key forbidden in task")
+        if self.provider != "deepseek" and "MLE_REC_API_KEY" in os.environ:
+            key = os.environ.get("MLE_REC_API_KEY")
+            require(not key or key not in serialized, "API key forbidden in task")
 
     def inputs(self) -> dict[str, str]:
         files = [self.train_entrypoint, self.evaluation_entrypoint]

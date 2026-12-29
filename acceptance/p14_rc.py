@@ -11,12 +11,13 @@ MANIFEST = Path("docs/p14/candidate-r2.json")
 sys.path.insert(0, str(ROOT/"src"))
 from mle_rec.embedding import FILES, REVISION
 from mle_rec.harness import environment
+from mle_rec.workspace import git_environment
 from mle_rec.schemas import dump, fingerprint, require, write
 from mle_rec.skills import digest
 from mle_rec.study_runner import read
 
 PATTERNS = ("study_runner.py", "p7_final.py", "src/mle_rec/**/*.py", "src/mle_rec/**/*.sql",
-            "benchmark_p7/*.py", "backbone/*.py", "backbone/score.json", "configs/studies/*.json",
+            "benchmarks/recommendation/**/*.py", "benchmark_p7/*.py", "backbone/*.py", "backbone/score.json", "configs/studies/*.json",
             "configs/benchmarks/p7.json", "configs/benchmarks/p9_reply.json", "configs/benchmarks/p10.json",
             "docs/p7/benchmark_manifest.json",
             "docs/p7/baseline_results.csv", "tests/test_p14.py",
@@ -34,7 +35,7 @@ def candidate(base=ROOT):
             files[path.relative_to(base).as_posix()] = fingerprint(path)
     return dict(version="p7-v15", files=files, environment=environment(),
                 packages={p:version(p) for p in ("torch","numpy","filelock","PyYAML","pytest")},
-                git=subprocess.check_output(["git","--version"],text=True).strip(),
+                git=subprocess.check_output(["git","--version"],env=git_environment(),text=True).strip(),
                 optional_encoder=dict(revision=REVISION, required_files=FILES),
                 scope="CPU scripted development only. External resources not bundled.")
 

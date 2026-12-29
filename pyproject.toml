@@ -14,6 +14,33 @@ mle-rec = "mle_rec.cli:entry"
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
+markers = [
+  "unit: module rules and value contracts",
+  "integration: component cooperation and study setup",
+  "regression: benchmark and historical behavior checks",
+  "security: authorization, isolation, budgets and failure handling",
+  "e2e: complete offline runs with independent evaluation or recovery",
+]
 
 [tool.setuptools.package-data]
 mle_rec = ["memory.sql"]
+
+[tool.setuptools]
+packages = [
+  "mle_rec",
+  "mle_rec.decision",
+  "mle_rec.knowledge",
+  "mle_rec.experiment",
+  "mle_rec.experiment.recommendation",
+  "mle_rec.experiment.recommendation.datasets",
+  "mle_rec.experiment.recommendation.backbones",
+  "mle_rec.experiment.recommendation.training",
+  "mle_rec.experiment.recommendation.evaluation",
+  "mle_rec.experiment.recommendation.interventions",
+  "mle_rec.experiment.recommendation.diagnostics",
+  "mle_rec.experiment.recommendation.protocols"
+]
+
+[tool.setuptools.package-dir]
+"" = "src"
+"mle_rec.experiment.recommendation" = "benchmarks/recommendation"

@@ -1,4 +1,4 @@
-"""One bounded planning operation and one reflection per iteration."""
+"""Single researcher with independently metered operations and legacy providers."""
 from __future__ import annotations
 
 import json
@@ -325,7 +325,7 @@ def summary(record: Record) -> Record:
 
 class ResearchAgent:
     def act(self, context):
-        from .actions import OP
+        from .decision.stages import OP
         return self.provider.complete(OP, context)
 
     def learn_skill(self, context):
@@ -357,7 +357,10 @@ class ResearchAgent:
         result=research.proposal(task, context, proposal)
         if (task.mutation_mode != scoring.VERSION and "legal_changes" in context
                 and result["proposal_status"]=="PROPOSED"):
-            require(any(dump(result["change"])==dump(c) for c in context["legal_changes"]),
+            from . import ablation
+            require(ablation.permitted(result["change"], context) if context.get("training_contract", {}).get(
+                "research_space") == ablation.BPR_SPACE else
+                any(dump(result["change"])==dump(c) for c in context["legal_changes"]),
                     "change outside registered search space")
         return result
 
@@ -388,21 +391,12 @@ class ResearchAgent:
         return result
 
     def reflect_structured(self, context):
-        reply = self.provider.complete("reflect_enhanced", context)
-        if context.get("may_learn") and "request_skill" in reply:
-            reply = dict(reply)
-            learn = reply.pop("request_skill")
-            require(type(learn) is bool, "invalid skill request")
-        else:
-            learn = False
-        if "evidence_index" in context:
-            indices = reply.get("OBSERVED_FACT")
-            options = context["evidence_index"]
-            require(isinstance(indices,list) and indices and all(type(i) is int and str(i) in options
-                    for i in indices), "invalid evidence index")
-            reply["OBSERVED_FACT"] = [options[str(i)] for i in indices]
-        result = research.reflection(context, reply)
-        return dict(result, request_skill=True) if learn else result
+        return self.check_reflection(context, self.provider.complete("reflect_enhanced", context))
+
+    @staticmethod
+    def check_reflection(context, reply):
+        from .decision.contracts import check_reflection
+        return check_reflection(context, reply)
 
     def propose(self, task: TaskSpec, champion: Record, memory: Record,
                 structure: Record, remaining: Record, repair: str | None) -> Record:

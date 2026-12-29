@@ -30,6 +30,7 @@ from .schemas import Record, TaskSpec, dump, fingerprint, require, write
 from .storage import EDGES, Store
 from .workspace import Workspace
 from . import scoring, retrieval, literature, sources, source_http, actions, sampling
+from .package_files import package_files
 
 
 def environment() -> Record:
@@ -40,12 +41,39 @@ def environment() -> Record:
         except PackageNotFoundError:
             pass
     return dict(python=sys.version, executable=sys.executable, platform=platform.platform(),
-                packages=packages, harness={p.name: fingerprint(p) for p in
-                    Path(__file__).parent.iterdir() if p.suffix in (".py", ".sql")})
+                packages=packages, harness={name: fingerprint(path) for name, path in package_files().items()})
 
 
 def adapter_for(t: TaskSpec, workspace: Workspace) -> BackboneAdapter:
     return {"mock": MockAdapter, "torch": PyTorchAdapter}[t.adapter](t, workspace)
+
+
+def _runtime(t: TaskSpec, arm: Record | None) -> Record | None:
+    """The new provider and the frozen P20.1 arm must occur together, even on resume."""
+    if t.provider != "deepseek":
+        require("runtime" not in (arm or {}), "unexpected runtime for legacy provider")
+        return None
+    from .live_protocol import GATE_VERSION
+    rt = (arm or {}).get("runtime")
+    require(isinstance(rt, dict) and rt.get("version") == "p201-a" and
+            rt.get("gate_protocol") == GATE_VERSION and
+            arm.get("protocol") == "p7-v15" and "skill_cycle" not in arm and
+            type(rt.get("live")) is bool and rt["live"] == (t.dataset_name != "synthetic") and
+            t.adapter == "torch" and t.training_config.get("device") == "cpu" and
+            t.context_mode == "ENHANCED_CONTEXT" and t.distill_interval == 3 and
+            t.mutation_policy.get("level", "L0") == "L0" and
+            t.mutation_mode == (scoring.VERSION if rt.get("unit") == "LIVE-A" else sampling.VERSION),
+            "DeepSeek requires a frozen p201-a CPU arm")
+    from . import deepseek, live_budget
+    plan = live_budget.design(rt["unit"], rt.get("research_space"), rt.get("memory_condition"))
+    transport = deepseek._transport.get()
+    require(transport is deepseek._LIVE if rt["live"] else callable(transport),
+            "DeepSeek transport not authorized by StudyRunner")
+    limits = plan["roles"].get(arm.get("role"))
+    require(rt["provider"] == deepseek.profile() and rt["budget"] == plan and limits and
+            t.max_iterations == limits["rounds"] and t.llm_call_budget == limits["calls"] and
+            t.gpu_budget["campaign_seconds"] <= limits["cpu_seconds"], "runtime profile drift")
+    return rt
 
 
 class ExperimentManager:
@@ -54,6 +82,8 @@ class ExperimentManager:
         self.source_transport = None
         self.source_origin = "fixture"
         self.task, self.state = db.load()
+        self.comparison = (self.state.get("study") or {}).get("comparison")
+        self.runtime = _runtime(self.task, self.comparison)
         self.memory = db.memory = Memory(root.parent, db.db)
         t = self.task
         self.workspace = Workspace(root, t)
@@ -61,17 +91,39 @@ class ExperimentManager:
         self.budget = BudgetManager(t, self.state)
         self.policy = PromotionPolicy(t)
         self.evaluator = EvaluationAdapter(t)
-        self.agent = ResearchAgent(MockProvider() if t.provider == "mock" else OpenAICompatible())
-        self.comparison=(self.state.get("study") or {}).get("comparison")
-        if t.provider == "offline_reply":
+        if self.runtime:
+            from .deepseek import DeepSeek
+            spec = self.state["campaign"]
+            limits = self.runtime["budget"]["roles"][self.comparison["role"]]
+            require(spec["stage"] == "BENCHMARK" and "replies" not in self.state and
+                    spec["max_wall_seconds"] <= limits["wall_seconds"], "unauthorized runtime")
+            self.agent = ResearchAgent(DeepSeek(self.comparison))
+        elif t.provider == "offline_reply":
             from .agent import OfflineReplies
             self.agent = ResearchAgent(OfflineReplies(self.state))
         elif t.provider=="local_policy":
             from .ablation import LocalPolicy
             require(self.comparison,"local policy requires a comparison arm")
             self.agent=ResearchAgent(LocalPolicy(self.comparison))
-        elif self.comparison:
-            self.agent.provider.sampling=self.comparison["sampling"]
+        else:
+            self.agent = ResearchAgent(MockProvider() if t.provider == "mock" else OpenAICompatible())
+            if self.comparison:
+                self.agent.provider.sampling = self.comparison["sampling"]
+
+    def _cycle(self) -> bool:
+        return bool(self.runtime and self.runtime["unit"] == "LIVE-C" and self.comparison["role"] == "main"
+                    and not self.runtime.get("memory_condition"))
+
+    def _may_learn(self, r: Record) -> bool:
+        from . import learned
+        return bool(actions.enabled(self.state) and self.state["campaign"]["skill_mode"] == "LEARNED_V1"
+                    and (r["trials"] or self._cycle() and learned.boundary_abstention(r))
+                    and (self._cycle() and learned.due(r) if self.runtime else
+                         r["iteration"] % self.task.distill_interval == 0))
+
+    def _study_due(self):
+        from .learned import cutoff
+        return self.state["iterations"] == cutoff(self.db.history())
 
     def champion(self) -> Record | None:
         # 获取当前最优实验
@@ -84,9 +136,13 @@ class ExperimentManager:
         parent = self.champion()
         require(s["active"] is None and baseline == (parent is None), "invalid experiment start")
         if not baseline:
-            if ((self.comparison or {}).get("skill_cycle") and s["iterations"] == t.distill_interval
-                    and s["campaign"]["skill_mode"] == "LEARNED_V1"):
-                # Direct Harness.run must not skip StudyRunner's publication boundary.
+            if self._cycle() and self._study_due():
+                from . import live_cycle, study_runner
+                base = self.root.parent
+                spec, _ = study_runner.load(base.parent.parent)
+                live_cycle.verify(base, self.root, t, self.comparison, spec, s)
+            elif ((self.comparison or {}).get("skill_cycle") and s["iterations"] == t.distill_interval
+                  and s["campaign"]["skill_mode"] == "LEARNED_V1"):
                 from . import paired_cycle, study_runner
                 base = self.root.parent
                 spec, _ = study_runner.load(base.parent.parent)
@@ -112,6 +168,12 @@ class ExperimentManager:
                  artifact_paths=[], trials=[], confirmation=[], repairs=0, attempts=[], job=None,
                  parent_iteration=s["champion"], verification=V.reports(eid),
                  protocol_hash=s["protocol_hash"], adapter=t.adapter, provider_calls=0)
+        if self.runtime and self.runtime.get("research_space"):
+            r["research_space"] = self.runtime["research_space"]
+            if self.runtime.get("memory_condition"):
+                r["memory_condition"] = self.runtime["memory_condition"]
+            if self._cycle() and i == 5:
+                r["generation_used"] = "learned_output" in self.db.get(3)
         if self.workspace.sampling and parent:
             r["parent_method_sha256"] = parent["method_sha256"]
         if self.workspace.generated and parent:
@@ -122,46 +184,24 @@ class ExperimentManager:
 
     def transition(self, r: Record, phase: str) -> None:
         previous = r["phase"]
-        # P19 rechecks each local action and the induction against phase-keyed
-        # receipts after archival. Other modes retain the transient cache policy.
-        if not ((self.comparison or {}).get("skill_cycle") == "bootstrap-v1"
-                and self.task.provider == "offline_reply"):
+        # P19 bootstrap and p201-a need verifiable, phase-keyed caches after archival.
+        arm = self.comparison or {}
+        if not (self.task.provider == "deepseek" and arm.get("runtime", {}).get("version") == "p201-a"
+                or self.task.provider == "offline_reply" and arm.get("skill_cycle") == "bootstrap-v1"):
             r.pop("operation_results", None)
-        require(phase in EDGES[previous], f"illegal transition {previous} -> {phase}")
+        if previous == "PROPOSAL" and phase == "REFLECTION":
+            from . import learned, research_trace
+            require(self._cycle() and learned.boundary_abstention(r) and self._may_learn(r),
+                    "forbidden abstention transition integrity")
+            research_trace.check_calls(self.state, r)
+        else:
+            require(phase in EDGES[previous], f"illegal transition {previous} -> {phase}")
         r["phase"] = phase
         self.db.save(self.state, r, "transition", previous=previous)
 
     def charge_call(self, r: Record, operation: str) -> None:
-        require(self.budget.remaining()["calls"] > 0, "provider budget exhausted")
-        provider = self.agent.provider
-        if isinstance(provider, OpenAICompatible):
-            # Persist the reservation before the network call. The next state
-            # transition commits the updated receipt even for a rejected reply.
-            receipt = provider.reserve(operation)
-            if (self.state.get("campaign", {}).get("actions") or {}).get("window") == campaign.WINDOW:
-                receipt.update(window=campaign.WINDOW, reserved_input=campaign.INPUT_LIMIT, reserved_output=2048)
-            r.setdefault("llm_calls", []).append(receipt)
-            self.state.setdefault("llm", settings())
-        self.state["calls"] += 1
-        r["provider_calls"] += 1
-        if "campaign" in self.state:
-            if not isinstance(provider, OpenAICompatible):
-                r.setdefault("llm_calls", []).append(dict(model=self.task.provider, operation=operation,
-                    status="PENDING", input_tokens=None, output_tokens=None, estimated_usd=None, latency_ms=None))
-            r["llm_calls"][-1].update(id=self.state["calls"], prompt_version=campaign.VERSION,
-                key=campaign.call_key(r,operation))
-            if self.task.provider == "offline_reply" or (actions.enabled(self.state)
-                    and self.task.provider in ("mock","local_policy")):
-                r["llm_calls"][-1].update(input_tokens=0, output_tokens=0, estimated_usd=0,
-                                           prompt_version=self.task.mutation_mode)
-            if operation == "learn_skill_enhanced":
-                r["llm_calls"][-1]["prompt_version"] = "LEARNED_V1"
-            if operation == actions.OP:
-                r["llm_calls"][-1]["prompt_version"] = actions.VERSION
-            if self.workspace.sampling and operation in (actions.OP,"plan_enhanced"):
-                r["llm_calls"][-1]["prompt_version"] = sampling.VERSION+"/"+operation
-            provider.campaign_timeout = max(.01, min(45, campaign.wall(self.state)))
-        self.db.save(self.state, r, "provider_call", number=self.state["calls"])
+        from .experiment.control import charge_call
+        charge_call(self, r, operation, settings=settings)
 
     def check_inputs(self, r: Record) -> None:
         try:
@@ -182,14 +222,34 @@ class ExperimentManager:
         except (ValueError, OSError, KeyError) as exc:
             raise V.GateError("G0", "integrity", V.PROTOCOL, str(exc)) from exc
 
+    def _worker_deadline(self) -> float:
+        deadline = self.state["started_at"] + self.state["campaign"]["max_wall_seconds"]
+        return min(deadline, self.state.get("main_deadline", deadline))
+
+    def check_reservation(self, r: Record) -> None:
+        """Never issue a fresh lease or expand a recovered worker's allowance."""
+        job = r.get("job")
+        if self.runtime and job:
+            event = self.db.db.execute("SELECT details FROM events WHERE experiment=? AND action='reserve' "
+                                       "ORDER BY id DESC LIMIT 1", (r["experiment_id"],)).fetchone()
+            limit = min(self.task.experiment_timeout,
+                        self.task.gpu_budget["campaign_seconds"] - self.state["seconds"],
+                        self.task.gpu_budget["experiment_seconds"] - r["gpu_seconds"])
+            require(event and json.loads(event[0]) == job and 0 < job["limit"] <= limit and
+                    job["deadline"] == self._worker_deadline(), "worker reservation integrity")
+
     def run_job(self, r: Record, stage: str) -> None:
-        gate = "G2" if stage == "verify" else ("G4" if r["trials"] else "G3")
+        confirmation_job = stage == "confirm" if self.runtime else bool(r["trials"])
+        gate = "G2" if stage == "verify" else ("G4" if confirmation_job else "G3")
         if gate == "G2":
             V.require_pass(r, "G0")
         else:
             V.require_pass(r, "G0", "G1", "G2")
             if gate == "G4":
                 V.require_pass(r, "G3")
+                if self.runtime:
+                    from .live_protocol import search_eligibility
+                    search_eligibility(self.task, r, self.champion())
         self.check_inputs(r)
         if stage == "verify" and not r["iteration"] and actions.diagnostic_mode(self.state):
             from .observations import profile
@@ -200,6 +260,8 @@ class ExperimentManager:
                 self.adapter.load_weights(ref)
             path = self.root / r["experiment_id"] / (stage + "-" + uuid4().hex)
             r["job"] = self.budget.reserve(r, stage, str(path))
+            if self.runtime:
+                r["job"]["deadline"] = self._worker_deadline()
             self.db.save(self.state, r, "reserve", **r["job"])
         job = r["job"]
         operation = {"verify": self.adapter.verify, "train": self.adapter.train,
@@ -220,15 +282,27 @@ class ExperimentManager:
                 self.state["reason"] = "worker " + status.lower()
             error = directory / "error.json"
             detail = f"{stage} {status}"
+            info = {}
             if error.exists():
                 info = json.loads(error.read_text(encoding="utf-8"))
                 detail += f" {info['type']}: {info['message']}"
-            raise V.GateError(gate, stage, V.classify(gate, detail), detail)
+            key = stage
+            if self.runtime and stage == "verify":
+                if status in ("TIMEOUT", "INTERRUPTED"):
+                    key = status.lower()
+                elif info.get("probe_stage") in ("import", "initialization", "binding"):
+                    key = info["probe_stage"]
+            raise V.GateError(gate, key, V.classify(gate, detail), detail)
         self.check_inputs(r)
         if self.workspace.generated or self.workspace.sampling:
             require(fingerprint(directory / "output.json") == receipt["output_sha256"],
                     "worker output integrity")
         output = json.loads((directory / "output.json").read_text(encoding="utf-8"))
+        if self.runtime:
+            from . import worker_guard
+            require(output.get("worker_guard") == worker_guard.VERSION, "worker guard integrity")
+            if elapsed > job["limit"] or not campaign.wall(self.state):
+                raise V.GateError(gate, "campaign_budget", V.RESOURCE, "worker budget exceeded")
         if self.workspace.sampling:
             require(receipt["method_sha256"]==output["method_sha256"]==r["method_sha256"]
                     and receipt["request_sha256"]==fingerprint(directory/"request.json"),
@@ -291,28 +365,17 @@ class ExperimentManager:
                 from .observations import bind
                 bind(self.state, r, job["seed"])
             if gate == "G3":
-                V.preliminary(self.task, r, self.champion())
+                if self.runtime:
+                    if len(r["trials"]) == len(self.task.random_seeds):
+                        from .live_protocol import complete_search
+                        complete_search(self.task, r, self.champion())
+                else:
+                    V.preliminary(self.task, r, self.champion())
             self.transition(r, "CONFIRMATION")
 
     def confirm(self, r: Record) -> None:
-        V.require_pass(r, "G0", "G1", "G2", "G3")
-        t = self.task
-        remaining = len(t.random_seeds) - len(r["trials"])
-        split_jobs = len(t.random_seeds) - len(r["confirmation"]) if t.confirmation_path else 0
-        available = min(self.budget.remaining()["seconds"],
-                        t.gpu_budget["experiment_seconds"] - r["gpu_seconds"])
-        if not r["job"] and available < (2 * remaining + split_jobs) * t.minimum_job_seconds:
-            raise V.GateError("G4", "budget", V.RESOURCE, "insufficient confirmation budget")
-        if remaining:
-            self.transition(r, "TRAINING")
-        elif split_jobs:
-            self.run_job(r, "confirm")
-        else:
-            r["execution_status"] = "SUCCESS"
-            parent = self.champion()
-            decision, _ = self.policy.decide(r, parent)
-            V.confirmation(t, r, parent, decision)
-            self.transition(r, "PROMOTION")
+        from .experiment.control import confirm
+        confirm(self, r)
 
     def query_memory(self, query: str) -> Record:
         """For a trusted controller holding the runner lock. Expose only the query string."""
@@ -367,6 +430,59 @@ class ExperimentManager:
         require(seconds <= limit, "retrieval budget exhausted")
         return context
 
+    def _cached_view(self, r: Record, op: str) -> Record | None:
+        # A crash between the atomic receipt/result save and the next transition
+        # must not bill another retrieval or archive a fictitious second prompt.
+        if not self.runtime or campaign.call_key(r, op) not in r.get("operation_results", {}):
+            return None
+        plan = op == "plan_enhanced"
+        entry = r["research_contexts"][-1] if plan else r["reflection_context"]
+        prefix = "research" if plan else "reflection"
+        path = self.root / r["experiment_id"] / f"{prefix}_context_{r['provider_calls']-1}.json"
+        require(entry["file"] == path.name and fingerprint(path) == entry["sha256"], "cached view integrity")
+        return json.loads(path.read_bytes())
+
+    def _enhanced_plan(self, r: Record, view: Record) -> None:
+        op = "plan_architecture" if self.workspace.policy.level != "L0" else "plan_enhanced"
+        r.update(campaign.invoke(self, r, op, lambda: self.agent.propose_structured(self.task, view)))
+        if any(a.get("strategy") == "LEARNED_V1" for a in view["active_skills"]):
+            h = r["structured_proposal"].get("hypothesis", {})
+            r["skill_exposure"] = dict(provided=r["skills_used"], claimed=h.get("adopted_skills", []))
+        if sources.enabled(self.state):
+            r["source_link"] = literature.binding(r, self.root)
+        if retrieval.enabled(self.state):
+            retrieval.delivery(r, view, proposal=r["structured_proposal"])
+            if self.runtime:
+                from .ablation import record_search_citations
+                record_search_citations(r, view, r["structured_proposal"].get("hypothesis", {}).get("evidence_ids", []))
+        if r["proposal_status"] != "PROPOSED":
+            for name in ("change", "novelty", "numeric_settings"):
+                r.pop(name, None)
+            r.update(execution_status="SKIPPED", promotion_status="SKIPPED",
+                     reason=r["plan"], hypothesis="", modification_summary="",
+                     reflection="No training evidence collected.")
+            self.transition(r, "MEMORY_UPDATE")
+            return
+        self._candidate(r)
+
+    def _candidate(self, r: Record) -> None:
+        r["novelty"] = novelty(r, self.db.history()[:-1])
+        if self.workspace.generated:
+            r["proposal_sha256"] = scoring.sha(r["structured_proposal"])
+        if self.workspace.policy.level != "L0":
+            r["hypothesis_id"] = digest(r["structured_proposal"])
+        self.transition(r, "CANDIDATE")
+
+    def _enhanced_reflection(self, r: Record, view: Record) -> None:
+        r["structured_reflection"] = campaign.invoke(self, r, "reflect_enhanced",
+            lambda: self.agent.reflect_structured(view))
+        r["reflection"] = dump(r["structured_reflection"])
+        if retrieval.enabled(self.state) and not actions.enabled(self.state):
+            retrieval.delivery(r, view, reflection=r["structured_reflection"])
+            if self.runtime:
+                from .ablation import record_search_citations
+                record_search_citations(r, view, r["structured_reflection"]["OBSERVED_FACT"])
+
     def advance(self, r: Record) -> None:
         # 状态机
         s, t, phase = self.state, self.task, r["phase"]
@@ -380,6 +496,9 @@ class ExperimentManager:
                 return
             if actions.enabled(s):
                 return actions.advance(self,r,parent)
+            cached = self._cached_view(r, "plan_enhanced")
+            if cached is not None:
+                return self._enhanced_plan(r, cached)
             structure = self.adapter.structure(Path(parent["source"]))
             query = r.get("hypothesis") or parent["hypothesis"] + " " + t.task_name
             if retrieval.enabled(s) and not parent["iteration"] and not r.get("hypothesis"):
@@ -422,32 +541,11 @@ class ExperimentManager:
                 write(path, dump(view))
                 r.setdefault("research_contexts", []).append(dict(file=path.name, sha256=fingerprint(path),
                                                                   bytes=size(view)))
-                op = "plan_architecture" if self.workspace.policy.level != "L0" else "plan_enhanced"
-                r.update(campaign.invoke(self,r,op,lambda: self.agent.propose_structured(t, view)))
-                if any(a.get("strategy") == "LEARNED_V1" for a in view["active_skills"]):
-                    h = r["structured_proposal"].get("hypothesis", {})
-                    r["skill_exposure"] = dict(provided=r["skills_used"], claimed=h.get("adopted_skills", []))
-                if sources.enabled(s):
-                    r["source_link"] = literature.binding(r, self.root)
-                if retrieval.enabled(s):
-                    retrieval.delivery(r, view, proposal=r["structured_proposal"])
-                if r["proposal_status"] != "PROPOSED":
-                    for name in ("change", "novelty", "numeric_settings"):
-                        r.pop(name, None)
-                    r.update(execution_status="SKIPPED", promotion_status="SKIPPED",
-                             reason=r["plan"], hypothesis="", modification_summary="",
-                             reflection="No training evidence collected.")
-                    self.transition(r, "MEMORY_UPDATE")
-                    return
+                return self._enhanced_plan(r, view)
             else:
                 r.update(campaign.invoke(self,r,"plan",lambda: self.agent.propose(
                     t, parent, context, structure, self.budget.remaining(), r.get("repair_reason"))))
-            r["novelty"] = novelty(r, self.db.history()[:-1])
-            if self.workspace.generated:
-                r["proposal_sha256"] = scoring.sha(r["structured_proposal"])
-            if self.workspace.policy.level != "L0":
-                r["hypothesis_id"] = digest(r["structured_proposal"])
-            self.transition(r, "CANDIDATE")
+            self._candidate(r)
         elif phase == "CANDIDATE":
             if parent:
                 if actions.enabled(s):
@@ -509,10 +607,14 @@ class ExperimentManager:
             if parent and sources.enabled(s):
                 literature.verify(r, self.root)
             V.protocol(t, s, r, parent, self.workspace, self.budget.remaining())
+            if self.runtime and parent:
+                from .live_protocol import mechanism_review
+                r["verification"]["G1"]["mechanism_review"] = mechanism_review(r, parent)
+            duplicate_kind = "DUPLICATE_EXPERIMENT" if self.runtime else V.PERFORMANCE
             if parent and (self.workspace.generated or self.workspace.sampling) and novelty(r, self.db.history()[:-1])["status"] == "EXACT":
-                raise V.GateError("G1", "duplicate", V.PERFORMANCE, "duplicate on same Champion")
+                raise V.GateError("G1", "duplicate", duplicate_kind, "duplicate on same Champion")
             if parent and feedback.blocked(t, r, self.db.history()[:-1]):
-                raise V.GateError("G1", "repeated_direction", V.PERFORMANCE,
+                raise V.GateError("G1", "repeated_direction", duplicate_kind,
                                   "same failed change on the same Champion and task")
             self.run_job(r, "verify")
         elif phase in ("TRAINING", "EVALUATION"):
@@ -520,6 +622,8 @@ class ExperimentManager:
         elif phase == "CONFIRMATION":
             self.confirm(r)
         elif phase == "PROMOTION":
+            if self.runtime and (not campaign.wall(s) or self.budget.remaining()["seconds"] < 0):
+                raise V.GateError("G4", "campaign_budget", V.RESOURCE, "campaign budget exceeded")
             V.require_pass(r, "G0", "G1", "G2", "G3")
             if parent:
                 V.require_pass(r, "G4")
@@ -544,6 +648,16 @@ class ExperimentManager:
             r["trajectory"] = feedback.trajectory(r, previous)
             self.transition(r, "REFLECTION")
         elif phase == "REFLECTION":
+            from . import learned, research_trace
+            review = self._cycle() and learned.boundary_abstention(r)
+            if review:
+                research_trace.check_calls(s, r)
+                basis = learned.review_basis(self.memory, t, s, r["iteration"])
+                require(r.setdefault("abstention_basis", basis) == basis, "abstention evidence drift")
+                if basis in ("INCOMPATIBLE_PAIRED_EVIDENCE", "INDUCTION_CONTEXT_LIMIT"):
+                    r["distillation_skip"] = basis
+                    self.transition(r, "MEMORY_UPDATE")
+                    return
             if not r["iteration"]:
                 r["reflection"] = "Baseline recorded." if s["baseline"] else "Baseline failed."
             elif r.get("failure_type") in ("API_FAILURE","INVALID_RESPONSE"):
@@ -551,6 +665,8 @@ class ExperimentManager:
                                    "No candidate validation evidence or agent reflection.")
             elif r.get("failed_stage") == "PROPOSAL" and r.get("failure_type") == V.INFRA:
                 r["reflection"] = "Fallback. Provider unavailable before proposal."
+            elif (cached := self._cached_view(r, "reflect_enhanced")) is not None:
+                self._enhanced_reflection(r, cached)
             else:
                 try:
                     context = (actions.empty() if actions.enabled(s) else
@@ -567,8 +683,7 @@ class ExperimentManager:
                         if self.comparison:
                             from .ablation import prepare_view
                             prepare_view(self,r,view)
-                        if (actions.enabled(s) and s["campaign"]["skill_mode"]=="LEARNED_V1"
-                                and r["trials"] and r["iteration"] % t.distill_interval == 0):
+                        if self._may_learn(r):
                             view["may_learn"] = True
                         if "campaign" in s and isinstance(self.agent.provider, OpenAICompatible):
                             from .context import available_ids
@@ -581,19 +696,22 @@ class ExperimentManager:
                             retrieval.delivery(r, view)
                         folder = self.root / r["experiment_id"]
                         folder.mkdir(exist_ok=True)
-                        write(folder / f"reflection_context_{r['provider_calls']}.json", dump(view))
-                        r["structured_reflection"] = campaign.invoke(self,r,"reflect_enhanced",
-                            lambda: self.agent.reflect_structured(view))
-                        r["reflection"] = dump(r["structured_reflection"])
-                        if retrieval.enabled(s) and not actions.enabled(s):
-                            retrieval.delivery(r, view, reflection=r["structured_reflection"])
+                        path = folder / f"reflection_context_{r['provider_calls']}.json"
+                        write(path, dump(view))
+                        if self.runtime:
+                            r["reflection_context"] = dict(file=path.name, sha256=fingerprint(path))
+                        self._enhanced_reflection(r, view)
                     else:
                         r["reflection"] = campaign.invoke(self,r,"reflect",lambda: self.agent.reflect(r, context))
                 except ProviderUnavailable:
+                    if review:
+                        raise
                     if self.budget.remaining()["calls"] > 0:
                         raise
                     r["reflection"] = "Fallback. Provider unavailable and call budget exhausted."
                 except (ValueError, RuntimeError, TypeError, KeyError, AttributeError) as exc:
+                    if review:
+                        raise
                     if "campaign" in s:
                         r["reflection_failure"] = "API_FAILURE" if str(exc).startswith("API_FAILURE") else "INVALID_RESPONSE"
                     r["reflection"] = f"Fallback. {r['promotion_status']} · {r['reason']}"
@@ -607,7 +725,8 @@ class ExperimentManager:
                     candidate=r["git_commit"], decision=r["promotion_status"], metric=r["primary_metric"],
                     gates={k: v["status"] for k, v in r["verification"].items()})
             if "campaign" in s:
-                if not actions.enabled(s) or r.get("structured_reflection",{}).get("request_skill"):
+                if not actions.enabled(s) or (r.get("structured_reflection", {}).get("request_skill")
+                                              and (not self.runtime or self._may_learn(r))):
                     distillation.prepare(self, r)
                 campaign.review(self, r)
                 s["reason"] = s["reason"] or campaign.exhausted(s,self.db.history())
@@ -642,6 +761,8 @@ class ExperimentManager:
             raise error
         gate = {"PROPOSAL": "G1", "CANDIDATE": "G1", "VERIFICATION": "G2",
                 "CONFIRMATION": "G4", "PROMOTION": "G4"}.get(phase, "G4" if r["trials"] else "G3")
+        if self.runtime and phase in ("TRAINING", "EVALUATION"):
+            gate = "G3"
         reason = str(error)[:400] or type(error).__name__
         if not isinstance(error, V.GateError):
             kind = V.classify(gate, reason)
@@ -669,12 +790,15 @@ class ExperimentManager:
                 report["status"] != V.NV):
             V.check(r, error.gate, error.key, V.FAIL, reason)
         report["failure_type"] = error.kind
+        if self.runtime and phase == "VERIFICATION" and error.gate in ("G1", "G2"):
+            from .egress import probe_diagnostic
+            report["diagnostic"] = probe_diagnostic(error.gate, error.key, error.kind)
         feedback.record_failure(self.task, r, self.db.history()[:-1], error)
         r.update(failure_type=error.kind, failed_stage=phase, reason=reason)
         if error.kind == V.PROTOCOL:
             self.state["reason"] = "protocol violation"
             r["security_event"] = dict(check=error.key, detail=reason)
-        elif error.kind == V.PERFORMANCE:
+        elif error.kind in (V.PERFORMANCE, "DUPLICATE_EXPERIMENT"):
             r.update(execution_status="SUCCESS" if r["trials"] else "SKIPPED",
                      promotion_status="REJECTED")
             self.transition(r, "REJECTED")
@@ -724,6 +848,9 @@ class Harness:
                    config: campaign.CampaignSpec | None = None, replies: list | None = None) -> Harness:
         root = (base / t.campaign_id).resolve()
         v15 = (study or {}).get("comparison", {}).get("protocol") == "p7-v15"
+        if _runtime(t, (study or {}).get("comparison")):
+            require(config and config.stage == "BENCHMARK" and replies is None,
+                    "DeepSeek requires a frozen benchmark without scripted replies")
         if t.mutation_mode == sampling.VERSION:
             from .p7_integrity import sampling_task
             require(config and (v15 or config.stage=="OFFLINE"), "sampling requires a P7 campaign")
@@ -833,14 +960,24 @@ class Harness:
                         require(manager.source_transport is not None and not s.get("study"),
                                 "live not authorized")
                 if "campaign" in s:
-                    campaign.check(manager)
+                    if not manager.runtime:
+                        campaign.check(manager)
                     if s["campaign"]["stage"]=="BENCHMARK" and (s["status"] not in ("COMPLETED","FAILED")
                             or s["study"]["comparison"].get("protocol")=="p7-v15"):
                         from .study_runner import load
                         from .skills import digest as study_digest
                         base=next((path for path in self.root.parents if (path/"batch.json").is_file()),None)
-                        require(base and not (base/"sealed.json").exists() and
-                                study_digest(load(base)[0])==s["study"]["batch"],"inactive study batch")
+                        require(base and not (base/"sealed.json").exists(), "inactive study batch")
+                        spec, _ = load(base)
+                        require(study_digest(spec) == s["study"]["batch"], "inactive study batch")
+                        if manager.runtime:
+                            require(spec.get("runtime") == manager.runtime, "study runtime drift")
+                    if manager.runtime:
+                        try:
+                            campaign.check(manager)
+                        except campaign.Pause:
+                            export(self.root, manager.task, s, db.history())
+                            return s
                 if s["status"] in ("COMPLETED", "FAILED"):
                     export(self.root, manager.task, s, db.history())
                     return s
@@ -870,6 +1007,18 @@ class Harness:
                     if s["active"] is None:
                         if "campaign" in s:
                             reason = campaign.exhausted(s, db.history(), reserve=command != "baseline")
+                            if not reason and manager._cycle() and s["iterations"] >= 3:
+                                from . import live_cycle
+                                if not live_cycle.available(db.history()):
+                                    if manager._study_due():
+                                        # Even without R4, require the same published boundary as create().
+                                        live_cycle.verify(self.root.parent, self.root, manager.task,
+                                                          manager.comparison, spec, s)
+                                    s.update(status="COMPLETED", reason="SEARCH_SPACE_EXHAUSTED",
+                                             ended_at=time.time())
+                                    db.save(s, None, "search_space_exhausted")
+                                    export(self.root, manager.task, s, db.history())
+                                    break
                             if reason:
                                 s.update(status="COMPLETED",reason=reason)
                                 db.save(s,None,"budget_stop")
@@ -880,6 +1029,7 @@ class Harness:
                         r = manager.create(command == "baseline")
                     else:
                         r = db.get(s["active"])
+                        manager.check_reservation(r)
                         s.update(status="RUNNING" if s["active"] else "BASELINE")
                         if s["reason"] == "unresolved job, resume to reconcile":
                             s["reason"] = None

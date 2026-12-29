@@ -1,4 +1,4 @@
-"""P19: one offline, independently budgeted P12 study at the P7 boundary.
+"""P19 offline policy and common transaction engine for isolated paired studies.
 
 StudyRunner owns the batch lock. mem.studies owns the reservation and transitions;
 the child Harness databases own their experiments, calls and worker receipts. Files
@@ -60,13 +60,25 @@ def _candidate(memory, t, state, rows):
     db = memory.db
     events = db.execute("SELECT status,snapshot FROM mem.skill_events ORDER BY rowid").fetchall()
     skills = memory.skills.list()
-    row = rows[3] if len(rows) > 3 else {}
+    at = learned.cutoff(rows) if t.provider == "deepseek" else 3
+    row = rows[at] if len(rows) > at else {}
     output = row.get("learned_output")
+    if t.provider == "deepseek":
+        event = row.get("skill_event")
+        expected = []
+        if output is not None:
+            triggers = [learned.MODE, "new" if output["method"] else "abstain"]
+            require(event and event["triggers"] == triggers, "missing induction event")
+            expected.append((row["experiment_id"], dump(triggers), dump(event["versions"])))
+        require(not any(r.get("skill_event") for r in rows if r is not row) and
+                (output is not None or not event) and
+                db.execute("SELECT episode,triggers,versions FROM mem.distillations").fetchall() == expected,
+                "unexpected LIVE-C distillation")
     if output is not None:
-        ctx = learned.evidence(memory, t, state, 3)
+        ctx = learned.evidence(memory, t, state, at)
         require(row["learned_context_sha256"] == digest(ctx) and
                 row["structured_reflection"].get("request_skill") is True and
-                any(c["operation"] == learned.OP and c["status"] == "LOCAL" and
+                any(c["operation"] == learned.OP and c["status"] == ("OK" if t.provider == "deepseek" else "LOCAL") and
                     row["operation_results"][c["key"]] == output for c in row["llm_calls"]),
                 "unbound induction")
         learned.validate(ctx, output)
@@ -88,10 +100,10 @@ def _candidate(memory, t, state, rows):
     require(frozen["skill_id"] == sid and frozen["version"] == 1 and frozen["method"] == item and
             frozen["origin"] == "AGENT" and frozen["strategy"] == learned.MODE and item["action"] == "new" and
             frozen["validation_status"] == "CANDIDATE" and frozen["confidence"] == .25 and
-            frozen["episode"] == eid and frozen["iteration"] == 3 and frozen["campaign"] == t.campaign_id and
+            frozen["episode"] == eid and frozen["iteration"] == at and frozen["campaign"] == t.campaign_id and
             frozen["group"] == state["study"]["batch"] and frozen["scope"] == scope and
             not frozen["validation_ids"] and frozen["counter_evidence"] == item["counter_evidence"] and
-            len(set(evidence)) == len(evidence) == 2, "invalid or duplicate candidate evidence")
+            len(set(evidence)) == len(evidence) and 2 <= len(evidence) < at, "invalid or duplicate candidate evidence")
     for key in evidence:
         fact = memory.episode(key)["OBSERVED_FACT"]
         require(fact["random_seeds"] == t.random_seeds and set(SEEDS).isdisjoint(fact["random_seeds"]) and
@@ -258,11 +270,16 @@ def _transition(memory, frozen, old, new):
 
 def authorize(folder, t, study, config, replies, spec, cell, original, initial):
     """Called from v15.authorize, never from a script or a model."""
+    require(cell == CELL, "invalid child cell")
+    _authorize(_parent, folder, t, study, config, replies, spec, cell, original, initial)
+
+
+def _authorize(parent, folder, t, study, config, replies, spec, cell, original, initial):
     with _reconcile():
-        require(cell == CELL and len(folder.parents) >= 6, "invalid child cell")
+        require(len(folder.parents) >= 6, "invalid child cell")
         base = folder.parents[3]
         name = folder.parent.name
-        with _parent(base, base/CELL["id"], original, initial["comparison"], spec, None,
+        with parent(base, base/cell["id"], original, initial["comparison"], spec, None,
                      readonly=False) as (memory, frozen, plan, runs, _):
             require(name in runs and initial == dict(skills=[], comparison=initial["comparison"], batch=digest(spec)),
                     "unknown assignment")
@@ -280,14 +297,20 @@ def authorize(folder, t, study, config, replies, spec, cell, original, initial):
 def _meter(folder, t, state, rows, final):
     """Reconcile SQLite charges, including baseline preparation and in-flight receipts."""
     calls = []
+    remote = getattr(t, "provider", None) == "deepseek"
+    tools = ("skills", "diagnose", "memory", "compare") + (("history",) if remote else ())
     for row in rows:
         entries = row.get("llm_calls", [])
         keys = [c["key"] for c in entries]
-        require(len(set(keys)) == len(keys) == row["provider_calls"] and
-                all(c["model"] == "offline_reply" and c["status"] in ("LOCAL", "INVALID_RESPONSE") and
-                    c["input_tokens"] == c["output_tokens"] == c["estimated_usd"] == 0 for c in entries) and
-                {c["key"] for c in entries if c["status"] == "LOCAL"} == row.get("operation_results", {}).keys(),
-                "unknown, duplicate or billable call")
+        if remote:
+            from .research_trace import check_calls
+            check_calls(state, row)
+        else:
+            require(len(set(keys)) == len(keys) == row["provider_calls"] and
+                    all(c["model"] == "offline_reply" and c["status"] in ("LOCAL", "INVALID_RESPONSE") and
+                        c["input_tokens"] == c["output_tokens"] == c["estimated_usd"] == 0 for c in entries) and
+                    {c["key"] for c in entries if c["status"] == "LOCAL"} == row.get("operation_results", {}).keys(),
+                    "unknown, duplicate or billable call")
         calls.extend(dict(c, iteration=row["iteration"]) for c in entries)
         steps = row.get("actions", [])
         require(len({s["id"] for s in steps}) == len(steps) <= state["campaign"]["actions"]["steps"] and
@@ -301,7 +324,7 @@ def _meter(folder, t, state, rows, final):
                 call = next((c for c in entries if c["id"] == step["bill"]["id"]), None)
                 require(call and call["operation"] == actions.OP and call["key"].endswith("/" + step["id"]) and
                         digest(row["operation_results"][call["key"]]) == step["output"], "action receipt mismatch")
-            for name in ("skills", "diagnose", "memory", "compare"):
+            for name in tools:
                 if name in step:
                     local.append(step[name])
         require(all(r["status"] in ("OK", "FAILED") and not r["requests"] and not r.get("estimated") and
@@ -310,7 +333,8 @@ def _meter(folder, t, state, rows, final):
         jobs = row["attempts"]
         for job in jobs + ([row["job"]] if row["job"] else []):
             path = Path(job["directory"]).resolve()
-            require(path.parent == folder.resolve()/row["experiment_id"] and job["seed"] in SEEDS,
+            seeds = t.random_seeds if remote else SEEDS
+            require(path.parent == folder.resolve()/row["experiment_id"] and job["seed"] in seeds,
                     "foreign job")
             receipt = runner.read(path/"receipt.json")
             require(not receipt.get("estimated") and receipt["status"] in ("OK", "FAILED", "TIMEOUT")
@@ -344,6 +368,9 @@ def _meter(folder, t, state, rows, final):
 
 def _delivery(folder, t, row, advice):
     steps = row.get("actions", [])
+    if t.provider == "deepseek":
+        from .live_cycle import visible_advice
+        visible = visible_advice(row, advice)
     if not row.get("submission"):
         require(not row["trials"] and not row.get("git_commit"), "unbound submission")
         return False
@@ -358,13 +385,19 @@ def _delivery(folder, t, row, advice):
     exposure = dict(provided=pairs, claimed=claims, candidate=row["git_commit"],
                     decision=row["promotion_status"], metric=row["primary_metric"]) if pairs else None
     require(ctx["file"] == path.name and fingerprint(path) == ctx["sha256"] and
-            steps[-1]["input"] == digest(view) == row["retrievals"][-1]["view_sha256"] and
+            steps[-1]["input"] == digest(view) and
+            ((t.provider == "deepseek" and not row.get("retrievals")) or
+             digest(view) == row["retrievals"][-1]["view_sha256"]) and
             steps[-1]["parameters_sha256"] == digest(row["structured_proposal"]) and
             ResearchAgent(None).check_proposal(t,view,row["structured_proposal"])["change"] == row["change"] and
             row["skills_used"] == pairs and row.get("skill_exposure") == exposure and
             all(x in [f"{sid}@{v}" for sid,v in pairs] for x in claims), "context or adoption drift")
     delivered = [{k:v for k,v in s.items() if k != "evidence_id"} for s in actual]
     require(not delivered or delivered == advice, "unallocated advice")
+    if t.provider == "deepseek":
+        require(visible == actual, "skill receipt differs from submitted view")
+        # Autonomous tool order. A treatment without delivered advice cannot qualify.
+        return delivered == advice
     skill_steps = [s for s in steps if s["name"] == "skills"]
     require(len(skill_steps) == 1, "missing skill receipt")
     if skill_steps[0]["status"] == "CLIPPED" and not actual:
@@ -400,14 +433,26 @@ def _integrity(folder, t, state, rows):
                 require(job["seed"] == trial["seed"] and EvaluationAdapter(t).metrics(data) == trial["metrics"],
                         "evaluation receipt mismatch")
         if i:
-            complete &= _delivery(folder, t, row, state["study"]["skills"])
+            advice = state["study"]["skills"]
+            if t.provider == "deepseek" and i > learned.cutoff(rows):
+                advice = state["skill_snapshot"]
+            if t.provider == "deepseek":
+                from .live_cycle import check_views
+                check_views(folder, state, row)
+            complete &= _delivery(folder, t, row, advice)
+        if t.provider == "deepseek":
+            from . import live_protocol
+            live_protocol.audit_rejection(t, row, parent, rows[:i])
         if row["promotion_status"] in ("BASELINE", "PROMOTED"):
             require(all(row["verification"][g]["status"] == "PASS" for g in ("G0","G1","G2","G3","G4")),
                     "unconfirmed child winner")
             copy = deepcopy(row)
-            verification.preliminary(t, copy, parent)
+            preliminary, confirmation = verification.preliminary, verification.confirmation
+            if t.provider == "deepseek":
+                preliminary, confirmation = live_protocol.complete_search, live_protocol.full_confirmation
+            preliminary(t, copy, parent)
             decision, _ = PromotionPolicy(t).decide(copy, parent)
-            verification.confirmation(t, copy, parent, decision)
+            confirmation(t, copy, parent, decision)
             require(decision == row["promotion_status"] and copy["primary_metric"] == row["primary_metric"],
                     "invalid child promotion")
             p7_integrity.integrity(folder, t, row, parent)
@@ -416,9 +461,33 @@ def _integrity(folder, t, state, rows):
     return complete
 
 
+def _decisions(rows, seeds):
+    """Descriptive process evidence only. Never feed these fields into study.passes."""
+    from .live_cycle import available
+    decisions = []
+    for i, row in enumerate(rows[1:], 1):
+        choices = available(rows[:i])
+        parent = rows[row["parent_iteration"]]
+        exposure = row.get("skill_exposure") or {}
+        measured = (row["execution_status"] == "SUCCESS" and
+                    row["promotion_status"] in ("PROMOTED", "REJECTED") and
+                    [t["seed"] for t in row["trials"]] == seeds)
+        if row.get("submission"):
+            require(row["change"] in choices, "unavailable validation contrast")
+        stats = learned.paired_search(row, parent, seeds) if measured else None
+        decisions.append(dict(iteration=i, parent_iteration=row["parent_iteration"],
+                              choices=len(choices),
+                              **(dict(change=row.get("change")) if row.get("research_space") else
+                                 dict(exponent=(row.get("change") or {}).get("value"))),
+                              queried=any(s.get("name") == "skills" for s in row.get("actions", [])),
+                              delivered_at_submit=bool(exposure.get("provided")),
+                              declared=bool(exposure.get("claimed")), submitted=bool(row.get("submission")),
+                              search=stats, decision=row["promotion_status"]))
+    return decisions
+
+
 def _inspect(root, run, plan, *, final):
-    from .embedding import BGE
-    from .retrieval import policy
+    """Reconcile an independent Harness DB with the frozen assignment."""
     t, assignment, cfg, replies = run
     folder = root/t.campaign_id
     require(folder.resolve() == folder.absolute() and (root/"knowledge.sqlite3").is_file() and
@@ -436,22 +505,15 @@ def _inspect(root, run, plan, *, final):
             fact = memory.episode(eid)["OBSERVED_FACT"]
             require(fact["campaign_id"] == t.campaign_id and fact["scope"] == plan["scope"] and
                     fact["memory_group"] == plan["batch"] and fact["phase"] == "COMPLETED", "foreign child episode")
+        if t.provider == "deepseek":
+            from .live_cycle import check_archive
+            check_archive(db, t, state, rows, plan)
     require(t == actual and state["study"] == assignment and state["skill_snapshot"] == assignment["skills"] and
-            state["replies"] == replies and state["inputs"] == t.inputs() and not state["used_studies"] and
+            state.get("replies") == replies and state["inputs"] == t.inputs() and not state["used_studies"] and
             state["protocol_hash"] == digest([state["inputs"], asdict(t), state["environment"]]) and
             scope_of(t, state) == plan["scope"] and 0 <= state["iterations"] <= t.max_iterations and
             len(rows) == (state["iterations"] + 1 if state["status"] != "CREATED" else 0), "child state drift")
-    expected = cfg.resolve(t, state, assignment["skills"])
-    expected.pop("literature")
-    expected["retrieval"] = policy(cfg.retrieval)
-    expected["memory_policy"]["encoder_sha256"] = BGE.fingerprint
-    actions.configure(expected, state, t)
-    expected.update(replies_sha256=digest(replies), mutation_mode=t.mutation_mode,
-                    comparison_hash=digest(assignment), prompt_version="p7-v15/" + t.mutation_mode)
-    require(digest(expected) == state["campaign_hash"] == digest(state["campaign"]), "child config drift")
-    _file(folder/"campaign_spec.json", expected)
-    _file(folder/"task.resolved.json", asdict(t))
-    _file(folder/"environment.json", state["environment"])
+    _configuration(folder, t, state, assignment, cfg, replies)
     wall = _meter(folder, t, state, rows, final)
     complete = _integrity(folder, t, state, rows)
     if not final:
@@ -459,15 +521,39 @@ def _inspect(root, run, plan, *, final):
     require(state["status"] in ("COMPLETED", "FAILED") and state["active"] is None and rows, "unfinished arm")
     measured = (complete and state["status"] == "COMPLETED" and len(rows) == t.max_iterations + 1 and
                 rows[0]["promotion_status"] == "BASELINE" and all(r.get("failure_type") in
-                (None, "PERFORMANCE_FAILURE") for r in rows[1:]) and any(r["trials"] for r in rows[1:]))
+                (None, "PERFORMANCE_FAILURE", "DUPLICATE_EXPERIMENT") for r in rows[1:]) and any(r["trials"] for r in rows[1:]))
+    if t.provider == "deepseek":
+        measured = measured and all(r["trials"] and r.get("structured_reflection") and
+                                    r["execution_status"] == "SUCCESS" for r in rows[1:])
     metrics = study.metrics(rows, t) if measured else dict(experiments=[r["experiment_id"] for r in rows[1:]],
               skills_per_iteration=[r.get("skills_used", []) for r in rows[1:]])
+    if t.provider == "deepseek":
+        metrics["decisions"] = _decisions(rows, t.random_seeds)
+        metrics["tokens"] = sum(c["input_tokens"] + c["output_tokens"] for r in rows for c in r.get("llm_calls", []))
     return dict(metrics, complete=measured, exposure=[r.get("skill_exposure") for r in rows[1:]],
                 baseline=rows[0]["primary_metric"], campaign=t.campaign_id, wall=wall,
                 baseline_sha256=digest(p7_integrity.baseline(folder,rows[0])) if measured else None,
                 agent_fingerprint=digest(state["environment"]), total_charged_seconds=state["seconds"],
                 total_calls=state["calls"], state_sha256=digest(state), history_sha256=digest(rows),
                 ledger_sha256=fingerprint(folder/"budget_ledger.json"))
+
+
+def _configuration(folder, t, state, assignment, cfg, replies):
+    from .embedding import BGE
+    from .retrieval import policy
+    expected = cfg.resolve(t, state, assignment["skills"])
+    expected.pop("literature")
+    expected["retrieval"] = policy(cfg.retrieval)
+    expected["memory_policy"]["encoder_sha256"] = BGE.fingerprint
+    actions.configure(expected, state, t)
+    if t.provider == "offline_reply":
+        expected["replies_sha256"] = digest(replies)
+    expected.update(mutation_mode=t.mutation_mode, comparison_hash=digest(assignment),
+                    prompt_version="p7-v15/" + t.mutation_mode)
+    require(digest(expected) == state["campaign_hash"] == digest(state["campaign"]), "campaign config drift")
+    _file(folder/"campaign_spec.json", expected)
+    _file(folder/"task.resolved.json", asdict(t))
+    _file(folder/"environment.json", state["environment"])
 
 
 def _arm(root, run, plan, *, start):
@@ -504,6 +590,9 @@ def _decision(plan, arms):
     usage = dict(iterations=len(ids), calls=a["total_calls"]+b["total_calls"],
                  seconds=a["total_charged_seconds"]+b["total_charged_seconds"],
                  wall=a["wall"]+b["wall"], tokens=0, usd=0, requests=0)
+    if plan.get("provider") == "deepseek":
+        del usage["usd"]
+        usage.update(tokens=a["tokens"] + b["tokens"], requests=usage["calls"])
     remaining = {k: plan["total_budgets"][k] - v for k,v in usage.items()}
     require(all(number(x) and x >= 0 for x in remaining.values()), "paired budget exceeded")
     report = dict(plan, phase="DECIDED", arms=arms, usage=usage, remaining=remaining)
@@ -522,6 +611,8 @@ def _cycle(base, memory, frozen, plan, runs, *, readonly):
         require(report is None and not (base/"studies").exists() and
                 not (base/"study_reservation.json").exists(), "orphan study")
         _file(result, dict(outcome=plan, wall=0), create=not readonly)
+        if not readonly and plan.get("cycle"):
+            checkpoint("no_candidate")
         return plan
     if report is None:
         require(not readonly and not result.exists() and not (base/"study_reservation.json").exists() and
@@ -552,10 +643,17 @@ def _cycle(base, memory, frozen, plan, runs, *, readonly):
         else:
             arms[name] = _inspect(folder/name, runs[name], plan, final=True)
             require(digest(arms[name]) == digest(report["arms"][name]), "changed arm result")
+    if plan.get("provider") == "deepseek":
+        from .live_budget import summary
+        batch = summary(base.parent.parent)
+        require(not batch["blocked"] and set(batch["roles"]) == {"main", "A", "B"},
+                "incomplete or unsettled validation budget")
     decision = _decision(plan, arms)
     if report["phase"] == "B_RUNNING":
         report = _transition(memory, frozen, report, decision)
         checkpoint("decided")
+        if plan.get("cycle"):
+            checkpoint(decision["decision"].lower())
     require(digest(report) == digest(dict(decision, phase=report["phase"])), "forged study outcome")
     if report["phase"] == "DECIDED":
         report = _transition(memory, frozen, report, dict(report, phase="ACTIVATED"))
@@ -566,6 +664,8 @@ def _cycle(base, memory, frozen, plan, runs, *, readonly):
     _file(result, dict(outcome=published, wall=published["usage"]["wall"]), create=publishing)
     if publishing:
         _transition(memory, frozen, report, published)
+        if plan.get("cycle"):
+            checkpoint("published")
     return published
 
 

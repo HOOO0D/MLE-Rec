@@ -170,7 +170,8 @@ def binding(row, root):
     context = row["research_contexts"][-1]
     path = Path(root)/row["experiment_id"]/context["file"]
     require(fingerprint(path) == context["sha256"], "source context integrity")
-    item, = json.loads(path.read_bytes())["external_evidence"]
+    view = json.loads(path.read_bytes())
+    item, = view["external_evidence"]
     for op in ("search", "read"):
         step = ledger[op]
         require(step["status"] == "OK" and step["sha256"] == digest(step["result"]),
@@ -183,8 +184,9 @@ def binding(row, root):
                 ledger["search"]["result"]["documents"], ledger["selection"], item),
                 "source snapshot integrity")
     else:
-        saved = json.loads((Path(root)/"campaign_spec.json").read_bytes())["literature"]["snapshot"]
-        sources.open_snapshot(saved)
+        policy = json.loads((Path(root)/"campaign_spec.json").read_bytes())["literature"]
+        saved = policy["snapshot"]
+        sources.open_frozen(saved)
     require(saved["sha256"] == ledger["snapshot_sha256"]
             and ledger["search"]["request"] == ledger["query"]
             and ledger["read"]["request"] == ledger["selection"], "source binding integrity")
@@ -193,11 +195,17 @@ def binding(row, root):
     link = dict(evidence_id=item["evidence_id"], source_id=item["source_id"], version=item["version"],
                 snapshot=ledger["snapshot_sha256"], claim=h["external_claim"], hypothesis=digest(h),
                 change=digest(raw["change"]), parent=row["parent_commit"], experiment=row["experiment_id"])
-    if "method_evidence" in json.loads(path.read_bytes()):
+    if "method_evidence" in view:
         link.update(location={k:item[k] for k in ("identifier","kind","content_version","rights",
                     "start","count","sha256","truncated")}, conditions=h["assumptions"],
                     interpretation=h["suspected_mechanism"], limitations=h["uncertainty"],
                     local_choices=raw["experiment_plan"]["controlled_variables"])
+    if sources.is_paper(saved):
+        from . import paper_evidence
+        paper_evidence.bind(row, view, policy, link)
+    elif "method_evidence" in view:
+        from .method_evidence import VERSION
+        require(view["method_evidence"] == VERSION, "method source integrity")
     return link
 
 

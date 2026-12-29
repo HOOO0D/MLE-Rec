@@ -33,42 +33,9 @@ def arms(plan):
     return groups
 
 
-def validate_task(path,commitment,scripted):
-    task = TaskSpec.load(path)
-    p, cfg = task.protocol,read(CONFIG)
-    require(path.resolve().parent==Path(task.dataset_path).parent and
-            [Path(x) for x in (task.dataset_path,task.validation_path,task.confirmation_path)]==
-            [path.resolve().parent/name for name in ("train.tsv","search.tsv","confirm.tsv")]
-            and Path(task.source_dir)==ROOT/"backbone" and Path(task.train_entrypoint)==ROOT/"backbone/train.py"
-            and Path(task.evaluation_entrypoint)==ROOT/"benchmark_p7/evaluate.py","unexpected P7 paths")
-    require(task.context_mode=="ENHANCED_CONTEXT" and task.adapter=="torch"
-            and task.task_type=="next_rating_basket" and task.mutation_mode=="NUMERIC_ONLY"
-            and not task.mutation_policy and task.protected_files==["amazon.py"]
-            and task.allowed_modifications=={scoring.MODEL:["DIM","INIT_STD"]}
-            and task.verification_loss=="bce_logits" and task.metric_direction=="maximize"
-            and [task.primary_metric,*task.secondary_metrics]==["NDCG@10","Recall@10","Hit@10"]
-            and task.random_seeds==cfg["seeds"] and task.min_seed_wins==cfg["min_seed_wins"]
-            and task.min_delta==cfg["min_delta"] and p["split"]=="validation"
-            and p["tie_break"]=="item_id" and all(p[k]==cfg[k] for k in ("split_rule","ranking","k"))
-            and p["config_sha256"]==fingerprint(CONFIG)
-            and p["prepare_sha256"]==fingerprint(ROOT/"benchmark_p7/prepare.py"),"P7 rules mismatch")
-    if task.dataset_name=="synthetic":
-        require(scripted and task.training_config==dict(cfg["training"],epochs=1,batch_size=8,
-                n_users=p["users"],n_items=p["items"],train_file=task.dataset_path),"synthetic CPU only")
-    else:
-        from acceptance.p8_campaign import check_contract, MANIFEST
-        from benchmark_p7.calibrate import check_task
-        check_contract(task)
-        check_task(path)
-        frozen = read(MANIFEST)
-        original = frozen["primary"]
-        require(frozen["status"]=="PASS" and original["config"]==cfg and original["protocol"]==p
-                and original["final"]["commitment"]==commitment
-                and fingerprint(MANIFEST.with_name("baseline_results.csv"))==frozen["results_sha256"]
-                and all(fingerprint(ROOT/name)==sha for name,sha in original["source_sha256"].items()),
-                "P7 anchor mismatch")
-    public(task)
-    return task
+def validate_task(path,commitment,scripted,*,runtime_live=None):
+    from .experiment.recommendation.protocols.p7 import validate_task as validate_p7
+    return validate_p7(path, commitment, scripted, runtime_live=runtime_live, root=ROOT, read=read)
 
 
 def advice(bundle,task):
@@ -109,6 +76,10 @@ def encoder(groups, model):
 
 
 def freeze_batch(args):
+    if getattr(args,"protocol",None)=="p201-a":
+        from . import live_protocol
+        return live_protocol.freeze_batch(args)
+    require(not getattr(args,"simulate",False) and not getattr(args,"unit",None),"runtime requires p201-a")
     require(args.scripted!=args.live and not args.vault and not args.variants and args.commitment
             and args.commitment.name=="commitment.json","select --scripted or --live and public commitment")
     cycle = getattr(args, "skill_cycle", None)
@@ -216,15 +187,35 @@ def freeze_batch(args):
         spec["training_method"] = dict(version=method,source_sha256=sampling.source_hash())
     for c in cells:
         resolve(spec,task,c)
-    args.root.mkdir(parents=True,exist_ok=False)
-    copy_code(args.root/"frozen-code",spec["code"])
-    write(args.root/"batch.json",dump(spec))
-    write(args.root/"freeze.json",dump(dict(sha256=digest(spec))))
+    return persist(args.root,spec)
+
+
+def persist(root,spec):
+    root.mkdir(parents=True,exist_ok=False)
+    copy_code(root/"frozen-code",spec["code"])
+    if "experiment" in spec:
+        from .experiment.config import lock_bytes
+        with (root / "experiment.lock.json").open("xb") as lock:
+            lock.write(lock_bytes(spec))
+    write(root/"batch.json",dump(spec))
+    write(root/"freeze.json",dump(dict(sha256=digest(spec))))
     return spec
 
 
 def verify(root,spec):
+    from .experiment.config import check_lock
+    check_lock(root, spec)
+    if "runtime" in spec:
+        from . import live_protocol
+        live_protocol.isolated_environment()
     task = TaskSpec(**spec["task"])
+    if "runtime" in spec:
+        require(spec.get("root_sha256")==digest(str(root.resolve())) and len(spec["cells"])==1,
+                "foreign P20.1 batch root or roster")
+        resolve(spec,task,spec["cells"][0])
+    else:
+        require(task.provider!="deepseek" and not any(g.startswith("LIVE-") for g in spec["groups"]),
+                "missing runtime")
     require(spec["inputs"]==task.inputs() and spec["code"]==candidate()==candidate(root/"frozen-code")
             and spec["encoder"]==encoder(spec["groups"],spec["model_dir"]),"P7 input or source drift")
     return spec,task
@@ -303,6 +294,10 @@ def replies_for(task,arm,corpus):
 
 
 def resolve(spec,task,cell):
+    if "runtime" in spec:
+        from . import live_protocol
+        return live_protocol.resolve(spec,task,cell)
+    require(not cell["group"].startswith("LIVE-") and task.provider!="deepseek", "missing runtime")
     g = spec["groups"][cell["group"]]
     cycle = "skill_cycle" in spec
     if cycle:
@@ -400,6 +395,13 @@ def authorize(folder,t,study,config,replies):
         require(expected==(t,study,config,replies),"changed P7 campaign")
     else:
         original,initial,_,_ = expected
+        if "runtime" in spec:
+            from . import live_cycle
+            require(spec["runtime"]["unit"]=="LIVE-C" and study["comparison"].get("role") in ("A","B")
+                    and study["comparison"].get("runtime")==spec["runtime"] and config.skill_mode=="STATIC"
+                    and t.provider=="deepseek" and replies is None, "invalid LIVE-C assignment")
+            live_cycle.authorize(folder,t,study,config,replies,spec,cell,original,initial)
+            return live_cycle.VERSION
         if "skill_cycle" in spec:
             from . import paired_cycle
             paired_cycle.authorize(folder,t,study,config,replies,spec,cell,original,initial)
@@ -423,14 +425,37 @@ def check_start(root,t,folder,row):
     require(read(anchor)==stamp,"unpaired baseline")
 
 
-def execute(root,spec,task,cell,authorize_live,resume,baseline_only):
-    require(authorize_live==spec["live"] and (not authorize_live or settings()==spec["provider"]),
-            "explicit matching provider required")
-    t,study,cfg,replies = resolve(spec,task,cell)
+def execute(root,spec,task,cell,authorize_live,resume,baseline_only,*,simulate=None,approve_batch=None,price_date=None):
+    if "runtime" in spec:
+        from . import live_protocol
+        live_protocol.controls(spec,authorize_live,simulate,approve_batch,price_date)
+        assignment = resolve(spec,task,cell)
+        if authorize_live:
+            from . import deepseek
+            with deepseek.authorized():
+                return _execute(root,spec,cell,assignment,resume,baseline_only,price_date)
+    else:
+        require(not simulate and approve_batch is None and price_date is None and authorize_live==spec["live"]
+                and (not authorize_live or settings()==spec["provider"]),"explicit matching provider required")
+        assignment = resolve(spec,task,cell)
+    return _execute(root,spec,cell,assignment,resume,baseline_only,None)
+
+
+def _execute(root,spec,cell,assignment,resume,baseline_only,price_date):
+    t,study,cfg,replies = assignment
     base = runner.directory(root,cell)
     folder = base/t.campaign_id
+    if "runtime" in spec:
+        from . import live_protocol
+        live_protocol.check_root(root,folder)
     if resume:
-        require(runner.checkpoint(folder)["study"]==study,"study drift")
+        saved = runner.checkpoint(folder)
+        require(saved["study"]==study,"study drift")
+        if "runtime" in spec:
+            live_protocol.check_resume(folder,t,study,cfg)
+            require(not baseline_only or saved["iterations"]==0, "baseline-only cannot resume an active search")
+            if saved["baseline"] and saved["iterations"]:
+                check_start(root,t,folder,runner.history(folder)[0])
         h = Harness(folder)
         state = h.run("resume")
     else:
@@ -444,8 +469,14 @@ def execute(root,spec,task,cell,authorize_live,resume,baseline_only):
     if baseline_only:
         return state
     while state["status"]=="READY":
-        if cfg.skill_mode=="LEARNED_V1" and state["iterations"]==spec["study_boundary"]:
+        if price_date is not None:
+            live_protocol.check_date(price_date)
+        from .learned import cutoff
+        boundary = cutoff(runner.history(folder)) if spec.get("runtime", {}).get("research_space") else spec["study_boundary"]
+        if cfg.skill_mode=="LEARNED_V1" and state["iterations"]==boundary:
             runner.validate_boundary(base,folder,t,study["comparison"],spec,state)
+            if price_date is not None:
+                live_protocol.check_date(price_date)
         state = h.run("run")
     return state
 
@@ -457,8 +488,12 @@ def closure(root,spec,task):
     from .storage import Store
     winners = {}
     for cell in spec["cells"]:
-        t,study,_,replies = resolve(spec,task,cell)
+        t,study,cfg,replies = resolve(spec,task,cell)
         folder = runner.directory(root,cell)/cell["id"]
+        if "runtime" in spec:
+            from . import live_protocol
+            live_protocol.check_root(root,folder)
+            preliminary, confirmation = live_protocol.complete_search, live_protocol.full_confirmation
         store = Store(folder)
         try:
             actual,state = store.load()
@@ -487,7 +522,13 @@ def closure(root,spec,task):
                 from .p7_integrity import sampling_integrity
                 sampling_integrity(folder,t,row,champion)
             if spec.get("method_evidence") and i:
-                method_evidence.verify(folder,row,spec)
+                if "runtime" in spec:
+                    from . import paper_evidence
+                    paper_evidence.verify(folder,row,spec)
+                else:
+                    method_evidence.verify(folder,row,spec)
+            if "runtime" in spec:
+                live_protocol.audit_rejection(t, row, champion, rows[:i])
             if row["promotion_status"] in ("BASELINE","PROMOTED"):
                 require(bool(i)==bool(champion),"missing baseline")
                 require(all(row["verification"][g]["status"]=="PASS" for g in ("G0","G1","G2","G3","G4")),
@@ -520,6 +561,8 @@ def closure(root,spec,task):
             evidence[db.relative_to(base).as_posix()] = digest(runner.history(db.parent))
         winners[cell["id"]]=dict(index=index,history=digest(rows),champion=digest(champion),
                                  state=digest(state),lineage=digest(stamps),reports=digest(evidence))
+        if "runtime" in spec:
+            winners[cell["id"]].update(live_protocol.closure(folder,t,study,cfg,spec,cell,state,rows))
         if "decision" in spec:
             from . import research_trace
             require(not state["skill_snapshot"] and not state["used_studies"] and not (base/"studies").exists()

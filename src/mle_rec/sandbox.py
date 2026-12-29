@@ -17,17 +17,17 @@ def require(condition, reason):
 
 def launch(stage: Path, output: Path, timeout: float):
     require(sys.platform == "linux" and os.geteuid() != 0, "requires non-root Linux")
-    env = {k: os.environ[k] for k in ("XDG_RUNTIME_DIR", "DBUS_SESSION_BUS_ADDRESS") if k in os.environ}
-    env["PATH"] = "/usr/bin:/bin"
+    env = dict(PATH="/usr/bin:/bin", XDG_RUNTIME_DIR=f"/run/user/{os.getuid()}")
     cmd = ["systemd-run", "--user", "--quiet", "--wait", "--pipe", "--collect",
            "-p", "MemoryMax=5G", "-p", "MemorySwapMax=0", "-p", "TasksMax=64",
            "-p", "CPUQuota=200%", "-p", f"RuntimeMaxSec={math.ceil(timeout)}s",
            "-p", "KillMode=control-group", "-p", "TimeoutStopSec=2s",
-           "/usr/bin/unshare", "--user", "--map-root-user", "--mount", "--propagation", "private",
+           "/usr/bin/env", "-i", "PATH=/usr/bin:/bin", "/usr/bin/unshare",
+           "--user", "--map-root-user", "--mount", "--propagation", "private",
            "--net", "--ipc", "--uts", "--pid", "--fork", "--kill-child",
            "/usr/bin/python3", "-I", "-B", str(Path(__file__).resolve()),
            str(stage.resolve()), str(output.resolve()), sys.prefix, str(timeout)]
-    subprocess.run(cmd, env=env, stdin=subprocess.DEVNULL, check=True, timeout=timeout+5)
+    subprocess.run(cmd, env=env, close_fds=True, stdin=subprocess.DEVNULL, check=True, timeout=timeout+5)
 
 
 def mounted(stage: Path, output: Path, runtime: Path, timeout: float):
@@ -40,7 +40,8 @@ def mounted(stage: Path, output: Path, runtime: Path, timeout: float):
     require([x.split(":")[0].strip() for x in Path("/proc/net/dev").read_text().splitlines()[2:]]
             == ["lo"], "network not private")
     def mount(*args):
-        subprocess.run(["/usr/bin/mount", *args], check=True)
+        subprocess.run(["/usr/bin/mount", *args], env=dict(PATH="/usr/bin:/bin"),
+                       close_fds=True, stdin=subprocess.DEVNULL, check=True)
     # A fresh proc view for namespace setup. It is never mounted in the guest.
     mount("-t", "proc", "proc", "/proc")
     root = stage.parent / "rootfs"
@@ -81,7 +82,7 @@ def mounted(stage: Path, output: Path, runtime: Path, timeout: float):
                OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1")
     with (output/"sandbox.log").open("xb") as log:
         child = subprocess.run(cmd, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,
-                               env=env, timeout=timeout)
+                               env=env, close_fds=True, timeout=timeout)
     work = root/"work"
     for name in ("guard.json", "error.json", "output.json", "weights.pt", "gradients.json",
                  "epochs.jsonl", "diagnostics.json", "scores.bin"):

@@ -6,7 +6,7 @@ import json
 
 from .schemas import Record, TaskSpec, dump, number, require
 from .mutation import MutationPolicy, FILE, VARIANTS
-from . import sampling, scoring
+from . import paper_evidence, sampling, scoring
 from .diagnostics import P7_VERSION
 
 H_TEXT = ("observation", "suspected_mechanism", "target_component", "proposed_intervention", "uncertainty")
@@ -155,9 +155,15 @@ class ResearchContext:
         cap = self.task.context_bytes
         policy = MutationPolicy.parse(self.task)
         if self.task.mutation_mode == sampling.VERSION and current is None:
-            ctx["training_contract"] = sampling.contract(champion)
-            ctx["legal_changes"] = sampling.options(champion["method"]) if champion["sampling_contrast"] else []
-            ctx["backbone_structure"] = {k:dict(editable={},fixed=v["editable"]) for k,v in structure.items()}
+            from . import ablation
+            if champion.get("research_space") == ablation.BPR_SPACE:
+                ctx["training_contract"] = ablation.bpr_contract(champion, self.task.training_config)
+                ctx["legal_changes"] = ablation.bpr_options(champion["method"], champion["numeric_settings"],
+                                                           champion["sampling_contrast"], self.task.training_config)
+            else:
+                ctx["training_contract"] = sampling.contract(champion)
+                ctx["legal_changes"] = sampling.options(champion["method"]) if champion["sampling_contrast"] else []
+                ctx["backbone_structure"] = {k:dict(editable={},fixed=v["editable"]) for k,v in structure.items()}
         if self.task.mutation_mode == scoring.VERSION and current is None:
             ctx["score_contract"] = scoring.contract(champion["score_spec"])
             ctx["score_contract"]["dimension"] = structure[scoring.MODEL]["editable"]["DIM"]
@@ -194,6 +200,36 @@ class ResearchContext:
         return ctx
 
 
+def search_citations(ctx):
+    """Bind only the paired records in this LIVE-A view, never arbitrary input strings."""
+    if "search_scope" not in ctx:
+        return {}
+    scope = ctx["search_scope"]
+    parent = ctx["champion_summary"]["experiment_id"]
+    turn = scope["turn"]
+    tag = scope["tag"]
+    require(type(turn) is int and 1 <= turn <= 5 and type(tag) is str and
+            re.fullmatch("[0-9a-f]{20}", tag) and re.fullmatch("LIVE-A_17-000[0-4]", parent)
+            and int(parent[-1]) < turn and "training_contract" not in ctx, "foreign Search scope")
+    mapping = {}
+    for current, item in [(False, item) for item in ctx["recent_experiments"]] + (
+            [(True, ctx["outcome"])] if "outcome" in ctx else []):
+        if "search_check" not in item and "search_result" not in item:
+            require("evidence_id" not in item, "unbound Search evidence")
+            continue
+        eid = item["experiment_id"]
+        require(re.fullmatch("LIVE-A_17-000[1-5]", eid) and
+                not any(item.get(k) for k in ("hidden", "sealed")) and
+                (int(eid[-1]) == turn if current else int(parent[-1]) < int(eid[-1]) < turn)
+                and ("search_result" not in item or item["search_result"]["parent"] == parent),
+                "out-of-scope Search evidence")
+        kind = "outcome" if current else "recent"
+        expected = f"EV:{kind}:{eid}:{tag}"
+        require(item.get("evidence_id") == expected and expected not in mapping, "invalid Search evidence")
+        mapping[expected] = eid
+    return mapping
+
+
 def available_ids(ctx):
     result = {"EV:champion"} if ctx.get("champion_summary", ctx.get("champion", {})).get(
         "primary_metric") is not None else set()
@@ -203,7 +239,15 @@ def available_ids(ctx):
     for seq in [ctx.get("active_skills", []), *ctx.get("retrieved_memory", {}).values()]:
         result.update(item["evidence_id"] for item in seq if isinstance(item, dict)
                       and item.get("evidence_id", "").startswith("EV:memory:"))
+    if ctx.get("previous"):
+        result.add("EV:previous")
     result.update(ctx.get("action_evidence", {}))
+    result.update(search_citations(ctx))
+    if "feedback" in ctx:
+        facts = ctx["feedback"]
+        for record in [facts["current"], *facts["prior"]]:
+            if record.get("measured"):
+                result.add("EV:" + record["experiment"] + ":all:search")
     return result
 
 
@@ -223,6 +267,17 @@ def check_fields(obj, text, arrays):
                 and (obj[k] or k in ("secondary_metrics", "related_experiment_ids")), "invalid " + k)
 
 
+def delivered_episodes(ctx):
+    if "inquiry" not in ctx:
+        return set()
+    directory = ctx.get("history_directory", [])
+    wanted = ctx["inquiry"].get("request", {}).get("parameters", {}).get("rounds", [])
+    selected = {directory[n-1] for n in wanted if type(n) is int and 1 <= n <= len(directory)}
+    return {v["value"]["id"] for v in ctx.get("action_evidence", {}).values()
+            if v.get("tool") == "episode" and v.get("status") == "OK" and
+            (v.get("value") or {}).get("id") in selected}
+
+
 def proposal(t, ctx, result):
     require(isinstance(result, dict), "invalid proposal")
     if t.mutation_mode in (scoring.VERSION, sampling.VERSION):
@@ -237,7 +292,12 @@ def proposal(t, ctx, result):
     require(isinstance(h, dict), "invalid hypothesis")
     claim = "external_claim" in h
     adoption = "adopted_skills" in h
-    check_fields(h, H_TEXT + (("external_claim",) if claim else ()),
+    extra = ()
+    if ctx.get("method_evidence") == paper_evidence.VERSION:
+        require(t.mutation_mode == sampling.VERSION and t.provider == "deepseek" and claim and not adoption,
+                "paper evidence requires a cited live sampler proposal")
+        extra = paper_evidence.EXTRA
+    check_fields(h, H_TEXT + extra + (("external_claim",) if claim else ()),
                  H_LIST + (("adopted_skills",) if adoption else ()))
     if adoption:
         visible = {f"{a['skill_id']}@{a['version']}" for a in ctx.get("active_skills", [])
@@ -248,11 +308,19 @@ def proposal(t, ctx, result):
     check_fields(n, ("difference_from_prior_attempts", "justification"), ("related_experiment_ids",))
     past = ctx.get("recent_experiments", ctx.get("recent", []))
     known = {r["experiment_id"] for r in past}
+    if ctx.get("previous"):
+        known.add(ctx["previous"]["id"])
+    known.update(ev["value"]["id"] for ev in ctx.get("action_evidence",{}).values()
+                 if ev.get("tool") == "recall" and ev.get("value"))
+    # A P24 directory lists possibilities. Only an actually delivered episode confers a reference.
+    known.update(delivered_episodes(ctx))
     known.update(r["id"] for r in ctx.get("retrieved_memory", ctx).get("experiments", []))
     known.add(ctx.get("champion_summary", ctx.get("champion", {})).get("experiment_id"))
     require(set(n["related_experiment_ids"]) <= known, "unknown prior experiment")
     external = [e for e in h["evidence_ids"] if e.startswith("EV:external:")]
     if external or claim:
+        require(getattr(t, "provider", None) != "deepseek" or ctx.get("method_evidence") == paper_evidence.VERSION,
+                "unauthorized paper citation")
         require(claim and len(h["external_claim"]) <= 400 and len(external) == 1
                 and "EV:champion" in h["evidence_ids"]
                 and external == [x["evidence_id"] for x in ctx.get("external_evidence", [])
@@ -268,9 +336,17 @@ def proposal(t, ctx, result):
     file, variable = change["file"], change["variable"]
     policy = MutationPolicy.parse(t)
     if t.mutation_mode == sampling.VERSION:
-        require(h["target_component"] == sampling.VARIABLE, "inconsistent sampling target")
-        change = sampling.change_for(change, ctx["training_contract"]["parent"])
-        require(change in ctx["legal_changes"], "unavailable sampling change")
+        from . import ablation
+        contract = ctx["training_contract"]
+        if contract.get("research_space") == ablation.BPR_SPACE:
+            require(t.provider == "deepseek" and "method_evidence" not in ctx and h["target_component"] == variable,
+                    "inconsistent BPR target")
+            ablation.transition(change, contract["parent"], contract["settings"], contract["contrast"], t.training_config)
+            require(ablation.permitted(change, ctx), "unavailable BPR change")
+        else:
+            require(h["target_component"] == sampling.VARIABLE, "inconsistent sampling target")
+            change = sampling.change_for(change, contract["parent"])
+            require(change in ctx["legal_changes"], "unavailable sampling change")
     elif t.mutation_mode == scoring.VERSION:
         require(h["target_component"] == variable, "inconsistent BPR target")
         change = scoring.change_for(change, ctx["backbone_structure"][scoring.MODEL]["editable"],
@@ -290,6 +366,139 @@ def proposal(t, ctx, result):
     return dict(proposal_status=status, structured_proposal=result, change=change,
                 hypothesis=h["observation"] + " " + h["suspected_mechanism"],
                 modification_summary=h["proposed_intervention"], plan=dump(p))
+
+
+VERDICTS = ("SUPPORTED", "CONTRADICTED", "INSUFFICIENT_EVIDENCE")
+
+
+# Closed labels only. Do not propagate submitted field names, values or free text.
+_JUDGMENT_ERRORS = ("missing", "null", "type", "extra", "label_missing", "label_null",
+                    "label_type", "label_case", "label_enum", "reason_missing",
+                    "reason_null", "reason_type", "reason_length", "reason_reference")
+JUDGMENT_CODES = {
+    field + " " + defect: field.upper() + "_" + defect.upper()
+    for field in ("negative_evidence", "skill_decision") for defect in _JUDGMENT_ERRORS
+}
+
+
+def _judgment(value, field, label, allowed):
+    from .egress import _text
+    require(value is not None, field + " null")
+    require(type(value) is dict, field + " type")
+    require(label in value, field + " label_missing")
+    require("reason" in value, field + " reason_missing")
+    require(len(value) == 2, field + " extra")
+    choice = value[label]
+    require(choice is not None, field + " label_null")
+    require(type(choice) is str, field + " label_type")
+    if choice not in allowed:
+        require(not (choice.isascii() and choice.upper() in allowed), field + " label_case")
+        raise ValueError(field + " label_enum")
+    reason = value["reason"]
+    require(reason is not None, field + " reason_null")
+    require(type(reason) is str, field + " reason_type")
+    _text(reason)
+    require(8 <= len(reason.strip()) <= 360, field + " reason_length")
+    require("EV:" not in reason, field + " reason_reference")
+    return value
+
+
+ASSESSMENT = "component-assessment-v2"
+_VERDICT_CODES = {
+    "missing prediction verdict": "PREDICTION_VERDICT_MISSING",
+    "null prediction verdict": "PREDICTION_VERDICT_NULL",
+    "wrong prediction verdict type": "PREDICTION_VERDICT_TYPE",
+    "wrong prediction verdict case": "PREDICTION_VERDICT_CASE",
+    "invalid prediction verdict enum": "PREDICTION_VERDICT_ENUM",
+}
+_FIELDS = {
+    "prediction_verdict": ("prediction_verdict",),
+    "negative_evidence": ("negative_scope", "negative_reason"),
+    "skill_decision": ("induction_choice", "induction_reason"),
+}
+
+
+def _part(field, values):
+    if field == "prediction_verdict":
+        require(field in values, "missing prediction verdict")
+        verdict = values[field]
+        require(verdict is not None, "null prediction verdict")
+        require(type(verdict) is str, "wrong prediction verdict type")
+        if verdict not in VERDICTS:
+            require(not (verdict.isascii() and verdict.upper() in VERDICTS), "wrong prediction verdict case")
+            raise ValueError("invalid prediction verdict enum")
+        return verdict
+    require(values, field + " missing")
+    obj = {key.split("_", 1)[1]: value for key, value in values.items()}
+    if field == "skill_decision":
+        return skill_decision(obj)
+    return _judgment(obj, field, "scope", ("REUSABLE", "LOCAL_ONLY", "INSUFFICIENT_EVIDENCE"))
+
+
+def assessment_fields(ctx, reply):
+    """Consume only applicable fields. Unexpected keys remain for strict core validation."""
+    fb = ctx["feedback"]
+    needed = dict(prediction_verdict=fb.get("original") is not None,
+                  negative_evidence=bool(fb.get("negative_iterations")),
+                  skill_decision=bool(ctx.get("may_learn")))
+    result, errors = {}, {}
+    for name, required in needed.items():
+        if not required:
+            continue
+        values = {k: reply.pop(k) for k in _FIELDS[name] if k in reply}
+        try:
+            result[name] = _part(name, values)
+        except ValueError as exc:
+            # Security failures, unrecognized exceptions and bad citations must propagate.
+            code = (_VERDICT_CODES if name == "prediction_verdict" else JUDGMENT_CODES).get(str(exc))
+            if not code or code.endswith("_REFERENCE"):
+                raise
+            errors[name] = code
+    if errors:
+        result["assessment_errors"] = errors
+    return result
+
+
+def component_audit(result):
+    """Bind accepted components separately. Rejected values are never retained."""
+    from .skills import digest
+    errors = result.get("assessment_errors", {})
+    require(type(errors) is dict and ("assessment_errors" not in result or errors)
+            and errors.keys() <= _FIELDS.keys() and not errors.keys() & result.keys(),
+            "invalid component errors")
+    parts = {"reflection": dict(status="VALID", sha256=digest({k: result[k] for k in REFLECTION}))}
+    for name in _FIELDS:
+        if name in errors:
+            code = errors[name]
+            allowed = _VERDICT_CODES.values() if name == "prediction_verdict" else JUDGMENT_CODES.values()
+            require(code in allowed and code.startswith(name.upper() + "_") and not code.endswith("_REFERENCE"),
+                    "invalid component code")
+            parts[name] = dict(status="INVALID", code=code)
+        elif name in result:
+            parts[name] = dict(status="VALID", sha256=digest(result[name]))
+        else:
+            parts[name] = dict(status="NOT_APPLICABLE")
+    return dict(version=ASSESSMENT, status="PARTIAL" if errors else "COMPLETE", parts=parts)
+
+
+def assessment_wire(result, indices):
+    """Recover only accepted wire fields; no rejected content is reconstructed."""
+    reverse = {eid:int(i) for i,eid in indices.items()}
+    wire = {k: result[k] for k in REFLECTION}
+    wire["OBSERVED_FACT"] = [reverse[e] for e in result["OBSERVED_FACT"]]
+    for field, keys in _FIELDS.items():
+        if field not in result:
+            continue
+        if field == "prediction_verdict":
+            wire[field] = result[field]
+        else:
+            wire.update({k:result[field][k.split("_", 1)[1]] for k in keys})
+    return wire
+
+
+def skill_decision(value):
+    return _judgment(value, "skill_decision", "choice",
+                     ("REQUEST_INDUCTION", "DECLINE_INDUCTION", "INSUFFICIENT_EVIDENCE"))
 
 
 def reflection(ctx, result):

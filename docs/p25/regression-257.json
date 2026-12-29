@@ -1,0 +1,309 @@
+{
+  "changed_files": [
+    ".gitattributes",
+    "README.md",
+    "acceptance/p14_rc.py",
+    "pyproject.toml",
+    "src/mle_rec/ablation.py",
+    "src/mle_rec/adapters.py",
+    "src/mle_rec/decision/replies.py",
+    "src/mle_rec/deepseek.py",
+    "src/mle_rec/egress.py",
+    "src/mle_rec/harness.py",
+    "src/mle_rec/live_cycle.py",
+    "src/mle_rec/live_protocol.py",
+    "src/mle_rec/observations.py",
+    "src/mle_rec/p7_integrity.py",
+    "src/mle_rec/package_files.py",
+    "src/mle_rec/study_runner.py",
+    "src/mle_rec/v15.py",
+    "study_runner.py",
+    "tests/test_p254.py",
+    "tests/test_p254_build.py",
+    "tests/test_p25_rebuild.py"
+  ],
+  "cost_cny": 0,
+  "inventory": {
+    "collection": 816,
+    "groups": {
+      "ext0": 3,
+      "ext1": 1,
+      "ext2": 1,
+      "final": 314,
+      "h0": 105,
+      "h1": 112,
+      "h2": 163,
+      "h3": 57,
+      "long0": 3,
+      "long1": 3,
+      "long2": 3,
+      "more": 40,
+      "parity": 2,
+      "work/runs/t257/cfg": 9
+    },
+    "layers": {
+      "e2e": 49,
+      "integration": 270,
+      "regression": 182,
+      "security": 281,
+      "unit": 34
+    },
+    "passed": 816
+  },
+  "model_api_requests": 0,
+  "new_inputs": [
+    "benchmarks/recommendation/__init__.py",
+    "benchmarks/recommendation/backbones/__init__.py",
+    "benchmarks/recommendation/backbones/bpr_mf.py",
+    "benchmarks/recommendation/backbones/sasrec.py",
+    "benchmarks/recommendation/datasets/__init__.py",
+    "benchmarks/recommendation/datasets/movielens.py",
+    "benchmarks/recommendation/diagnostics/__init__.py",
+    "benchmarks/recommendation/diagnostics/contract.py",
+    "benchmarks/recommendation/evaluation/__init__.py",
+    "benchmarks/recommendation/evaluation/jobs.py",
+    "benchmarks/recommendation/interventions/__init__.py",
+    "benchmarks/recommendation/interventions/space.py",
+    "benchmarks/recommendation/protocols/__init__.py",
+    "benchmarks/recommendation/protocols/p7.py",
+    "benchmarks/recommendation/training/__init__.py",
+    "benchmarks/recommendation/training/jobs.py",
+    "configs/experiments/active_memory.yaml",
+    "configs/experiments/memory_with_skill.yaml",
+    "configs/experiments/no_memory.yaml",
+    "configs/experiments/passive_memory.yaml",
+    "configs/experiments/related_memory.yaml",
+    "docs/p25/p254-originals.zip",
+    "src/mle_rec/experiment/__init__.py",
+    "src/mle_rec/experiment/config.py",
+    "src/mle_rec/experiment/control.py",
+    "src/mle_rec/experiment/jobs.py",
+    "tests/conftest.py",
+    "tests/test_experiment_config.py",
+    "tests/test_experiment_flow.py",
+    "tests/test_experiment_security.py",
+    "tests/test_release.py"
+  ],
+  "observation": "Offline grouped runs, deduplicated by pytest node ID. Final outcome after focused retests. Not a single execution.",
+  "parity": {
+    "first_config": {
+      "calls": 30,
+      "confirm": 3,
+      "matched_gates": true,
+      "matched_measurements": true,
+      "matched_promotions": true,
+      "matched_weight_tensors": true,
+      "reference_order_differences": [],
+      "search": 12,
+      "strict_comparison": true
+    },
+    "original_cli": {
+      "calls": 30,
+      "confirm": 3,
+      "matched_gates": true,
+      "matched_measurements": true,
+      "matched_promotions": true,
+      "matched_weight_tensors": true,
+      "reference_order_differences": [
+        {
+          "orders": {
+            "/actions/4/cited": [
+              [
+                "EV:champion",
+                "step-4",
+                "episode-LIVE-C_17-0002",
+                "episode-LIVE-C_17-0001"
+              ],
+              [
+                "EV:champion",
+                "step-4",
+                "episode-LIVE-C_17-0001",
+                "episode-LIVE-C_17-0002"
+              ]
+            ],
+            "/results/4/evidence_ids": [
+              [
+                "EV:champion",
+                "step-4",
+                "episode-LIVE-C_17-0002",
+                "episode-LIVE-C_17-0001"
+              ],
+              [
+                "EV:champion",
+                "step-4",
+                "episode-LIVE-C_17-0001",
+                "episode-LIVE-C_17-0002"
+              ]
+            ],
+            "/results/4/parameters/hypothesis/evidence_ids": [
+              [
+                "EV:champion",
+                "step-4",
+                "episode-LIVE-C_17-0002",
+                "episode-LIVE-C_17-0001"
+              ],
+              [
+                "EV:champion",
+                "step-4",
+                "episode-LIVE-C_17-0001",
+                "episode-LIVE-C_17-0002"
+              ]
+            ],
+            "/results/4/parameters/novelty_check/related_experiment_ids": [
+              [
+                "LIVE-C_17-0002",
+                "LIVE-C_17-0001"
+              ],
+              [
+                "LIVE-C_17-0001",
+                "LIVE-C_17-0002"
+              ]
+            ],
+            "/structured_proposal/hypothesis/evidence_ids": [
+              [
+                "EV:champion",
+                "step-4",
+                "episode-LIVE-C_17-0002",
+                "episode-LIVE-C_17-0001"
+              ],
+              [
+                "EV:champion",
+                "step-4",
+                "episode-LIVE-C_17-0001",
+                "episode-LIVE-C_17-0002"
+              ]
+            ],
+            "/structured_proposal/novelty_check/related_experiment_ids": [
+              [
+                "LIVE-C_17-0002",
+                "LIVE-C_17-0001"
+              ],
+              [
+                "LIVE-C_17-0001",
+                "LIVE-C_17-0002"
+              ]
+            ]
+          },
+          "round": 3
+        }
+      ],
+      "search": 12,
+      "strict_comparison": false
+    },
+    "patched_config": {
+      "calls": 30,
+      "confirm": 3,
+      "matched_gates": true,
+      "matched_measurements": true,
+      "matched_promotions": true,
+      "matched_weight_tensors": true,
+      "reference_order_differences": [
+        {
+          "orders": {
+            "/actions/4/cited": [
+              [
+                "EV:champion",
+                "step-4",
+                "episode-LIVE-C_17-0002",
+                "episode-LIVE-C_17-0001"
+              ],
+              [
+                "EV:champion",
+                "step-4",
+                "episode-LIVE-C_17-0001",
+                "episode-LIVE-C_17-0002"
+              ]
+            ],
+            "/results/4/evidence_ids": [
+              [
+                "EV:champion",
+                "step-4",
+                "episode-LIVE-C_17-0002",
+                "episode-LIVE-C_17-0001"
+              ],
+              [
+                "EV:champion",
+                "step-4",
+                "episode-LIVE-C_17-0001",
+                "episode-LIVE-C_17-0002"
+              ]
+            ],
+            "/results/4/parameters/hypothesis/evidence_ids": [
+              [
+                "EV:champion",
+                "step-4",
+                "episode-LIVE-C_17-0002",
+                "episode-LIVE-C_17-0001"
+              ],
+              [
+                "EV:champion",
+                "step-4",
+                "episode-LIVE-C_17-0001",
+                "episode-LIVE-C_17-0002"
+              ]
+            ],
+            "/results/4/parameters/novelty_check/related_experiment_ids": [
+              [
+                "LIVE-C_17-0002",
+                "LIVE-C_17-0001"
+              ],
+              [
+                "LIVE-C_17-0001",
+                "LIVE-C_17-0002"
+              ]
+            ],
+            "/structured_proposal/hypothesis/evidence_ids": [
+              [
+                "EV:champion",
+                "step-4",
+                "episode-LIVE-C_17-0002",
+                "episode-LIVE-C_17-0001"
+              ],
+              [
+                "EV:champion",
+                "step-4",
+                "episode-LIVE-C_17-0001",
+                "episode-LIVE-C_17-0002"
+              ]
+            ],
+            "/structured_proposal/novelty_check/related_experiment_ids": [
+              [
+                "LIVE-C_17-0002",
+                "LIVE-C_17-0001"
+              ],
+              [
+                "LIVE-C_17-0001",
+                "LIVE-C_17-0002"
+              ]
+            ]
+          },
+          "round": 3
+        }
+      ],
+      "search": 12,
+      "strict_comparison": false
+    }
+  },
+  "pin": "e59d18042f34673ec0c49e861ffe81cf7bd9b52a6324c5b76b9f1d83f6d75e7a",
+  "previous_failures": [
+    {
+      "cause": "Fixture expected six rounds after three uninformative abstentions.",
+      "group": "s56",
+      "resolution": "Assert the original stop reason.",
+      "scope": "no_memory"
+    },
+    {
+      "cause": "Early module import lost injection.",
+      "group": "h2",
+      "resolution": "Pass the existing Harness settings callable.",
+      "scope": "legacy settings injection (4 cases)"
+    },
+    {
+      "cause": "OpenBLAS memory allocation failure during concurrent tests.",
+      "group": "h3",
+      "resolution": "Rerun without the concurrent training load.",
+      "scope": "CPU checkpoint"
+    }
+  ],
+  "version": "P25.7"
+}

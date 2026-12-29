@@ -1,0 +1,204 @@
+{
+  "matched": [
+    {
+      "round": 0,
+      "decision": "BASELINE",
+      "assessment_order_change": {},
+      "abstention_citation_order_changed": {},
+      "actions": [],
+      "calls": 0,
+      "search": 3,
+      "confirm": 3,
+      "sha256": "dfdfbe087564f6f8a5dcabbbcafad59dcedbf6ec0140fc40230e0e470d0336b1"
+    },
+    {
+      "round": 1,
+      "decision": "REJECTED",
+      "assessment_order_change": {},
+      "abstention_citation_order_changed": {},
+      "actions": [
+        "acquire",
+        "assess",
+        "skills",
+        "diagnose",
+        "submit"
+      ],
+      "calls": 6,
+      "search": 3,
+      "confirm": 0,
+      "sha256": "e84420e5a06508ba9047fa7d69b3a258e4519da682ad1880375d10e646da5dc7"
+    },
+    {
+      "round": 2,
+      "decision": "REJECTED",
+      "assessment_order_change": {},
+      "abstention_citation_order_changed": {},
+      "actions": [
+        "acquire",
+        "assess",
+        "skills",
+        "diagnose",
+        "submit"
+      ],
+      "calls": 6,
+      "search": 3,
+      "confirm": 0,
+      "sha256": "5a4742769f11354a754cfb88eb499758a4f4047ec4b1a9338d03e42b1cf4ae86"
+    },
+    {
+      "round": 3,
+      "decision": "REJECTED",
+      "assessment_order_change": {},
+      "abstention_citation_order_changed": {},
+      "actions": [
+        "acquire",
+        "assess",
+        "skills",
+        "diagnose",
+        "submit"
+      ],
+      "calls": 6,
+      "search": 3,
+      "confirm": 0,
+      "sha256": "91471f9e5938851f582eeed92d3770cc58b2dae44dfdf8302e74672cb7bbff2c"
+    },
+    {
+      "round": 4,
+      "decision": "SKIPPED",
+      "assessment_order_change": {
+        "old": {
+          "cited": [
+            "EV:champion",
+            "episode-LIVE-C_17-0002",
+            "episode-LIVE-C_17-0001"
+          ],
+          "findings": [
+            "episode-LIVE-C_17-0002",
+            "episode-LIVE-C_17-0001"
+          ]
+        },
+        "new": {
+          "cited": [
+            "EV:champion",
+            "episode-LIVE-C_17-0001",
+            "episode-LIVE-C_17-0002"
+          ],
+          "findings": [
+            "episode-LIVE-C_17-0001",
+            "episode-LIVE-C_17-0002"
+          ]
+        }
+      },
+      "abstention_citation_order_changed": {
+        "old": [
+          "EV:champion",
+          "episode-LIVE-C_17-0002",
+          "step-3",
+          "episode-LIVE-C_17-0001"
+        ],
+        "new": [
+          "EV:champion",
+          "episode-LIVE-C_17-0001",
+          "episode-LIVE-C_17-0002",
+          "step-3"
+        ]
+      },
+      "actions": [
+        "acquire",
+        "assess",
+        "skills",
+        "abstain"
+      ],
+      "calls": 4,
+      "search": 0,
+      "confirm": 0,
+      "sha256": "9483604928afda10bbb88671332aeaf49d898b21dd7bd69166d7d630aa012b73"
+    },
+    {
+      "round": 5,
+      "decision": "SKIPPED",
+      "assessment_order_change": {
+        "old": {
+          "cited": [
+            "EV:champion",
+            "episode-LIVE-C_17-0001",
+            "episode-LIVE-C_17-0002"
+          ],
+          "findings": [
+            "episode-LIVE-C_17-0001",
+            "episode-LIVE-C_17-0002"
+          ]
+        },
+        "new": {
+          "cited": [
+            "EV:champion",
+            "episode-LIVE-C_17-0002",
+            "episode-LIVE-C_17-0001"
+          ],
+          "findings": [
+            "episode-LIVE-C_17-0002",
+            "episode-LIVE-C_17-0001"
+          ]
+        }
+      },
+      "abstention_citation_order_changed": {
+        "old": [
+          "EV:champion",
+          "step-3",
+          "episode-LIVE-C_17-0001",
+          "episode-LIVE-C_17-0002"
+        ],
+        "new": [
+          "EV:champion",
+          "episode-LIVE-C_17-0002",
+          "step-3",
+          "episode-LIVE-C_17-0001"
+        ]
+      },
+      "actions": [
+        "acquire",
+        "assess",
+        "skills",
+        "abstain"
+      ],
+      "calls": 4,
+      "search": 0,
+      "confirm": 0,
+      "sha256": "ccd06629326f277239b4e548b69b0ad7bdb392e4702935ddff8ecfbd378fd729"
+    },
+    {
+      "round": 6,
+      "decision": "SKIPPED",
+      "assessment_order_change": {},
+      "abstention_citation_order_changed": {
+        "old": [
+          "EV:champion",
+          "episode-LIVE-C_17-0002",
+          "episode-LIVE-C_17-0001",
+          "step-3"
+        ],
+        "new": [
+          "EV:champion",
+          "step-3",
+          "episode-LIVE-C_17-0002",
+          "episode-LIVE-C_17-0001"
+        ]
+      },
+      "actions": [
+        "acquire",
+        "assess",
+        "skills",
+        "abstain"
+      ],
+      "calls": 4,
+      "search": 0,
+      "confirm": 0,
+      "sha256": "d6b7d2776105ef4e92893559537aa780ee5ff09c8d2e462628ca5d8ffd46225e"
+    }
+  ],
+  "projection_sha256": "7aefbb4272fb03b0f68a57c320e539c4387748ca227ad4dbe1c0aa4f96270e24",
+  "old_pin": "0392384ea6bd3832b3e3dc9485bc068b46e8823f7217a54a15635b6b3bcdabba",
+  "new_pin": "80fcf6402cac39168a60c50d2a2566e044046acde9b37eb5894983505f71472c",
+  "fixture": "test_p22_design_cycle",
+  "replay_per_tree": 30
+}

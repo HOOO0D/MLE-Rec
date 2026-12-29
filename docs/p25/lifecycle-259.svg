@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1450" width="1200" height="1450" role="img" aria-labelledby="title desc">
+<title id="title">单 Agent 科研生命周期</title><desc id="desc">按 memory_with_skill 展示。记忆对照组采用各自的动作协议，不进入技能归纳分支。</desc>
+<style>text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}</style>
+<defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#153650"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#087368"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#2e5f9e"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#9c4c20"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#684692"/></marker></defs>
+<rect width="1200" height="1450" rx="25" fill="#f5f8fa"/>
+<text x="42" y="43" text-anchor="start" font-size="17" font-weight="700" fill="#087368">MLE-REC    /    P25.9                                     02    单轮与跨轮</text>
+<text x="42" y="93" text-anchor="start" font-size="36" font-weight="700" fill="#153650">单 Agent 科研生命周期</text>
+<text x="43" y="131" text-anchor="start" font-size="20" font-weight="400" fill="#153650">按 memory_with_skill 展示。记忆对照组采用各自的动作协议，不进入技能归纳分支。</text>
+<rect x="90" y="166" width="736" height="102" rx="14" fill="#ffffff" stroke="#153650" stroke-opacity=".53" stroke-width="1.6"/>
+<text x="112" y="200" text-anchor="start" font-size="23" font-weight="700" fill="#153650">01   冻结与基线</text>
+<text x="112" y="231" text-anchor="start" font-size="18" font-weight="400" fill="#153650">核验协议、数据承诺和预算。用 42、43、44 建立初始 Champion。</text>
+<rect x="90" y="312" width="736" height="102" rx="14" fill="#e5f6f1" stroke="#087368" stroke-opacity=".53" stroke-width="1.6"/>
+<text x="112" y="346" text-anchor="start" font-size="23" font-weight="700" fill="#087368">02   选择唯一父代，判断信息需求</text>
+<text x="112" y="377" text-anchor="start" font-size="18" font-weight="400" fill="#153650">acquire 获取可见证据，assess 逐项核实实验编号、父代与配对差值。</text>
+<path d="M458 268V310" fill="none" stroke="#087368" stroke-width="2.5" stroke-linejoin="round"   marker-end="url(#a1)"/>
+<rect x="90" y="458" width="736" height="102" rx="14" fill="#e5f6f1" stroke="#087368" stroke-opacity=".53" stroke-width="1.6"/>
+<text x="112" y="492" text-anchor="start" font-size="23" font-weight="700" fill="#087368">03   提出假设，设计干预</text>
+<text x="112" y="523" text-anchor="start" font-size="18" font-weight="400" fill="#153650">design 可继续调用工具。提交一个正式 Candidate，或公开说明弃权理由。</text>
+<path d="M458 414V456" fill="none" stroke="#087368" stroke-width="2.5" stroke-linejoin="round"   marker-end="url(#a1)"/>
+<rect x="90" y="604" width="736" height="102" rx="14" fill="#fff2e4" stroke="#9c4c20" stroke-opacity=".53" stroke-width="1.6"/>
+<text x="112" y="638" text-anchor="start" font-size="23" font-weight="700" fill="#9c4c20">04   检查并测量</text>
+<text x="112" y="669" text-anchor="start" font-size="18" font-weight="400" fill="#153650">G0 协议，G1 合法性与重复，G2 执行探针，G3 训练检查。</text>
+<path d="M458 560V602" fill="none" stroke="#9c4c20" stroke-width="2.5" stroke-linejoin="round"   marker-end="url(#a3)"/>
+<rect x="90" y="750" width="736" height="102" rx="14" fill="#fff2e4" stroke="#9c4c20" stroke-opacity=".53" stroke-width="1.6"/>
+<text x="112" y="784" text-anchor="start" font-size="23" font-weight="700" fill="#9c4c20">05   G4 配对裁决</text>
+<text x="112" y="815" text-anchor="start" font-size="18" font-weight="400" fill="#153650">完整 Search 达标后才做独立 Confirm。两者均达标才晋升。</text>
+<path d="M458 706V748" fill="none" stroke="#9c4c20" stroke-width="2.5" stroke-linejoin="round"   marker-end="url(#a3)"/>
+<rect x="90" y="896" width="736" height="102" rx="14" fill="#edf4ff" stroke="#2e5f9e" stroke-opacity=".53" stroke-width="1.6"/>
+<text x="112" y="930" text-anchor="start" font-size="23" font-weight="700" fill="#2e5f9e">06   反思与归档</text>
+<text x="112" y="961" text-anchor="start" font-size="18" font-weight="400" fill="#153650">分开记录原始预测、实测事实、证据引用、反思与未解决问题。</text>
+<path d="M458 852V894" fill="none" stroke="#2e5f9e" stroke-width="2.5" stroke-linejoin="round"   marker-end="url(#a2)"/>
+<rect x="90" y="1042" width="736" height="102" rx="14" fill="#f4eefb" stroke="#684692" stroke-opacity=".53" stroke-width="1.6"/>
+<text x="112" y="1076" text-anchor="start" font-size="23" font-weight="700" fill="#684692">07   技能归纳窗口</text>
+<text x="112" y="1107" text-anchor="start" font-size="18" font-weight="400" fill="#153650">检查第 3、5 轮的资格与历史证据，允许申请、放弃或证据不足。</text>
+<path d="M458 998V1040" fill="none" stroke="#684692" stroke-width="2.5" stroke-linejoin="round"   marker-end="url(#a4)"/>
+<rect x="90" y="1188" width="736" height="102" rx="14" fill="#ffffff" stroke="#153650" stroke-opacity=".53" stroke-width="1.6"/>
+<text x="112" y="1222" text-anchor="start" font-size="23" font-weight="700" fill="#153650">08   检查剩余预算与停止条件</text>
+<text x="112" y="1253" text-anchor="start" font-size="18" font-weight="400" fill="#153650">可继续则带着可见历史进入下一轮。结束时核对账本、封存并生成报告。</text>
+<path d="M458 1144V1186" fill="none" stroke="#153650" stroke-width="2.5" stroke-linejoin="round"   marker-end="url(#a0)"/>
+<rect x="876" y="166" width="282" height="102" rx="14" fill="#ffffff" stroke="#153650" stroke-opacity=".53" stroke-width="1.6"/>
+<text x="898" y="200" text-anchor="start" font-size="23" font-weight="700" fill="#153650">基线单独计量</text>
+<text x="898" y="231" text-anchor="start" font-size="18" font-weight="400" fill="#153650">研究决策调用数为零</text>
+<rect x="876" y="312" width="282" height="102" rx="14" fill="#edf4ff" stroke="#2e5f9e" stroke-opacity=".53" stroke-width="1.6"/>
+<text x="898" y="346" text-anchor="start" font-size="23" font-weight="700" fill="#2e5f9e">调用异常</text>
+<text x="898" y="377" text-anchor="start" font-size="18" font-weight="400" fill="#153650">未知结果暂停，不重发</text>
+<rect x="876" y="458" width="282" height="102" rx="14" fill="#e5f6f1" stroke="#087368" stroke-opacity=".53" stroke-width="1.6"/>
+<text x="898" y="492" text-anchor="start" font-size="23" font-weight="700" fill="#087368">合法弃权</text>
+<text x="898" y="523" text-anchor="start" font-size="18" font-weight="400" fill="#153650">跳过候选训练与晋升</text>
+<rect x="876" y="604" width="282" height="102" rx="14" fill="#fff2e4" stroke="#9c4c20" stroke-opacity=".53" stroke-width="1.6"/>
+<text x="898" y="638" text-anchor="start" font-size="23" font-weight="700" fill="#9c4c20">未通过检查</text>
+<text x="898" y="669" text-anchor="start" font-size="18" font-weight="400" fill="#153650">按实际失败类型记录</text>
+<rect x="876" y="750" width="282" height="102" rx="14" fill="#fff2e4" stroke="#9c4c20" stroke-opacity=".53" stroke-width="1.6"/>
+<text x="898" y="784" text-anchor="start" font-size="23" font-weight="700" fill="#9c4c20">性能未达标</text>
+<text x="898" y="815" text-anchor="start" font-size="18" font-weight="400" fill="#153650">保留已完成的测量</text>
+<rect x="876" y="896" width="282" height="102" rx="14" fill="#edf4ff" stroke="#2e5f9e" stroke-opacity=".53" stroke-width="1.6"/>
+<text x="898" y="930" text-anchor="start" font-size="23" font-weight="700" fill="#2e5f9e">可见历史</text>
+<text x="898" y="961" text-anchor="start" font-size="18" font-weight="400" fill="#153650">失败也可成为新证据</text>
+<rect x="876" y="1042" width="282" height="102" rx="14" fill="#f4eefb" stroke="#684692" stroke-opacity=".53" stroke-width="1.6"/>
+<text x="898" y="1076" text-anchor="start" font-size="23" font-weight="700" fill="#684692">若生成候选技能</text>
+<text x="898" y="1107" text-anchor="start" font-size="18" font-weight="400" fill="#153650">独立 A/B 验证后裁决</text>
+<rect x="876" y="1188" width="282" height="102" rx="14" fill="#f4eefb" stroke="#684692" stroke-opacity=".53" stroke-width="1.6"/>
+<text x="898" y="1222" text-anchor="start" font-size="23" font-weight="700" fill="#684692">通过后方可激活</text>
+<text x="898" y="1253" text-anchor="start" font-size="18" font-weight="400" fill="#153650">有后续机会才观察复用</text>
+<path d="M826 217H874" fill="none" stroke="#153650" stroke-width="2.5" stroke-linejoin="round"   marker-end="url(#a0)"/>
+<path d="M826 363H874" fill="none" stroke="#087368" stroke-width="2.5" stroke-linejoin="round"   marker-end="url(#a1)"/>
+<path d="M826 509H874" fill="none" stroke="#087368" stroke-width="2.5" stroke-linejoin="round"   marker-end="url(#a1)"/>
+<path d="M826 655H874" fill="none" stroke="#9c4c20" stroke-width="2.5" stroke-linejoin="round"   marker-end="url(#a3)"/>
+<path d="M826 801H874" fill="none" stroke="#9c4c20" stroke-width="2.5" stroke-linejoin="round"   marker-end="url(#a3)"/>
+<path d="M826 947H874" fill="none" stroke="#2e5f9e" stroke-width="2.5" stroke-linejoin="round"   marker-end="url(#a2)"/>
+<path d="M826 1093H874" fill="none" stroke="#684692" stroke-width="2.5" stroke-linejoin="round"   marker-end="url(#a4)"/>
+<path d="M1017 1144V1186" fill="none" stroke="#684692" stroke-width="2.5" stroke-linejoin="round"   marker-end="url(#a4)"/>
+<path d="M1158 509H1177V925H1160" fill="none" stroke="#087368" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="8 6"  marker-end="url(#a1)"/>
+<path d="M1158 655H1177" fill="none" stroke="#9c4c20" stroke-width="2.5" stroke-linejoin="round"   marker-end="url(#a3)"/>
+<path d="M1158 801H1177" fill="none" stroke="#9c4c20" stroke-width="2.5" stroke-linejoin="round"   marker-end="url(#a3)"/>
+<path d="M1017 998V1040" fill="none" stroke="#684692" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="8 6"  marker-end="url(#a4)"/>
+<path d="M90 1239H40V363H88" fill="none" stroke="#087368" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="8 6"  marker-end="url(#a1)"/>
+<text x="90" y="1352" text-anchor="start" font-size="19" font-weight="600" fill="#087368">左侧虚线表示进入下一轮。右侧虚线表示符合条件才会发生的路径。</text>
+<text x="90" y="1395" text-anchor="start" font-size="19" font-weight="400" fill="#153650">非法响应不计作主动弃权。未训练的重复提案不能据此判为性能失败。</text>
+</svg>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1044" width="1200" height="1044" role="img" aria-labelledby="title desc">
+<title id="title">系统架构与权限边界</title><desc id="desc">同一个 Research Agent 可多次请求模型。Harness 持有预算、执行权限和晋升裁决权。</desc>
+<style>text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}</style>
+<defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#153650"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#087368"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#2e5f9e"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#9c4c20"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#684692"/></marker></defs>
+<rect width="1200" height="1044" rx="25" fill="#f5f8fa"/>
+<text x="42" y="43" text-anchor="start" font-size="17" font-weight="700" fill="#087368">MLE-REC    /    P25.9                                     01    系统视图</text>
+<text x="42" y="93" text-anchor="start" font-size="36" font-weight="700" fill="#153650">系统架构与权限边界</text>
+<text x="43" y="131" text-anchor="start" font-size="20" font-weight="400" fill="#153650">同一个 Research Agent 可多次请求模型。Harness 持有预算、执行权限和晋升裁决权。</text>
+<rect x="40" y="166" width="522" height="112" rx="14" fill="#ffffff" stroke="#153650" stroke-opacity=".53" stroke-width="1.6"/>
+<text x="62" y="200" text-anchor="start" font-size="23" font-weight="700" fill="#153650">用户入口  ·  experiment.py</text>
+<text x="62" y="231" text-anchor="start" font-size="18" font-weight="400" fill="#153650">check / plan / run / continue / status / results</text>
+<text x="62" y="258" text-anchor="start" font-size="18" font-weight="400" fill="#153650">运行只接入合成任务和模拟传输</text>
+<rect x="640" y="166" width="520" height="112" rx="14" fill="#ffffff" stroke="#153650" stroke-opacity=".53" stroke-width="1.6"/>
+<text x="662" y="200" text-anchor="start" font-size="23" font-weight="700" fill="#153650">StudyRunner  ·  实验编排</text>
+<text x="662" y="231" text-anchor="start" font-size="18" font-weight="400" fill="#153650">校验配置与承诺，冻结代码、协议和预算</text>
+<text x="662" y="258" text-anchor="start" font-size="18" font-weight="400" fill="#153650">选择研究单元，核验封存记录，生成开发报告</text>
+<path d="M562 222H638" fill="none" stroke="#153650" stroke-width="2.5" stroke-linejoin="round"   marker-end="url(#a0)"/>
+<path d="M900 278V306H600V337" fill="none" stroke="#153650" stroke-width="2.5" stroke-linejoin="round"   marker-end="url(#a0)"/>
+<rect x="40" y="340" width="316" height="139" rx="14" fill="#edf4ff" stroke="#2e5f9e" stroke-opacity=".53" stroke-width="1.6"/>
+<text x="62" y="374" text-anchor="start" font-size="23" font-weight="700" fill="#2e5f9e">Provider 与外发校验</text>
+<text x="62" y="405" text-anchor="start" font-size="18" font-weight="400" fill="#153650">egress 生成可见视图</text>
+<text x="62" y="432" text-anchor="start" font-size="18" font-weight="400" fill="#153650">校验响应、核算用量</text>
+<text x="62" y="459" text-anchor="start" font-size="18" font-weight="400" fill="#153650">演示使用离线回包</text>
+<rect x="427" y="340" width="346" height="139" rx="14" fill="#e5f6f1" stroke="#087368" stroke-opacity=".53" stroke-width="1.6"/>
+<text x="449" y="374" text-anchor="start" font-size="23" font-weight="700" fill="#087368">单个 Research Agent</text>
+<text x="449" y="405" text-anchor="start" font-size="18" font-weight="400" fill="#153650">识别信息缺口，提出假设</text>
+<text x="449" y="432" text-anchor="start" font-size="18" font-weight="400" fill="#153650">选择工具、提交或主动弃权</text>
+<text x="449" y="459" text-anchor="start" font-size="18" font-weight="400" fill="#153650">在可见证据上反思</text>
+<rect x="844" y="340" width="316" height="139" rx="14" fill="#edf4ff" stroke="#2e5f9e" stroke-opacity=".53" stroke-width="1.6"/>
+<text x="866" y="374" text-anchor="start" font-size="23" font-weight="700" fill="#2e5f9e">Memory / Tool / Skill</text>
+<text x="866" y="405" text-anchor="start" font-size="18" font-weight="400" fill="#153650">按组与时间过滤历史</text>
+<text x="866" y="432" text-anchor="start" font-size="18" font-weight="400" fill="#153650">诊断、检索、技能建议</text>
+<text x="866" y="459" text-anchor="start" font-size="18" font-weight="400" fill="#153650">知识权限由协议决定</text>
+<path d="M358 410H425" fill="none" stroke="#2e5f9e" stroke-width="2.5" stroke-linejoin="round"  marker-start="url(#a2)" marker-end="url(#a2)"/>
+<path d="M775 410H842" fill="none" stroke="#2e5f9e" stroke-width="2.5" stroke-linejoin="round"  marker-start="url(#a2)" marker-end="url(#a2)"/>
+<rect x="40" y="552" width="316" height="138" rx="14" fill="#ffffff" stroke="#153650" stroke-opacity=".53" stroke-width="1.6"/>
+<text x="62" y="586" text-anchor="start" font-size="23" font-weight="700" fill="#153650">Campaign 与调用账本</text>
+<text x="62" y="617" text-anchor="start" font-size="18" font-weight="400" fill="#153650">按操作键预留预算与结算</text>
+<text x="62" y="644" text-anchor="start" font-size="18" font-weight="400" fill="#153650">已结算结果按键复用</text>
+<text x="62" y="671" text-anchor="start" font-size="18" font-weight="400" fill="#153650">未知状态暂停，禁止重发</text>
+<rect x="427" y="552" width="346" height="138" rx="14" fill="#e5f6f1" stroke="#087368" stroke-opacity=".53" stroke-width="1.6"/>
+<text x="449" y="586" text-anchor="start" font-size="23" font-weight="700" fill="#087368">Harness  ·  控制实验</text>
+<text x="449" y="617" text-anchor="start" font-size="18" font-weight="400" fill="#153650">验证父代、候选和可改范围</text>
+<text x="449" y="644" text-anchor="start" font-size="18" font-weight="400" fill="#153650">调度 G0–G4 与独立评价</text>
+<text x="449" y="671" text-anchor="start" font-size="18" font-weight="400" fill="#153650">裁决是否更换 Champion</text>
+<rect x="844" y="552" width="316" height="138" rx="14" fill="#f4eefb" stroke="#684692" stroke-opacity=".53" stroke-width="1.6"/>
+<text x="866" y="586" text-anchor="start" font-size="23" font-weight="700" fill="#684692">独立技能验证</text>
+<text x="866" y="617" text-anchor="start" font-size="18" font-weight="400" fill="#153650">合格后创建配对 A/B 分支</text>
+<text x="866" y="644" text-anchor="start" font-size="18" font-weight="400" fill="#153650">对照组与候选技能组隔离</text>
+<text x="866" y="671" text-anchor="start" font-size="18" font-weight="400" fill="#153650">裁决后才可能激活</text>
+<path d="M600 481V550" fill="none" stroke="#087368" stroke-width="2.5" stroke-linejoin="round"  marker-start="url(#a1)" marker-end="url(#a1)"/>
+<text x="615" y="522" text-anchor="start" font-size="17" font-weight="600" fill="#087368">动作与反馈</text>
+<path d="M358 620H425" fill="none" stroke="#153650" stroke-width="2.5" stroke-linejoin="round"  marker-start="url(#a0)" marker-end="url(#a0)"/>
+<path d="M775 620H842" fill="none" stroke="#684692" stroke-width="2.5" stroke-linejoin="round"  marker-start="url(#a4)" marker-end="url(#a4)"/>
+<path d="M198 552V481" fill="none" stroke="#2e5f9e" stroke-width="2.5" stroke-linejoin="round"   marker-end="url(#a2)"/>
+<path d="M1002 552V481" fill="none" stroke="#684692" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="8 6"  marker-end="url(#a4)"/>
+<path d="M600 691V756" fill="none" stroke="#087368" stroke-width="2.5" stroke-linejoin="round"  marker-start="url(#a1)" marker-end="url(#a1)"/>
+<text x="615" y="731" text-anchor="start" font-size="17" font-weight="600" fill="#087368">作业与测量</text>
+<rect x="40" y="758" width="316" height="135" rx="14" fill="#fff2e4" stroke="#9c4c20" stroke-opacity=".53" stroke-width="1.6"/>
+<text x="62" y="792" text-anchor="start" font-size="23" font-weight="700" fill="#9c4c20">推荐实验环境</text>
+<text x="62" y="823" text-anchor="start" font-size="18" font-weight="400" fill="#153650">开发分片与 P7 任务契约</text>
+<text x="62" y="850" text-anchor="start" font-size="18" font-weight="400" fill="#153650">干预范围与诊断条件</text>
+<text x="62" y="877" text-anchor="start" font-size="18" font-weight="400" fill="#153650">约束训练和评价输入</text>
+<rect x="427" y="758" width="346" height="135" rx="14" fill="#fff2e4" stroke="#9c4c20" stroke-opacity=".53" stroke-width="1.6"/>
+<text x="449" y="792" text-anchor="start" font-size="23" font-weight="700" fill="#9c4c20">Supervisor / Worker</text>
+<text x="449" y="823" text-anchor="start" font-size="18" font-weight="400" fill="#153650">CPU 训练只绑定训练输入</text>
+<text x="449" y="850" text-anchor="start" font-size="18" font-weight="400" fill="#153650">Search 与 Confirm 分开评价</text>
+<text x="449" y="877" text-anchor="start" font-size="18" font-weight="400" fill="#153650">候选权重由独立评价器读取</text>
+<rect x="844" y="758" width="316" height="135" rx="14" fill="#ffffff" stroke="#153650" stroke-opacity=".53" stroke-width="1.6"/>
+<text x="866" y="792" text-anchor="start" font-size="23" font-weight="700" fill="#153650">持久化与审计</text>
+<text x="866" y="823" text-anchor="start" font-size="18" font-weight="400" fill="#153650">实验记录、权重与回执</text>
+<text x="866" y="850" text-anchor="start" font-size="18" font-weight="400" fill="#153650">记忆归档与操作恢复</text>
+<text x="866" y="877" text-anchor="start" font-size="18" font-weight="400" fill="#153650">封存后核验开发报告</text>
+<path d="M356 825H425" fill="none" stroke="#9c4c20" stroke-width="2.5" stroke-linejoin="round"   marker-end="url(#a3)"/>
+<path d="M773 825H842" fill="none" stroke="#153650" stroke-width="2.5" stroke-linejoin="round"   marker-end="url(#a0)"/>
+<path d="M773 662H807V720H1002V756" fill="none" stroke="#153650" stroke-width="2.5" stroke-linejoin="round"   marker-end="url(#a0)"/>
+<text x="42" y="947" text-anchor="start" font-size="19" font-weight="400" fill="#153650">实线表示调用或数据交付，双箭头表示请求与返回。虚线表示通过裁决后才可交付的技能。</text>
+<text x="42" y="987" text-anchor="start" font-size="19" font-weight="600" fill="#087368">原始行为、Confirm 明细、凭据和跨组记忆不进入模型视图。真实 Test 不参与开发闭环。</text>
+</svg>

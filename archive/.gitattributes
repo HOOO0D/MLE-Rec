@@ -1,0 +1,4 @@
+/base.zip binary
+/manifest.json text eol=lf
+/*.md text eol=lf
+/legacy/** -text !eol

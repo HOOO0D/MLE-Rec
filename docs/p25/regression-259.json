@@ -1,0 +1,216 @@
+{
+  "actual_cny": 0,
+  "backup_sha256": "a7b2da5904c25428fab6edca289d12b094883f20576f965873cdb7e7876c3081",
+  "core_manifest_sha256": "e59d18042f34673ec0c49e861ffe81cf7bd9b52a6324c5b76b9f1d83f6d75e7a",
+  "demos": {
+    "active_memory": {
+      "abstentions": 3,
+      "action_counts": {
+        "abstain": 3,
+        "memory": 1,
+        "recall": 1,
+        "submit": 3
+      },
+      "baseline": 0.21604084681809776,
+      "batch_sha256": "8bb2fe25ba8aa8a0917c962c2741dc9e8ec6e1c159c7d0ae6166ce0d935de12c",
+      "best": 0.21604084681809776,
+      "cumulative_confirmation_evaluations": [
+        3,
+        3,
+        3,
+        6,
+        6,
+        6,
+        6
+      ],
+      "experiment_sha256": "a41179dd00ba780990d2aee92c3269e2e6fead6ed8ed00081f984f818e95f317",
+      "folder": "runs/t259/checkout/runs/demo-review",
+      "gain": 0.0,
+      "gates": {
+        "G0": {
+          "NOT_VERIFIABLE": 3,
+          "PASS": 3
+        },
+        "G1": {
+          "NOT_VERIFIABLE": 3,
+          "PASS": 3
+        },
+        "G2": {
+          "NOT_VERIFIABLE": 3,
+          "PASS": 3
+        },
+        "G3": {
+          "NOT_VERIFIABLE": 3,
+          "PASS": 3
+        },
+        "G4": {
+          "FAIL": 3,
+          "NOT_VERIFIABLE": 3
+        }
+      },
+      "iterations": 6,
+      "measured": 3,
+      "report_sha256": "a43090ce9ed44596b96bb804dd15bedd982393b777ed8f014431eadf4ab03a4e",
+      "seal": "7dae48fcbb3bf498deb67ad38e73f57e98248259c5381c4006b2ef1d0423a07a",
+      "simulated_calls": 11,
+      "status": "COMPLETED",
+      "study_decision": null,
+      "synthetic": true,
+      "validation_phase": null
+    },
+    "memory_with_skill": {
+      "abstentions": 3,
+      "action_counts": {
+        "abstain": 3,
+        "acquire": 6,
+        "assess": 6,
+        "diagnose": 3,
+        "skills": 6,
+        "submit": 3
+      },
+      "baseline": 0.21604084681809776,
+      "batch_sha256": "d2c982df3761165dee56c822cdc70c5779a02e6307111cf4292a755417afbc2e",
+      "best": 0.21604084681809776,
+      "cumulative_confirmation_evaluations": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "experiment_sha256": "9297c9ca1922851d72053a614939b72a4d3d2981edc07f821ac68005987b6a04",
+      "folder": "runs/demo-p259-b",
+      "gain": 0.0,
+      "gates": {
+        "G0": {
+          "NOT_VERIFIABLE": 3,
+          "PASS": 3
+        },
+        "G1": {
+          "NOT_VERIFIABLE": 3,
+          "PASS": 3
+        },
+        "G2": {
+          "NOT_VERIFIABLE": 3,
+          "PASS": 3
+        },
+        "G3": {
+          "NOT_VERIFIABLE": 3,
+          "PASS": 3
+        },
+        "G4": {
+          "FAIL": 3,
+          "NOT_VERIFIABLE": 3
+        }
+      },
+      "iterations": 6,
+      "measured": 3,
+      "report_sha256": "99f24f092eafc44727773b021b006f54dac7822c09345a13740aaba587c13cce",
+      "seal": "04472b6df54d384e1de6fb310f631f8613176a46245264262e5dc86884bb09b8",
+      "simulated_calls": 30,
+      "status": "COMPLETED",
+      "study_decision": "NO_CANDIDATE",
+      "synthetic": true,
+      "validation_phase": "NOT_STARTED"
+    }
+  },
+  "files_sha256": {
+    "README.md": "fc2a39c12443ad03283ec2e6ab16c93f1d6f818c03e0e80a9091e667492835d1",
+    "docs/p25/architecture-259.svg": "1a67d31fd0a25774eff7a0d8a944b5fd9e8937a8217a12590cddbe0ad9f49cb0",
+    "docs/p25/design-259.md": "17c288f0c78359d1b9b51442b6bcc362a63efd982105c38d719e1f2e5e5daddd",
+    "docs/p25/legacy-entry.md": "cf15bda0aa647906e5b1356a490c1168f1a8529cd054299e34a26ff5ff66ff64",
+    "docs/p25/lifecycle-259.svg": "89fe10480e498836d09ab297eed9cbf7558ef64f9b396589010694469f916420",
+    "docs/p25/results-259.md": "800c377ee20a67fff9d6126e7a8bc4e1ba431880a80dd05b7b4a4688d8757ed6",
+    "docs/p25/start-259.md": "12bf1da88e06f709ded2383bc1d6452af8cd92cd619023b78895dae5a40c64fa",
+    "experiment.py": "1225017291a88c8943c583bdfd60ce70a49e8dd76e07b61038ae90f852eb5371",
+    "ops/p25/accept.py": "dd188bca3ebf6e140fa962f36d5a6c60e86cf3d42b3ef683a56e80ffdd74800b",
+    "tests/test_experiment_entry.py": "8dec5b886ec7645748d6c66f9ca480468cec54cc3897f7e025569719bb58bedc"
+  },
+  "head": "6b901ccad6696943c52b076ff59284ba95245d6d",
+  "local_dates": [
+    "2026-12-29",
+    "2026-12-30"
+  ],
+  "real_model_requests": 0,
+  "tests": {
+    "accepted_by_group": {
+      "qa-162c2756": 485,
+      "qa-1ff9e7c1": 5,
+      "qa-29e0afbd": 22,
+      "qa-f0540c92": 6,
+      "qa-f7588559": 310,
+      "s1": 2,
+      "s2": 3
+    },
+    "by_layer": {
+      "e2e": 50,
+      "integration": 271,
+      "regression": 183,
+      "security": 295,
+      "unit": 34
+    },
+    "collected": 833,
+    "groups": {
+      "qa-162c2756": {
+        "failed": [],
+        "junit": null,
+        "sha256": "d6c275858669f899dfb6518d74dce6e96936fbb309c9d5adf4b6c87a443fdc2c",
+        "source": "runs/qa-162c2756/events.jsonl"
+      },
+      "qa-1ff9e7c1": {
+        "failed": [],
+        "junit": "runs/qa-1ff9e7c1/results.xml",
+        "junit_sha256": "4ce76bea908940dc90e23679340307801d88b6fb1546eede2f39ec4aa95cef76",
+        "sha256": "0129aa0565182711323861ee31a598ba96f3b1413583695851336a26825b3194",
+        "source": "runs/qa-1ff9e7c1/events.jsonl"
+      },
+      "qa-29e0afbd": {
+        "failed": [],
+        "junit": null,
+        "sha256": "c58db54633db23bf0337e387def6a3e4a0a3698dc09a0beb9d816af37467134d",
+        "source": "runs/qa-29e0afbd/events.jsonl"
+      },
+      "qa-f0540c92": {
+        "failed": [],
+        "junit": "runs/qa-f0540c92/results.xml",
+        "junit_sha256": "94f3645de05a3f781d00c2d924abcb0b933f1fa0a5b33536dfff21f29032004f",
+        "sha256": "d6b0bc9c24478050ecfb6a4eba6cb4ad0d2032c3927ae50649a651264848d96b",
+        "source": "runs/qa-f0540c92/events.jsonl"
+      },
+      "qa-f7588559": {
+        "failed": [],
+        "junit": null,
+        "sha256": "334efa546f94584bd6eb25d10d23848137bdeb1828773afe87d45b4f582d2dfc",
+        "source": "runs/qa-f7588559/events.jsonl"
+      },
+      "s1": {
+        "sha256": "442e01266faa501cf428d38aba71ca251fd37e87715e0adbde7a91af46c4476a",
+        "source": "runs/t259/s1/results.xml"
+      },
+      "s2": {
+        "sha256": "61801cb7a4b45de13c8bdd43b0e1c4c6ac5683074377fb21148020df0cf36dd0",
+        "source": "runs/t259/s2/results.xml"
+      }
+    },
+    "initial_junit_failures_retested": [
+      "tests/test_p201_runtime.py::test_simulated_cli[LIVE-B]",
+      "tests/test_p201_runtime.py::test_p23_campaign[M1]",
+      "tests/test_p201_runtime.py::test_p22_design_cycle",
+      "tests/test_p201_runtime.py::test_unknown_never_repeated[LIVE-C]",
+      "tests/test_p201_runtime.py::test_d5_cycle[True]",
+      "tests/test_p201_runtime.py::test_d5_cycle[False]",
+      "tests/test_p201_runtime.py::test_p23_campaign[M2]"
+    ],
+    "layers": "runs/t259/layers.json",
+    "layers_sha256": "e51610d268c671959af1e9809c295ee47790913c2f9b70b4a55f340deb4e1027",
+    "method": "Union of distinct passing pytest node IDs. JUnit passes or complete setup/call/teardown passes within one event log. Separate offline reruns included.",
+    "missing": [],
+    "passed": 833,
+    "receipt_map": "runs/t259/accepted.json",
+    "receipt_map_sha256": "7ca6326aaf84827bc7f9157a66071fe17ef6e7084ec970d76c5825ab48f23413"
+  },
+  "uncommitted_tree": true,
+  "version": "P25.9"
+}

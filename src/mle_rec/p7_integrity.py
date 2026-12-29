@@ -8,41 +8,7 @@ from . import sampling, scoring
 from .schemas import require, fingerprint
 from .workspace import Workspace, edit
 
-
-def extend(path, protocol, prefixes, expected=None):
-    population = set()
-    for line in path.read_text(encoding="ascii").splitlines():
-        user, positives, history = line.split("\t")
-        uid = int(user)
-        targets = list(map(int, positives.split()))
-        seen = list(map(int, history.split()))
-        items = seen + targets
-        require(uid not in population and prefixes.get(uid)==seen and targets
-                and len(set(items))==len(items) and min(items)>=1 and max(items)<=protocol["items"]
-                and protocol["items"]-len(seen)>=10, "invalid P7 prefix or targets")
-        prefixes[uid] = items
-        population.add(uid)
-    count = len(population)
-    require(count >= .95*protocol["users"] and expected in (None,count), "P7 coverage mismatch")
-    return count
-
-
-def public(task):
-    p = task.protocol
-    files = [Path(x) for x in (task.dataset_path, task.validation_path, task.confirmation_path)]
-    require([fingerprint(f) for f in files]==[p[key+"_sha256"] for key in
-            ("train","validation","confirmation")], "split drift")
-    histories = {}
-    for line in files[0].read_text(encoding="ascii").splitlines():
-        uid,*items = map(int,line.split())
-        require(uid not in histories and len(items)>=2 and len(set(items))==len(items),"train mismatch")
-        histories[uid]=items
-    require(set(histories)==set(range(p["users"])) and
-            {i for items in histories.values() for i in items}==set(range(1,p["items"]+1)),
-            "P7 vocabulary mismatch")
-    extend(files[1],p,histories,p["validation_users"])
-    extend(files[2],p,histories,p["confirmation_users"])
-    return histories
+from .experiment.recommendation.datasets.movielens import extend, public
 
 
 def sampling_task(task, *, benchmark=None):
@@ -53,11 +19,20 @@ def sampling_task(task, *, benchmark=None):
     if benchmark is not None:
         # Never accept a caller-supplied seed override. Only the exact running paired
         # assignment may substitute held-out seeds; all other anchors stay identical.
-        from . import paired_cycle, v15
+        from . import live_cycle, paired_cycle, v15
         folder, study, config, replies = benchmark
-        if v15.authorize(folder, task, study, config, replies) == paired_cycle.VERSION:
+        grant = v15.authorize(folder, task, study, config, replies)
+        if grant == paired_cycle.VERSION:
             require(task.dataset_name == "synthetic" and task.provider == "offline_reply"
                     and set(seeds).isdisjoint(paired_cycle.SEEDS), "invalid sampler validation")
+            seeds = paired_cycle.SEEDS
+        elif grant == live_cycle.VERSION:
+            arm = study["comparison"]
+            require(task.provider == "deepseek" and replies is None and config.skill_mode == "STATIC"
+                    and arm["role"] in ("A", "B") and arm["runtime"]["version"] == "p201-a"
+                    and arm["runtime"]["unit"] == "LIVE-C" and "skill_cycle" not in arm
+                    and arm["runtime"]["live"] is (task.dataset_name != "synthetic")
+                    and set(seeds).isdisjoint(paired_cycle.SEEDS), "invalid LIVE-C sampler validation")
             seeds = paired_cycle.SEEDS
     p = task.protocol
     training = dict(cfg["training"],n_users=p["users"],n_items=p["items"],train_file=task.dataset_path)
@@ -115,7 +90,17 @@ def sampling_integrity(folder, task, row, parent):
     require(path.is_relative_to(folder.resolve()/row["experiment_id"]), "foreign sampler")
     ws.verify(path,row["manifest"])
     ws.check_method(row,parent)
+    from . import ablation
     expected = ws.manifest(Path(task.source_dir))
+    if row.get("research_space") == ablation.BPR_SPACE:
+        require(row["numeric_settings"] == {k:v["editable"] for k,v in ws.structure(path).items()},
+                "BPR settings integrity")
+        if parent:
+            expected = parent["manifest"].copy()
+            change = row["change"]
+            if change["file"] == scoring.MODEL:
+                raw = (Path(parent["source"])/scoring.MODEL).read_bytes()
+                expected[scoring.MODEL] = sha256(edit(raw,change["variable"],change["value"])).hexdigest()
     expected[sampling.FILE] = sampling.sha(sampling.artifact(row["method"]))
     require(expected==row["manifest"] and not ws.git(path,"diff","--exit-code",row["git_commit"],"--",*ws.files)
             and (not parent or ws.git(path,"rev-parse",row["git_commit"]+"^")==parent["git_commit"]),

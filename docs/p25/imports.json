@@ -1,0 +1,2674 @@
+{
+  "count": 62,
+  "graphs": {
+    "all": {
+      "cycles": [
+        [
+          "ablation",
+          "actions",
+          "adapters",
+          "agent",
+          "campaign",
+          "campaign_report",
+          "context",
+          "cycle_policy",
+          "deepseek",
+          "distillation",
+          "egress",
+          "feedback",
+          "harness",
+          "learned",
+          "literature",
+          "live_budget",
+          "live_cycle",
+          "live_protocol",
+          "memory",
+          "method_evidence",
+          "observations",
+          "p20_decision",
+          "p7_integrity",
+          "paired_cycle",
+          "paper_evidence",
+          "policy",
+          "reporting",
+          "research_trace",
+          "retrieval",
+          "sources",
+          "study",
+          "study_runner",
+          "v15",
+          "verification",
+          "workspace"
+        ],
+        [
+          "mutation",
+          "schemas"
+        ]
+      ],
+      "edges": 436
+    },
+    "module": {
+      "cycles": [],
+      "edges": 283
+    }
+  },
+  "modules": {
+    "__init__": {
+      "imports": {},
+      "lines": 1
+    },
+    "ablation": {
+      "imports": {
+        "actions": {
+          "function": [
+            313
+          ]
+        },
+        "context": {
+          "function": [
+            230
+          ],
+          "module": [
+            9
+          ]
+        },
+        "egress": {
+          "function": [
+            175
+          ]
+        },
+        "live_cycle": {
+          "function": [
+            267
+          ]
+        },
+        "mutation": {
+          "module": [
+            11
+          ]
+        },
+        "sampling": {
+          "function": [
+            29,
+            34,
+            52,
+            80,
+            100,
+            124
+          ]
+        },
+        "schemas": {
+          "module": [
+            12
+          ]
+        },
+        "scoring": {
+          "module": [
+            10
+          ]
+        },
+        "skills": {
+          "module": [
+            13
+          ]
+        },
+        "sources": {
+          "module": [
+            10
+          ]
+        }
+      },
+      "lines": 383
+    },
+    "actions": {
+      "imports": {
+        "ablation": {
+          "function": [
+            184,
+            197
+          ]
+        },
+        "campaign": {
+          "module": [
+            6
+          ]
+        },
+        "context": {
+          "module": [
+            6
+          ]
+        },
+        "deepseek": {
+          "function": [
+            130
+          ]
+        },
+        "diagnostics": {
+          "module": [
+            8
+          ]
+        },
+        "learned": {
+          "function": [
+            498
+          ]
+        },
+        "literature": {
+          "module": [
+            6
+          ]
+        },
+        "live_budget": {
+          "function": [
+            233
+          ]
+        },
+        "live_cycle": {
+          "function": [
+            151,
+            351,
+            372
+          ]
+        },
+        "llm": {
+          "function": [
+            85,
+            221
+          ]
+        },
+        "memory": {
+          "module": [
+            7
+          ]
+        },
+        "mutation": {
+          "function": [
+            545
+          ]
+        },
+        "novelty": {
+          "module": [
+            9
+          ]
+        },
+        "observations": {
+          "function": [
+            362
+          ]
+        },
+        "paper_evidence": {
+          "module": [
+            6
+          ]
+        },
+        "retrieval": {
+          "module": [
+            6
+          ]
+        },
+        "schemas": {
+          "module": [
+            10
+          ]
+        },
+        "scoring": {
+          "module": [
+            6
+          ]
+        },
+        "skills": {
+          "module": [
+            11
+          ]
+        },
+        "source_http": {
+          "function": [
+            240
+          ]
+        },
+        "sources": {
+          "module": [
+            6
+          ]
+        }
+      },
+      "lines": 620
+    },
+    "adapters": {
+      "imports": {
+        "sampling": {
+          "function": [
+            83
+          ]
+        },
+        "schemas": {
+          "module": [
+            13
+          ]
+        },
+        "worker_guard": {
+          "module": [
+            12
+          ]
+        },
+        "workspace": {
+          "module": [
+            14
+          ]
+        }
+      },
+      "lines": 149
+    },
+    "agent": {
+      "imports": {
+        "ablation": {
+          "function": [
+            360
+          ]
+        },
+        "actions": {
+          "function": [
+            82,
+            148,
+            328
+          ]
+        },
+        "campaign": {
+          "function": [
+            253
+          ]
+        },
+        "context": {
+          "module": [
+            13
+          ]
+        },
+        "cycle_policy": {
+          "function": [
+            38
+          ]
+        },
+        "distillation": {
+          "function": [
+            336
+          ]
+        },
+        "learned": {
+          "function": [
+            148,
+            332
+          ]
+        },
+        "llm": {
+          "module": [
+            12
+          ]
+        },
+        "method_evidence": {
+          "function": [
+            61
+          ]
+        },
+        "mutation": {
+          "function": [
+            372,
+            379
+          ],
+          "module": [
+            16
+          ]
+        },
+        "p20_decision": {
+          "function": [
+            34
+          ]
+        },
+        "schemas": {
+          "module": [
+            17
+          ]
+        },
+        "scoring": {
+          "module": [
+            14
+          ]
+        },
+        "skills": {
+          "function": [
+            299
+          ]
+        },
+        "sources": {
+          "module": [
+            15
+          ]
+        }
+      },
+      "lines": 447
+    },
+    "architecture": {
+      "imports": {},
+      "lines": 67
+    },
+    "campaign": {
+      "imports": {
+        "ablation": {
+          "function": [
+            186
+          ]
+        },
+        "actions": {
+          "function": [
+            180,
+            307,
+            336,
+            345
+          ]
+        },
+        "agent": {
+          "module": [
+            9
+          ]
+        },
+        "embedding": {
+          "function": [
+            171
+          ]
+        },
+        "learned": {
+          "function": [
+            379
+          ]
+        },
+        "live_budget": {
+          "function": [
+            75,
+            207,
+            222,
+            253,
+            286
+          ]
+        },
+        "llm": {
+          "module": [
+            10
+          ]
+        },
+        "memory": {
+          "module": [
+            11
+          ]
+        },
+        "mutation": {
+          "module": [
+            12
+          ]
+        },
+        "retrieval": {
+          "function": [
+            111,
+            172
+          ]
+        },
+        "schemas": {
+          "module": [
+            13
+          ]
+        },
+        "skills": {
+          "module": [
+            14
+          ]
+        },
+        "sources": {
+          "function": [
+            164
+          ]
+        },
+        "storage": {
+          "function": [
+            128
+          ]
+        }
+      },
+      "lines": 448
+    },
+    "campaign_report": {
+      "imports": {
+        "campaign": {
+          "module": [
+            9
+          ]
+        },
+        "live_budget": {
+          "function": [
+            80
+          ]
+        },
+        "schemas": {
+          "module": [
+            10
+          ]
+        }
+      },
+      "lines": 90
+    },
+    "cli": {
+      "imports": {
+        "agent": {
+          "module": [
+            14
+          ]
+        },
+        "harness": {
+          "module": [
+            15
+          ]
+        },
+        "llm": {
+          "module": [
+            16
+          ]
+        },
+        "memory": {
+          "module": [
+            17
+          ]
+        },
+        "reporting": {
+          "module": [
+            18
+          ]
+        },
+        "schemas": {
+          "module": [
+            19
+          ]
+        },
+        "storage": {
+          "module": [
+            20
+          ]
+        },
+        "study": {
+          "module": [
+            21
+          ]
+        }
+      },
+      "lines": 157
+    },
+    "comparison": {
+      "imports": {
+        "schemas": {
+          "module": [
+            4
+          ]
+        }
+      },
+      "lines": 62
+    },
+    "context": {
+      "imports": {
+        "ablation": {
+          "function": [
+            158,
+            339
+          ]
+        },
+        "diagnostics": {
+          "module": [
+            10
+          ]
+        },
+        "egress": {
+          "function": [
+            385
+          ]
+        },
+        "method_evidence": {
+          "function": [
+            330
+          ]
+        },
+        "mutation": {
+          "module": [
+            8
+          ]
+        },
+        "paper_evidence": {
+          "module": [
+            9
+          ]
+        },
+        "sampling": {
+          "module": [
+            9
+          ]
+        },
+        "schemas": {
+          "module": [
+            7
+          ]
+        },
+        "scoring": {
+          "module": [
+            9
+          ]
+        },
+        "skills": {
+          "function": [
+            464
+          ]
+        }
+      },
+      "lines": 507
+    },
+    "cycle_policy": {
+      "imports": {
+        "actions": {
+          "module": [
+            4
+          ]
+        },
+        "campaign": {
+          "module": [
+            5
+          ]
+        },
+        "diagnostics": {
+          "module": [
+            6
+          ]
+        },
+        "learned": {
+          "module": [
+            4
+          ]
+        },
+        "paired_cycle": {
+          "module": [
+            4
+          ]
+        },
+        "retrieval": {
+          "module": [
+            4
+          ]
+        },
+        "sampling": {
+          "module": [
+            4
+          ]
+        },
+        "schemas": {
+          "module": [
+            7
+          ]
+        },
+        "skills": {
+          "module": [
+            8
+          ]
+        },
+        "v15": {
+          "function": [
+            14
+          ]
+        }
+      },
+      "lines": 115
+    },
+    "cycle_snapshot": {
+      "imports": {
+        "campaign": {
+          "module": [
+            11
+          ]
+        },
+        "harness": {
+          "module": [
+            12
+          ]
+        },
+        "learned": {
+          "module": [
+            10
+          ]
+        },
+        "memory": {
+          "module": [
+            13
+          ]
+        },
+        "paired_cycle": {
+          "module": [
+            10
+          ]
+        },
+        "sampling": {
+          "module": [
+            10
+          ]
+        },
+        "schemas": {
+          "module": [
+            14
+          ]
+        },
+        "skills": {
+          "module": [
+            15
+          ]
+        },
+        "study": {
+          "module": [
+            10
+          ]
+        },
+        "study_runner": {
+          "module": [
+            10
+          ]
+        },
+        "v15": {
+          "module": [
+            10
+          ]
+        }
+      },
+      "lines": 149
+    },
+    "deepseek": {
+      "imports": {
+        "ablation": {
+          "module": [
+            13
+          ]
+        },
+        "actions": {
+          "module": [
+            13
+          ]
+        },
+        "agent": {
+          "module": [
+            14
+          ]
+        },
+        "context": {
+          "module": [
+            13
+          ]
+        },
+        "egress": {
+          "module": [
+            13
+          ]
+        },
+        "learned": {
+          "module": [
+            13
+          ]
+        },
+        "paper_evidence": {
+          "function": [
+            428
+          ]
+        },
+        "sampling": {
+          "module": [
+            13
+          ]
+        },
+        "schemas": {
+          "module": [
+            15
+          ]
+        },
+        "scoring": {
+          "module": [
+            13
+          ]
+        },
+        "skills": {
+          "module": [
+            16
+          ]
+        }
+      },
+      "lines": 1025
+    },
+    "diagnostics": {
+      "imports": {},
+      "lines": 347
+    },
+    "distillation": {
+      "imports": {
+        "campaign": {
+          "module": [
+            4
+          ]
+        },
+        "learned": {
+          "function": [
+            42
+          ]
+        },
+        "memory": {
+          "module": [
+            5
+          ]
+        },
+        "schemas": {
+          "module": [
+            6
+          ]
+        },
+        "skills": {
+          "module": [
+            7
+          ]
+        }
+      },
+      "lines": 119
+    },
+    "egress": {
+      "imports": {
+        "ablation": {
+          "module": [
+            6
+          ]
+        },
+        "actions": {
+          "function": [
+            633
+          ]
+        },
+        "context": {
+          "module": [
+            6
+          ]
+        },
+        "diagnostics": {
+          "module": [
+            7
+          ]
+        },
+        "learned": {
+          "function": [
+            476
+          ]
+        },
+        "live_cycle": {
+          "function": [
+            329,
+            444
+          ]
+        },
+        "live_protocol": {
+          "function": [
+            768
+          ]
+        },
+        "paper_evidence": {
+          "function": [
+            513
+          ]
+        },
+        "sampling": {
+          "module": [
+            6
+          ]
+        },
+        "schemas": {
+          "module": [
+            8
+          ]
+        },
+        "scoring": {
+          "module": [
+            6
+          ]
+        },
+        "skills": {
+          "module": [
+            9
+          ]
+        },
+        "source_http": {
+          "function": [
+            513
+          ]
+        },
+        "sources": {
+          "function": [
+            513
+          ]
+        }
+      },
+      "lines": 901
+    },
+    "embedding": {
+      "imports": {
+        "schemas": {
+          "module": [
+            8
+          ]
+        },
+        "skills": {
+          "module": [
+            9
+          ]
+        }
+      },
+      "lines": 129
+    },
+    "execution": {
+      "imports": {
+        "worker_guard": {
+          "module": [
+            16,
+            20
+          ]
+        }
+      },
+      "lines": 159
+    },
+    "feedback": {
+      "imports": {
+        "schemas": {
+          "module": [
+            4
+          ]
+        },
+        "verification": {
+          "module": [
+            5
+          ]
+        }
+      },
+      "lines": 61
+    },
+    "guard": {
+      "imports": {
+        "worker": {
+          "function": [
+            69
+          ]
+        }
+      },
+      "lines": 79
+    },
+    "harness": {
+      "imports": {
+        "ablation": {
+          "function": [
+            105,
+            530,
+            557,
+            606,
+            758
+          ]
+        },
+        "actions": {
+          "module": [
+            32
+          ]
+        },
+        "adapters": {
+          "module": [
+            18
+          ]
+        },
+        "agent": {
+          "function": [
+            102
+          ],
+          "module": [
+            19
+          ]
+        },
+        "campaign": {
+          "module": [
+            17
+          ]
+        },
+        "comparison": {
+          "module": [
+            20
+          ]
+        },
+        "context": {
+          "function": [
+            763
+          ],
+          "module": [
+            21
+          ]
+        },
+        "deepseek": {
+          "function": [
+            67,
+            95,
+            207
+          ]
+        },
+        "diagnostics": {
+          "module": [
+            22
+          ]
+        },
+        "distillation": {
+          "module": [
+            17
+          ]
+        },
+        "egress": {
+          "function": [
+            868
+          ]
+        },
+        "feedback": {
+          "module": [
+            17
+          ]
+        },
+        "learned": {
+          "function": [
+            118,
+            125,
+            193,
+            725
+          ]
+        },
+        "literature": {
+          "module": [
+            32
+          ]
+        },
+        "live_budget": {
+          "function": [
+            67,
+            207
+          ]
+        },
+        "live_cycle": {
+          "function": [
+            140,
+            1085
+          ]
+        },
+        "live_protocol": {
+          "function": [
+            56,
+            290,
+            409,
+            422,
+            448,
+            685
+          ]
+        },
+        "llm": {
+          "module": [
+            25
+          ]
+        },
+        "memory": {
+          "module": [
+            26
+          ]
+        },
+        "mutation": {
+          "module": [
+            24
+          ]
+        },
+        "novelty": {
+          "module": [
+            23
+          ]
+        },
+        "observations": {
+          "function": [
+            294,
+            391,
+            404,
+            956
+          ]
+        },
+        "p7_integrity": {
+          "function": [
+            929
+          ]
+        },
+        "paired_cycle": {
+          "function": [
+            146
+          ]
+        },
+        "policy": {
+          "module": [
+            27
+          ]
+        },
+        "reporting": {
+          "module": [
+            28
+          ]
+        },
+        "research_trace": {
+          "function": [
+            193,
+            725
+          ]
+        },
+        "retrieval": {
+          "module": [
+            32
+          ]
+        },
+        "sampling": {
+          "module": [
+            32
+          ]
+        },
+        "sandbox": {
+          "function": [
+            972
+          ]
+        },
+        "schemas": {
+          "module": [
+            29
+          ]
+        },
+        "scoring": {
+          "module": [
+            32
+          ]
+        },
+        "skills": {
+          "function": [
+            155,
+            1042
+          ]
+        },
+        "source_http": {
+          "module": [
+            32
+          ]
+        },
+        "sources": {
+          "module": [
+            32
+          ]
+        },
+        "storage": {
+          "module": [
+            30
+          ]
+        },
+        "study_runner": {
+          "function": [
+            140,
+            146,
+            1041
+          ]
+        },
+        "v15": {
+          "function": [
+            933
+          ]
+        },
+        "verification": {
+          "module": [
+            17
+          ]
+        },
+        "worker_guard": {
+          "function": [
+            341
+          ]
+        },
+        "workspace": {
+          "module": [
+            31
+          ]
+        }
+      },
+      "lines": 1131
+    },
+    "heldout": {
+      "imports": {
+        "execution": {
+          "module": [
+            12
+          ]
+        },
+        "schemas": {
+          "module": [
+            13
+          ]
+        },
+        "skills": {
+          "module": [
+            14
+          ]
+        },
+        "study_runner": {
+          "module": [
+            15
+          ]
+        }
+      },
+      "lines": 84
+    },
+    "learned": {
+      "imports": {
+        "ablation": {
+          "function": [
+            110
+          ]
+        },
+        "campaign": {
+          "module": [
+            6
+          ]
+        },
+        "memory": {
+          "module": [
+            7
+          ]
+        },
+        "research_trace": {
+          "function": [
+            241
+          ]
+        },
+        "schemas": {
+          "module": [
+            8
+          ]
+        },
+        "skills": {
+          "module": [
+            9
+          ]
+        }
+      },
+      "lines": 314
+    },
+    "literature": {
+      "imports": {
+        "actions": {
+          "function": [
+            25,
+            58
+          ]
+        },
+        "campaign": {
+          "module": [
+            6
+          ]
+        },
+        "method_evidence": {
+          "function": [
+            207
+          ]
+        },
+        "paper_evidence": {
+          "function": [
+            204
+          ]
+        },
+        "schemas": {
+          "module": [
+            7
+          ]
+        },
+        "skills": {
+          "module": [
+            8
+          ]
+        },
+        "source_http": {
+          "module": [
+            6
+          ]
+        },
+        "sources": {
+          "module": [
+            6
+          ]
+        }
+      },
+      "lines": 213
+    },
+    "live_budget": {
+      "imports": {
+        "campaign": {
+          "module": [
+            15
+          ]
+        },
+        "schemas": {
+          "module": [
+            16
+          ]
+        },
+        "skills": {
+          "module": [
+            17
+          ]
+        }
+      },
+      "lines": 420
+    },
+    "live_cycle": {
+      "imports": {
+        "ablation": {
+          "module": [
+            11
+          ]
+        },
+        "actions": {
+          "module": [
+            11
+          ]
+        },
+        "agent": {
+          "function": [
+            541
+          ]
+        },
+        "context": {
+          "function": [
+            84,
+            201,
+            540
+          ]
+        },
+        "deepseek": {
+          "function": [
+            415,
+            455,
+            512
+          ]
+        },
+        "diagnostics": {
+          "module": [
+            13
+          ]
+        },
+        "egress": {
+          "function": [
+            262,
+            415
+          ]
+        },
+        "learned": {
+          "module": [
+            11
+          ]
+        },
+        "live_budget": {
+          "module": [
+            11
+          ]
+        },
+        "memory": {
+          "function": [
+            242
+          ],
+          "module": [
+            14
+          ]
+        },
+        "paired_cycle": {
+          "module": [
+            11
+          ]
+        },
+        "research_trace": {
+          "module": [
+            11
+          ]
+        },
+        "retrieval": {
+          "function": [
+            100
+          ],
+          "module": [
+            15
+          ]
+        },
+        "sampling": {
+          "module": [
+            11
+          ]
+        },
+        "schemas": {
+          "module": [
+            16
+          ]
+        },
+        "skills": {
+          "module": [
+            17
+          ]
+        },
+        "storage": {
+          "module": [
+            18
+          ]
+        },
+        "study_runner": {
+          "module": [
+            12
+          ]
+        },
+        "v15": {
+          "function": [
+            564
+          ]
+        },
+        "workspace": {
+          "module": [
+            19
+          ]
+        }
+      },
+      "lines": 715
+    },
+    "live_protocol": {
+      "imports": {
+        "ablation": {
+          "function": [
+            80
+          ],
+          "module": [
+            8
+          ]
+        },
+        "actions": {
+          "module": [
+            7
+          ]
+        },
+        "campaign": {
+          "function": [
+            260
+          ],
+          "module": [
+            9
+          ]
+        },
+        "deepseek": {
+          "function": [
+            30,
+            179
+          ]
+        },
+        "diagnostics": {
+          "module": [
+            10
+          ]
+        },
+        "embedding": {
+          "module": [
+            11
+          ]
+        },
+        "live_budget": {
+          "function": [
+            30,
+            173,
+            275
+          ]
+        },
+        "live_cycle": {
+          "function": [
+            84,
+            292,
+            296
+          ]
+        },
+        "memory": {
+          "function": [
+            231
+          ]
+        },
+        "novelty": {
+          "function": [
+            443
+          ]
+        },
+        "paper_evidence": {
+          "function": [
+            90,
+            160
+          ]
+        },
+        "policy": {
+          "function": [
+            322,
+            348
+          ]
+        },
+        "research_trace": {
+          "function": [
+            286
+          ]
+        },
+        "retrieval": {
+          "module": [
+            7
+          ]
+        },
+        "sampling": {
+          "module": [
+            7
+          ]
+        },
+        "schemas": {
+          "function": [
+            309
+          ],
+          "module": [
+            12
+          ]
+        },
+        "scoring": {
+          "module": [
+            7
+          ]
+        },
+        "skills": {
+          "module": [
+            13
+          ]
+        },
+        "sources": {
+          "module": [
+            7
+          ]
+        },
+        "storage": {
+          "function": [
+            247
+          ]
+        },
+        "study_runner": {
+          "module": [
+            14
+          ]
+        },
+        "v15": {
+          "function": [
+            30,
+            99
+          ]
+        },
+        "verification": {
+          "function": [
+            308,
+            321,
+            347,
+            369,
+            442
+          ]
+        },
+        "workspace": {
+          "function": [
+            203
+          ]
+        }
+      },
+      "lines": 469
+    },
+    "llm": {
+      "imports": {
+        "schemas": {
+          "module": [
+            10
+          ]
+        }
+      },
+      "lines": 92
+    },
+    "memory": {
+      "imports": {
+        "agent": {
+          "module": [
+            12
+          ]
+        },
+        "distillation": {
+          "function": [
+            167
+          ]
+        },
+        "learned": {
+          "function": [
+            169
+          ]
+        },
+        "research_trace": {
+          "function": [
+            175
+          ]
+        },
+        "retrieval": {
+          "function": [
+            278
+          ]
+        },
+        "schemas": {
+          "module": [
+            13
+          ]
+        },
+        "skills": {
+          "module": [
+            14
+          ]
+        }
+      },
+      "lines": 345
+    },
+    "method_evidence": {
+      "imports": {
+        "actions": {
+          "function": [
+            177
+          ]
+        },
+        "literature": {
+          "module": [
+            6
+          ]
+        },
+        "paper_evidence": {
+          "module": [
+            6
+          ]
+        },
+        "sampling": {
+          "module": [
+            6
+          ]
+        },
+        "schemas": {
+          "module": [
+            7
+          ]
+        },
+        "skills": {
+          "module": [
+            8
+          ]
+        },
+        "sources": {
+          "module": [
+            6
+          ]
+        }
+      },
+      "lines": 231
+    },
+    "mutation": {
+      "imports": {
+        "sampling": {
+          "module": [
+            10
+          ]
+        },
+        "schemas": {
+          "module": [
+            9
+          ]
+        },
+        "scoring": {
+          "module": [
+            10
+          ]
+        }
+      },
+      "lines": 222
+    },
+    "novelty": {
+      "imports": {
+        "schemas": {
+          "module": [
+            3
+          ]
+        }
+      },
+      "lines": 36
+    },
+    "observations": {
+      "imports": {
+        "comparison": {
+          "module": [
+            5
+          ]
+        },
+        "diagnostics": {
+          "module": [
+            7
+          ]
+        },
+        "literature": {
+          "function": [
+            31
+          ]
+        },
+        "sampling": {
+          "module": [
+            6
+          ]
+        },
+        "schemas": {
+          "module": [
+            8
+          ]
+        },
+        "skills": {
+          "module": [
+            9
+          ]
+        }
+      },
+      "lines": 186
+    },
+    "p20_decision": {
+      "imports": {
+        "method_evidence": {
+          "module": [
+            2
+          ]
+        },
+        "research_trace": {
+          "module": [
+            3
+          ]
+        },
+        "schemas": {
+          "module": [
+            4
+          ]
+        }
+      },
+      "lines": 124
+    },
+    "p7_integrity": {
+      "imports": {
+        "ablation": {
+          "function": [
+            127
+          ]
+        },
+        "live_cycle": {
+          "function": [
+            56
+          ]
+        },
+        "paired_cycle": {
+          "function": [
+            56
+          ]
+        },
+        "sampling": {
+          "module": [
+            7
+          ]
+        },
+        "schemas": {
+          "module": [
+            8
+          ]
+        },
+        "scoring": {
+          "module": [
+            7
+          ]
+        },
+        "v15": {
+          "function": [
+            56
+          ]
+        },
+        "workspace": {
+          "module": [
+            9
+          ]
+        }
+      },
+      "lines": 196
+    },
+    "paired_cycle": {
+      "imports": {
+        "actions": {
+          "module": [
+            15
+          ]
+        },
+        "adapters": {
+          "module": [
+            17
+          ]
+        },
+        "agent": {
+          "module": [
+            18
+          ]
+        },
+        "campaign": {
+          "module": [
+            15
+          ]
+        },
+        "cycle_policy": {
+          "function": [
+            120
+          ]
+        },
+        "embedding": {
+          "function": [
+            542
+          ]
+        },
+        "harness": {
+          "module": [
+            19
+          ]
+        },
+        "learned": {
+          "module": [
+            15
+          ]
+        },
+        "live_budget": {
+          "function": [
+            647
+          ]
+        },
+        "live_cycle": {
+          "function": [
+            372,
+            440,
+            466,
+            509
+          ]
+        },
+        "live_protocol": {
+          "function": [
+            444
+          ]
+        },
+        "memory": {
+          "module": [
+            20
+          ]
+        },
+        "observations": {
+          "module": [
+            15
+          ]
+        },
+        "p7_integrity": {
+          "module": [
+            15
+          ]
+        },
+        "policy": {
+          "module": [
+            21
+          ]
+        },
+        "research_trace": {
+          "function": [
+            306
+          ]
+        },
+        "retrieval": {
+          "function": [
+            543
+          ]
+        },
+        "schemas": {
+          "module": [
+            22
+          ]
+        },
+        "skills": {
+          "module": [
+            23
+          ]
+        },
+        "storage": {
+          "module": [
+            24
+          ]
+        },
+        "study": {
+          "module": [
+            15
+          ]
+        },
+        "study_runner": {
+          "module": [
+            15
+          ]
+        },
+        "v15": {
+          "function": [
+            159
+          ]
+        },
+        "verification": {
+          "module": [
+            16
+          ]
+        },
+        "workspace": {
+          "module": [
+            25
+          ]
+        }
+      },
+      "lines": 691
+    },
+    "paper_evidence": {
+      "imports": {
+        "method_evidence": {
+          "function": [
+            318,
+            375
+          ]
+        },
+        "sampling": {
+          "module": [
+            9
+          ]
+        },
+        "schemas": {
+          "module": [
+            10
+          ]
+        },
+        "skills": {
+          "module": [
+            11
+          ]
+        },
+        "source_http": {
+          "module": [
+            9
+          ]
+        },
+        "sources": {
+          "module": [
+            9
+          ]
+        }
+      },
+      "lines": 377
+    },
+    "policy": {
+      "imports": {
+        "campaign": {
+          "function": [
+            16
+          ]
+        },
+        "schemas": {
+          "module": [
+            5
+          ]
+        }
+      },
+      "lines": 74
+    },
+    "prediction": {
+      "imports": {
+        "architecture": {
+          "function": [
+            9
+          ]
+        }
+      },
+      "lines": 22
+    },
+    "probe": {
+      "imports": {
+        "architecture": {
+          "function": [
+            63
+          ]
+        }
+      },
+      "lines": 200
+    },
+    "reporting": {
+      "imports": {
+        "campaign_report": {
+          "function": [
+            68
+          ]
+        },
+        "schemas": {
+          "module": [
+            3
+          ]
+        }
+      },
+      "lines": 71
+    },
+    "research_trace": {
+      "imports": {
+        "ablation": {
+          "module": [
+            7
+          ]
+        },
+        "actions": {
+          "function": [
+            190
+          ]
+        },
+        "campaign": {
+          "function": [
+            190
+          ]
+        },
+        "context": {
+          "function": [
+            179,
+            208,
+            330
+          ]
+        },
+        "deepseek": {
+          "function": [
+            227
+          ]
+        },
+        "egress": {
+          "function": [
+            227
+          ]
+        },
+        "learned": {
+          "function": [
+            76,
+            169,
+            190
+          ]
+        },
+        "live_cycle": {
+          "function": [
+            326
+          ]
+        },
+        "memory": {
+          "module": [
+            8
+          ]
+        },
+        "p20_decision": {
+          "function": [
+            163
+          ]
+        },
+        "retrieval": {
+          "module": [
+            9
+          ]
+        },
+        "sampling": {
+          "module": [
+            7
+          ]
+        },
+        "schemas": {
+          "module": [
+            10
+          ]
+        },
+        "skills": {
+          "module": [
+            11
+          ]
+        },
+        "storage": {
+          "module": [
+            12
+          ]
+        }
+      },
+      "lines": 383
+    },
+    "retrieval": {
+      "imports": {
+        "ablation": {
+          "function": [
+            292
+          ]
+        },
+        "embedding": {
+          "module": [
+            9
+          ]
+        },
+        "memory": {
+          "function": [
+            156,
+            230,
+            257
+          ]
+        },
+        "schemas": {
+          "module": [
+            10
+          ]
+        },
+        "skills": {
+          "module": [
+            11
+          ]
+        }
+      },
+      "lines": 329
+    },
+    "sampling": {
+      "imports": {
+        "scoring": {
+          "function": [
+            46
+          ]
+        }
+      },
+      "lines": 209
+    },
+    "sandbox": {
+      "imports": {},
+      "lines": 119
+    },
+    "schemas": {
+      "imports": {
+        "mutation": {
+          "function": [
+            112
+          ]
+        },
+        "sampling": {
+          "function": [
+            130
+          ]
+        },
+        "scoring": {
+          "function": [
+            130
+          ]
+        }
+      },
+      "lines": 203
+    },
+    "scoring": {
+      "imports": {},
+      "lines": 169
+    },
+    "skills": {
+      "imports": {
+        "schemas": {
+          "module": [
+            9
+          ]
+        }
+      },
+      "lines": 210
+    },
+    "source_http": {
+      "imports": {
+        "schemas": {
+          "module": [
+            15
+          ]
+        },
+        "skills": {
+          "module": [
+            16
+          ]
+        }
+      },
+      "lines": 273
+    },
+    "sources": {
+      "imports": {
+        "paper_evidence": {
+          "function": [
+            148
+          ]
+        },
+        "schemas": {
+          "module": [
+            7
+          ]
+        },
+        "skills": {
+          "module": [
+            8
+          ]
+        },
+        "source_http": {
+          "module": [
+            6
+          ]
+        }
+      },
+      "lines": 280
+    },
+    "statistical_analysis": {
+      "imports": {
+        "schemas": {
+          "module": [
+            10
+          ]
+        },
+        "skills": {
+          "module": [
+            11
+          ]
+        },
+        "study_runner": {
+          "module": [
+            12
+          ]
+        }
+      },
+      "lines": 206
+    },
+    "storage": {
+      "imports": {
+        "schemas": {
+          "module": [
+            10
+          ]
+        }
+      },
+      "lines": 92
+    },
+    "study": {
+      "imports": {
+        "campaign": {
+          "function": [
+            126
+          ]
+        },
+        "harness": {
+          "module": [
+            11
+          ]
+        },
+        "memory": {
+          "module": [
+            12
+          ]
+        },
+        "schemas": {
+          "module": [
+            13
+          ]
+        },
+        "skills": {
+          "module": [
+            14
+          ]
+        },
+        "storage": {
+          "module": [
+            15
+          ]
+        },
+        "study_runner": {
+          "function": [
+            129
+          ]
+        },
+        "workspace": {
+          "module": [
+            16
+          ]
+        }
+      },
+      "lines": 184
+    },
+    "study_runner": {
+      "imports": {
+        "ablation": {
+          "module": [
+            16
+          ]
+        },
+        "campaign": {
+          "module": [
+            17
+          ]
+        },
+        "harness": {
+          "module": [
+            18
+          ]
+        },
+        "live_cycle": {
+          "function": [
+            192
+          ]
+        },
+        "llm": {
+          "module": [
+            19
+          ]
+        },
+        "memory": {
+          "module": [
+            20
+          ]
+        },
+        "mutation": {
+          "module": [
+            21
+          ]
+        },
+        "paired_cycle": {
+          "function": [
+            198
+          ]
+        },
+        "retrieval": {
+          "function": [
+            88
+          ]
+        },
+        "schemas": {
+          "module": [
+            22
+          ]
+        },
+        "skills": {
+          "module": [
+            23
+          ]
+        },
+        "sources": {
+          "function": [
+            83
+          ]
+        },
+        "storage": {
+          "module": [
+            24
+          ]
+        },
+        "study": {
+          "module": [
+            25
+          ]
+        },
+        "v15": {
+          "function": [
+            164,
+            240,
+            297
+          ]
+        },
+        "workspace": {
+          "function": [
+            49
+          ]
+        }
+      },
+      "lines": 315
+    },
+    "supervisor": {
+      "imports": {
+        "worker_guard": {
+          "module": [
+            15,
+            19
+          ]
+        }
+      },
+      "lines": 97
+    },
+    "v15": {
+      "imports": {
+        "ablation": {
+          "module": [
+            9
+          ]
+        },
+        "actions": {
+          "module": [
+            8
+          ]
+        },
+        "campaign": {
+          "function": [
+            125,
+            399
+          ],
+          "module": [
+            10
+          ]
+        },
+        "cycle_policy": {
+          "function": [
+            278,
+            605
+          ]
+        },
+        "deepseek": {
+          "function": [
+            465
+          ]
+        },
+        "diagnostics": {
+          "module": [
+            11
+          ]
+        },
+        "embedding": {
+          "module": [
+            13
+          ]
+        },
+        "harness": {
+          "module": [
+            14
+          ]
+        },
+        "learned": {
+          "function": [
+            505
+          ]
+        },
+        "live_cycle": {
+          "function": [
+            430
+          ]
+        },
+        "live_protocol": {
+          "function": [
+            117,
+            240,
+            329,
+            461,
+            480,
+            525
+          ]
+        },
+        "llm": {
+          "module": [
+            15
+          ]
+        },
+        "memory": {
+          "module": [
+            16
+          ]
+        },
+        "method_evidence": {
+          "module": [
+            12
+          ]
+        },
+        "observations": {
+          "function": [
+            550
+          ]
+        },
+        "p20_decision": {
+          "function": [
+            133,
+            275
+          ]
+        },
+        "p7_integrity": {
+          "function": [
+            553
+          ],
+          "module": [
+            17
+          ]
+        },
+        "paired_cycle": {
+          "function": [
+            141,
+            335,
+            437,
+            604
+          ]
+        },
+        "paper_evidence": {
+          "function": [
+            557
+          ]
+        },
+        "policy": {
+          "function": [
+            517
+          ]
+        },
+        "research_trace": {
+          "function": [
+            598
+          ]
+        },
+        "retrieval": {
+          "module": [
+            8
+          ]
+        },
+        "sampling": {
+          "module": [
+            8
+          ]
+        },
+        "schemas": {
+          "module": [
+            18
+          ]
+        },
+        "scoring": {
+          "module": [
+            8
+          ]
+        },
+        "skills": {
+          "module": [
+            19
+          ]
+        },
+        "sources": {
+          "module": [
+            8
+          ]
+        },
+        "storage": {
+          "function": [
+            519
+          ]
+        },
+        "study": {
+          "function": [
+            79
+          ]
+        },
+        "study_runner": {
+          "module": [
+            8,
+            20
+          ]
+        },
+        "verification": {
+          "function": [
+            518
+          ]
+        },
+        "workspace": {
+          "module": [
+            21
+          ]
+        }
+      },
+      "lines": 617
+    },
+    "v15_report": {
+      "imports": {
+        "learned": {
+          "function": [
+            18,
+            125
+          ]
+        },
+        "live_budget": {
+          "function": [
+            160
+          ]
+        },
+        "live_cycle": {
+          "function": [
+            174
+          ]
+        },
+        "method_evidence": {
+          "function": [
+            152
+          ]
+        },
+        "research_trace": {
+          "function": [
+            77,
+            155,
+            160
+          ]
+        },
+        "schemas": {
+          "module": [
+            6
+          ]
+        },
+        "skills": {
+          "module": [
+            7
+          ]
+        },
+        "statistical_analysis": {
+          "module": [
+            8
+          ]
+        },
+        "study_runner": {
+          "function": [
+            175
+          ],
+          "module": [
+            9
+          ]
+        },
+        "v15": {
+          "function": [
+            176
+          ],
+          "module": [
+            10
+          ]
+        }
+      },
+      "lines": 215
+    },
+    "verification": {
+      "imports": {
+        "mutation": {
+          "module": [
+            12
+          ]
+        },
+        "sampling": {
+          "function": [
+            114
+          ]
+        },
+        "schemas": {
+          "module": [
+            10
+          ]
+        },
+        "scoring": {
+          "module": [
+            13
+          ]
+        },
+        "workspace": {
+          "module": [
+            11
+          ]
+        }
+      },
+      "lines": 273
+    },
+    "worker": {
+      "imports": {
+        "prediction": {
+          "function": [
+            179
+          ]
+        },
+        "worker_guard": {
+          "module": [
+            13
+          ]
+        }
+      },
+      "lines": 237
+    },
+    "worker_guard": {
+      "imports": {},
+      "lines": 79
+    },
+    "workspace": {
+      "imports": {
+        "ablation": {
+          "function": [
+            161
+          ]
+        },
+        "mutation": {
+          "module": [
+            12
+          ]
+        },
+        "sampling": {
+          "module": [
+            13
+          ]
+        },
+        "schemas": {
+          "module": [
+            11
+          ]
+        },
+        "scoring": {
+          "module": [
+            13
+          ]
+        }
+      },
+      "lines": 209
+    }
+  },
+  "pin": "0392384ea6bd3832b3e3dc9485bc068b46e8823f7217a54a15635b6b3bcdabba"
+}

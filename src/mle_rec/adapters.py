@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 from typing import Protocol
 
+from . import worker_guard
 from .schemas import Record, TaskSpec, dump, fingerprint, number, require, write
 from .workspace import Workspace
 
@@ -76,20 +77,10 @@ class PyTorchAdapter:
                        source=record["source"], config=self.task.training_config,
                        adapter=self.task.adapter, entry=self.task.train_entrypoint,
                        checkpoint=str(checkpoint or directory / "weights.pt"))
-        if self.workspace.sampling:
-            from . import sampling
-            request["sampling"] = sampling.binding(record, job["seed"])
-            if job["stage"] in ("train","verify"):
-                request["prefix_sha256"] = self.task.protocol["train_sha256"]
-        if self.workspace.generated:
-            request["binding"] = dict(manifest=record["manifest"], commit=record["git_commit"],
-                                      score_sha256=record["score_sha256"],
-                                      protocol=record["protocol_hash"], seed=job["seed"])
-            if job["stage"] == "verify" and record.get("parent_score_sha256") not in (
-                    None, record["score_sha256"]):
-                request["parent_spec"] = record["parent_score_spec"]
-        if self.task.collect_diagnostics and self.task.adapter == "torch" and job["stage"] in ("train", "evaluate"):
-            request["diagnostic_groups"] = str(self.workspace.root / "dataset_groups.json")
+        if "deadline" in job:
+            request["deadline"] = job["deadline"]
+        from .experiment.jobs import bind
+        bind(request, self.task, self.workspace, job, record, checkpoint)
         if self.workspace.policy.level != "L0":
             request.update(architecture=True, reference=record["iteration"] == 0,
                            backend=self.workspace.policy.backend,
@@ -104,25 +95,16 @@ class PyTorchAdapter:
                     continue
                 file, _, name = key.partition(":")
                 request["bindings"].append([attr, structure[file]["editable"][name]])
-        if checkpoint:
-            request.update(entry=self.task.evaluation_entrypoint, protocol=self.task.protocol,
-                           validation_path=(self.task.confirmation_path if job["stage"] == "confirm"
-                                            else self.task.validation_path))
-            if job["stage"]=="confirm" and "confirmation_users" in self.task.protocol:
-                request["protocol"]=dict(self.task.protocol,validation_users=self.task.protocol["confirmation_users"])
-        elif job["stage"] == "train":
-            request["dataset_path"] = self.task.dataset_path
         path = directory / "request.json"
         if path.exists():
             require(path.read_text(encoding="utf-8") == dump(request), "job spec changed")
         else:
             write(path, dump(request))
-        keep = {"PATH", "SYSTEMROOT", "SYSTEMDRIVE", "WINDIR", "COMSPEC", "TEMP", "TMP",
-                "XDG_RUNTIME_DIR", "DBUS_SESSION_BUS_ADDRESS",
-                "HOME", "USERPROFILE", "CUDA_VISIBLE_DEVICES", "CUDA_PATH", "LOCALAPPDATA"}
-        env = {k: v for k, v in os.environ.items() if k.upper() in keep}
+        env = worker_guard.environment(directory, request["config"])
         flags = subprocess.CREATE_NEW_PROCESS_GROUP if os.name == "nt" else 0
-        subprocess.run([sys.executable, "-I", "-B", str(Path(__file__).with_name("supervisor.py"))],
+        subprocess.run([sys.executable, "-I", "-B", "-S", str(Path(__file__).with_name("supervisor.py"))],
+                       stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                       close_fds=True,
                        cwd=directory, env=env, check=True, timeout=job["limit"] + 30,
                        creationflags=flags, start_new_session=os.name != "nt")
         return json.loads((directory / "receipt.json").read_text(encoding="utf-8"))

@@ -34,18 +34,70 @@ def source_hash():
     return sha(Path(__file__).read_bytes())
 
 
+# Optional P22 fields share one immutable method artifact across all jobs.
+# Defaults have exactly the original P7 bytes. No string is executed.
+DESIGNS = ("score", "REGULARIZATION", "LOSS")
+REG = dict(kind="none", weight=0.0)
+LOSS = dict(kind="softplus", margin=0.0)
+
+
+def scores():
+    if __package__:
+        from . import scoring
+        return scoring
+    # Standalone worker, load only the pinned sibling.
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("score_ops", Path(__file__).with_name("scoring.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def default(key):
+    return scores().DOT["tree"] if key == "score" else REG if key == "REGULARIZATION" else LOSS
+
+
+def design(key, raw):
+    check(key in DESIGNS, "unknown design")
+    if key == "score":
+        module = scores()
+        return module.normalize(dict(version=module.VERSION, tree=raw))[0]["tree"]
+    if key == "REGULARIZATION":
+        check(type(raw) is dict and set(raw) == set(REG), "regularization fields")
+        kind, w = raw["kind"], raw["weight"]
+        check(type(w) in (int, float) and ((kind == "none" and w == 0)
+              or (kind in ("l1", "l2") and 1e-6 <= w <= 0.1)), "regularization domain")
+        return dict(kind=kind, weight=float(w))
+    check(type(raw) is dict and set(raw) == set(LOSS), "loss fields")
+    kind, m = raw["kind"], raw["margin"]
+    check(type(m) in (int, float) and (m == 0 and kind == "softplus" or
+          0.01 <= m <= 2 and kind in ("softplus", "hinge", "squared_hinge")), "loss domain")
+    return dict(kind=kind, margin=float(m))
+
+
+def score_spec(method):
+    module = scores()
+    return dict(version=module.VERSION, tree=method.get("score", module.DOT["tree"]))
+
+
 def normalize(spec):
-    check(isinstance(spec, dict) and set(spec)==set(DEFAULT) and spec["version"]==VERSION)
+    check(isinstance(spec, dict) and set(DEFAULT) <= set(spec) <= set(DEFAULT).union(DESIGNS) and spec["version"]==VERSION)
     value = spec["exponent"]
     check(type(value) in (int, float) and value in DOMAIN)
-    return dict(version=VERSION, exponent=DOMAIN[DOMAIN.index(value)])
+    result = dict(version=VERSION, exponent=DOMAIN[DOMAIN.index(value)])
+    for key in DESIGNS:
+        if key in spec:
+            obj = design(key, spec[key])
+            if obj != default(key):
+                result[key] = obj
+    return result
 
 
 def change_for(change, parent):
     check(isinstance(change, dict) and set(change)=={"file","variable","value"}
           and change["file"]==FILE and change["variable"]==VARIABLE, "forbidden sampler edit")
     spec = normalize(dict(version=VERSION, exponent=change["value"]))
-    check(spec != normalize(parent), "unchanged sampler")
+    check(spec["exponent"] != normalize(parent)["exponent"], "unchanged sampler")
     return dict(file=FILE, variable=VARIABLE, value=spec["exponent"])
 
 

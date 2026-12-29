@@ -22,8 +22,10 @@ def export_campaign(root, task, state, rows):
     history, diagnostics, memory, skills, calls = [],[],[],[],[]
     curve = StringIO()
     writer = csv.writer(curve,lineterminator="\n")
+    cny = task.provider == "deepseek"
+    cost_field = "cumulative_estimated_cny" if cny else "cumulative_estimated_usd"
     writer.writerow(["iteration","candidate","best_so_far","reserved_device_seconds","api_calls",
-                     "cumulative_tokens","cumulative_estimated_usd","failure","repeated_proposal_rate","new_skills"])
+                     "cumulative_tokens",cost_field,"failure","repeated_proposal_rate","new_skills"])
     seconds, repeats, best = 0.,0,None
     for i,r in enumerate(rows):
         seconds += r["gpu_seconds"]
@@ -36,7 +38,7 @@ def export_campaign(root, task, state, rows):
         totals = accounting(rows[:i+1])
         writer.writerow([i,r["primary_metric"],best,seconds,len(calls),
                          None if totals["missing_tokens"] else totals["tokens"],
-                         None if totals["missing_cost"] else totals["estimated_usd"],
+                         totals.get("cny", {}).get("estimated_cny", 0) if cny else totals["estimated_usd"],
                          r.get("failure_type"),repeats/i if i else None,len(event.get("versions",[]))])
         keys = ("experiment_id","iteration","phase","hypothesis","modification_summary","change",
             "parent_experiment_id","parent_commit","git_commit","patch_hash","primary_metric",
@@ -74,6 +76,12 @@ def export_campaign(root, task, state, rows):
         completed=sum(r["phase"]=="COMPLETED" for r in rows[1:]),
         measured=sum(bool(r["trials"]) for r in rows[1:]),interventions=state["interventions"],
         failures=dict(Counter(r["failure_type"] for r in rows if r.get("failure_type"))))
+    if cny:
+        from .live_budget import summary as batch_budget
+        role = state["study"]["comparison"]["role"]
+        view = batch_budget(root)
+        summary["budget"] = dict(view["roles"][role], role=role, live=view["live"], currency="CNY",
+                                 limits=view["limits"]["roles"][role], pricing=view["limits"]["pricing"])
     if any("method" in r for r in rows):
         summary["training_methods"] = [{k:r.get(k) for k in ("experiment_id","parent_method_sha256",
                                         "method","method_sha256")} for r in rows]

@@ -12,12 +12,15 @@ from .mutation import FILE, VARIANTS, target
 from .schemas import dump, require
 from .skills import METHODS, digest
 
+from .experiment.recommendation.interventions.space import (
+    BPR_SPACE, NUMERIC as RECOMMENDATION_NUMERIC, bpr_contract, bpr_options, canonical,
+    choice_id, design_rules, generated, permitted, registry, targets, transition,
+)
+
 CONFIG = Path(__file__).resolve().parents[2]/"configs"/"studies"
 GROUPS = json.loads((CONFIG/"ablation.json").read_text(encoding="utf-8"))
 TRANSFER = json.loads((CONFIG/"transfer.json").read_text(encoding="utf-8"))
-NUMERIC = {"sasrec.py":{"DIM":[32,50,64,96],"BLOCKS":[1,2,3],"DROPOUT":[.1,.2,.3,.4,.5]},
-           "bpr_mf.py":{"DIM":[16,32,64,96],"INIT_STD":[.01,.03,.05,.1]},
-           "model.py":{"STEP_SIZE":[.15,.25,.35,.45,.55,.65,.75,.85,.95]}}
+NUMERIC = {**RECOMMENDATION_NUMERIC, "model.py": {"STEP_SIZE": [.15, .25, .35, .45, .55, .65, .75, .85, .95]}}
 PROMPT="p65-finite-v1"
 
 
@@ -48,6 +51,80 @@ def options(task, structure):
                             yield dict(file=file,variable=field,value=v)
 
 
+def _probe_feedback(row):
+    gates = row["verification"]
+    return dict(mechanism=gates["G1"].get("mechanism_review"),
+                diagnostic=gates["G1"].get("diagnostic") or gates["G2"].get("diagnostic"))
+
+
+def _search_record(r):
+    """Only Search trial metrics and public gate tags. Never copy a failed check's detail."""
+    from .egress import METRICS, GATES
+    scores = {}
+    for t in r["trials"]:
+        seed = str(t["seed"])
+        require(seed not in scores, "duplicate Search trial")
+        scores[seed] = {m: t["metrics"][m] for m in METRICS}
+    failed = {g: r["verification"][g]["failed_checks"] for g in GATES}
+    if "duplicate" in failed["G1"]:
+        reason = "DUPLICATE"
+    elif "repeated_direction" in failed["G1"]:
+        reason = "REPEATED_DIRECTION"
+    else:
+        reason = next((g + "_FAIL" for g in GATES if failed[g]), None)
+    return dict(reason=reason, scores=scores)
+
+
+def _live_a_feedback(manager, row, view):
+    # Bound to the actual, pre-decision parent. A promoted candidate is not its own reference.
+    parent_id = view["champion_summary"]["experiment_id"]
+    parent = manager.db.get(row["parent_iteration"])
+    require(parent["experiment_id"] == parent_id == row["parent_experiment_id"]
+            and parent["protocol_hash"] == row["protocol_hash"]
+            and parent["git_commit"] == row["parent_commit"], "unbound feedback parent")
+    # Use an opaque per-view namespace. The batch, protocol hash and paths stay local.
+    turn = row["iteration"]
+    tag = digest(["paired-evidence-v1", manager.state["study"]["batch"], parent_id, turn,
+                  "outcome" in view, row.get("repairs", 0)])[:20]
+    view["search_scope"] = dict(turn=turn, tag=tag)
+    view["search_reference"] = dict(parent=parent_id, scores=_search_record(parent)["scores"],
+                                    collected=manager.task.collect_diagnostics)
+    if "outcome" in view:
+        require(view["outcome"]["experiment_id"] == row["experiment_id"], "foreign feedback")
+        view["outcome"]["search_check"] = _search_record(row)
+        view["outcome"]["evidence_id"] = f"EV:outcome:{row['experiment_id']}:{tag}"
+    # Never widen retrieval. Enrich only completed episodes already in the visible recent window.
+    for item in view["recent_experiments"]:
+        ident = item["experiment_id"]
+        index = int(ident.rsplit("-", 1)[1])
+        require(0 <= index < row["iteration"], "future feedback")
+        previous = manager.db.get(index)
+        require(previous["experiment_id"] == ident and previous["phase"] == "COMPLETED"
+                and previous["protocol_hash"] == parent["protocol_hash"]
+                and previous["promotion_status"] == item["promotion_status"]
+                and not previous.get("hidden") and not previous.get("sealed"), "foreign feedback")
+        if index and previous["parent_commit"] == parent["git_commit"] and previous["parent_experiment_id"] == parent_id:
+            item["search_check"] = _search_record(previous)
+            item["evidence_id"] = f"EV:recent:{ident}:{tag}"
+            item["gate_feedback"] = _probe_feedback(previous)
+            item["change"] = previous.get("change")
+
+
+def record_search_citations(row, view, evidence):
+    """Account for paired evidence without treating an outcome as retrieved memory."""
+    if "search_scope" not in view:
+        return
+    from .context import search_citations
+    mapping = search_citations(view)
+    trace = row["retrievals"][-1]
+    require(trace["view_sha256"] == digest(view), "unbound citation trace")
+    cited = {key: mapping[key] for key in evidence if key in mapping}
+    recent = {v for k, v in cited.items() if k.startswith("EV:recent:")}
+    require(recent <= set(trace["provided"]), "undelivered recent citation")
+    trace["search_citations"] = cited
+    trace["cited"] = sorted(set(trace["cited"]) | recent)
+
+
 def prepare_view(manager,row,view,structure=None):
     state=manager.state
     arm=state["study"]["comparison"]
@@ -70,7 +147,38 @@ def prepare_view(manager,row,view,structure=None):
         view["experiment_comparison"]=[e for e in view["experiment_comparison"]
             if e.get("value",{}).get("reference")==parent]
         view.get("outcome",{}).pop("novelty",None)
+    if arm.get("runtime") and "outcome" in view:
+        require(view["outcome"]["experiment_id"] == row["experiment_id"], "foreign probe feedback")
+        view["outcome"]["gate_feedback"] = _probe_feedback(row)
+    if arm.get("runtime", {}).get("unit") == "LIVE-C":
+        from . import live_cycle
+        if arm["runtime"].get("memory_condition"):
+            view["memory_condition"] = arm["runtime"]["memory_condition"]
+        if structure is not None:
+            view["history_directory"] = list(live_cycle.past(manager, row))
+            if row.get("memory_condition"):
+                i = row["iteration"]
+                require(view["history_directory"] == [f"{row['campaign_id']}-{k:04d}" for k in range(1,i)],
+                        "history cutoff drift")
+                view["turn"] = i
+                if arm["runtime"].get("history_disabled"):
+                    require(row["memory_condition"] == "M0", "unexpected memory suppression")
+                    view["history_directory"] = []
+                    view["history_disabled"] = True
+                elif i > 1:
+                    view["previous"] = live_cycle.previous(live_cycle.prior(manager, row, view["history_directory"][-1]))
+        else:
+            ids = list(live_cycle.past(manager, row))
+            if (not row.get("memory_condition") and live_cycle.learned.due(row) and arm["role"] == "main"
+                    and (row["trials"] or live_cycle.learned.boundary_abstention(row))):
+                for eid in ids:
+                    live_cycle.prior(manager, row, eid)
+            view["feedback"] = live_cycle.feedback(row, manager.db.get, ids)
+    if (arm.get("runtime", {}).get("unit") == "LIVE-A" and arm.get("role") == "main"
+            and arm.get("protocol") == "p7-v15"):
+        _live_a_feedback(manager, row, view)
     while len(dump(view).encode())>manager.task.context_bytes:
+        require("runtime" not in arm, "runtime comparison exceeds evidence budget")
         if view["retrieved_memory"]:
             view["retrieved_memory"].popitem()
         elif view["recent_experiments"]:
@@ -127,6 +235,7 @@ class LocalPolicy:
 
 def snapshot(task, state, rows, skills):
     """Only scoped, validation-derived projections. No paths, prompts, or evaluation vault."""
+    require("runtime" not in state["study"]["comparison"], "runtime batches cannot export agent snapshots")
     items=[dict(id=r["experiment_id"],hypothesis=r["hypothesis"][:240],
                 modification=r["modification_summary"][:160],decision=r["promotion_status"],
                 validation_delta=r.get("delta")) for r in rows if r["iteration"] and r["trials"]]
@@ -140,6 +249,7 @@ def snapshot(task, state, rows, skills):
 
 def transfer(snapshot, task, variant, provider):
     src=snapshot["payload"]
+    require("runtime" not in src["research_policy"], "runtime batches cannot transfer memory or skills")
     require(snapshot["sha256"]==digest(src) and src["provider"]==provider and src["prompt"]==PROMPT,
             "snapshot incompatible")
     policy=TRANSFER[variant]

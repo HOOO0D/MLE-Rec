@@ -11,6 +11,14 @@ import sys
 import tempfile
 from typing import Protocol
 
+if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import worker_guard
+    sys.path.pop(0)
+    worker_guard.runtime()
+else:
+    from . import worker_guard
+
 from filelock import FileLock
 
 HERE = Path(__file__).resolve().parent
@@ -29,8 +37,12 @@ class ExecutionBackend(Protocol):
 
 class TrustedLocalNumeric:
     def run(self, stage, output, timeout):
-        subprocess.run([sys.executable, "-I", "-B", str(stage/"worker.py")], cwd=output,
-                       check=True, timeout=timeout)
+        req = json.loads((output / "request.json").read_bytes())
+        env = worker_guard.environment(output, req["config"])
+        with (output / "sandbox.log").open("xb") as log:
+            subprocess.run([sys.executable, "-I", "-B", "-S", str(stage/"worker.py")], cwd=output,
+                           env=env, close_fds=True, stdin=subprocess.DEVNULL, stdout=log,
+                           stderr=subprocess.STDOUT, check=True, timeout=timeout)
 
 
 class IsolatedCodePatch:
@@ -81,7 +93,8 @@ def broker(req, base):
     worker_root = Path("/input") if isolated else stage
     target = Path("/work") if isolated else output
     predicting = req["stage"] in ("evaluate", "confirm")
-    for name in ("worker.py", "guard.py", "architecture.py", "prediction.py", "probe.py", "diagnostics.py"):
+    for name in ("worker.py", "worker_guard.py", "guard.py", "architecture.py", "prediction.py",
+                 "probe.py", "diagnostics.py"):
         shutil.copyfile(HERE/name, stage/name)
     (stage/"source").mkdir()
     for name in ("amazon.py", "components.py", "sasrec.py", "modular.py"):

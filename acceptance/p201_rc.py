@@ -13,7 +13,7 @@ OLD = 'docs/p20/candidate.json'
 MANIFEST = 'docs/p201/candidate-a.json'
 P20 = '32bcfaa8a93a5e749e93d49685cea601f7ba0a786acb7646c669cdb6fbb2bc4c'
 VALIDATOR = 'e7afc6e4168bbe9380abaae4fd1c2954895c2b4e2932c048227d4dc8c2439b9c'
-REPLACE = '''ablation actions adapters agent campaign campaign_report context execution harness learned
+REPLACE = '''sampling probe ablation actions adapters agent campaign campaign_report context execution harness learned
     literature memory method_evidence p7_integrity paired_cycle research_trace sandbox schemas skills
     source_http sources study_runner supervisor v15 v15_report worker workspace'''.split()
 NEW = 'deepseek egress live_budget live_cycle live_protocol paper_evidence worker_guard'.split()

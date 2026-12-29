@@ -1,5 +1,6 @@
 """Exercise the real isolated entry point. Only disposable copies are modified."""
 from hashlib import sha256
+import io
 import json
 import os
 from pathlib import Path
@@ -27,14 +28,44 @@ def invoke(cwd, *args, ok=True, isolated=True, pythonpath='src'):
     return (result.stdout if ok else result.stderr).strip()
 
 
+def historical_source(dest):
+    """Exercise the original P20 verifier against its exact, pre-consolidation inventory."""
+    revision = "6b901ccad6696943c52b076ff59284ba95245d6d"
+    raw = (rc.ROOT / rc.MANIFEST).read_bytes()
+    assert sha256(raw).hexdigest() == "32bcfaa8a93a5e749e93d49685cea601f7ba0a786acb7646c669cdb6fbb2bc4c"
+    inventory = json.loads(raw)["files"]
+    assert set(inventory) == rc.FILES
+    env = {k: os.environ[k] for k in ("PATH", "SystemRoot", "TEMP", "TMP", "HOME", "USERPROFILE") if k in os.environ}
+    env.update(GIT_NO_LAZY_FETCH="1", GIT_OPTIONAL_LOCKS="0", GIT_TERMINAL_PROMPT="0")
+    names = sorted(inventory)
+    raw_blobs = subprocess.check_output(
+        ["git", "--no-replace-objects", "cat-file", "--batch"], cwd=rc.ROOT, env=env,
+        input="".join(f"{revision}:{name}\n" for name in names).encode())
+    blob_stream = io.BytesIO(raw_blobs)
+    data = {}
+    for name in names:
+        header = blob_stream.readline().split()
+        assert len(header) == 3 and header[1] == b"blob", f"Missing P20 Git history: {revision}"
+        content = blob_stream.read(int(header[2]))
+        assert blob_stream.read(1) == b"\n"
+        if name in (rc.P7, rc.R2):
+            content = content.replace(b"\n", b"\r\n")
+        assert sha256(content).hexdigest() == inventory[name], name
+        data[name] = content
+    assert not blob_stream.read()
+    rc._rebuild(dest, data, raw)
+    return dest
+
+
 @pytest.fixture(scope='module')
 def candidate(tmp_path_factory):
     path = tmp_path_factory.mktemp('pin') / 'new.json'
-    pin = invoke(rc.ROOT, '--create', path)
+    original = historical_source(path.parent / 'original')
+    pin = invoke(original, '--create', path)
     raw = path.read_bytes()
     assert pin == sha256(raw).hexdigest()
     root = path.parent / 'r'
-    invoke(rc.ROOT, '--manifest', path, '--pin', pin, '--rebuild', root)
+    invoke(original, '--manifest', path, '--pin', pin, '--rebuild', root)
     assert (root / rc.MANIFEST).read_bytes() == raw
     assert 'verified' in invoke(root, '--manifest', rc.MANIFEST, '--pin', pin)
     return root, pin

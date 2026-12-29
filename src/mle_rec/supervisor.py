@@ -10,6 +10,14 @@ import sys
 import time
 from pathlib import Path
 
+if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import worker_guard
+    sys.path.pop(0)
+    worker_guard.runtime()
+else:
+    from . import worker_guard
+
 from filelock import FileLock
 
 
@@ -29,22 +37,37 @@ def supervise() -> None:
                                            exit_code=None, estimated=True)))
             tmp.replace(receipt)
         return
+    # Recovered reservations have the same absolute wall cutoff, not a fresh lease.
+    limit = req["limit"]
+    if "deadline" in req:
+        limit = min(limit, req["deadline"] - time.time())
+        if limit <= 0:
+            tmp = Path("receipt.tmp")
+            tmp.write_text(json.dumps(dict(status="TIMEOUT", seconds=0, exit_code=None)))
+            tmp.replace(receipt)
+            return
+    env = worker_guard.environment(Path.cwd(), req["config"])
     started.touch(exist_ok=False)
     begin = time.perf_counter()
     status = "FAILED"
     with Path("worker.log").open("wb") as log:
         script = "execution.py" if req.get("architecture") else "worker.py"
-        proc = subprocess.Popen([sys.executable, "-I", "-B", str(Path(__file__).with_name(script))],
-                                stdout=log, stderr=subprocess.STDOUT, start_new_session=os.name != "nt")
+        proc = subprocess.Popen([sys.executable, "-I", "-B", "-S", str(Path(__file__).with_name(script))],
+                                env=env, close_fds=True, stdin=subprocess.DEVNULL, stdout=log,
+                                stderr=subprocess.STDOUT, start_new_session=os.name != "nt")
         Path("pid").write_text(str(proc.pid))
         try:
-            if proc.wait(timeout=req["limit"]) == 0:
+            if proc.wait(timeout=max(0, limit - (time.perf_counter() - begin))) == 0:
                 status = "OK"
         except subprocess.TimeoutExpired:
             status = "TIMEOUT"
             if os.name == "nt":
-                subprocess.run(["taskkill", "/PID", str(proc.pid), "/T", "/F"],
-                               capture_output=True, timeout=10)
+                taskkill = Path(env["SYSTEMROOT"]) / "System32/taskkill.exe"
+                try:
+                    subprocess.run([taskkill, "/PID", str(proc.pid), "/T", "/F"], env=env,
+                                   stdin=subprocess.DEVNULL, close_fds=True, capture_output=True, timeout=10)
+                except (OSError, subprocess.TimeoutExpired):
+                    pass  # Direct kill below still applies.
             else:
                 try:
                     os.killpg(proc.pid, signal.SIGKILL)
@@ -54,7 +77,7 @@ def supervise() -> None:
                 proc.kill()
             proc.wait()
     duration = time.perf_counter() - begin
-    if duration > req["limit"] and status == "OK":
+    if duration > limit or ("deadline" in req and time.time() >= req["deadline"]):
         status = "TIMEOUT"
     tmp = Path("receipt.tmp")
     result = dict(status=status, seconds=duration, exit_code=proc.returncode)

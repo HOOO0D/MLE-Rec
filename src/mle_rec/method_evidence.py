@@ -3,7 +3,7 @@ import json
 import re
 from pathlib import Path
 
-from . import literature, sampling, sources
+from . import literature, paper_evidence, sampling, sources
 from .schemas import fingerprint, require
 from .skills import digest
 
@@ -75,6 +75,8 @@ def interpret(view):
 
 
 def validate(view, proposal):
+    if view.get("method_evidence") == paper_evidence.VERSION:
+        return paper_evidence.validate(view, proposal)
     change,reason = interpret(view)
     h = proposal["hypothesis"]
     require(view["method_evidence"]==VERSION and change and proposal["change"]==change,
@@ -130,12 +132,24 @@ def decide(view):
 def verify(folder,row,spec):
     """At seal and report time, re-derive permitted results from the frozen corpus, never the network."""
     config = spec["method_evidence"]
-    src = approve(spec["corpus"],config["pin"],spec["live"])
+    papers = config["version"] == paper_evidence.VERSION
+    require((papers or config["version"] == VERSION) and config["mode"] in ("snapshot", "replay"),
+            "invalid method version or mode")
+    if papers:
+        require(not row.get("actions") or row.get("method_evidence") == paper_evidence.VERSION,
+                "method version drift")
+    authorize = paper_evidence.approve if papers else approve
+    src = authorize(spec["corpus"],config["pin"],spec["live"])
     tool = sources.SourceTool(dict(version=sources.VERSION,mode=config["mode"],sources=[src],
                                    snapshot=spec["corpus"]))
     ledger = row.get("literature",{})
     if ledger:
         require(ledger["mode"]==config["mode"],"source mode drift")
+        if papers:
+            require(ledger["origin"] == tool.data["origin"] and ledger["snapshot_sha256"] == config["pin"],
+                    "paper origin or authorization drift")
+            require(all(ledger[k]["requests"] == ledger[k]["bytes"] == ledger[k]["retries"] == 0
+                        for k in ("search", "read") if k in ledger), "unexpected paper network access")
         for key in ("search","read"):
             step = ledger.get(key)
             if step and step["status"]=="OK":
@@ -157,6 +171,8 @@ def verify(folder,row,spec):
             require(fingerprint(path)==row["research_contexts"][-1]["sha256"]
                     and digest(json.loads(path.read_bytes()))==row["actions"][-1]["input"],
                     "abstention context drift")
+            if papers:
+                paper_evidence.check_view(json.loads(path.read_bytes()), row, tool.config)
         return
     from .actions import seal
     require(row["submission"]==seal(row) and row.get("source_link"),"unbound method proposal")
@@ -164,6 +180,7 @@ def verify(folder,row,spec):
     path = folder/row["experiment_id"]/"research_context_actions.json"
     require(fingerprint(path)==row["research_contexts"][-1]["sha256"],"proposal context drift")
     view = json.loads(path.read_bytes())
+    require(view["method_evidence"] == config["version"], "method evidence version drift")
     validate(view,row["structured_proposal"])
     require(row["actions"][-1]["status"]=="SUBMITTED" and
             any(s.get("name")=="read" and view["external_evidence"][0]["evidence_id"] in s.get("delivered",[])
@@ -187,13 +204,24 @@ def report(row):
         terminal=actions[-1]["status"] if actions else None,
         known_api_usd=sum(c["estimated_usd"] for c in row.get("llm_calls",[]) if c.get("estimated_usd") is not None),
         missing_prices=sum(c.get("estimated_usd") is None for c in row.get("llm_calls",[])))
+    papers = row.get("method_evidence") == paper_evidence.VERSION
+    if papers:
+        result.pop("known_api_usd")
+        result.pop("missing_prices")
+        result["version"] = paper_evidence.VERSION
     if result["terminal"]=="ABSTAINED":
         result["gap"] = row["reason"] if ledger.get("origin")=="fixture" else "No supported proposal"
     if row.get("source_link"):
-        result.update(claim="Weight unseen training negatives by a power of smoothed training frequency.",
-            supported_exponent=row["change"]["value"],conditions=CONDITION,local_choices=CHOICES,
-            interpretation="Test whether changing exposure improves paired Search ranking.",
-            limitation=LIMIT,hypothesis_sha256=row["source_link"]["hypothesis"],
+        if papers:
+            link = row["source_link"]
+            result.update(claim=link["claim"], mapping=link["mapping"], permissions=link["permissions"],
+                          review_pin=link["review_pin"], receipts_sha256=link["receipts_sha256"])
+            result["location"].update(link["location"])
+        else:
+            result.update(claim="Weight unseen training negatives by a power of smoothed training frequency.",
+                supported_exponent=row["change"]["value"],conditions=CONDITION,local_choices=CHOICES,
+                interpretation="Test whether changing exposure improves paired Search ranking.",limitation=LIMIT)
+        result.update(hypothesis_sha256=row["source_link"]["hypothesis"],
             citations=actions[-1]["cited"],change=row["change"],method_sha256=row.get("method_sha256"),
             training=[dict(seed=j["seed"],receipt=fingerprint(Path(j["directory"])/"receipt.json"),
                 output=j.get("output_sha256"),

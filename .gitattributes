@@ -1,0 +1,33 @@
+# P24b: these two signed manifests historically use Windows line endings.
+/docs/p7/benchmark_manifest.json text eol=crlf
+/docs/p14/candidate-r2.json text eol=crlf
+
+# Keep current source and verifier inputs stable under core.autocrlf.
+/src/mle_rec/*.py text eol=lf
+/src/mle_rec/memory.sql text eol=lf
+/acceptance/*.py text eol=lf
+/tests/*.py text eol=lf
+/tests/fixtures/**/*.py text eol=lf
+/benchmark_p7/*.py text eol=lf
+/backbone/*.py text eol=lf
+/backbone/score.json text eol=lf
+/configs/benchmarks/*.json text eol=lf
+/configs/studies/*.json text eol=lf
+/configs/tasks/mock.yaml text eol=lf
+/mle.py text eol=lf
+/p7_final.py text eol=lf
+/study_runner.py text eol=lf
+/README.md text eol=lf
+/pyproject.toml text eol=lf
+/docs/p7/baseline_results.csv text eol=lf
+/docs/p15/matrix-v1.json text eol=lf
+/docs/p20/candidate.json text eol=lf
+/docs/p20/rebuild.md text eol=lf
+/docs/p25/** text eol=lf
+/ops/p25/*.py text eol=lf
+
+/src/mle_rec/**/*.py text eol=lf
+/docs/p25/*.zip binary
+
+/benchmarks/**/*.py text eol=lf
+/configs/experiments/*.yaml text eol=lf

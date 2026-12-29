@@ -23,6 +23,7 @@ from .schemas import TaskSpec, dump, fingerprint, require, write
 from .skills import digest
 from .storage import Store
 from .study import validate
+from .package_files import package_files
 
 ROOT=Path(__file__).resolve().parents[2]
 
@@ -33,7 +34,7 @@ def read(path):
 
 def sources():
     files=[ROOT/"study_runner.py",*CONFIG.glob("*.json"),*(ROOT/"backbone").glob("*.py"),
-           *Path(__file__).parent.glob("*.py"),*Path(__file__).parent.glob("*.sql")]
+           *package_files().values()]
     return {p.relative_to(ROOT).as_posix():fingerprint(p) for p in sorted(files)}
 
 
@@ -46,13 +47,13 @@ def archive(root, hashes):
         dest.parent.mkdir(exist_ok=True,parents=True)
         shutil.copyfile(ROOT/name,dest)
         require(fingerprint(dest)==sha,"source changed during freeze")
-    env={k:v for k,v in os.environ.items() if not k.startswith(("GIT_","MLE_REC_"))}
-    env.update(GIT_CONFIG_NOSYSTEM="1",GIT_CONFIG_GLOBAL=os.devnull)
+    from .workspace import git_environment
+    env = git_environment()
     def git(*args):
         return subprocess.check_output(["git","-c","core.autocrlf=false","-c","user.name=Study",
             "-c","user.email=study@localhost",*args],cwd=code,env=env,timeout=30).decode().strip()
     git("init","--quiet")
-    git("add","-f","--","src","backbone","configs","study_runner.py")
+    git("add","-f","--","src","benchmarks","backbone","configs","study_runner.py")
     commit=git("commit-tree",git("write-tree"),"-m","P6.5 protocol snapshot")
     # Windows can briefly lock a freshly created ref. Only retry this idempotent
     # write inside the new snapshot, never a worker or a provider request.
@@ -71,6 +72,7 @@ def archive(root, hashes):
 def freeze(root: Path, task: TaskSpec, groups, seeds, *, vault=None, live=False,
            wall=3600, agent_snapshot=None, transport=None, study_rounds=3, retrieval=None,
            literature_by_group=None, learned_groups=(), actions_by_group=None):
+    require(task.provider!="deepseek", "DeepSeek is reserved for p201-a")
     if actions_by_group is not None:
         require(isinstance(actions_by_group,dict) and set(actions_by_group)<=set(groups)
                 and retrieval is not None and not transport, "invalid action groups")
@@ -162,6 +164,7 @@ def load(root):
     if spec["version"]=="p7-v15":
         from .v15 import verify
         return verify(root,spec)
+    require("runtime" not in spec and spec["task"]["provider"]!="deepseek", "runtime requires P7")
     task=TaskSpec(**spec["task"])
     require(spec["inputs"]==task.inputs() and spec["source"]==sources()
             and spec["environment"]==environment(),"source, split or environment changed")
@@ -186,6 +189,12 @@ def checkpoint(folder):
 
 
 def validate_boundary(base,folder,t,arm,spec,state):
+    if "runtime" in (spec or {}):
+        from . import live_cycle
+        require(spec["runtime"]==arm.get("runtime") and spec["runtime"]["unit"]=="LIVE-C"
+                and arm.get("role")=="main" and state["iterations"]==live_cycle.learned.cutoff(history(folder)) and "skill_cycle" not in spec,
+                "invalid LIVE-C boundary")
+        return live_cycle.boundary(base,folder,t,arm,spec,state)
     if "skill_cycle" in (spec or {}):
         from . import paired_cycle
         require(spec["skill_cycle"] == arm.get("skill_cycle") == paired_cycle.VERSION, "invalid skill cycle")
@@ -219,15 +228,19 @@ def validate_boundary(base,folder,t,arm,spec,state):
         store.db.close()
 
 
-def run_cell(root: Path, cell_id: str, *, authorize_live=False, resume=False, baseline_only=False):
+def run_cell(root: Path, cell_id: str, *, authorize_live=False, resume=False, baseline_only=False,
+             simulate=None, approve_batch=None, price_date=None):
     with FileLock(root/".batch.lock",timeout=0):
         spec,task=load(root)
         require(not (root/"sealed.json").exists(),"batch sealed")
         cell=next((c for c in spec["cells"] if c["id"]==cell_id),None)
         require(cell,"unknown campaign")
+        require("runtime" in spec or (not simulate and approve_batch is None and price_date is None),
+                "P20.1 controls require a P20.1 batch")
         if spec["version"]=="p7-v15":
             from .v15 import execute
-            return execute(root,spec,task,cell,authorize_live,resume,baseline_only)
+            return execute(root,spec,task,cell,authorize_live,resume,baseline_only,
+                           simulate=simulate,approve_batch=approve_batch,price_date=price_date)
         require(not baseline_only,"baseline-only requires p7-v15")
         arm=dict(spec["groups"][cell["group"]],search_seed=cell["seed"],sampling=spec["sampling"])
         if cell["group"] in spec.get("learned_groups", []):

@@ -1,0 +1,468 @@
+{
+  "candidate": "0392384ea6bd3832b3e3dc9485bc068b46e8823f7217a54a15635b6b3bcdabba",
+  "common_projection": [
+    {
+      "actions": [],
+      "change": null,
+      "confirm": [
+        [
+          42,
+          {
+            "Hit@10": 0.625,
+            "NDCG@10": 0.2841418424926756,
+            "Recall@10": 0.375
+          }
+        ],
+        [
+          43,
+          {
+            "Hit@10": 0.625,
+            "NDCG@10": 0.24465759533170864,
+            "Recall@10": 0.375
+          }
+        ],
+        [
+          44,
+          {
+            "Hit@10": 0.625,
+            "NDCG@10": 0.2249785220848174,
+            "Recall@10": 0.375
+          }
+        ]
+      ],
+      "decision": "BASELINE",
+      "facts": [],
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "PASS"
+      },
+      "parent": null,
+      "prediction": null,
+      "round": 0,
+      "search": [
+        [
+          42,
+          {
+            "Hit@10": 0.875,
+            "NDCG@10": 0.2844763627003245,
+            "Recall@10": 0.625
+          }
+        ],
+        [
+          43,
+          {
+            "Hit@10": 0.5,
+            "NDCG@10": 0.22170610299988136,
+            "Recall@10": 0.375
+          }
+        ],
+        [
+          44,
+          {
+            "Hit@10": 0.625,
+            "NDCG@10": 0.1419400747540874,
+            "Recall@10": 0.3125
+          }
+        ]
+      ]
+    },
+    {
+      "actions": [
+        "acquire",
+        "assess",
+        "skills",
+        "diagnose",
+        "submit"
+      ],
+      "change": {
+        "file": "sampler.json",
+        "value": [
+          "sum",
+          [
+            "tanh",
+            [
+              "mul",
+              "u",
+              "i"
+            ]
+          ]
+        ],
+        "variable": "score"
+      },
+      "confirm": [],
+      "decision": "REJECTED",
+      "facts": [],
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "FAIL"
+      },
+      "parent": 0,
+      "prediction": "CONTRADICTED",
+      "round": 1,
+      "search": [
+        [
+          42,
+          {
+            "Hit@10": 0.875,
+            "NDCG@10": 0.2844763627003245,
+            "Recall@10": 0.625
+          }
+        ],
+        [
+          43,
+          {
+            "Hit@10": 0.5,
+            "NDCG@10": 0.22170610299988136,
+            "Recall@10": 0.375
+          }
+        ],
+        [
+          44,
+          {
+            "Hit@10": 0.625,
+            "NDCG@10": 0.1419400747540874,
+            "Recall@10": 0.3125
+          }
+        ]
+      ]
+    },
+    {
+      "actions": [
+        "acquire",
+        "assess",
+        "skills",
+        "diagnose",
+        "submit"
+      ],
+      "change": {
+        "file": "sampler.json",
+        "value": {
+          "kind": "l2",
+          "weight": 0.001
+        },
+        "variable": "REGULARIZATION"
+      },
+      "confirm": [],
+      "decision": "REJECTED",
+      "facts": [
+        [
+          "LIVE-C_17-0001",
+          {
+            "cited": true,
+            "delta": true,
+            "direction": true,
+            "parent": true,
+            "prediction": true,
+            "promotion": true,
+            "reference": true,
+            "unique": true
+          }
+        ]
+      ],
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "FAIL"
+      },
+      "parent": 0,
+      "prediction": "CONTRADICTED",
+      "round": 2,
+      "search": [
+        [
+          42,
+          {
+            "Hit@10": 0.875,
+            "NDCG@10": 0.28337002434561165,
+            "Recall@10": 0.625
+          }
+        ],
+        [
+          43,
+          {
+            "Hit@10": 0.5,
+            "NDCG@10": 0.22170610299988136,
+            "Recall@10": 0.375
+          }
+        ],
+        [
+          44,
+          {
+            "Hit@10": 0.625,
+            "NDCG@10": 0.1419400747540874,
+            "Recall@10": 0.3125
+          }
+        ]
+      ]
+    },
+    {
+      "actions": [
+        "acquire",
+        "assess",
+        "skills",
+        "diagnose",
+        "submit"
+      ],
+      "change": {
+        "file": "sampler.json",
+        "value": {
+          "kind": "squared_hinge",
+          "margin": 1
+        },
+        "variable": "LOSS"
+      },
+      "confirm": [],
+      "decision": "REJECTED",
+      "facts": [
+        [
+          "LIVE-C_17-0001",
+          {
+            "cited": true,
+            "delta": true,
+            "direction": true,
+            "parent": true,
+            "prediction": true,
+            "promotion": true,
+            "reference": true,
+            "unique": true
+          }
+        ],
+        [
+          "LIVE-C_17-0002",
+          {
+            "cited": true,
+            "delta": true,
+            "direction": true,
+            "parent": true,
+            "prediction": true,
+            "promotion": true,
+            "reference": true,
+            "unique": true
+          }
+        ]
+      ],
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "FAIL"
+      },
+      "parent": 0,
+      "prediction": "CONTRADICTED",
+      "round": 3,
+      "search": [
+        [
+          42,
+          {
+            "Hit@10": 0.875,
+            "NDCG@10": 0.2844763627003245,
+            "Recall@10": 0.625
+          }
+        ],
+        [
+          43,
+          {
+            "Hit@10": 0.5,
+            "NDCG@10": 0.22170610299988136,
+            "Recall@10": 0.375
+          }
+        ],
+        [
+          44,
+          {
+            "Hit@10": 0.625,
+            "NDCG@10": 0.1419400747540874,
+            "Recall@10": 0.3125
+          }
+        ]
+      ]
+    },
+    {
+      "actions": [
+        "acquire",
+        "assess",
+        "skills",
+        "abstain"
+      ],
+      "change": null,
+      "confirm": [],
+      "decision": "SKIPPED",
+      "facts": [
+        [
+          "LIVE-C_17-0001",
+          {
+            "cited": true,
+            "delta": true,
+            "direction": true,
+            "parent": true,
+            "prediction": true,
+            "promotion": true,
+            "reference": true,
+            "unique": true
+          }
+        ],
+        [
+          "LIVE-C_17-0002",
+          {
+            "cited": true,
+            "delta": true,
+            "direction": true,
+            "parent": true,
+            "prediction": true,
+            "promotion": true,
+            "reference": true,
+            "unique": true
+          }
+        ]
+      ],
+      "gates": {
+        "G0": "NOT_VERIFIABLE",
+        "G1": "NOT_VERIFIABLE",
+        "G2": "NOT_VERIFIABLE",
+        "G3": "NOT_VERIFIABLE",
+        "G4": "NOT_VERIFIABLE"
+      },
+      "parent": 0,
+      "prediction": null,
+      "round": 4,
+      "search": []
+    },
+    {
+      "actions": [
+        "acquire",
+        "assess",
+        "skills",
+        "abstain"
+      ],
+      "change": null,
+      "confirm": [],
+      "decision": "SKIPPED",
+      "facts": [
+        [
+          "LIVE-C_17-0001",
+          {
+            "cited": true,
+            "delta": true,
+            "direction": true,
+            "parent": true,
+            "prediction": true,
+            "promotion": true,
+            "reference": true,
+            "unique": true
+          }
+        ],
+        [
+          "LIVE-C_17-0002",
+          {
+            "cited": true,
+            "delta": true,
+            "direction": true,
+            "parent": true,
+            "prediction": true,
+            "promotion": true,
+            "reference": true,
+            "unique": true
+          }
+        ]
+      ],
+      "gates": {
+        "G0": "NOT_VERIFIABLE",
+        "G1": "NOT_VERIFIABLE",
+        "G2": "NOT_VERIFIABLE",
+        "G3": "NOT_VERIFIABLE",
+        "G4": "NOT_VERIFIABLE"
+      },
+      "parent": 0,
+      "prediction": null,
+      "round": 5,
+      "search": []
+    },
+    {
+      "actions": [
+        "acquire",
+        "assess",
+        "skills",
+        "abstain"
+      ],
+      "change": null,
+      "confirm": [],
+      "decision": "SKIPPED",
+      "facts": [
+        [
+          "LIVE-C_17-0001",
+          {
+            "cited": true,
+            "delta": true,
+            "direction": true,
+            "parent": true,
+            "prediction": true,
+            "promotion": true,
+            "reference": true,
+            "unique": true
+          }
+        ],
+        [
+          "LIVE-C_17-0002",
+          {
+            "cited": true,
+            "delta": true,
+            "direction": true,
+            "parent": true,
+            "prediction": true,
+            "promotion": true,
+            "reference": true,
+            "unique": true
+          }
+        ]
+      ],
+      "gates": {
+        "G0": "NOT_VERIFIABLE",
+        "G1": "NOT_VERIFIABLE",
+        "G2": "NOT_VERIFIABLE",
+        "G3": "NOT_VERIFIABLE",
+        "G4": "NOT_VERIFIABLE"
+      },
+      "parent": 0,
+      "prediction": null,
+      "round": 6,
+      "search": []
+    }
+  ],
+  "fields": [
+    "actions",
+    "change",
+    "confirm",
+    "decision",
+    "facts",
+    "gates",
+    "parent",
+    "prediction",
+    "round",
+    "search"
+  ],
+  "live": false,
+  "projection_sha256": "183d8dd332652b06b13baf7f7b05d5b042a9692df28c5cf697965a02eb94df9d",
+  "rows_equal": true,
+  "source_map": "47e178fc117dc1df5a1d71cd20dff36c81703627d7e5159e85939383fb4d101d",
+  "synthetic_batches": {
+    "a": {
+      "path": "runs/t252a/a/test_p22_design_cycle0",
+      "report_file_sha256": "04f5bc92c4dbb0d186e222228bd549445aecab210fe0ba9614075d7b59ec8979",
+      "seal_file_sha256": "d0a46e9101ad73d3b3acd49ed50d141716e6dfd33a97eec89995dec843c4b277"
+    },
+    "f": {
+      "path": "runs/t252a/f/test_p22_design_cycle0",
+      "report_file_sha256": "0e83721160ba2cb92b609982a0ea40d945b1d85fadee23abd8ada73d79da276b",
+      "seal_file_sha256": "6c43429112a1ebee3527bbc4f82abdf9cc02a74a65fe81e627858d4cf75c1f15"
+    }
+  },
+  "test": "tests/test_p201_runtime.py::test_p22_design_cycle"
+}

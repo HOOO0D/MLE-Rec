@@ -8,6 +8,7 @@ from .schemas import dump, require
 from .skills import digest, now
 
 VERSION = "sources-v1"
+PAPERS = "paper-corpus-v2"
 NOTE = "offline_note"
 BACKENDS = ("europepmc", *http.TECH)
 # Only these composable public terms can cross the transport boundary.
@@ -68,9 +69,9 @@ def selection(raw, hits):
     return doc
 
 
-def fragment(doc, request, parts, content_version, rights):
+def fragment(doc, request, parts, content_version, rights, *, first=1):
     start, count = request["start"], request["count"]
-    chosen = parts[start-1:start-1+count]
+    chosen = parts[start-first:start-first+count]
     text = "\n".join(chosen)
     if not text.strip():
         return dict(status="UNAVAILABLE", source_id=doc["source_id"], kind=request["kind"],
@@ -137,6 +138,18 @@ def open_snapshot(snapshot):
     return data
 
 
+def is_paper(snapshot):
+    return (isinstance(snapshot, dict) and isinstance(snapshot.get("payload"), dict)
+            and snapshot["payload"].get("version") == PAPERS)
+
+
+def open_frozen(snapshot):
+    if is_paper(snapshot):
+        from .paper_evidence import open_corpus
+        return open_corpus(snapshot)
+    return open_snapshot(snapshot)
+
+
 def policy(raw, *, study=False):
     require(isinstance(raw, dict) and raw.get("version") == VERSION
             and raw.get("mode") in ("off", "local", "snapshot", "replay", "live")
@@ -147,19 +160,24 @@ def policy(raw, *, study=False):
     if mode in ("off", "local"):
         require(len(raw) == 2, "unexpected inactive settings")
         return raw
-    options = dict(sources=["europepmc"], max_requests=2, tech_excerpt=False)
+    paper = is_paper(raw.get("snapshot"))
+    options = dict(sources=["europepmc"], max_requests=0 if paper else 2, tech_excerpt=False)
     options.update(raw)
     sources = options["sources"]
     require(isinstance(sources, list) and sources and all(s in BACKENDS or
             (s==NOTE and mode in ("snapshot","replay")) for s in sources)
-            and type(options["max_requests"]) is int and 1 <= options["max_requests"] <= 8
+            and type(options["max_requests"]) is int
+            and (options["max_requests"] == 0 if paper else 1 <= options["max_requests"] <= 8)
             and type(options["tech_excerpt"]) is bool, "invalid source limits")
     if "offline_query" in options:
         query(options["offline_query"], sources)
     if mode == "live":
         require("snapshot" not in options, "cannot mix live and frozen")
     else:
-        data = open_snapshot(options.get("snapshot"))
+        if paper:
+            require(study and raw.get("sources") == ["europepmc"] and options["tech_excerpt"] is False
+                    and not {"offline_query", "offline_kind"} & raw.keys(), "invalid paper channel")
+        data = open_frozen(options.get("snapshot"))
         require(all(d["source"] in sources for d in data["documents"]), "forbidden snapshot source")
         item = data.get("fragment") or {}
         require(options["tech_excerpt"] or item.get("status") != "AVAILABLE"
@@ -178,10 +196,11 @@ def metadata(doc):
 class SourceTool:
     """The read capability is restricted to the immediately preceding result set."""
     def __init__(self, config, get=None):
-        self.config = policy(config)
+        self.paper = is_paper(config.get("snapshot"))
+        self.config = policy(config, study=self.paper)
         self.mode = config["mode"]
         self.get = get
-        self.data = (open_snapshot(config["snapshot"]) if self.mode in ("snapshot", "replay") else None)
+        self.data = (open_frozen(config["snapshot"]) if self.mode in ("snapshot", "replay") else None)
         self.docs = []
         self.request = None
 
@@ -207,11 +226,25 @@ class SourceTool:
             ranked = [(score(d), d) for d in self.data["documents"] if d["source"] == request["source"]]
             ranked.sort(key=lambda x: (-x[0], x[1]["source_id"]))
             self.docs = [d for n, d in ranked if n][:request["limit"]]
-        return [dict(metadata(d), rank=i) for i, d in enumerate(self.docs, 1)]
+        hits = [dict(metadata(d), rank=i) for i, d in enumerate(self.docs, 1)]
+        if self.paper:
+            item = self.data["fragment"]
+            for hit in hits:
+                if hit["source_id"] == item["source_id"]:
+                    hit["line"] = item["start"]
+        return hits
 
     def read(self, request):
         doc = selection(request, self.docs)
         kind = request["kind"]
+        if self.paper:
+            require(kind == "body" and request["count"] == 1, "only a single paper paragraph")
+            if self.data["read_sha256"] != digest(request):
+                require(self.mode != "replay", "strict read miss")
+                return fragment(doc, request, [], "", "range_not_retained")
+            item = self.data["fragment"]
+            verify_fragment(item, doc)
+            return item
         if self.mode == "replay":
             require(self.data.get("read_sha256") == digest(request) and self.data.get("fragment"),
                     "strict read miss")

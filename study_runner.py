@@ -4,6 +4,7 @@ from dataclasses import replace
 from pathlib import Path
 import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0,str(Path(__file__).resolve().parent/"src"))
 from mle_rec.ablation import TRANSFER
 from mle_rec.study_runner import GROUPS, TaskSpec, freeze, read, run_cell, seal
@@ -14,13 +15,19 @@ from mle_rec.statistical_analysis import generate
 
 def main():
     p=ArgumentParser(description=__doc__)
-    p.add_argument("--root",type=Path,required=True)
+    p.add_argument("--root",type=Path)
     sub=p.add_subparsers(dest="cmd",required=True)
-    f=sub.add_parser("freeze")
+    preview = sub.add_parser("plan", allow_abbrev=False)
+    preview.add_argument("--experiment", type=Path, required=True)
+    f=sub.add_parser("freeze",allow_abbrev=False)
+    f.add_argument("--experiment", type=Path)
     f.add_argument("task",type=Path)
-    f.add_argument("--groups",nargs="+",required=True)
-    f.add_argument("--protocol",choices=["legacy","p7-v15"],default="legacy")
+    f.add_argument("--groups",nargs="+")
+    f.add_argument("--protocol",choices=["legacy","p7-v15","p201-a"])
+    f.add_argument("--unit",choices=["LIVE-A","LIVE-B","LIVE-C"])
     f.add_argument("--diagnostics", choices=["p7-observe-v1"])
+    f.add_argument("--memory-condition", choices=["M0","M1","M2"])
+    f.add_argument("--research-space", choices=["bpr-design-v2"])
     f.add_argument("--training-method", choices=["p7-sampler-v1"])
     f.add_argument("--skill-cycle", choices=["bootstrap-v1"])
     f.add_argument("--request-window", choices=["compact-v1"])
@@ -28,24 +35,30 @@ def main():
     f.add_argument("--manual-intent", choices=["favor-frequent", "favor-rare"])
     f.add_argument("--method-evidence", choices=["sampler-evidence-v1"])
     f.add_argument("--corpus-sha256")
+    f.add_argument("--price-calendar", choices=("regular", "cn-holiday"),
+                   help="p201-a live only: reviewed China statutory holiday status of price date")
+    f.add_argument("--price-date",help="p201-a live only: reviewed unchanged rates and model on this Beijing date")
     f.add_argument("--strict-replay", action="store_true")
     f.add_argument("--commitment",type=Path)
     f.add_argument("--corpus",type=Path)
     f.add_argument("--scripted",action="store_true")
     f.add_argument("--encoder",type=Path)
-    f.add_argument("--seeds",nargs="+",type=int,required=True)
-    f.add_argument("--rounds",type=int,required=True)
-    f.add_argument("--wall",type=int,default=3600)
+    f.add_argument("--seeds",nargs="+",type=int)
+    f.add_argument("--rounds",type=int)
+    f.add_argument("--wall",type=int)
     f.add_argument("--vault",type=Path)
     f.add_argument("--snapshot",type=Path)
     f.add_argument("--skill-sha256")
     f.add_argument("--variants",nargs="+",choices=TRANSFER)
-    r=sub.add_parser("run")
+    r=sub.add_parser("run",allow_abbrev=False)
     r.add_argument("cell")
     r.add_argument("--resume",action="store_true")
     r.add_argument("--baseline-only",action="store_true")
+    r.add_argument("--approve-batch",help="P20.1 live: independently reviewed freeze SHA-256")
+    r.add_argument("--price-date",help="P20.1 live: verified unchanged rates on this Beijing date (YYYY-MM-DD)")
     for parser in (f,r):
         parser.add_argument("--live",action="store_true")
+        parser.add_argument("--simulate",action="store_true",help="P20.1 synthetic only; transport injected in process")
         parser.add_argument("--env-file",type=Path)
     sub.add_parser("seal")
     t=sub.add_parser("final")
@@ -56,6 +69,41 @@ def main():
     a.add_argument("--outcomes",type=Path)
     a.add_argument("--gpu-hour-usd",type=float)
     args=p.parse_args()
+    if args.cmd == "plan":
+        from mle_rec.experiment.config import read_config
+        from mle_rec.schemas import dump
+        from mle_rec.skills import digest
+        config = read_config(args.experiment)
+        print(dump(dict(experiment=config, experiment_sha256=digest(config))))
+        return
+    if not args.root:
+        p.error("--root is required for study operations")
+    if args.cmd == "freeze":
+        if args.experiment:
+            from mle_rec.experiment.config import apply
+            apply(args)
+        elif args.protocol is None:
+            args.protocol = "legacy"
+    # Route the new protocol before any legacy credential loader can be reached.
+    if args.cmd=="freeze":
+        if args.protocol=="p201-a":
+            from mle_rec.v15 import freeze_batch
+            from mle_rec.skills import digest
+            spec=freeze_batch(args)
+            print(spec["cells"][0]["id"],digest(spec))
+            return
+        if (args.research_space or args.price_calendar is not None or args.price_date is not None or args.simulate or args.unit
+                or not args.groups or not args.seeds or args.rounds is None):
+            p.error("select --groups --seeds --rounds; --unit and --simulate require --protocol p201-a")
+        if args.wall is None:
+            args.wall=3600
+    if args.cmd=="run":
+        batch=read(args.root/"batch.json")
+        if "runtime" in batch or args.cell.startswith("LIVE-"):
+            if "runtime" not in batch or args.env_file or args.simulate==args.live:
+                p.error("P20.1 requires exactly one of --live or --simulate and no credential file")
+        elif args.simulate or args.approve_batch is not None or args.price_date is not None:
+            p.error("P20.1 controls require a P20.1 batch")
     if getattr(args, "request_window", None) and (args.protocol != "p7-v15" or not args.live or args.env_file):
         p.error("compact requests require an explicitly authorized P7 live study without an env file")
     if args.cmd == "run" and args.env_file and "request_window" in read(args.root/"batch.json"):
@@ -86,7 +134,8 @@ def main():
         print([cell["id"] for cell in batch["cells"]])
     elif args.cmd=="run":
         state=run_cell(args.root,args.cell,authorize_live=args.live,resume=args.resume,
-                       baseline_only=args.baseline_only)
+                       baseline_only=args.baseline_only,simulate=args.simulate,
+                       approve_batch=args.approve_batch,price_date=args.price_date)
         print(state["status"],state["reason"],state["iterations"],state["calls"])
     elif args.cmd=="seal":
         receipt=seal(args.root)
