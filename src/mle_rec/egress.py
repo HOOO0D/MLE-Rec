@@ -303,7 +303,13 @@ class _Scope:
                     for k in METRICS), "misbound parent scores")
         review = "abstention_reason" in raw
         i = int(item["experiment"][-4:])
-        late = not self.condition and self.space and self.role == "main" and i == 5
+        from .knowledge import experience, lifecycle
+        explicit = "binding" in raw
+        if explicit:
+            require(raw["binding"] in (experience.PROTOCOL, experience.SCOPED) and self.space and self.role == "main"
+                    and not self.condition, "foreign assessment protocol")
+        slots = lifecycle.EXTENDED if explicit else lifecycle.DEFAULT
+        late = not self.condition and self.space and self.role == "main" and i in slots[1:]
         if late:
             require(type(raw.get("generation_used")) is bool, "unbound generation slot")
         main_boundary = not self.condition and self.role == "main" and (i == 3 or bool(late and not raw["generation_used"]))
@@ -329,6 +335,8 @@ class _Scope:
             from .live_cycle import negative_iterations, prediction_audit
             feedback = view["feedback"]
             feedback["assessment"] = context.ASSESSMENT
+            if explicit:
+                feedback["binding"] = raw["binding"]
             if boundary:
                 feedback["negative_iterations"] = negative_iterations(prior)
             if feedback["original"] is not None:
@@ -477,12 +485,13 @@ class _Scope:
         # One generation per campaign, excluding the current observation.
         require(self.unit == "LIVE-C" and self.role == "main" and ctx["parents"] == {}, "invalid induction")
         facts = {}
-        late = ctx.get("window") == 5
+        window = ctx.get("window", 3)
+        late = window in learned.EXTENDED[1:]
         require("window" not in ctx or late and self.space and type(ctx["window"]) is int, "invalid window")
         for ident, item in ctx["experiments"].items():
             eid = self.experiment(ident)
             f = item["fact"]
-            iteration = _one(f["iteration"], range(1, 5) if late else [1, 2])
+            iteration = _one(f["iteration"], range(1, window))
             target = [sampling.FILE, sampling.VARIABLE]
             if self.space:
                 require(item["target"] in [list(k) for k in ablation.targets()], "unknown induction target")
@@ -503,10 +512,10 @@ class _Scope:
                     fact["direction"] == ("better" if delta > 0 else "worse" if delta < 0 else "flat"),
                     "inconsistent induction statistics")
             facts[eid] = dict(fact=fact, target=target, external=None, setting=setting if self.space else _one(item["setting"], sampling.DOMAIN))
-        require(2 <= len(facts) <= (4 if late else 2), "insufficient induction facts")
+        require(2 <= len(facts) <= window - 1, "insufficient induction facts")
         if self.space:
-            require(learned.compatible(dict(experiments=facts, window=5 if late else 3)), "incompatible induction records")
-        return dict(operation=learned.OP, fields=list(learned.FIELDS), experiments=facts, parents={}, **({"window":5} if late else {}),
+            require(learned.compatible(dict(experiments=facts, window=window)), "incompatible induction records")
+        return dict(operation=learned.OP, fields=list(learned.FIELDS), experiments=facts, parents={}, **({"window":window} if late else {}),
                     metric_direction="maximize", task="next_rating_basket", backbone="BPR-MF")
 
     def paper(self, ctx, view):
@@ -545,6 +554,11 @@ class _Scope:
                 content_version=_match(item["content_version"], r"[0-9a-f]{64}"))]
 
     def actions(self, ctx, view):
+        from .decision import intent
+        if "intent_protocol" in ctx:
+            require(self.unit == "LIVE-C" and self.space == ablation.BPR_SPACE and not self.condition
+                    and ctx["intent_protocol"] == intent.VERSION, "foreign intervention protocol")
+            view["intent_protocol"] = intent.VERSION
         raw = ctx["training_contract"]
         parent = sampling.normalize(raw["parent"])
         require(raw.get("research_space") == self.space, "training space drift")
@@ -685,7 +699,8 @@ class _Scope:
         view["evidence_index"] = {str(i): indices[str(i)] for i in range(1, 11) if indices.get(str(i)) in allowed}
         require(view["evidence_index"], "no available reflection evidence")
         if ctx.get("may_learn"):
-            require(self.unit == "LIVE-C" and self.role == "main" and (eid.endswith("-0003") or self.space and eid.endswith("-0005")), "wrong boundary")
+            # feedback() has already checked the exact round, evidence and remaining slot.
+            require(self.unit == "LIVE-C" and self.role == "main", "wrong boundary")
             view["may_learn"] = True
         return view
 

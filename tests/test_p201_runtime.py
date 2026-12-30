@@ -44,7 +44,7 @@ class Wire:
                 reflection["negative_evidence"] = dict(scope="LOCAL_ONLY",
                     reason="The observed effects may depend on these training conditions.")
             if v.get('may_learn'):
-                assert 2 <= len(v['feedback']['prior']) <= 4
+                assert 2 <= len(v['feedback']['prior']) <= (5 if v['feedback'].get('binding') else 4)
                 if self.skip:
                     assert v['feedback']['abstention_reason'] == 'Prior contrasts do not justify a new trial.'
                     assert not v['feedback']['current']['measured'] and not v['verification']
@@ -156,6 +156,10 @@ class Wire:
             if "negative_evidence" in value:
                 obj = value.pop("negative_evidence")
                 value.update(negative_scope=obj["scope"], negative_reason=obj["reason"])
+                if view["feedback"].get("binding"):
+                    value["negative_rounds"] = view["feedback"]["negative_iterations"][:1]
+                    if view["feedback"]["binding"] == "bound-limit-v1":
+                        value["negative_reason"] = "MECHANISM_UNTESTED"
             if "skill_decision" in value:
                 obj = value.pop("skill_decision")
                 value.update(induction_choice=obj["choice"], induction_reason=obj["reason"])
@@ -169,6 +173,9 @@ class Wire:
                 if view["training_contract"].get("research_space"):
                     del params["hypothesis"]["target_component"]
                 change = params.pop('change')
+                if view.get("intent_protocol"):
+                    params["hypothesis"]["proposed_intervention"] = dict(
+                        variable=change["variable"], value=change["value"])
                 if change["variable"] in ("score","REGULARIZATION","LOSS"):
                     params["design"] = dict(variable=change["variable"], value=change["value"])
                 else:
@@ -515,10 +522,12 @@ def test_d5_cycle(tmp_path, monkeypatch, paired):
         assert report['study_decision']=='NO_CANDIDATE' and set(report['budget']['roles'])=={'main'}
 
 class LateWire(MultiWire):
-    """R3 declines. R5 may summarize the two earlier sampling trials, never its own result."""
+    """R3 declines. A later window may summarize two prior sampling trials."""
+    window = 5
+
     def decide(self, v):
         if v["operation"] == "learn_skill_enhanced":
-            assert v["window"] == 5
+            assert v["window"] == self.window
             assert sorted(x["fact"]["iteration"] for x in v["experiments"].values()) == [1,2,3]
             pair = {k:x for k,x in v["experiments"].items() if x["fact"]["iteration"] in (2,3)}
             assert len(pair) == 2
@@ -535,7 +544,7 @@ class LateWire(MultiWire):
                 reason="The earlier sampling changes were rejected.",
                 observations=[2,3], counter_evidence=[], external_ids=[]))
         if v["operation"] == "reflect_enhanced" and v.get("may_learn"):
-            if v["outcome"]["experiment_id"].endswith("0005"):
+            if v["outcome"]["experiment_id"].endswith(("0005", "0006")):
                 assert "abstention_reason" in v["feedback"]
                 result = Wire.decide(self, v)
                 result["OBSERVED_FACT"] = [int(i) for i,k in v["evidence_index"].items()
@@ -587,6 +596,73 @@ def test_d52_late_cycle(tmp_path, monkeypatch):
     assert [x["status"] for x in report["induction_windows"]] == ["DECLINE_INDUCTION", "CANDIDATE"]
     assert report["validation_phase"]=="PUBLISHED" and not report["budget"]["blocked"]
     assert [x["iteration"] for x in report["followup"]] == [6]
+
+
+
+
+@pytest.mark.parametrize("profile", ["skill_review", "intent_review"])
+def test_terminal_skill_review_resume(tmp_path, monkeypatch, profile):
+    """Real Harness, CPU jobs and A/B. No R7, no repeat on a boundary interruption."""
+    from pathlib import Path
+
+    class FinalWire(LateWire):
+        window = 6
+
+        def decide(self, view):
+            answer = super().decide(view)
+            if (view["operation"] == "reflect_enhanced" and view.get("may_learn")
+                    and view["outcome"]["experiment_id"].endswith("0005")):
+                answer["skill_decision"] = dict(choice="DECLINE_INDUCTION",
+                                               reason="Defer until the next review opportunity.")
+            return answer
+
+    fixture(tmp_path)
+    root, public = tmp_path/"b", tmp_path/"public"
+    config = Path(__file__).resolve().parents[1]/"configs/experiments"/(profile + ".yaml")
+
+    def run(*args):
+        monkeypatch.setattr(sys, "argv", ["study_runner.py", "--root", str(root), *map(str, args)])
+        cli.main()
+
+    run("freeze", public/"task.json", "--commitment", public/"commitment.json", "--experiment", config, "--simulate")
+    cell = "LIVE-C_17"
+    folder = root/"arms"/cell/cell
+    wire = FinalWire(False)
+    breaks = ["reserved", "a_done"]
+
+    def pause(stage):
+        if breaks and stage == breaks[0]:
+            breaks.pop(0)
+            raise KeyboardInterrupt
+
+    monkeypatch.setattr(paired_cycle, "checkpoint", pause)
+    with deepseek.simulated(wire):
+        run("run", cell, "--simulate", "--baseline-only")
+        for _ in range(2):
+            with pytest.raises(KeyboardInterrupt):
+                run("run", cell, "--simulate", "--resume")
+            assert live_budget.summary(root)["calls"] == len(wire.calls)
+        run("run", cell, "--simulate", "--resume")
+    records = history(folder)
+    assert len(records) == 7 and not breaks
+    assert sum(c["operation"] == "learn_skill_enhanced" for c in wire.calls) == 1
+    assert [x["iteration"] for x in records[6]["learned_output"]["method"]["observations"]] == [2, 3]
+    evidence = records[3]["research_trace"]["negative_evidence"]
+    assert evidence["iterations"] == [1] and evidence["eligible_iterations"] == [1, 2]
+    assert evidence["facts"][0]["parent_commit"] == records[0]["git_commit"]
+    assert evidence["knowledge"] == "TRANSFER_HYPOTHESIS"
+    if profile == "intent_review":
+        assert evidence["facts"][0]["target"] == "DIM"
+        assert evidence["facts"][0]["measurement"] == records[1]["research_trace"]["intent_audit"]["measurement"]
+        assert records[6]["research_trace"]["intent_audit"]["execution"] == "NOT_MEASURED"
+    run("seal")
+    run("report", "--output", tmp_path/"report")
+    report, = read(tmp_path/"report/development.json")["campaigns"]
+    assert [x["status"] for x in report["induction_windows"]] == [
+        "DECLINE_INDUCTION", "DECLINE_INDUCTION", "CANDIDATE"]
+    assert report["validation_phase"] == "PUBLISHED" and not report["budget"]["blocked"]
+    assert report["followup"] == [] and report["skill_review"]["opportunities"] == 0
+    assert set(report["budget"]["roles"]) == {"main", "A", "B"}
 
 
 class PartialWire(LateWire):

@@ -4,6 +4,7 @@ import re
 from statistics import fmean
 
 from . import campaign
+from .knowledge.lifecycle import DEFAULT as WINDOWS, EXTENDED, cutoff, due
 from .memory import scope_of, size
 from .schemas import dump, number, require
 from .skills import METHODS, digest, now
@@ -47,22 +48,6 @@ def paired_search(row, parent, seeds, metric="NDCG@10"):
                 wins=sum(x > 0 for x in changes))
 
 
-WINDOWS = (3, 5)
-
-
-def due(row):
-    """A single generation slot. A settled generation (including null) closes it."""
-    i = row.get("iteration")
-    return i == 3 or bool(i == 5 and row.get("research_space") and row.get("generation_used") is False)
-
-
-def cutoff(rows):
-    """Validation follows the first consumed generation slot or the last opportunity."""
-    if rows and rows[0].get("research_space") and not (len(rows) > 3 and "learned_output" in rows[3]):
-        return WINDOWS[-1]
-    return 3
-
-
 def groups(ctx):
     """Return all comparable sets. Never select by score or drop conflicting evidence."""
     buckets = {}
@@ -74,7 +59,7 @@ def groups(ctx):
 
 
 def compatible(ctx):
-    if ctx.get("window") == 5:
+    if ctx.get("window") in EXTENDED[1:]:
         return bool(groups(ctx))
     facts = [item["fact"] for item in ctx["experiments"].values()]
     return (sorted(f["iteration"] for f in facts) == [1, 2]
@@ -105,9 +90,21 @@ def evidence(memory, task, state, iteration):
         parent = memory.episode(r["parent_experiment_id"])["OBSERVED_FACT"]
         require(parent["iteration"] < i and parent["campaign_id"] == task.campaign_id
                 and parent["scope"] == scope and parent["git_commit"] == r["parent_commit"]
+                and parent["protocol_hash"] == state["protocol_hash"] and parent["phase"] == "COMPLETED"
+                and parent["iteration"] == r["parent_iteration"] and parent["experiment_id"] == r["parent_experiment_id"]
                 and parent.get("memory_group") == group and not parent.get("hidden")
                 and not parent.get("sealed"), "inconsistent evidence parent")
         from . import ablation
+        runtime = (state.get("study") or {}).get("comparison", {}).get("runtime", {})
+        if runtime.get("intent_protocol"):
+            from .decision import intent
+            archive = memory.episode(eid)["HYPOTHESIS"]
+            trace = archive["research_trace"]
+            origin = dict(r, structured_proposal=archive["structured_proposal"])
+            receipt = trace["intent_audit"]
+            require(r.get("intent_protocol") == intent.VERSION and receipt["execution"] == "VERIFIED"
+                    and receipt["measurement"] == intent.measurements(state, origin, parent),
+                    "unverified induction measurement")
         change = r["change"]
         direction = digest([scope, parent["manifest"], change["file"], change["variable"]])
         require(signature == digest([direction, change, task.random_seeds]), "signature changed")
@@ -143,7 +140,7 @@ def evidence(memory, task, state, iteration):
                                 target=s["target"], content_hash=s["content_hash"])
     return dict(fields=list(FIELDS), metric_direction=task.metric_direction, scope=scope,
                 backbone=task.backbone_name, task=task.task_type, experiments=facts, parents=parents,
-                **({"window": 5} if iteration == 5 and (state.get("study") or {}).get(
+                **({"window": iteration} if iteration in EXTENDED[1:] and (state.get("study") or {}).get(
                     "comparison", {}).get("runtime", {}).get("research_space") else {}))
 
 

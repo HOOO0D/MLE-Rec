@@ -99,7 +99,7 @@ def check_reflection(context, reply):
     if "abstention_reason" in context.get("feedback", {}):
         prior = context["feedback"]["prior"]
         expected = {"EV:" + r["experiment"] + ":all:search" for r in prior}
-        require(2 <= len(expected) <= 4 and expected <= set(result["OBSERVED_FACT"]),
+        require(2 <= len(expected) <= (5 if context["feedback"].get("binding") else 4) and expected <= set(result["OBSERVED_FACT"]),
                 "missing abstention history citations")
     if decision is not None:
         result = dict(result, skill_decision=decision)

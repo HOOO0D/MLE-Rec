@@ -65,7 +65,7 @@ def _runtime(t: TaskSpec, arm: Record | None) -> Record | None:
             t.mutation_mode == (scoring.VERSION if rt.get("unit") == "LIVE-A" else sampling.VERSION),
             "DeepSeek requires a frozen p201-a CPU arm")
     from . import deepseek, live_budget
-    plan = live_budget.design(rt["unit"], rt.get("research_space"), rt.get("memory_condition"))
+    plan = live_budget.for_runtime(rt)
     transport = deepseek._transport.get()
     require(transport is deepseek._LIVE if rt["live"] else callable(transport),
             "DeepSeek transport not authorized by StudyRunner")
@@ -170,10 +170,17 @@ class ExperimentManager:
                  protocol_hash=s["protocol_hash"], adapter=t.adapter, provider_calls=0)
         if self.runtime and self.runtime.get("research_space"):
             r["research_space"] = self.runtime["research_space"]
+            if "intent_protocol" in self.runtime:
+                r["intent_protocol"] = self.runtime["intent_protocol"]
             if self.runtime.get("memory_condition"):
                 r["memory_condition"] = self.runtime["memory_condition"]
-            if self._cycle() and i == 5:
-                r["generation_used"] = "learned_output" in self.db.get(3)
+            if self._cycle():
+                from .knowledge.lifecycle import windows
+                if "lifecycle" in self.runtime:
+                    r["lifecycle"] = self.runtime["lifecycle"]
+                slots = windows(self.runtime)
+                if i in slots[1:]:
+                    r["generation_used"] = any("learned_output" in self.db.get(j) for j in slots if j < i)
         if self.workspace.sampling and parent:
             r["parent_method_sha256"] = parent["method_sha256"]
         if self.workspace.generated and parent:

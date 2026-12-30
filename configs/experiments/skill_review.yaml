@@ -1,0 +1,79 @@
+version: live-c-config-v2
+experiment:
+  name: skill_review
+  unit: LIVE-C
+  protocol: p201-a
+  rounds: 6
+  campaign_seed: 17
+agent:
+  decision_mode: p24-evidence-v1
+  reflection: true
+provider:
+  name: deepseek
+  model: deepseek-flash
+  thinking: false
+  temperature: 0.3
+  response_format: json_object
+memory:
+  enabled: true
+  retrieval: staged
+tools:
+  diagnosis: true
+  history: true
+  literature: false
+skills:
+  enabled: true
+  induction_windows:
+  - 3
+  - 5
+  - 6
+  independent_validation: true
+  max_generations: 1
+benchmark:
+  task: recommendation
+  dataset: movielens_100k
+  backbone: bpr_mf
+  device: cpu
+  seeds:
+  - 42
+  - 43
+  - 44
+research_space:
+  version: bpr-design-v2
+verification:
+  protocol: full-paired-v2
+  independent_confirmation: true
+budget:
+  version: p201-budget-v2
+  auto_retry: 0
+  invalid_retry: 0
+  request_seconds: 45
+  input_tokens: 82944
+  output_tokens: 4096
+  roles:
+    main:
+      rounds: 6
+      calls: 37
+      tokens: 3220480
+      cpu_seconds: 4200
+      wall_seconds: 13185
+    A:
+      rounds: 3
+      calls: 18
+      tokens: 1566720
+      cpu_seconds: 2400
+      wall_seconds: 3510
+    B:
+      rounds: 3
+      calls: 18
+      tokens: 1566720
+      cpu_seconds: 2400
+      wall_seconds: 3510
+  global_cny: 14.501888
+  pricing: deepseek-flash-cny-calendar-v2-2026-12-21
+safety:
+  explicit_transport: true
+  require_live_batch_approval: true
+  require_price_review: true
+  final_evaluation: false
+  raw_data_egress: false

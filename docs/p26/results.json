@@ -1,0 +1,1129 @@
+{
+  "summary": {
+    "cell": "LIVE-C_17",
+    "batch": "6cd4ac95e8dae40dbfb789b1745a9deef4b33ea444386c120d2ce6160579872c",
+    "protocol": "p24-evidence-v1",
+    "live": true,
+    "status": "COMPLETED",
+    "champion": 5,
+    "cpu_seconds": 676.5698763999899,
+    "wall_seconds": 800.3149356842041,
+    "models": {
+      "deepseek-flash": 29
+    },
+    "bands": {
+      "off_peak": 29
+    },
+    "requests": {
+      "main": 29
+    },
+    "statuses": {
+      "OK": 29
+    },
+    "total": {
+      "calls": 29,
+      "known_tokens": 116322,
+      "reserved_calls": 0,
+      "reserved_tokens": 0,
+      "reserved_cny": 0.0,
+      "guarded_cny": 0.27066,
+      "pending": 0,
+      "unknown": 0,
+      "overrun": 0,
+      "known_estimated_cny": 0.1240404,
+      "estimated_cny": 0.1240404,
+      "actual_cny": null
+    },
+    "tokens": {
+      "cache_hit_tokens": 11520,
+      "cache_miss_tokens": 98466,
+      "input_tokens": 109986,
+      "output_tokens": 6336
+    },
+    "checks": 9,
+    "full": 9,
+    "terminal_citations": 9,
+    "multiple_rounds": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "tools": {
+      "acquire": 6,
+      "assess": 6,
+      "diagnose": 3,
+      "submit": 6,
+      "memory": 2
+    },
+    "latency_ms_median": 2618.6,
+    "finish_reasons": {
+      "stop": 29
+    },
+    "http_status": {
+      "200": 29
+    },
+    "sent": 29,
+    "request_ids": 0,
+    "fingerprints": 29
+  },
+  "rounds": [
+    {
+      "round": 0,
+      "parent": null,
+      "decision": "BASELINE",
+      "change": null,
+      "search": {
+        "42": {
+          "Hit@10": 0.18404255319148935,
+          "NDCG@10": 0.06473944873295089,
+          "Recall@10": 0.10637453562985479
+        },
+        "43": {
+          "Hit@10": 0.18617021276595744,
+          "NDCG@10": 0.06585280584305142,
+          "Recall@10": 0.10635891590678825
+        },
+        "44": {
+          "Hit@10": 0.18723404255319148,
+          "NDCG@10": 0.0636817587455196,
+          "Recall@10": 0.11047239108409321
+        }
+      },
+      "mean": {
+        "NDCG@10": 0.06475800444050729,
+        "Recall@10": 0.10773528087357875,
+        "Hit@10": 0.18581560283687945
+      },
+      "delta": null,
+      "prediction": null,
+      "reported": null,
+      "consistency": null,
+      "actions": [],
+      "calls": 0,
+      "stages": [],
+      "skills": null,
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "PASS"
+      },
+      "settings": {
+        "bpr_mf.py": {
+          "DIM": 32,
+          "INIT_STD": 0.1
+        }
+      },
+      "confirm_count": 3,
+      "novelty": null,
+      "per_seed_delta": null,
+      "failure": null,
+      "reflection_present": false,
+      "prior_same_variable": []
+    },
+    {
+      "round": 1,
+      "parent": 0,
+      "decision": "REJECTED",
+      "change": {
+        "file": "sampler.json",
+        "value": 0.5,
+        "variable": "NEGATIVE_SAMPLING_EXPONENT"
+      },
+      "search": {
+        "42": {
+          "Hit@10": 0.17659574468085107,
+          "NDCG@10": 0.05867395429303654,
+          "Recall@10": 0.09931568726781492
+        },
+        "43": {
+          "Hit@10": 0.1851063829787234,
+          "NDCG@10": 0.06074256440207406,
+          "Recall@10": 0.10229398851739277
+        },
+        "44": {
+          "Hit@10": 0.16702127659574467,
+          "NDCG@10": 0.054513587038482886,
+          "Recall@10": 0.09294157379263762
+        }
+      },
+      "mean": {
+        "NDCG@10": 0.05797670191119783,
+        "Recall@10": 0.09818374985928176,
+        "Hit@10": 0.17624113475177305
+      },
+      "delta": -0.006781302529309472,
+      "prediction": "CONTRADICTED",
+      "reported": "CONTRADICTED",
+      "consistency": "MATCH",
+      "actions": [
+        "acquire",
+        "assess",
+        "diagnose",
+        "submit"
+      ],
+      "calls": 5,
+      "stages": [
+        "action",
+        "action",
+        "action",
+        "action",
+        "reflection"
+      ],
+      "skills": {
+        "candidates": [],
+        "claimed": [],
+        "requested": false,
+        "visible": null
+      },
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "FAIL"
+      },
+      "settings": {
+        "bpr_mf.py": {
+          "DIM": 32,
+          "INIT_STD": 0.1
+        }
+      },
+      "confirm_count": 0,
+      "novelty": {
+        "difference_from_prior_attempts": "No prior attempt is recorded; this isolates the negative-sampling exponent while holding the BPR-MF architecture and initialization fixed.",
+        "justification": "The champion diagnosis shows a head-tail imbalance and uniform sampling, making frequency-weighted negatives a direct, low-cost test of ranking improvement.",
+        "related_experiment_ids": []
+      },
+      "per_seed_delta": {
+        "42": -0.006065494439914346,
+        "43": -0.00511024144097736,
+        "44": -0.00916817170703671
+      },
+      "acquisition": {
+        "missing": [
+          "promotion",
+          "reflection"
+        ],
+        "rounds": [],
+        "sufficiency": "UNSURE"
+      },
+      "question": "Assess whether negative-sampling exponent or embedding dimension/init changes improve NDCG@10 over the current BPR-MF champion.",
+      "assessment": [],
+      "conclusion": "No episodes were opened, so no paired Search evidence exists to judge whether sampler exponent or embedding changes beat the champion.",
+      "audit": [],
+      "terminal_citations": [
+        "EV:champion",
+        "EV:action:e8678962214f167603819215"
+      ],
+      "scientific_goal": "Test whether popularity-weighted negative sampling improves paired Search NDCG@10 over uniform sampling.",
+      "mechanism": "Weighting unseen negatives by training frequency with a positive exponent concentrates harder, more popular negatives in training, sharpening ranking boundaries for frequently exposed items and potentially improving top-10 ordering.",
+      "predicted_outcomes": [
+        "NDCG@10 MEAN_DELTA_GE 0.001",
+        "Search NDCG@10 should exceed the champion mean if harder negatives improve ranking discrimination.",
+        "Recall@10 and Hit@10 may move modestly in the same direction or remain near baseline."
+      ],
+      "interpretation": "All engineering gates passed, but Search qualification failed: paired NDCG@10 fell on every seed and the mean delta was below the 0.001 threshold, so the Harness rejected the change. Tail recall rose while head recall and all primary/secondary means fell.",
+      "unresolved": "The mechanism is not verifiable from the supplied aggregates, and the result covers only three seeds on one dataset; no causal attribution is established.",
+      "negative_evidence": null,
+      "induction": null,
+      "distillation_skip": null,
+      "assessment_errors": null,
+      "failure": "PERFORMANCE_FAILURE",
+      "reflection_present": true,
+      "prior_same_variable": [],
+      "paired_search_delta": -0.006781302529309472,
+      "positive_seeds": 0
+    },
+    {
+      "round": 2,
+      "parent": 0,
+      "decision": "REJECTED",
+      "change": {
+        "file": "bpr_mf.py",
+        "value": 16,
+        "variable": "DIM"
+      },
+      "search": {
+        "42": {
+          "Hit@10": 0.1946808510638298,
+          "NDCG@10": 0.06491891894628886,
+          "Recall@10": 0.11231340763255657
+        },
+        "43": {
+          "Hit@10": 0.18723404255319148,
+          "NDCG@10": 0.0652732551435956,
+          "Recall@10": 0.10821470786896319
+        },
+        "44": {
+          "Hit@10": 0.1819148936170213,
+          "NDCG@10": 0.05584815816305964,
+          "Recall@10": 0.09830927051671733
+        }
+      },
+      "mean": {
+        "NDCG@10": 0.062013444084314695,
+        "Recall@10": 0.10627912867274569,
+        "Hit@10": 0.1879432624113475
+      },
+      "delta": -0.0027445603561926032,
+      "prediction": "CONTRADICTED",
+      "reported": "CONTRADICTED",
+      "consistency": "MATCH",
+      "actions": [
+        "acquire",
+        "assess",
+        "submit"
+      ],
+      "calls": 4,
+      "stages": [
+        "action",
+        "action",
+        "action",
+        "reflection"
+      ],
+      "skills": {
+        "candidates": [],
+        "claimed": [],
+        "requested": false,
+        "visible": null
+      },
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "FAIL"
+      },
+      "settings": {
+        "bpr_mf.py": {
+          "DIM": 16,
+          "INIT_STD": 0.1
+        }
+      },
+      "confirm_count": 0,
+      "novelty": {
+        "difference_from_prior_attempts": "The prior attempt changed the negative-sampling exponent to 0.5 and was rejected; this proposal instead changes embedding dimension to 16.",
+        "justification": "Capacity reduction is an untested intervention in the visible history and directly targets overfitting in BPR-MF.",
+        "related_experiment_ids": [
+          "LIVE-C_17-0001"
+        ]
+      },
+      "per_seed_delta": {
+        "42": 0.0001794702133379733,
+        "43": -0.0005795506994558247,
+        "44": -0.007833600582459958
+      },
+      "acquisition": {
+        "missing": [],
+        "rounds": [
+          1
+        ],
+        "sufficiency": "UNSURE"
+      },
+      "question": "Check the prior negative-sampling exponent experiment to see whether exponent 0.5 improved NDCG@10 over the uniform baseline.",
+      "assessment": [
+        {
+          "delta": -0.006781302529309472,
+          "direction": "DOWN",
+          "parent": 0,
+          "prediction": "CONTRADICTED",
+          "promotion": "REJECTED",
+          "ref": 2,
+          "round": 1
+        }
+      ],
+      "conclusion": "Exponent 0.5 did not improve NDCG@10 over the uniform baseline; paired mean fell on all three seeds.",
+      "audit": [
+        {
+          "checks": {
+            "cited": true,
+            "delta": true,
+            "direction": true,
+            "parent": true,
+            "prediction": true,
+            "promotion": true,
+            "reference": true,
+            "unique": true
+          },
+          "correct": true,
+          "evidence_id": "EV:action:4855fbfe4f48d0660a03ea3e",
+          "experiment": "LIVE-C_17-0001",
+          "terminal_citation": true
+        }
+      ],
+      "terminal_citations": [
+        "EV:champion",
+        "EV:action:4855fbfe4f48d0660a03ea3e"
+      ],
+      "scientific_goal": "Test whether a smaller embedding dimension reduces overfitting and improves paired NDCG@10 over the current champion.",
+      "mechanism": "Reducing embedding dimension from 32 to 16 may regularize the BPR-MF model, limiting overfitting to noisy negative samples and improving top-10 ranking generalization.",
+      "predicted_outcomes": [
+        "NDCG@10 MEAN_DELTA_GE 0.001",
+        "Recall@10 and Hit@10 should move modestly in the same direction or remain near baseline."
+      ],
+      "interpretation": "Engineering gates passed, but Search qualification failed: mean NDCG@10 delta was -0.002745 versus the +0.001 requirement, with only one positive seed and two negative seeds. The recorded Harness decision was REJECTED for PERFORMANCE_FAILURE. Tail recall declined on all three seeds, while head recall rose on two, so the change did not show the predicted broad ranking improvement.",
+      "unresolved": "Only three seeds are available and the mechanism review is NOT_VERIFIABLE; the observed mean decline does not establish why DIM=16 failed or whether another dimension would help.",
+      "negative_evidence": null,
+      "induction": null,
+      "distillation_skip": null,
+      "assessment_errors": null,
+      "failure": "PERFORMANCE_FAILURE",
+      "reflection_present": true,
+      "prior_same_variable": [],
+      "paired_search_delta": -0.0027445603561926032,
+      "positive_seeds": 1
+    },
+    {
+      "round": 3,
+      "parent": 0,
+      "decision": "REJECTED",
+      "change": {
+        "file": "sampler.json",
+        "value": {
+          "kind": "l2",
+          "weight": 0.001
+        },
+        "variable": "REGULARIZATION"
+      },
+      "search": {
+        "42": {
+          "Hit@10": 0.18829787234042553,
+          "NDCG@10": 0.06511178715657591,
+          "Recall@10": 0.10760427220533604
+        },
+        "43": {
+          "Hit@10": 0.1851063829787234,
+          "NDCG@10": 0.06405200647259217,
+          "Recall@10": 0.10433763931104356
+        },
+        "44": {
+          "Hit@10": 0.18617021276595744,
+          "NDCG@10": 0.0649610629330143,
+          "Recall@10": 0.11088779128672746
+        }
+      },
+      "mean": {
+        "NDCG@10": 0.06470828552072745,
+        "Recall@10": 0.10760990093436902,
+        "Hit@10": 0.18652482269503545
+      },
+      "delta": -4.9718919779839776e-05,
+      "prediction": "CONTRADICTED",
+      "reported": "CONTRADICTED",
+      "consistency": "MATCH",
+      "actions": [
+        "acquire",
+        "assess",
+        "submit"
+      ],
+      "calls": 4,
+      "stages": [
+        "action",
+        "action",
+        "action",
+        "reflection"
+      ],
+      "skills": {
+        "candidates": [],
+        "claimed": [],
+        "requested": false,
+        "visible": null
+      },
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "FAIL"
+      },
+      "settings": {
+        "bpr_mf.py": {
+          "DIM": 32,
+          "INIT_STD": 0.1
+        }
+      },
+      "confirm_count": 0,
+      "novelty": {
+        "difference_from_prior_attempts": "Prior attempts changed negative-sampling exponent or embedding dimension; this tests additive L2 regularization, which has not been attempted.",
+        "justification": "Regularization directly targets overfitting and is orthogonal to the rejected sampler and capacity changes.",
+        "related_experiment_ids": [
+          "LIVE-C_17-0001",
+          "LIVE-C_17-0002"
+        ]
+      },
+      "per_seed_delta": {
+        "42": 0.0003723384236250238,
+        "43": -0.0018007993704592523,
+        "44": 0.0012793041874947092
+      },
+      "acquisition": {
+        "missing": [
+          "promotion"
+        ],
+        "rounds": [
+          1,
+          2
+        ],
+        "sufficiency": "UNSURE"
+      },
+      "question": "Check whether prior sampler-exponent and embedding-dimension trials inform the next NDCG@10 improvement.",
+      "assessment": [
+        {
+          "delta": -0.006781302529309472,
+          "direction": "DOWN",
+          "parent": 0,
+          "prediction": "CONTRADICTED",
+          "promotion": "REJECTED",
+          "ref": 2,
+          "round": 1
+        },
+        {
+          "delta": -0.0027445603561926032,
+          "direction": "DOWN",
+          "parent": 0,
+          "prediction": "CONTRADICTED",
+          "promotion": "REJECTED",
+          "ref": 3,
+          "round": 2
+        }
+      ],
+      "conclusion": "Both prior trials were rejected with contradicted NDCG@10 predictions, so they do not support the next sampler-exponent or DIM change.",
+      "audit": [
+        {
+          "checks": {
+            "cited": true,
+            "delta": true,
+            "direction": true,
+            "parent": true,
+            "prediction": true,
+            "promotion": true,
+            "reference": true,
+            "unique": true
+          },
+          "correct": true,
+          "evidence_id": "EV:action:640289a95d638343d4f26cfb",
+          "experiment": "LIVE-C_17-0001",
+          "terminal_citation": true
+        },
+        {
+          "checks": {
+            "cited": true,
+            "delta": true,
+            "direction": true,
+            "parent": true,
+            "prediction": true,
+            "promotion": true,
+            "reference": true,
+            "unique": true
+          },
+          "correct": true,
+          "evidence_id": "EV:action:8f0364bd1a24b5c70f44608e",
+          "experiment": "LIVE-C_17-0002",
+          "terminal_citation": true
+        }
+      ],
+      "terminal_citations": [
+        "EV:champion",
+        "EV:action:640289a95d638343d4f26cfb",
+        "EV:action:8f0364bd1a24b5c70f44608e"
+      ],
+      "scientific_goal": "Test whether stronger L2 regularization improves BPR-MF top-10 ranking generalization.",
+      "mechanism": "Adding L2 regularization to user and item embeddings may reduce overfitting to noisy negative samples and improve held-out top-10 ranking.",
+      "predicted_outcomes": [
+        "NDCG@10 MEAN_DELTA_GE 0.001",
+        "Recall@10 and Hit@10 should improve modestly or remain near baseline if regularization reduces overfitting."
+      ],
+      "interpretation": "The engineering gates passed, but the Search qualification and Harness decision rejected the intervention because the paired mean NDCG@10 gain was below 0.001 and the champion mean was not exceeded.",
+      "unresolved": "The mechanism is not verifiable, and the small mean NDCG@10 change with mixed seed directions leaves the regularization effect uncertain.",
+      "negative_evidence": {
+        "iterations": [
+          1,
+          2
+        ],
+        "reason": "Rejected for performance: paired mean NDCG@10 delta was -0.0000497, below the 0.001 threshold, with only two positive seeds and no champion-mean improvement.",
+        "scope": "LOCAL_ONLY"
+      },
+      "induction": {
+        "choice": "DECLINE_INDUCTION",
+        "reason": "Only rejected prior interventions are available; they do not support a transferable induction, and the current result is excluded."
+      },
+      "distillation_skip": null,
+      "assessment_errors": null,
+      "failure": "PERFORMANCE_FAILURE",
+      "reflection_present": true,
+      "prior_same_variable": [],
+      "paired_search_delta": -4.9718919779839776e-05,
+      "positive_seeds": 2
+    },
+    {
+      "round": 4,
+      "parent": 0,
+      "decision": "REJECTED",
+      "change": {
+        "file": "bpr_mf.py",
+        "value": 64,
+        "variable": "DIM"
+      },
+      "search": {
+        "42": {
+          "Hit@10": 0.18829787234042553,
+          "NDCG@10": 0.061352000547769,
+          "Recall@10": 0.10670719351570415
+        },
+        "43": {
+          "Hit@10": 0.17446808510638298,
+          "NDCG@10": 0.061641953088350694,
+          "Recall@10": 0.10114150624788923
+        },
+        "44": {
+          "Hit@10": 0.16808510638297872,
+          "NDCG@10": 0.05542003919363675,
+          "Recall@10": 0.09265324214792299
+        }
+      },
+      "mean": {
+        "NDCG@10": 0.05947133094325215,
+        "Recall@10": 0.10016731397050545,
+        "Hit@10": 0.17695035460992906
+      },
+      "delta": -0.005286673497255152,
+      "prediction": "CONTRADICTED",
+      "reported": "CONTRADICTED",
+      "consistency": "MATCH",
+      "actions": [
+        "acquire",
+        "assess",
+        "memory",
+        "diagnose",
+        "submit"
+      ],
+      "calls": 6,
+      "stages": [
+        "action",
+        "action",
+        "action",
+        "action",
+        "action",
+        "reflection"
+      ],
+      "skills": {
+        "candidates": [],
+        "claimed": [],
+        "requested": false,
+        "visible": null
+      },
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "FAIL"
+      },
+      "settings": {
+        "bpr_mf.py": {
+          "DIM": 64,
+          "INIT_STD": 0.1
+        }
+      },
+      "confirm_count": 0,
+      "novelty": {
+        "difference_from_prior_attempts": "Prior attempts changed negative sampling exponent, reduced DIM to 16, or added L2 regularization; this proposal instead increases DIM to 64 without changing sampling or regularization.",
+        "justification": "The rejected DIM=16 result motivates testing the opposite capacity direction, while the diagnostic shows the baseline is stable enough to isolate a dimension change.",
+        "related_experiment_ids": [
+          "LIVE-C_17-0002"
+        ]
+      },
+      "per_seed_delta": {
+        "42": -0.003387448185181885,
+        "43": -0.0042108527547007266,
+        "44": -0.008261719551882846
+      },
+      "acquisition": {
+        "missing": [],
+        "rounds": [
+          1,
+          2
+        ],
+        "sufficiency": "UNSURE"
+      },
+      "question": "Check prior outcomes for negative-sampling exponent, embedding dimension, and L2 regularization to judge whether extra history is needed.",
+      "assessment": [
+        {
+          "delta": -0.006781302529309472,
+          "direction": "DOWN",
+          "parent": 0,
+          "prediction": "CONTRADICTED",
+          "promotion": "REJECTED",
+          "ref": 3,
+          "round": 1
+        },
+        {
+          "delta": -0.0027445603561926032,
+          "direction": "DOWN",
+          "parent": 0,
+          "prediction": "CONTRADICTED",
+          "promotion": "REJECTED",
+          "ref": 2,
+          "round": 2
+        }
+      ],
+      "conclusion": "Both opened prior changes were rejected with contradicted predictions; the third catalogued change has no opened evidence, so extra history is needed.",
+      "audit": [
+        {
+          "checks": {
+            "cited": true,
+            "delta": true,
+            "direction": true,
+            "parent": true,
+            "prediction": true,
+            "promotion": true,
+            "reference": true,
+            "unique": true
+          },
+          "correct": true,
+          "evidence_id": "EV:action:9f9ea8835ea30d3ba73602a6",
+          "experiment": "LIVE-C_17-0001",
+          "terminal_citation": true
+        },
+        {
+          "checks": {
+            "cited": true,
+            "delta": true,
+            "direction": true,
+            "parent": true,
+            "prediction": true,
+            "promotion": true,
+            "reference": true,
+            "unique": true
+          },
+          "correct": true,
+          "evidence_id": "EV:action:1a383f5165ccd53281debf59",
+          "experiment": "LIVE-C_17-0002",
+          "terminal_citation": true
+        }
+      ],
+      "terminal_citations": [
+        "EV:champion",
+        "EV:action:1a383f5165ccd53281debf59",
+        "EV:action:9f9ea8835ea30d3ba73602a6",
+        "EV:action:fc666ca2c405c6f371c1ea7e",
+        "EV:memory:71178f36b21c43e01da3",
+        "EV:memory:917e3a18ffd761e5492c",
+        "EV:memory:a71a66fbdb33f976c7ac"
+      ],
+      "scientific_goal": "Test whether a larger embedding dimension improves paired Search NDCG@10 under the frozen BPR-MF setup.",
+      "mechanism": "Increasing embedding dimension from 32 to 64 may provide additional capacity to separate users and items, improving top-10 ranking without changing the sampler or loss; the prior DIM=16 result suggests capacity reduction was harmful, but does not establish that capacity increase will help.",
+      "predicted_outcomes": [
+        "NDCG@10 MEAN_DELTA_GE 0.001",
+        "Recall@10 and Hit@10 should improve modestly or remain near baseline if ranking quality improves."
+      ],
+      "interpretation": "All engineering gates passed, but Search qualification failed: DIM=64 produced a negative paired mean NDCG@10 delta and no seed wins, so the Harness rejected the change. This contradicts the forecast that increased capacity would improve top-10 ranking.",
+      "unresolved": "The mechanism is not verifiable from these aggregates; only three seeds were measured, and no direct evidence isolates capacity effects from optimization or sampling effects.",
+      "negative_evidence": null,
+      "induction": null,
+      "distillation_skip": null,
+      "assessment_errors": null,
+      "failure": "PERFORMANCE_FAILURE",
+      "reflection_present": true,
+      "prior_same_variable": [
+        2
+      ],
+      "paired_search_delta": -0.005286673497255152,
+      "positive_seeds": 0
+    },
+    {
+      "round": 5,
+      "parent": 0,
+      "decision": "PROMOTED",
+      "change": {
+        "file": "bpr_mf.py",
+        "value": 0.03,
+        "variable": "INIT_STD"
+      },
+      "search": {
+        "42": {
+          "Hit@10": 0.1946808510638298,
+          "NDCG@10": 0.06560075414866931,
+          "Recall@10": 0.11336457277946639
+        },
+        "43": {
+          "Hit@10": 0.1829787234042553,
+          "NDCG@10": 0.06604027174382068,
+          "Recall@10": 0.10673505572441742
+        },
+        "44": {
+          "Hit@10": 0.18829787234042553,
+          "NDCG@10": 0.0666704020221037,
+          "Recall@10": 0.11151426882809862
+        }
+      },
+      "mean": {
+        "NDCG@10": 0.06610380930486456,
+        "Recall@10": 0.11053796577732748,
+        "Hit@10": 0.18865248226950357
+      },
+      "delta": 0.001345804864357263,
+      "prediction": "SUPPORTED",
+      "reported": "SUPPORTED",
+      "consistency": "MATCH",
+      "actions": [
+        "acquire",
+        "assess",
+        "submit"
+      ],
+      "calls": 4,
+      "stages": [
+        "action",
+        "action",
+        "action",
+        "reflection"
+      ],
+      "skills": {
+        "candidates": [],
+        "claimed": [],
+        "requested": false,
+        "visible": null
+      },
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "PASS"
+      },
+      "settings": {
+        "bpr_mf.py": {
+          "DIM": 32,
+          "INIT_STD": 0.03
+        }
+      },
+      "confirm_count": 3,
+      "novelty": {
+        "difference_from_prior_attempts": "Prior attempts changed embedding dimension or regularization; this tests initialization scale at the champion dimension.",
+        "justification": "Initialization variance is a distinct lever that may address early overfitting without altering capacity or the sampler.",
+        "related_experiment_ids": [
+          "LIVE-C_17-0002",
+          "LIVE-C_17-0004"
+        ]
+      },
+      "per_seed_delta": {
+        "42": 0.0008613054157184247,
+        "43": 0.0001874659007692625,
+        "44": 0.002988643276584102
+      },
+      "acquisition": {
+        "missing": [],
+        "rounds": [
+          2,
+          4
+        ],
+        "sufficiency": "UNSURE"
+      },
+      "question": "Check whether prior DIM and negative-sampling sweeps already reveal a trend before choosing the next intervention.",
+      "assessment": [
+        {
+          "delta": -0.0027445603561926032,
+          "direction": "DOWN",
+          "parent": 0,
+          "prediction": "CONTRADICTED",
+          "promotion": "REJECTED",
+          "ref": 2,
+          "round": 2
+        },
+        {
+          "delta": -0.005286673497255152,
+          "direction": "DOWN",
+          "parent": 0,
+          "prediction": "CONTRADICTED",
+          "promotion": "REJECTED",
+          "ref": 3,
+          "round": 4
+        }
+      ],
+      "conclusion": "Both opened DIM sweeps (16 and 64) were rejected with negative paired NDCG@10 deltas, contradicting the +0.001 forecasts.",
+      "audit": [
+        {
+          "checks": {
+            "cited": true,
+            "delta": true,
+            "direction": true,
+            "parent": true,
+            "prediction": true,
+            "promotion": true,
+            "reference": true,
+            "unique": true
+          },
+          "correct": true,
+          "evidence_id": "EV:action:156d9caa0f1817e0086310c5",
+          "experiment": "LIVE-C_17-0002",
+          "terminal_citation": true
+        },
+        {
+          "checks": {
+            "cited": true,
+            "delta": true,
+            "direction": true,
+            "parent": true,
+            "prediction": true,
+            "promotion": true,
+            "reference": true,
+            "unique": true
+          },
+          "correct": true,
+          "evidence_id": "EV:action:5e1fcdbe5a124ea9435a3861",
+          "experiment": "LIVE-C_17-0004",
+          "terminal_citation": true
+        }
+      ],
+      "terminal_citations": [
+        "EV:champion",
+        "EV:action:156d9caa0f1817e0086310c5",
+        "EV:action:5e1fcdbe5a124ea9435a3861"
+      ],
+      "scientific_goal": "Test whether a smaller initialization scale improves BPR-MF ranking by reducing early embedding variance.",
+      "mechanism": "Lower initialization variance may reduce early overfitting and noisy negative-sample memorization, improving top-10 ranking generalization without changing model capacity.",
+      "predicted_outcomes": [
+        "NDCG@10 MEAN_DELTA_GE 0.001",
+        "Recall@10 and Hit@10 should improve modestly or remain near baseline."
+      ],
+      "interpretation": "Search qualification and promotion are supported by the paired mean NDCG@10 gain, but the proposed mechanism remains unverified and the effect is modest.",
+      "unresolved": "Only three seeds and one dataset are available; the mechanism is not verifiable, and tail recall did not improve consistently.",
+      "negative_evidence": {
+        "iterations": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "reason": "Prior sampler, dimension, and regularization changes were rejected, so no reusable negative rule is established beyond these settings.",
+        "scope": "LOCAL_ONLY"
+      },
+      "induction": {
+        "choice": "DECLINE_INDUCTION",
+        "reason": "Prior experiments were rejected and do not establish a transferable rule; the current promoted result is excluded from induction."
+      },
+      "distillation_skip": null,
+      "assessment_errors": null,
+      "failure": null,
+      "reflection_present": true,
+      "prior_same_variable": [],
+      "paired_search_delta": 0.001345804864357263,
+      "positive_seeds": 3
+    },
+    {
+      "round": 6,
+      "parent": 5,
+      "decision": "REJECTED",
+      "change": {
+        "file": "sampler.json",
+        "value": {
+          "kind": "hinge",
+          "margin": 0.1
+        },
+        "variable": "LOSS"
+      },
+      "search": {
+        "42": {
+          "Hit@10": 0.15638297872340426,
+          "NDCG@10": 0.050787144194388394,
+          "Recall@10": 0.08730665315771699
+        },
+        "43": {
+          "Hit@10": 0.15851063829787235,
+          "NDCG@10": 0.05141068894320287,
+          "Recall@10": 0.08401553529213103
+        },
+        "44": {
+          "Hit@10": 0.15106382978723404,
+          "NDCG@10": 0.050315289162429694,
+          "Recall@10": 0.08052431610942248
+        }
+      },
+      "mean": {
+        "NDCG@10": 0.05083770743334032,
+        "Recall@10": 0.08394883485309017,
+        "Hit@10": 0.15531914893617021
+      },
+      "delta": -0.015266101871524244,
+      "prediction": "CONTRADICTED",
+      "reported": "CONTRADICTED",
+      "consistency": "MATCH",
+      "actions": [
+        "acquire",
+        "assess",
+        "memory",
+        "diagnose",
+        "submit"
+      ],
+      "calls": 6,
+      "stages": [
+        "action",
+        "action",
+        "action",
+        "action",
+        "action",
+        "reflection"
+      ],
+      "skills": {
+        "candidates": [],
+        "claimed": [],
+        "requested": false,
+        "visible": null
+      },
+      "gates": {
+        "G0": "PASS",
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "FAIL"
+      },
+      "settings": {
+        "bpr_mf.py": {
+          "DIM": 32,
+          "INIT_STD": 0.03
+        }
+      },
+      "confirm_count": 0,
+      "novelty": {
+        "difference_from_prior_attempts": "Prior attempts changed embedding dimension, initialization scale, regularization, or negative-sampling exponent; none changed the BPR loss family or margin.",
+        "justification": "The loss margin is an untested lever that can alter ranking separation without changing capacity or sampling, and it is directly supported by the available design space.",
+        "related_experiment_ids": [
+          "LIVE-C_17-0001",
+          "LIVE-C_17-0002",
+          "LIVE-C_17-0003",
+          "LIVE-C_17-0004",
+          "LIVE-C_17-0005"
+        ]
+      },
+      "per_seed_delta": {
+        "42": -0.014813609954280917,
+        "43": -0.01462958280061781,
+        "44": -0.016355112859674004
+      },
+      "acquisition": {
+        "missing": [
+          "promotion",
+          "reflection"
+        ],
+        "rounds": [
+          2,
+          4
+        ],
+        "sufficiency": "INSUFFICIENT"
+      },
+      "question": "Check prior DIM, INIT_STD and negative-sampling results to choose the next intervention.",
+      "assessment": [
+        {
+          "delta": -0.0027445603561926032,
+          "direction": "DOWN",
+          "parent": 0,
+          "prediction": "CONTRADICTED",
+          "promotion": "REJECTED",
+          "ref": 2,
+          "round": 2
+        },
+        {
+          "delta": -0.005286673497255152,
+          "direction": "DOWN",
+          "parent": 0,
+          "prediction": "CONTRADICTED",
+          "promotion": "REJECTED",
+          "ref": 3,
+          "round": 4
+        }
+      ],
+      "conclusion": "Both opened DIM episodes were rejected with contradicted forecasts, so capacity changes show no benefit; mechanism remains unverified.",
+      "audit": [
+        {
+          "checks": {
+            "cited": true,
+            "delta": true,
+            "direction": true,
+            "parent": true,
+            "prediction": true,
+            "promotion": true,
+            "reference": true,
+            "unique": true
+          },
+          "correct": true,
+          "evidence_id": "EV:action:9207a14f2be3f387d7952111",
+          "experiment": "LIVE-C_17-0002",
+          "terminal_citation": true
+        },
+        {
+          "checks": {
+            "cited": true,
+            "delta": true,
+            "direction": true,
+            "parent": true,
+            "prediction": true,
+            "promotion": true,
+            "reference": true,
+            "unique": true
+          },
+          "correct": true,
+          "evidence_id": "EV:action:c45f44ebd4f6130499f939a8",
+          "experiment": "LIVE-C_17-0004",
+          "terminal_citation": true
+        }
+      ],
+      "terminal_citations": [
+        "EV:champion",
+        "EV:action:9207a14f2be3f387d7952111",
+        "EV:action:a05f6e826cbc95a363fa1fd8",
+        "EV:action:c45f44ebd4f6130499f939a8",
+        "EV:memory:50a382af85a0e4eb5720",
+        "EV:memory:71178f36b21c43e01da3",
+        "EV:memory:a71a66fbdb33f976c7ac"
+      ],
+      "scientific_goal": "Test whether a small hinge loss margin improves top-10 ranking over the champion softplus loss.",
+      "mechanism": "A small positive margin on the positive-negative score gap may enforce a clearer separation between observed and sampled negatives, reducing near-tie ranking errors and improving top-10 ordering without changing model capacity or sampling.",
+      "predicted_outcomes": [
+        "NDCG@10 MEAN_DELTA_GE 0.001",
+        "Recall@10 and Hit@10 should improve modestly or remain near baseline if ranking separation improves."
+      ],
+      "interpretation": "All engineering gates passed, but Search qualification failed: paired NDCG@10 fell on every seed (mean -0.0153), below the +0.001 threshold, with zero positive seeds. Head recall dropped while tail recall was mixed, consistent with a frequency-skewed effect, though this is conjecture.",
+      "unresolved": "Mechanism is not verifiable from the recorded evidence, and the result covers only three seeds on one dataset; no causal attribution to margin size is established.",
+      "negative_evidence": null,
+      "induction": null,
+      "distillation_skip": null,
+      "assessment_errors": null,
+      "failure": "PERFORMANCE_FAILURE",
+      "reflection_present": true,
+      "prior_same_variable": [],
+      "paired_search_delta": -0.015266101871524244,
+      "positive_seeds": 0
+    }
+  ],
+  "candidate": "e59d18042f34673ec0c49e861ffe81cf7bd9b52a6324c5b76b9f1d83f6d75e7a",
+  "seal": "d3cecd7d50a2707e4bd3612ea11ae0619c098ae5f547b98c7c6882f851756dec",
+  "experiment": "9297c9ca1922851d72053a614939b72a4d3d2981edc07f821ac68005987b6a04",
+  "baseline_sha256": "1484bc98d7d00b0acab944ae9399e17f255a3097188d80949635a30792675f33",
+  "report_sha256": "0765fc6ce16aebab14d44bbcf558d961ba645543c5462b2e4f9a183d9ade50dc",
+  "launcher_sha256": "c39f4412e97cbc2a97b1dea15611b7407820c559da1031b7cf2f2416d2c39f6f",
+  "audit_sha256": "9c7915193ffb2de6cf4f81e1ec5431a3a5ae12f4530bb10d489faf1b529ae464",
+  "skill_windows": [
+    {
+      "iteration": 3,
+      "status": "DECLINE_INDUCTION",
+      "decision": {
+        "choice": "DECLINE_INDUCTION",
+        "reason": "Only rejected prior interventions are available; they do not support a transferable induction, and the current result is excluded."
+      }
+    },
+    {
+      "iteration": 5,
+      "status": "DECLINE_INDUCTION",
+      "decision": {
+        "choice": "DECLINE_INDUCTION",
+        "reason": "Prior experiments were rejected and do not establish a transferable rule; the current promoted result is excluded from induction."
+      }
+    }
+  ],
+  "skill_decision": "NO_CANDIDATE",
+  "validation_phase": "NOT_STARTED",
+  "validation_reason": "no eligible induction at the frozen boundary"
+}

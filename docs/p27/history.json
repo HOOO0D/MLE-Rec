@@ -1,0 +1,71 @@
+{
+  "p24": {
+    "batch": "3275488ad7396eeb89b67985e913e0f765b2e35687cbe160eb328866af4d40a9",
+    "seal": "75f7f1923b2e616d804671f7040ddcb04df514a3f9ead0e5df028de98bfc4d9c",
+    "source": "docs/p24/results.json",
+    "sha256": "6100054fb2174f6aa537ed1c77a0cac885ac8d4a6f1626d47d8daad652609e1a",
+    "episodes": 7,
+    "failed_records": 5,
+    "reference_checks": 9,
+    "correct": 9,
+    "reflection_matches": 6,
+    "assessment": [
+      {
+        "round": 3,
+        "historical_scope": [
+          1,
+          2
+        ],
+        "matching_current_delta": [
+          "0.000391"
+        ],
+        "status": "CURRENT_DELTA_IN_PRIOR_REASON"
+      },
+      {
+        "round": 5,
+        "historical_scope": [
+          1,
+          2,
+          4
+        ],
+        "matching_current_delta": [],
+        "status": "UNVERIFIED"
+      }
+    ]
+  },
+  "p26": {
+    "batch": "6cd4ac95e8dae40dbfb789b1745a9deef4b33ea444386c120d2ce6160579872c",
+    "seal": "d3cecd7d50a2707e4bd3612ea11ae0619c098ae5f547b98c7c6882f851756dec",
+    "source": "docs/p26/results.json",
+    "sha256": "bbcb5334f81ddb3d62619a8ea20a43dad7bae20b3d6790c91a22a44e074a71cc",
+    "episodes": 7,
+    "failed_records": 5,
+    "reference_checks": 9,
+    "correct": 9,
+    "reflection_matches": 6,
+    "assessment": [
+      {
+        "round": 3,
+        "historical_scope": [
+          1,
+          2
+        ],
+        "matching_current_delta": [
+          "-0.0000497"
+        ],
+        "status": "CURRENT_DELTA_IN_PRIOR_REASON"
+      },
+      {
+        "round": 5,
+        "historical_scope": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "matching_current_delta": [],
+        "status": "UNVERIFIED"
+      }
+    ]
+  }
+}

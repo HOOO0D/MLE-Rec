@@ -1,0 +1,290 @@
+{
+  "batch": "65b6d257888b99acca0e0db0fb90297a129494eaa007a93629e22fb69726e78d",
+  "seal": "430c359d091f85748fcb5124ec13fa34e4e27433e9d30cafa409b2836fcb3746",
+  "review": "actions and reflection reconstituted against provider body SHA-256",
+  "rounds": [
+    {
+      "round": 1,
+      "variable": "NEGATIVE_SAMPLING_EXPONENT",
+      "parent": 0,
+      "catalog": [],
+      "same_variable": [],
+      "queried": [],
+      "assessed_rounds": [],
+      "fact_check_pass": [],
+      "optional_tools": [
+        "memory",
+        "diagnose",
+        "compare",
+        "skills"
+      ],
+      "prior": {},
+      "negative_allowed": null,
+      "comparable_prior_groups": [],
+      "reflection_audit": "COMPLETE",
+      "prediction_rule": "MEAN_GT",
+      "prediction_threshold": "0.06475800444050729",
+      "prediction_consistency": "MATCH",
+      "first_forecast": "NDCG@10 MEAN_GT 0.06475800444050729",
+      "success_criteria": "Mean NDCG@10 exceeds the Champion value and at least two paired seeds show positive gains.",
+      "novelty": "The exponent directly changes negative-sampling hardness, a plausible driver of ranking quality, while leaving model capacity and initialization fixed."
+    },
+    {
+      "round": 2,
+      "variable": "DIM",
+      "parent": 0,
+      "catalog": [
+        1
+      ],
+      "same_variable": [],
+      "queried": [
+        1
+      ],
+      "assessed_rounds": [
+        1
+      ],
+      "fact_check_pass": [
+        true
+      ],
+      "optional_tools": [
+        "memory",
+        "diagnose",
+        "compare",
+        "skills"
+      ],
+      "prior": {},
+      "negative_allowed": null,
+      "comparable_prior_groups": [],
+      "reflection_audit": "COMPLETE",
+      "prediction_rule": "MEAN_GT",
+      "prediction_threshold": "0.06475800444050729",
+      "prediction_consistency": "MATCH",
+      "first_forecast": "NDCG@10 MEAN_GT 0.06475800444050729",
+      "success_criteria": "Mean paired NDCG@10 exceeds the Champion by at least 0.001 with at least two of three seeds improving.",
+      "novelty": "Capacity is a distinct lever from sampler weighting and directly tests whether the current model is underfitting the ranking task."
+    },
+    {
+      "round": 3,
+      "variable": "INIT_STD",
+      "parent": 0,
+      "catalog": [
+        1,
+        2
+      ],
+      "same_variable": [],
+      "queried": [
+        1,
+        2
+      ],
+      "assessed_rounds": [
+        1,
+        2
+      ],
+      "fact_check_pass": [
+        true,
+        true
+      ],
+      "optional_tools": [
+        "memory",
+        "diagnose",
+        "compare",
+        "skills"
+      ],
+      "prior": {
+        "1": "REJECTED",
+        "2": "REJECTED"
+      },
+      "negative_allowed": [
+        1,
+        2
+      ],
+      "comparable_prior_groups": [],
+      "reflection_audit": "COMPLETE",
+      "prediction_rule": "MEAN_GT",
+      "prediction_threshold": "0.06475800444050729",
+      "prediction_consistency": "MISMATCH",
+      "first_forecast": "NDCG@10 MEAN_GT 0.06475800444050729",
+      "success_criteria": "Mean paired NDCG@10 exceeds the Champion by at least 0.001 with at least two seed wins.",
+      "novelty": "Initialization variance is untested and directly targets early optimization stability without changing model capacity or sampler distribution."
+    },
+    {
+      "round": 4,
+      "variable": "DIM",
+      "parent": 0,
+      "catalog": [
+        1,
+        2,
+        3
+      ],
+      "same_variable": [
+        2
+      ],
+      "queried": [
+        1,
+        2
+      ],
+      "assessed_rounds": [
+        2,
+        1
+      ],
+      "fact_check_pass": [
+        true,
+        true
+      ],
+      "optional_tools": [
+        "memory",
+        "diagnose",
+        "compare",
+        "skills"
+      ],
+      "prior": {},
+      "negative_allowed": null,
+      "comparable_prior_groups": [],
+      "reflection_audit": "COMPLETE",
+      "prediction_rule": "MEAN_GT",
+      "prediction_threshold": "0.06475800444050729",
+      "prediction_consistency": "MATCH",
+      "first_forecast": "NDCG@10 MEAN_GT 0.06475800444050729",
+      "success_criteria": "Mean NDCG@10 exceeds the Champion by at least 0.001 and at least two paired seeds improve.",
+      "novelty": "The DIM 64 rejection is consistent with overfitting, making reduced capacity a distinct and informative test."
+    },
+    {
+      "round": 5,
+      "variable": "INIT_STD",
+      "parent": 0,
+      "catalog": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "same_variable": [
+        3
+      ],
+      "queried": [
+        1,
+        2
+      ],
+      "assessed_rounds": [
+        1,
+        1
+      ],
+      "fact_check_pass": [
+        false,
+        false
+      ],
+      "optional_tools": [
+        "memory",
+        "diagnose",
+        "compare",
+        "skills"
+      ],
+      "prior": {
+        "1": "REJECTED",
+        "2": "REJECTED",
+        "3": "REJECTED",
+        "4": "REJECTED"
+      },
+      "negative_allowed": [
+        1,
+        2,
+        4
+      ],
+      "comparable_prior_groups": [
+        [
+          2,
+          4
+        ]
+      ],
+      "reflection_audit": "COMPLETE",
+      "prediction_rule": "MEAN_GT",
+      "prediction_threshold": "0.06475800444050729",
+      "prediction_consistency": "MATCH",
+      "first_forecast": "NDCG@10 MEAN_GT 0.06475800444050729",
+      "success_criteria": "Mean paired NDCG@10 exceeds the Champion by at least 0.001 and at least two of three seeds improve.",
+      "novelty": "Initialization scale is an untested lever that can affect optimization stability without changing model capacity or sampler distribution.",
+      "findings": [
+        {
+          "delta": -0.006781302529309472,
+          "direction": "DOWN",
+          "parent": 0,
+          "prediction": "CONTRADICTED",
+          "promotion": "REJECTED",
+          "ref": 2,
+          "round": 1
+        },
+        {
+          "delta": -0.005286673497255152,
+          "direction": "DOWN",
+          "parent": 0,
+          "prediction": "CONTRADICTED",
+          "promotion": "REJECTED",
+          "ref": 3,
+          "round": 1
+        }
+      ],
+      "references": {
+        "2": 1,
+        "3": 2
+      }
+    },
+    {
+      "round": 6,
+      "variable": "NEGATIVE_SAMPLING_EXPONENT",
+      "parent": 5,
+      "catalog": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "same_variable": [
+        1
+      ],
+      "queried": [
+        2,
+        4
+      ],
+      "assessed_rounds": [
+        4,
+        2
+      ],
+      "fact_check_pass": [
+        true,
+        true
+      ],
+      "optional_tools": [
+        "memory",
+        "diagnose",
+        "compare",
+        "skills"
+      ],
+      "prior": {
+        "1": "REJECTED",
+        "2": "REJECTED",
+        "3": "REJECTED",
+        "4": "REJECTED",
+        "5": "PROMOTED"
+      },
+      "negative_allowed": [
+        1,
+        2,
+        4
+      ],
+      "comparable_prior_groups": [
+        [
+          2,
+          4
+        ]
+      ],
+      "reflection_audit": "PARTIAL",
+      "prediction_rule": "MEAN_GT",
+      "prediction_threshold": "0.06610380930486456",
+      "prediction_consistency": "MATCH",
+      "first_forecast": "NDCG@10 MEAN_GT 0.06610380930486456",
+      "success_criteria": "Mean NDCG@10 exceeds the Champion value and at least two paired seeds show a positive gain.",
+      "novelty": "The sampler exponent is an untested lever in the opened evidence and directly targets the BPR training signal rather than model capacity."
+    }
+  ]
+}

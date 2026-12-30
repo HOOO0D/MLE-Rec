@@ -3,6 +3,7 @@
 /docs/p14/candidate-r2.json text eol=crlf
 
 # Keep current source and verifier inputs stable under core.autocrlf.
+/.gitattributes text eol=lf
 /src/mle_rec/*.py text eol=lf
 /src/mle_rec/memory.sql text eol=lf
 /acceptance/*.py text eol=lf
@@ -28,6 +29,9 @@
 
 /src/mle_rec/**/*.py text eol=lf
 /docs/p25/*.zip binary
+/docs/p27/*.zip binary
+/docs/p27/*.json text eol=lf
+/experiment.py text eol=lf
 
 /benchmarks/**/*.py text eol=lf
 /configs/experiments/*.yaml text eol=lf

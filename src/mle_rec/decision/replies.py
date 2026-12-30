@@ -70,7 +70,7 @@ def _resolve_induction(view, reply):
     require(type(item) is dict and set(reply) == {"method"}, "invalid induction shape")
     ids = item.get("observations")
     require(type(ids) is list and all(type(i) is int for i in ids) and learned.compatible(view)
-            and ids in (learned.groups(view) if view.get("window") == 5 else [[1, 2]]),
+            and ids in (learned.groups(view) if view.get("window") in learned.EXTENDED[1:] else [[1, 2]]),
             "invalid induction references")
     facts = {x["fact"]["iteration"]: x["fact"] for x in view["experiments"].values()}
     return dict(method=dict(item, observations=[facts[i] for i in ids]))
@@ -172,6 +172,9 @@ def _resolve_action(view, reply):
         args = _resolve_change(view, args)
         if view["training_contract"].get("research_space") == ablation.BPR_SPACE:
             require("target_component" not in h, "duplicate design target")
+            if view.get("intent_protocol"):
+                from .intent import declaration
+                declaration(h, args["change"])
             h = dict(h, target_component=args["change"]["variable"])
         args = dict(args, hypothesis=dict(h, evidence_ids=ids.copy()))
     return dict(name=name, purpose=reply["purpose"], parameters=args, evidence_ids=ids)

@@ -478,6 +478,14 @@ def _execute(root,spec,cell,assignment,resume,baseline_only,price_date):
             if price_date is not None:
                 live_protocol.check_date(price_date)
         state = h.run("run")
+    # A final review has no next proposal to trigger validation. Replay the same
+    # durable boundary on resume, never create an extra research round.
+    from .knowledge.lifecycle import terminal, cutoff
+    if (state["status"] == "COMPLETED" and terminal(spec.get("runtime", {}), state["iterations"])
+            and cutoff(runner.history(folder)) == state["iterations"]):
+        if price_date is not None:
+            live_protocol.check_date(price_date)
+        runner.validate_boundary(base, folder, t, study["comparison"], spec, state)
     return state
 
 

@@ -165,12 +165,13 @@ def enabled(state):
             and arm.get("training_method") == sampling.VERSION and not arm["static"])
 
 
-def _reply_digest(operation, result):
+def _reply_digest(operation, result, window=5):
     from . import learned
     if operation == learned.OP and result.get("method") is not None:
         item = result["method"]
         indices = [f["iteration"] for f in item["observations"]]
-        require(2 <= len(indices) <= 4 and indices == sorted(set(indices)) and all(type(i) is int and 1 <= i <= 4 for i in indices), "unknown induction references")
+        require(2 <= len(indices) < window and all(type(i) is int and 1 <= i < window for i in indices)
+                and indices == sorted(set(indices)), "unknown induction references")
         return digest(dict(method=dict(item, observations=indices)))
     return digest(result)
 
@@ -235,7 +236,7 @@ def check_calls(state, row):
         require(c["status"] == "OK" and c["settlement"] == "ESTIMATED" and c["sent"] is True
                 and c["live"] is rt["live"] and all(c.get(k) == v for k, v in rt["provider"].items())
                 and c["http_status"] == 200 and c["finish_reason"] == "stop"
-                and (c["operation"] == "reflect_enhanced" or c["reply_sha256"] == _reply_digest(c["operation"], result))
+                and (c["operation"] == "reflect_enhanced" or c["reply_sha256"] == _reply_digest(c["operation"], result, row["iteration"]))
                 and c["model"] == "deepseek-flash" and c.get("reported_model")
                 and digest(cache[c["key"]]) == c["result_sha256"], "unsettled or unbound research result")
     expected = []
@@ -326,6 +327,11 @@ def _next(row, parent, traces, state):
             from .live_cycle import contrast, claim, prediction_audit, reflected
             audit = prediction_audit(contrast(row, parent), claim(row))
             trace["prediction_audit"] = reflected(audit, reflection)
+        if rt.get("intent_protocol"):
+            from .decision import intent
+            require(rt["intent_protocol"] == row.get("intent_protocol") == intent.VERSION,
+                    "intervention protocol drift")
+            trace["intent_audit"] = intent.assessment(state, row, parent, trace.get("prediction_audit", {}))
         if rt.get("research_space") and reflection:
             from .context import component_audit
             trace["reflection_audit"] = component_audit(reflection)
@@ -336,7 +342,14 @@ def _next(row, parent, traces, state):
             require(rt.get("research_space") and negative and ("skill_decision" in reflection or
                     "skill_decision" in reflection.get("assessment_errors", {})),
                     "unbound negative evidence")
-            trace["negative_evidence"] = dict(reflection["negative_evidence"], iterations=negative)
+            from .knowledge import experience
+            judgment = reflection["negative_evidence"]
+            if rt.get("lifecycle"):
+                trace["negative_evidence"] = experience.bind(
+                    judgment, traces, state["study"]["batch"], scoped=bool(rt.get("intent_protocol")))
+            else:
+                trace["negative_evidence"] = dict(judgment, iterations=negative,
+                                                  interpretation="UNVERIFIED_ELIGIBLE_SET")
         if "skill_decision" in reflection:
             trace["induction_decision"] = reflection["skill_decision"]
         if rt["unit"] == "LIVE-B" or rt.get("memory_condition"):

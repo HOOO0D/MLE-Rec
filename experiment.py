@@ -14,8 +14,8 @@ import sysconfig
 
 ROOT = Path(__file__).resolve().parent
 CELL = "LIVE-C_17"
-BUILDER = "662b2d0c7ce180482b918c94650240de3ac768e9cffd8fe3490e88db1f07636f"
-PROFILES = ("no_memory", "passive_memory", "related_memory", "active_memory", "memory_with_skill")
+BUILDER = "46222fa1113d03cc227b7090f2b7d6b190e0d719f15d1cc3411f1d6609664d47"
+PROFILES = ("no_memory", "passive_memory", "related_memory", "active_memory", "memory_with_skill", "skill_review", "intent_review")
 
 
 class DemoError(ValueError):

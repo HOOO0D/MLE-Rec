@@ -297,7 +297,13 @@ def proposal(t, ctx, result):
         require(t.mutation_mode == sampling.VERSION and t.provider == "deepseek" and claim and not adoption,
                 "paper evidence requires a cited live sampler proposal")
         extra = paper_evidence.EXTRA
-    check_fields(h, H_TEXT + extra + (("external_claim",) if claim else ()),
+    fields = h
+    if ctx.get("intent_protocol"):
+        from .decision import intent
+        require(ctx["intent_protocol"] == intent.VERSION and isinstance(change, dict)
+                and set(change) == {"file", "variable", "value"}, "invalid intervention declaration")
+        fields = dict(h, proposed_intervention=dump(intent.declaration(h, change)))
+    check_fields(fields, H_TEXT + extra + (("external_claim",) if claim else ()),
                  H_LIST + (("adopted_skills",) if adoption else ()))
     if adoption:
         visible = {f"{a['skill_id']}@{a['version']}" for a in ctx.get("active_skills", [])
@@ -365,7 +371,7 @@ def proposal(t, ctx, result):
             require(change["value"] in VARIANTS[variable], "forbidden variant")
     return dict(proposal_status=status, structured_proposal=result, change=change,
                 hypothesis=h["observation"] + " " + h["suspected_mechanism"],
-                modification_summary=h["proposed_intervention"], plan=dump(p))
+                modification_summary=fields["proposed_intervention"], plan=dump(p))
 
 
 VERDICTS = ("SUPPORTED", "CONTRADICTED", "INSUFFICIENT_EVIDENCE")
@@ -374,7 +380,8 @@ VERDICTS = ("SUPPORTED", "CONTRADICTED", "INSUFFICIENT_EVIDENCE")
 # Closed labels only. Do not propagate submitted field names, values or free text.
 _JUDGMENT_ERRORS = ("missing", "null", "type", "extra", "label_missing", "label_null",
                     "label_type", "label_case", "label_enum", "reason_missing",
-                    "reason_null", "reason_type", "reason_length", "reason_reference")
+                    "reason_null", "reason_type", "reason_length", "reason_reference",
+                    "invalid_rounds", "unbound_reason")
 JUDGMENT_CODES = {
     field + " " + defect: field.upper() + "_" + defect.upper()
     for field in ("negative_evidence", "skill_decision") for defect in _JUDGMENT_ERRORS
@@ -437,6 +444,7 @@ def _part(field, values):
 
 def assessment_fields(ctx, reply):
     """Consume only applicable fields. Unexpected keys remain for strict core validation."""
+    from .knowledge import experience
     fb = ctx["feedback"]
     needed = dict(prediction_verdict=fb.get("original") is not None,
                   negative_evidence=bool(fb.get("negative_iterations")),
@@ -446,8 +454,15 @@ def assessment_fields(ctx, reply):
         if not required:
             continue
         values = {k: reply.pop(k) for k in _FIELDS[name] if k in reply}
+        explicit = name == "negative_evidence" and fb.get("binding") in (experience.PROTOCOL, experience.SCOPED)
+        rounds = reply.pop("negative_rounds", None) if explicit else None
         try:
-            result[name] = _part(name, values)
+            part = _part(name, values)
+            if explicit:
+                if fb["binding"] == experience.SCOPED:
+                    experience.limitation(part["reason"])
+                part["rounds"] = experience.select(rounds, fb["negative_iterations"], part["reason"])
+            result[name] = part
         except ValueError as exc:
             # Security failures, unrecognized exceptions and bad citations must propagate.
             code = (_VERDICT_CODES if name == "prediction_verdict" else JUDGMENT_CODES).get(str(exc))
@@ -493,6 +508,8 @@ def assessment_wire(result, indices):
             wire[field] = result[field]
         else:
             wire.update({k:result[field][k.split("_", 1)[1]] for k in keys})
+    if "rounds" in result.get("negative_evidence", {}):
+        wire["negative_rounds"] = result["negative_evidence"]["rounds"]
     return wire
 
 

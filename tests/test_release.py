@@ -22,7 +22,7 @@ def invoke(root, script, *args, ok=True):
 
 @pytest.fixture
 def source(tmp_path):
-    index = "docs/p25/p257.json"
+    index = "docs/p27/core-274.json"
     files = json.loads((ROOT / index).read_bytes())["files"]
     root = tmp_path / "checkout"
     for name in [*files, index, BUILD]:
@@ -34,7 +34,7 @@ def source(tmp_path):
 
 
 @pytest.mark.regression
-@pytest.mark.parametrize("mode,entry", [("--legacy", "ops/p25/mainline.py"), ("--p24b", "ops/p25/rebuild.py")])
+@pytest.mark.parametrize("mode,entry", [("--p272", BUILD), ("--p257", BUILD), ("--legacy", "ops/p25/mainline.py"), ("--p24b", "ops/p25/rebuild.py")])
 def test_reconstruct_prior_version(source, mode, entry):
     folder = source / "prior"
     invoke(source, BUILD, mode, folder)

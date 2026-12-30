@@ -1,0 +1,29 @@
+{
+  "stage": "P27.3-20261230",
+  "review_date": "2026-12-30",
+  "calendar": "regular",
+  "authorization": "7b00befa-e250-476d-8dd1-bf394868551c",
+  "directory": "v273-1230",
+  "batch": "de1a889df00ff2b985657baa4a39e7e6cb35a135e00f1aae5c6fc882792463ff",
+  "core": "672c0a9855222350ca6dc01677ddc28b7a1986978c8622dd26f92d60f04ce263",
+  "builder": "536d5f74045c8b606871a1018123a9aee5684839b21245d4e7dacbb317356d74",
+  "experiment": "10246933eda0d1f5e691361ae98a9ca83f03f75ff2a380115656afd93c3cdd34",
+  "profile": "skill_review",
+  "windows": [
+    3,
+    5,
+    6
+  ],
+  "max_starts": 1,
+  "max_posts": 73,
+  "max_cny": 14.501888,
+  "external_controls_attested": false,
+  "pricing_source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+  "goals": [
+    "prior failure provenance",
+    "local vs transfer assessment",
+    "voluntary induction from failures",
+    "last window utility",
+    "paired validation and measured adoption"
+  ]
+}

@@ -72,12 +72,11 @@ class CampaignSpec:
             require((self.stage == "OFFLINE") == (task.provider in ("mock", "offline_reply")), "provider/stage mismatch")
         provider = settings() if task.provider=="openai_compatible" else dict(model=task.provider)
         if task.provider == "deepseek":
-            from .live_budget import design
+            from .live_budget import for_runtime
             arm = (state.get("study") or {}).get("comparison") or {}
             runtime = arm.get("runtime") or {}
             require(self.stage == "BENCHMARK" and arm.get("protocol") == "p7-v15" and
-                    runtime.get("version") == "p201-a" and runtime["budget"] == design(
-                         runtime["unit"], runtime.get("research_space"), runtime.get("memory_condition")) and
+                    runtime.get("version") == "p201-a" and runtime["budget"] == for_runtime(runtime) and
                     self.api_retries == self.invalid_retries == 0, "frozen DeepSeek budget required")
             limit = runtime["budget"]["roles"][arm["role"]]
             require(task.max_iterations == limit["rounds"] and task.llm_call_budget == limit["calls"] and

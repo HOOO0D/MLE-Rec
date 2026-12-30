@@ -72,11 +72,27 @@ def _assessment_instruction(view):
                      "from universal claims. Report conflicts with falsification conditions. "
                      "Promotion alone does not prove a mechanism.")
     if feedback.get("negative_iterations"):
-        shape.update(negative_scope="<scope>", negative_reason="<public basis and limits>")
+        from ..knowledge import experience
+        scoped = feedback.get("binding") == experience.SCOPED
+        if scoped:
+            shape["negative_rounds"] = ["<prior round integer>"]
+            rules.append("Use only measured negative rounds in feedback.negative_iterations. A rejected "
+                         "positive or flat result is not a negative effect. Select a nonempty increasing "
+                         "list of distinct rounds. Choose exactly one negative_reason code from "
+                         + ", ".join(experience.LIMITS) + ". No prose here. Targets, measurements and "
+                         "provenance come exclusively from selected rounds. Explain the separate "
+                         "induction decision in induction_reason using feedback.prior.")
+        elif feedback.get("binding"):
+            shape["negative_rounds"] = ["<prior round integer>"]
+            rules.append("List only prior rounds you use from negative_iterations in negative_rounds, "
+                         "as a nonempty increasing list of distinct integers. Explain their limits in "
+                         "negative_reason without numerical claims, IDs or current results. Measurements are joined by the "
+                         "Harness. A conditional lesson from a failure is a hypothesis, never a validated skill.")
+        shape.update(negative_scope="<scope>", negative_reason="<code>" if scoped else "<public basis and limits>")
         rules.append("Set negative_scope independently of induction_choice using feedback.negative_iterations. "
                      "Choose exactly REUSABLE for a "
                      "transferable conditional lesson, LOCAL_ONLY for a finding limited to these "
-                     "settings or INSUFFICIENT_EVIDENCE if unclear. Give 8 to 360 characters in negative_reason.")
+                     "settings or INSUFFICIENT_EVIDENCE if unclear." + ("" if scoped else " Give 8 to 360 characters in negative_reason."))
     if view.get("may_learn"):
         shape.update(induction_choice="<choice>", induction_reason="<public evidence basis>")
         rules.append("Set induction_choice to exactly REQUEST_INDUCTION, DECLINE_INDUCTION or INSUFFICIENT_EVIDENCE. "
@@ -198,6 +214,8 @@ def instruction(op, view, focus=None):
             design_mode = view.get("training_contract", {}).get("research_space") == ablation.BPR_SPACE
             if design_mode:
                 del hypothesis["target_component"]
+            if view.get("intent_protocol"):
+                hypothesis["proposed_intervention"] = dict(variable="<declared variable>", value="<typed value>")
             params = dict(research.PROPOSAL, hypothesis=hypothesis)
             del params["change"]
             params["change_id"] = "replace with one INTEGER key from change_index"
@@ -237,6 +255,11 @@ def instruction(op, view, focus=None):
                 "Include 1 and any other supporting indices from submit_refs only. "
                 + choice + _PROPOSAL + (_DESIGN.replace("Set hypothesis.target_component to change.variable. ", "")
                     if design_mode else _DESIGN.replace("change.variable", "the selected entry's variable")))
+        if view.get("intent_protocol") and "submit" in view.get("tools", {}):
+            prompt += (" Declare hypothesis.proposed_intervention as an object with variable and value, "
+                       "not prose. State the single intended edit independently of the action selector. "
+                       "Its exact variable and typed JSON value must agree with the selected change_index "
+                       "entry or design. Keep purpose, mechanism and controls consistent with that edit. ")
         if view.get("training_contract", {}).get("research_space") == ablation.BPR_SPACE:
             prompt += (" First predicted_outcomes entry should be exactly one numeric forecast: "
                        "NDCG@10 SEEDS_GE D K (at least K paired gains >= D), NDCG@10 MEAN_DELTA_GE D "
@@ -348,7 +371,7 @@ def instruction(op, view, focus=None):
     method.update(action="new", parents=[], tags=["string"], steps=["first step", "second step"],
                   observations=[1, 2], counter_evidence=[], external_ids=[])
     prompt = learned.INSTRUCTIONS
-    if view.get("window") == 5:
+    if view.get("window") in learned.EXTENDED[1:]:
         method["observations"] = []
         return (_COMMON + prompt + "JSON shape: " + _encode(dict(method=method)) +
                 " Use only new, parents=[], external_ids=[]. Choose one complete matching group of "

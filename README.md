@@ -22,13 +22,21 @@ $py = 'E:\AI\envs\torch-learning\python.exe'
 | 想做的事 | 入口 |
 | --- | --- |
 | 核验依赖、预览条件 | `experiment.py check`、`experiment.py plan` |
-| 从五种受审配置中选择 | [实验配置目录](configs/experiments/) · [条件说明](docs/p25/start-259.md) |
+| 从七种受审配置中选择 | [实验配置目录](configs/experiments/) · [条件说明](docs/p25/start-259.md) |
 | 跑实验、查余额、核对报告 | `experiment.py run`、`status`、`continue`、`results` |
 | 理解正式冻结与执行 | [StudyRunner](study_runner.py) · [冻结协议](docs/p25/guide-257.md) |
 | 执行离线验收 | `& $py -I -B -S ops/p25/accept.py`，可追加 `--layer unit` 等标记 |
 | 恢复历史源码和候选 | [历史归档](archive/README.md) · [P25.8 交接](docs/p25/handoff-258.md) |
 
 `experiment.py` 仅开放离线流程。真实运行仍需执行日核价、独立批次、受信凭据注入和明确授权。开发阶段不访问真实 Test。不要拿历史实验批准或旧价格配置启动新批次。
+
+## 科研记忆与技能审查
+
+[skill_review](configs/experiments/skill_review.yaml) 是可选的 P27 协议。使用 `experiment.py plan --experiment skill_review` 预览。用上面的 `run` 命令时，改用新名称和这个配置即可。它要求 Agent 明确指出失败经验来自哪些历史轮次，在第 3、5、6 轮提供归纳机会。最多生成一次，独立验证标准与总预算不变。末轮生成没有后续复用机会。默认 `memory_with_skill` 仍使用第 3、5 轮。
+
+[intent_review](configs/experiments/intent_review.yaml) 是 P27.4 的可选协议。Agent 单独声明实验变量和取值，Harness 核对实际动作和候选测量。负经验的变量与测量仅从引用的历史轮次生成。预览使用 `experiment.py plan --experiment intent_review`。已冻结的旧配置继续使用原契约。
+
+[P27.4 契约与离线回放](docs/p27/handoff-274.md) · [P27.3 真实实验](docs/p27/handoff-273.md) · [审计与验收](docs/p27/handoff.md) · [历史证据核对](docs/p27/history.json) · [P26 真实实验](docs/p26/handoff.md)
 
 ## 从哪里读代码
 
@@ -41,6 +49,6 @@ $py = 'E:\AI\envs\torch-learning\python.exe'
 
 ## 版本与历史
 
-当前用户入口为 P25.9。科研核心沿用 P25.7 的 194 文件版本，P25.8 归档保留历史源树。原始 P25.7 独立导出不包含新增的用户入口。
+当前 P27.4 核心导出含 205 个文件，使用 [P27.4 清单](docs/p27/core-274.json)。使用 `ops/p25/release.py --p272` 可独立恢复 [P27.3 实验所用的 200 文件版本](docs/p27/core.json)。沿用 P25.9 入口。历史指南中的 194 文件和摘要对应 P25.7，可用 `ops/p25/release.py --p257` 恢复到独立新目录。P25.8 归档保留早期源码。
 
 [早期里程碑和旧版命令](docs/p25/legacy-entry.md) · [P24 实验](docs/p24/handoff.md) · [P25.4](docs/p25/handoff-254.md) · [P25.7](docs/p25/handoff-257.md) · [运行目录分类](archive/runs.md)

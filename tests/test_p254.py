@@ -24,7 +24,7 @@ def test_compatibility_exports():
 
 
 def test_package_identity_and_freeze():
-    manifest = json.loads((ROOT / "docs/p25/p257.json").read_bytes())
+    manifest = json.loads((ROOT / "docs/p27/core-274.json").read_bytes())
     items = {k.removeprefix("src/mle_rec/"): v for k, v in manifest["files"].items()
              if k.startswith(("src/mle_rec/", "benchmarks/recommendation/"))}
     assert {"decision/__init__.py", "knowledge/__init__.py", "memory.sql"} <= items.keys()

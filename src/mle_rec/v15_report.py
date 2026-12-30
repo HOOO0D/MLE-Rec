@@ -196,11 +196,14 @@ def development(root, receipt):
                     summary["reflection_assessments"] = [
                         dict(iteration=r["iteration"], **r["research_trace"]["reflection_audit"])
                         for r in rows if "reflection_audit" in r.get("research_trace", {})]
+                    from .knowledge import lifecycle
+                    if runtime.get("lifecycle"):
+                        summary["skill_review"] = lifecycle.review(outcome, followup, rows)
                     summary["induction_windows"] = [
                         dict(iteration=i, status=("GENERATION_USED" if i > at else induction_status(rows, i)),
                              decision=(rows[i].get("structured_reflection", {}).get("skill_decision")
                                        if len(rows) > i else None))
-                        for i in learned.WINDOWS]
+                        for i in lifecycle.windows(runtime)]
         campaigns.append(summary)
     pairs = [contrast(campaigns,a,b,"gain") for a,b in spec["plan"]["pairs"] if {a,b}<=spec["groups"].keys()]
     return dict(batch=digest(spec),seal=receipt,live=spec["live"],

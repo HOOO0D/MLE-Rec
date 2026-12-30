@@ -17,6 +17,7 @@ from .schemas import fingerprint, require
 from .skills import SkillLibrary, digest
 from .storage import Store
 from .workspace import Workspace
+from .knowledge import experience, lifecycle
 from .knowledge.history import (
     past, prior, _points, contrast, claim, negative_iterations, history_detail, previous,
     recall_record, packet_key, packet, recall, detail, prediction_audit, reflected,
@@ -29,10 +30,11 @@ DESIGN = dict(version="live-c-paired-v2", induction="paired-search-mean-r1-r2",
               feedback="paired-feedback-v2", induction_decision="explicit-choice-v2", abstention="history-review-v1")
 
 
-def expanded_design():
-    return dict(DESIGN, version="live-c-paired-v4", target_binding="from-action-v1", designs=ablation.design_rules(), research_space=ablation.BPR_SPACE,
+def expanded_design(runtime=None):
+    runtime = runtime or {}
+    return dict(DESIGN, version="live-c-paired-v5" if runtime.get("lifecycle") else "live-c-paired-v4", target_binding="from-action-v1", designs=ablation.design_rules(), research_space=ablation.BPR_SPACE,
                 choices=ablation.registry(), induction="prior-only-one-generation-v1",
-                windows=list(learned.WINDOWS), forecast="paired-forecast-v2", reflection="component-assessment-v2")
+                windows=list(lifecycle.windows(runtime)), forecast="paired-forecast-v2", reflection="component-assessment-v2")
 
 
 def feedback(row, get, past_ids):
@@ -45,7 +47,7 @@ def feedback(row, get, past_ids):
             require(old["experiment_id"] == eid and old["phase"] == "COMPLETED" and
                     old["protocol_hash"] == row["protocol_hash"] and not old.get("hidden")
                     and not old.get("sealed"), "foreign boundary evidence")
-            if row["iteration"] == 5 and review and (
+            if row["iteration"] in lifecycle.windows(row)[1:] and review and (
                     not old["trials"] or old["promotion_status"] not in ("PROMOTED", "REJECTED")):
                 continue
             facts.append(contrast(old, get(old["parent_iteration"])))
@@ -55,6 +57,8 @@ def feedback(row, get, past_ids):
         result["assessment"] = ASSESSMENT
         if facts:
             result["negative_iterations"] = negative_iterations(facts)
+    if row.get("lifecycle") == lifecycle.VERSION:
+        result["binding"] = experience.SCOPED if row.get("intent_protocol") else experience.PROTOCOL
     if "generation_used" in row:
         result["generation_used"] = row["generation_used"]
     if review:
@@ -93,7 +97,7 @@ def _contract(t, initial, cfg, spec):
     rt = spec["runtime"]
     design = DESIGN
     if rt.get("research_space"):
-        design = expanded_design()
+        design = expanded_design(rt)
         require(rt["research_space"] == ablation.BPR_SPACE and actions.staged(arm), "foreign research space")
     require(spec.get("cycle_design") == design and rt["version"] == "p201-a" and rt["unit"] == "LIVE-C" and arm["runtime"] == rt
             and spec["version"] == arm["protocol"] == "p7-v15" and arm["role"] == "main"
@@ -111,7 +115,7 @@ def _contract(t, initial, cfg, spec):
             and t.mutation_mode == arm["training_method"] == sampling.VERSION and t.training_config["device"] == "cpu"
             and t.max_iterations == 6 and t.distill_interval == spec["study_boundary"] == spec["study_rounds"] == 3
             and t.min_seed_wins == 2 and spec["study_training_seeds"] == paired.SEEDS
-            and set(t.random_seeds).isdisjoint(paired.SEEDS) and rt["budget"] == live_budget.design("LIVE-C", rt.get("research_space")),
+            and set(t.random_seeds).isdisjoint(paired.SEEDS) and rt["budget"] == live_budget.for_runtime(rt),
             "wrong LIVE-C assignment, sampler or held-out seeds")
     return rt
 
@@ -371,14 +375,14 @@ def _parent(base, folder, t, arm, spec, state, *, readonly):
         saved, live = store.load()
         rows = store.history()
         at = learned.cutoff(rows)
-        if len(rows) > 5 and arm["runtime"].get("research_space"):
-            require(rows[5].get("generation_used") is (at == 3), "generation slot drift")
+        lifecycle.verify_slots(rows, arm["runtime"])
+        terminal = lifecycle.terminal(arm["runtime"], live["iterations"]) and at == live["iterations"]
         idle = dict(live, interventions=[*live["interventions"], dict(action="resume", iteration=None)])
         require(saved == t == original and initial == live["study"] and arm == initial["comparison"]
                 and replies is None and "replies" not in live and live["active"] is None
                 and (state is None or digest(state) in (digest(live), digest(idle)))
                 and ((readonly and live["status"] in ("COMPLETED", "FAILED")) or
-                     (live["status"] == "READY" and live["iterations"] == at))
+                     (live["status"] == ("COMPLETED" if terminal else "READY") and live["iterations"] == at))
                 and live["inputs"] == spec["inputs"] and live["environment"] == spec["code"]["environment"]
                 and live["original"] == Workspace(folder,t).manifest(Path(t.source_dir))
                 and live["protocol_hash"] == digest([live["inputs"], asdict(t), live["environment"]])
@@ -430,6 +434,8 @@ def verify(base, folder, t, arm, spec, state):
     with paired._reconcile(), _parent(base, folder, t, arm, spec, state, readonly=True) as parent:
         memory, frozen, plan, runs, rows = parent
         if len(rows) <= learned.cutoff(rows)+1 and state["status"] in ("COMPLETED", "FAILED") and not (base/"study_result.json").exists():
+            require(not (state["status"] == "COMPLETED" and lifecycle.terminal(arm["runtime"], state["iterations"])),
+                    "unpublished terminal review")
             require(not (base/"studies").exists() and not (base/"study_reservation.json").exists()
                     and paired._record(memory.db, plan) is None, "unpublished LIVE-C study")
             return dict(plan, decision="INCONCLUSIVE", phase="NOT_STARTED", reason="stopped before boundary")

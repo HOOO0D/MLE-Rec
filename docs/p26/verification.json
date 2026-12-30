@@ -1,0 +1,55 @@
+{
+  "head": "2d89bb83746ad19ceddb65da66bd13126bd61c2f",
+  "batch": "6cd4ac95e8dae40dbfb789b1745a9deef4b33ea444386c120d2ce6160579872c",
+  "seal": "d3cecd7d50a2707e4bd3612ea11ae0619c098ae5f547b98c7c6882f851756dec",
+  "results_sha256": "bbcb5334f81ddb3d62619a8ea20a43dad7bae20b3d6790c91a22a44e074a71cc",
+  "config_sha256": "9297c9ca1922851d72053a614939b72a4d3d2981edc07f821ac68005987b6a04",
+  "protocol_sha256": "a775ffec6037c5cab432f652e27ac1473dfe2aea22861db6604874c1529908cf",
+  "launcher": {
+    "posts": 29,
+    "checked_child_starts": 169,
+    "exit_code": 0
+  },
+  "unique_response_ids": 29,
+  "independently_estimated_cny": "0.1240404",
+  "optional_memory": [
+    {
+      "round": 4,
+      "delivered_and_cited": [
+        "LIVE-C_17-0002",
+        "LIVE-C_17-0003",
+        "LIVE-C_17-0001"
+      ],
+      "purpose": "Retrieve prior evidence on regularization and embedding dimension before choosing an intervention.",
+      "observation": "The champion uses DIM=32 and has mean Search NDCG@10 near 0.0648; DIM=16 was rejected with a negative paired delta, while the current diagnostic shows stable training and substantial head-item recall but weak tail recall."
+    },
+    {
+      "round": 6,
+      "delivered_and_cited": [
+        "LIVE-C_17-0003",
+        "LIVE-C_17-0001",
+        "LIVE-C_17-0005"
+      ],
+      "purpose": "Retrieve prior regularization and initialization outcomes to avoid repeating rejected directions.",
+      "observation": "The champion uses softplus BPR loss with margin 0.0 and achieved a positive paired NDCG@10 gain after lowering INIT_STD to 0.03; prior DIM and sampler changes were rejected."
+    }
+  ],
+  "round5_to_round6_parent_match": true,
+  "training_seeds": [
+    42,
+    43,
+    44
+  ],
+  "search_measurements": 21,
+  "confirmation_measurements": 6,
+  "first_prediction_rule": "NDCG@10 MEAN_DELTA_GE 0.001",
+  "round3_negative_evidence_scope_issue": {
+    "tagged_iterations": [
+      1,
+      2
+    ],
+    "reason_refers_to_round": 3,
+    "verdict_source": "manual comparison against paired deltas"
+  },
+  "real_test_access": false
+}

@@ -1,0 +1,146 @@
+{
+  "core": "574cd6b2d4324ea4b73b09da647a166be0b0148ca8b2bf4be6a3fcf4d414c8e8",
+  "builder": "46222fa1113d03cc227b7090f2b7d6b190e0d719f15d1cc3411f1d6609664d47",
+  "replay_input": "1405983d865040642fc82942d0617b8fc0373375c1d10d1f8c604487b545852d",
+  "replay_test": "9bd84c53b137c7cbb8d280a071ff74a458f00132fd218269a0527a2e4886dd3d",
+  "passed": 382,
+  "failed": 0,
+  "skipped": 0,
+  "receipts": {
+    "qa-02a2a630": {
+      "events_sha256": "cb298a44188f7c7b6bc947849281b7d5fd8c9fa0ace0f58947926754b1338556",
+      "exit_code": 0,
+      "xml_sha256": "93bbac3812668f9955827c702c47e977b5421b466834f4e5b5ac195488d80ed6",
+      "elapsed_seconds": 0.622,
+      "cases": [
+        "tests/test_intent_replay.py",
+        "tests/test_experience.py",
+        "tests/test_intent.py"
+      ],
+      "passed": 55,
+      "failed": 0,
+      "skipped": 0
+    },
+    "qa-a618a91c": {
+      "events_sha256": "ed006e857c8fbcc68f1509bc34d80b40ff1bac4bc273f4851ab61f004fe2d3f1",
+      "exit_code": 0,
+      "xml_sha256": "e635e5b2bc9cc5fc6a1ffb43ef68233af8876d9db057f2fc1a925dda1db1c355",
+      "elapsed_seconds": 312.275,
+      "cases": [
+        "tests/test_p201_runtime.py::test_terminal_skill_review_resume[intent_review]"
+      ],
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "qa-cb770dac": {
+      "events_sha256": "8100de2aea766704eba1ef533ca262d0aa91a20c73d659cb69db2fcce3471a39",
+      "exit_code": 0,
+      "xml_sha256": "faf40bdd2f7f4ebb39c17861889462d2d519e01b85da787a457ae5c6768b7274",
+      "elapsed_seconds": 219.204,
+      "cases": [
+        "tests/test_experiment_flow.py"
+      ],
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0
+    },
+    "qa-4186cea1": {
+      "events_sha256": "2d5aaea709da427473281b0719b36002b7a16f212142698d4ea3a0dd40521993",
+      "exit_code": 0,
+      "xml_sha256": "59d99b09591933183918fcd967e2c86617c4538126cec97cef58a74817a96490",
+      "elapsed_seconds": 193.401,
+      "cases": [
+        "tests/test_p201_cycle.py",
+        "tests/test_p201_provider.py",
+        "tests/test_p201_protocol.py",
+        "tests/test_p201_budget.py",
+        "tests/test_experiment_config.py",
+        "tests/test_experiment_security.py",
+        "tests/test_p19_trace.py",
+        "tests/test_p19_policy.py",
+        "tests/test_memory.py",
+        "tests/test_release.py",
+        "tests/test_p254.py",
+        "tests/test_experiment_entry.py"
+      ],
+      "passed": 317,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "synthetic_reports": {
+    "runs/qa-a618a91c/t/test_terminal_skill_review_res0/report/development.json": {
+      "sha256": "46c717d1692d834509c98b7c3e0a495af4ac0f089bafbf2f352904e1c010ab0a",
+      "seal": "b3d673db795d8f1fd8bda08110f81b99b46aa21ebdca5ddd9142ff198064a4d5",
+      "review": {
+        "decision": "REJECTED",
+        "measured_claims": [],
+        "opportunities": 0,
+        "status": "NOT_VALIDATED",
+        "validated_without_followup": false,
+        "validation_phase": "PUBLISHED"
+      },
+      "windows": [
+        [
+          3,
+          "DECLINE_INDUCTION"
+        ],
+        [
+          5,
+          "DECLINE_INDUCTION"
+        ],
+        [
+          6,
+          "CANDIDATE"
+        ]
+      ],
+      "calls_simulated": 57,
+      "main": 33,
+      "validation": 24,
+      "measured": 3,
+      "abstentions": 3,
+      "execution": {
+        "VERIFIED": 3,
+        "NOT_MEASURED": 3
+      }
+    },
+    "runs/demo-p274-check/report/development.json": {
+      "sha256": "f09c653cfe8626d2b0ae198c14c434e73d3c1cb1e1f115841efd2f18a8f38895",
+      "seal": "f341537cc73b37b1115547099e159ef12930264d74e0880eaef5c65747ec63b7",
+      "review": {
+        "decision": "NO_CANDIDATE",
+        "measured_claims": [],
+        "opportunities": 0,
+        "status": "NOT_VALIDATED",
+        "validated_without_followup": false,
+        "validation_phase": "NOT_STARTED"
+      },
+      "windows": [
+        [
+          3,
+          "INCOMPATIBLE_PAIRED_EVIDENCE"
+        ],
+        [
+          5,
+          "INCOMPATIBLE_PAIRED_EVIDENCE"
+        ],
+        [
+          6,
+          "INCOMPATIBLE_PAIRED_EVIDENCE"
+        ]
+      ],
+      "calls_simulated": 30,
+      "main": 30,
+      "validation": 0,
+      "measured": 3,
+      "abstentions": 3,
+      "execution": {
+        "VERIFIED": 3,
+        "NOT_MEASURED": 3
+      }
+    }
+  },
+  "real_requests": 0,
+  "actual_cny": 0
+}

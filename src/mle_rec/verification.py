@@ -171,6 +171,15 @@ def protocol(t: TaskSpec, s: Record, r: Record, parent: Record | None,
             raise GateError("G0", key, RESOURCE, "insufficient budget for initial verification and trial")
         check(r, "G0", key, PASS, dict(remaining, available=available, minimum=jobs*t.minimum_job_seconds))
         finish(r, "G0")
+        if parent and (s.get("study") or {}).get("comparison", {}).get("runtime", {}).get("intent_protocol"):
+            from .decision import intent
+            try:
+                from .schemas import require
+                require(r.get("intent_protocol") == intent.VERSION, "intervention protocol drift")
+                r["candidate_binding"] = intent.candidate(r, parent)
+            except (KeyError, TypeError, ValueError) as exc:
+                raise GateError("G1", "intent", "RESEARCH_DESIGN_ERROR", "intervention mismatch") from exc
+            check(r, "G1", "intent", PASS, r["candidate_binding"])
         check(r, "G1", "structured_plan", PASS, r.get("change", "baseline"))
     except GateError:
         raise

@@ -27,7 +27,17 @@ TOKENS = INPUT + OUTPUT
 PEAK = INPUT * FEN["peak"][1] + OUTPUT * FEN["peak"][2]
 
 
-def design(unit, space=None, condition=None):
+def for_runtime(runtime):
+    if not any(k in runtime for k in ("research_space", "memory_condition", "lifecycle")):
+        return design(runtime["unit"])
+    return design(runtime["unit"], runtime.get("research_space"), runtime.get("memory_condition"),
+                  runtime.get("lifecycle"))
+
+
+def design(unit, space=None, condition=None, policy=None):
+    from .knowledge import lifecycle
+    require(policy is None or unit == "LIVE-C" and space and condition is None, "unexpected lifecycle")
+    windows = lifecycle.windows(dict(lifecycle=policy))
     require(unit in ("LIVE-A", "LIVE-B", "LIVE-C"), "unknown budget unit")
     require(condition is None or (unit == "LIVE-C" and space and condition in ("M0","M1","M2")),
             "invalid memory allocation")
@@ -49,7 +59,7 @@ def design(unit, space=None, condition=None):
     return dict(version=VERSION, unit=unit, request_input=INPUT, request_output=OUTPUT,
                 request_seconds=45, request_cny=PEAK / SCALE, roles=roles,
                 round=dict(tools=tools, decisions=tools + 1, repairs=repairs, reflections=1, calls=per_round),
-                induction=(dict(calls=1, iterations=[3, 5]) if learn and space else
+                induction=(dict(calls=1, iterations=list(windows)) if learn and space else
                            dict(calls=int(learn), iteration=3 if learn else None)),
                 global_cny=sum(r["calls"] for r in roles.values()) * PEAK / SCALE,
                 papers=dict(http_requests=0, bytes=0, cny=0, searches_per_round=int(unit == "LIVE-B"),
@@ -213,8 +223,7 @@ def summary(root: Path):
     root = _root(root)
     spec = json.loads((root / "batch.json").read_bytes())
     runtime = spec["runtime"]
-    plan = (design(runtime["unit"], runtime["research_space"], runtime.get("memory_condition"))
-            if runtime.get("research_space") else design(runtime["unit"]))
+    plan = for_runtime(runtime)
     require(runtime["version"] == "p201-a" and runtime["budget"] == plan, "changed budget or pricing")
     roles, receipts = {}, []
     batch = digest(spec)

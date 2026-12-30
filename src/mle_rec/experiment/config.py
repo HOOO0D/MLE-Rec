@@ -5,6 +5,7 @@ import re
 import yaml
 
 from ..schemas import require
+from ..knowledge import lifecycle
 from ..skills import digest
 
 
@@ -12,7 +13,7 @@ MODES = {"off": "M0", "previous": "M0", "related": "M1", "autonomous": "M2", "st
 VERSION = "live-c-config-v1"
 
 
-def profile(name, mode):
+def profile(name, mode, version=VERSION):
     """Resolve one supported treatment using the original provider and Harness limits."""
     from .. import deepseek, live_budget, live_protocol, actions
     from .recommendation.interventions.space import BPR_SPACE
@@ -20,9 +21,11 @@ def profile(name, mode):
     require(type(mode) is str and mode in MODES, "invalid memory treatment")
     condition = MODES[mode]
     learn = condition is None
+    require(version == VERSION or version in ("live-c-config-v2", "live-c-config-v3") and learn, "unsupported lifecycle")
+    policy = lifecycle.VERSION if version != VERSION else None
     provider = deepseek.profile()
-    plan = live_budget.design("LIVE-C", BPR_SPACE, condition)
-    return dict(version=VERSION,
+    plan = live_budget.design("LIVE-C", BPR_SPACE, condition, policy)
+    return dict(version=version,
                 experiment=dict(name=name, unit="LIVE-C", protocol=live_protocol.VERSION,
                                 rounds=plan["roles"]["main"]["rounds"], campaign_seed=17),
                 agent=dict(decision_mode=actions.STAGED if learn else actions.VERSION, reflection=True),
@@ -31,7 +34,7 @@ def profile(name, mode):
                 memory=dict(enabled=mode != "off", retrieval=mode),
                 tools=dict(diagnosis=True, history=mode in ("related", "autonomous", "staged"),
                            literature=False),
-                skills=dict(enabled=learn, induction_windows=[3, 5] if learn else [],
+                skills=dict(enabled=learn, induction_windows=plan["induction"]["iterations"] if learn else [],
                             independent_validation=learn, max_generations=int(learn)),
                 benchmark=dict(task="recommendation", dataset="movielens_100k", backbone="bpr_mf",
                                device="cpu", seeds=[42, 43, 44]),
@@ -47,7 +50,7 @@ def profile(name, mode):
 
 def validate(config):
     try:
-        expected = profile(config["experiment"]["name"], config["memory"]["retrieval"])
+        expected = profile(config["experiment"]["name"], config["memory"]["retrieval"], config["version"])
         matches = digest(config) == digest(expected)
     except (KeyError, TypeError, ValueError, AttributeError, RecursionError):
         matches = False
@@ -98,6 +101,14 @@ def attach(spec, config):
             "configuration does not match assignment")
     spec["experiment"] = config
     rt["experiment_sha256"] = digest(config)
+    if config["version"] == "live-c-config-v3":
+        from ..decision.intent import VERSION as intent_version
+        rt["intent_protocol"] = intent_version
+    if config["version"] in ("live-c-config-v2", "live-c-config-v3"):
+        from .. import live_budget, live_cycle
+        rt["lifecycle"] = lifecycle.VERSION
+        rt["budget"] = live_budget.for_runtime(rt)
+        spec["cycle_design"] = live_cycle.expanded_design(rt)
     if mode == "off":
         rt["history_disabled"] = True
         spec["memory_design"].update(recent="none")

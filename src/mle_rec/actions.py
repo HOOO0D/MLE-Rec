@@ -137,6 +137,8 @@ def initial(m, r, parent):
         view["method_evidence"] = m.comparison["method_evidence"]
         if view["method_evidence"] == paper_evidence.VERSION:
             r["method_evidence"] = paper_evidence.VERSION
+    if (m.comparison or {}).get("runtime", {}).get("intent_protocol"):
+        view["intent_protocol"] = m.comparison["runtime"]["intent_protocol"]
     if "training_contract" in view:
         attempted = [old.get("change") for old in m.db.history()[:-1]
                      if old.get("parent_commit")==r["parent_commit"]]

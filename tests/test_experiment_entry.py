@@ -32,7 +32,7 @@ def test_public_plan_matches_study_runner():
     info = invoke(ROOT, "check")
     assert info["device"] == "cpu" and info["transport"] == "simulated"
     assert {"active_memory", "no_memory", "passive_memory", "related_memory",
-            "memory_with_skill"} == set(info["profiles"])
+            "memory_with_skill", "skill_review", "intent_review"} == set(info["profiles"])
     for name in info["profiles"]:
         profile = read_config(ROOT / "configs/experiments" / (name + ".yaml"))
         assert invoke(ROOT, "plan", "--experiment", name) == dict(
@@ -70,7 +70,7 @@ def test_name_cannot_escape_demo_directory(name):
 @pytest.mark.e2e
 def test_exported_demo_and_receipt_integrity(tmp_path):
     root = tmp_path / "app"
-    index = "docs/p25/p257.json"
+    index = "docs/p27/core-274.json"
     files = json.loads((ROOT / index).read_bytes())["files"]
     for n in [*files, index, "ops/p25/release.py", "experiment.py"]:
         source, dest = ROOT / n, root / n

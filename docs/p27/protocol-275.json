@@ -1,0 +1,35 @@
+{
+  "stage": "P27.5-20261230",
+  "review_date": "2026-12-30",
+  "calendar": "regular",
+  "authorization": "e402f3a1-6bc0-4dd3-a567-0a4a34fe4cc5",
+  "directory": "v275-1230",
+  "batch": "65b6d257888b99acca0e0db0fb90297a129494eaa007a93629e22fb69726e78d",
+  "core": "574cd6b2d4324ea4b73b09da647a166be0b0148ca8b2bf4be6a3fcf4d414c8e8",
+  "builder": "46222fa1113d03cc227b7090f2b7d6b190e0d719f15d1cc3411f1d6609664d47",
+  "experiment": "de3fe358bbca07796ffc9e071d6fce76701132869e13d03bfddd93b56a8a67c7",
+  "profile": "intent_review",
+  "intent_protocol": "declared-intervention-v1",
+  "windows": [
+    3,
+    5,
+    6
+  ],
+  "max_starts": 1,
+  "max_posts": 73,
+  "max_cny": 14.501888,
+  "external_controls_attested": false,
+  "pricing_source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+  "prior_batch": "de1a889df00ff2b985657baa4a39e7e6cb35a135e00f1aae5c6fc882792463ff",
+  "prior_seal": "d946e70e8eb9a5c05119d96a9744cd819097f51e4a063411cdd0fb541190faa6",
+  "parent_controller": "337d9a44bd4b2a97c33fad9affdf98823cc11435d6b25f967742a983fa13652a",
+  "parent_review": "28afe7df2d0c1668377ba3a494733f08449e34744b245ab05bad6b9d85492f81",
+  "goals": [
+    "typed intent compliance",
+    "scientific description vs actual edit and measurements",
+    "failure provenance",
+    "autonomous inquiry and design",
+    "voluntary induction with conditional A/B"
+  ],
+  "stop": "one batch only; zero retries; preserve failures; no extra experiment"
+}
