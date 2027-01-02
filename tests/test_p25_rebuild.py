@@ -5,7 +5,6 @@ import os
 from pathlib import Path
 import subprocess
 import sys
-import zipfile
 
 import pytest
 
@@ -36,19 +35,16 @@ def index(tmp_path_factory):
     names = set(json.loads(raw)["files"])
     assert len(names) == 139
     run(repo, "git", "init", "--quiet")
-    # P25.4 keeps the replaced P24b inputs in a data-only historical archive.
-    # Verify every original before using it to construct this old checkout fixture.
+    prior = tmp_path_factory.mktemp("release") / "p24b"
+    run(ROOT, sys.executable, "-I", "-B", "-S", "ops/p25/release.py", "--p24b", prior)
     expected = json.loads(raw)["files"]
-    with (zipfile.ZipFile(ROOT / "docs/p25/p24b-originals.zip") as z,
-          zipfile.ZipFile(ROOT / "docs/p25/p254-originals.zip") as prior):
-        for name in names | {".gitattributes", BUILD, INDEX}:
-            target = repo / name
-            target.parent.mkdir(parents=True, exist_ok=True)
-            data = z.read(name) if name in names and name in z.namelist() else (
-                prior.read(name) if name in names and name in prior.namelist() else (ROOT / name).read_bytes())
-            if name in expected:
-                assert sha256(data).hexdigest() == expected[name]
-            target.write_bytes(data)
+    for name in names | {".gitattributes", BUILD, INDEX}:
+        target = repo / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        data = (prior / name if name != ".gitattributes" else ROOT / name).read_bytes()
+        if name in expected:
+            assert sha256(data).hexdigest() == expected[name]
+        target.write_bytes(data)
     run(repo, "git", "-c", "core.autocrlf=false", "add", "--", ".")
     return repo, names
 

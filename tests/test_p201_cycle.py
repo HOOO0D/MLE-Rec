@@ -8,7 +8,8 @@ import pytest
 
 from acceptance.p17_sampler import fixture
 from mle_rec import actions, campaign, deepseek, egress, learned, live_budget, live_cycle as cycle, p7_integrity
-from mle_rec import paired_cycle as paired, research_trace, sampling, v15
+from mle_rec import paired_cycle as paired, research_trace, sampling
+from mle_rec.experiment import authorization
 from mle_rec.memory import Memory, scope_of
 from mle_rec.retrieval import Document
 from mle_rec.schemas import dump, write
@@ -126,10 +127,10 @@ def test_holdout_scope_and_grant(induction, tmp_path, monkeypatch):
         folder = tmp_path/role/child.campaign_id
         folder.mkdir(parents=True)
         kwargs = dict(benchmark=(folder, assignment, policy, replies))
-        monkeypatch.setattr(v15, "authorize", lambda *_: None)
+        monkeypatch.setattr(authorization, "authorize", lambda *_: None)
         with pytest.raises(ValueError, match="anchor"):
             p7_integrity.sampling_task(child, **kwargs)
-        monkeypatch.setattr(v15, "authorize", lambda *_: cycle.VERSION)
+        monkeypatch.setattr(authorization, "authorize", lambda *_: cycle.VERSION)
         p7_integrity.sampling_task(child, **kwargs)
         child_store = Store(folder, create=True)
         fresh = dict(study=assignment, inputs=child.inputs(), original=state["original"], environment={},

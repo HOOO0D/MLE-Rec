@@ -7,6 +7,7 @@ from types import SimpleNamespace
 import pytest
 
 from mle_rec import campaign, cycle_snapshot as snap, paired_cycle as paired, study_runner as runner, v15
+from mle_rec.experiment import sealing
 from mle_rec.cycle_policy import verify_followup
 from mle_rec.harness import Harness
 from mle_rec.memory import Memory, scope_of
@@ -51,7 +52,7 @@ def source(paired_setup, monkeypatch, tmp_path_factory, request):
         winner = dict(state=digest(saved), history=digest(rows), skill_cycle=digest(verified))
         return dict(version=v15.VERSION, batch=digest(batch), winners={original.campaign_id: winner})
 
-    monkeypatch.setattr(v15, "closure", fixture_closure)
+    monkeypatch.setattr(sealing, "closure", fixture_closure)
     write(root / "batch.json", dump(spec))
     seal_pin = runner.seal(root)
     task = replace(original, campaign_id="p19-new", collect_diagnostics=False, max_iterations=1,

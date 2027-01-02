@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 @pytest.fixture
 def patch_data():
-    parent = dict(source=str(ROOT/"backbone"), git_commit="a"*40)
+    parent = dict(source=str(ROOT/"benchmarks/recommendation/backbones"), git_commit="a"*40)
     plan = dict(hypothesis_id="b"*64, change=dict(file="components.py", variable="ffn", value="gelu"),
                 modification_summary="smooth activation")
     return parent, plan, registered_patch(parent, plan)
@@ -97,10 +97,10 @@ def test_ffn_rewrite_keeps_one_argument_policy(patch_data):
 def test_sasrec_gate_negative_contracts(monkeypatch, issue):
     torch = pytest.importorskip("torch")
     from mle_rec.probe import run
-    monkeypatch.setattr(sys, "path", [str(ROOT/"backbone"),str(ROOT/"src/mle_rec"),*sys.path])
+    monkeypatch.setattr(sys, "path", [str(ROOT/"benchmarks/recommendation/backbones"),str(ROOT/"src/mle_rec"),*sys.path])
     import modular
     import components
-    import train
+    from mle_rec.experiment.recommendation.training import train
     torch.manual_seed(42)
     cfg = dict(model="sasrec", max_len=5, n_items=12, device="cpu")
     model = modular.SASRec(cfg)

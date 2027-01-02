@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT),str(ROOT/"src")]
 from acceptance.p11_sources import tiny
 from acceptance.p13_actions import fixed_corpus
-from benchmark_p7.prepare import CONFIG, materialize
+from mle_rec.experiment.recommendation.datasets.prepare import CONFIG, materialize
 from mle_rec import study_runner as runner
 from mle_rec.p7_integrity import baseline
 from mle_rec.schemas import dump, fingerprint, require, write
@@ -32,11 +32,11 @@ def fixture(base):
         tie_break="item_id",users=8,items=32,train_sha256=fingerprint(train),
         validation_sha256=splits["search"]["sha256"],confirmation_sha256=splits["confirm"]["sha256"],
         validation_users=8,confirmation_users=8,config_sha256=fingerprint(CONFIG),
-        prepare_sha256=fingerprint(ROOT/"benchmark_p7/prepare.py"))
+        prepare_sha256=fingerprint(ROOT/"benchmarks/recommendation/datasets/prepare.py"))
     tmp = base/"template"
     tmp.mkdir()
     task = replace(tiny(tmp),task_name="P14 synthetic",task_type="next_rating_basket",
-        campaign_id="reference",evaluation_entrypoint=str(ROOT/"benchmark_p7/evaluate.py"),
+        campaign_id="reference",evaluation_entrypoint=str(ROOT/"benchmarks/recommendation/evaluation/evaluate.py"),
         dataset_path=str(train),validation_path=str(public/"search.tsv"),confirmation_path=str(public/"confirm.tsv"),
         mutation_mode="NUMERIC_ONLY",random_seeds=cfg["seeds"],min_seed_wins=cfg["min_seed_wins"],
         module_bindings={"bpr_mf.py:DIM":"user_embedding.embedding_dim","bpr_mf.py:INIT_STD":"init_std"},

@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 
 from acceptance.p14_study import fixture
-from benchmark_p7.evaluate import measure
+from mle_rec.experiment.recommendation.evaluation.evaluate import measure
 from mle_rec import scoring, v15
 from mle_rec.p7_integrity import extend, public
 from mle_rec.study_runner import load, read
@@ -47,7 +47,7 @@ def test_dispatch(tmp_path):
         t,study,cfg,replies = v15.resolve(live,task,cell)
         assert cfg.retrieval["mode"]==arm["retrieval"] and replies is None
         assert t.provider==("local_policy" if g=="Random" else "openai_compatible")
-    (args.root/"frozen-code/backbone/score.json").write_text("{}",encoding="ascii")
+    (args.root/"frozen-code/benchmarks/recommendation/backbones/score.json").write_text("{}",encoding="ascii")
     with pytest.raises(ValueError,match="drift"):
         load(args.root)
 

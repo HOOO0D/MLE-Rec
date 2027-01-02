@@ -9,8 +9,8 @@ from unittest.mock import patch
 import torch
 
 from acceptance.p18_evidence import CELL, TEXT, invoke, note
-from backbone.bpr_mf import BPRMF
-from benchmark_p7.evaluate import measure, model_scores
+from mle_rec.experiment.recommendation.backbones.bpr_mf import BPRMF
+from mle_rec.experiment.recommendation.evaluation.evaluate import measure, model_scores
 from mle_rec import actions, campaign, method_evidence, observations, p20_decision, sampling, source_http, v15, v15_report
 from mle_rec.agent import OfflineReplies
 from mle_rec.diagnostics import P7_VERSION

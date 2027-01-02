@@ -79,7 +79,8 @@ def test_dynamics_are_descriptive():
 def test_diagnostics_training_parity(tmp_path, monkeypatch, name):
     torch = pytest.importorskip("torch")
     import sys
-    from backbone import train, evaluate
+    from mle_rec.experiment.recommendation.training import train
+    from mle_rec.experiment.recommendation.evaluation import sampled as evaluate
     source = Path(train.__file__).parent
     monkeypatch.setattr(sys, "path", list(sys.path))
     path = tmp_path / "train.tsv"

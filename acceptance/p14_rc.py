@@ -17,7 +17,7 @@ from mle_rec.skills import digest
 from mle_rec.study_runner import read
 
 PATTERNS = ("study_runner.py", "p7_final.py", "src/mle_rec/**/*.py", "src/mle_rec/**/*.sql",
-            "benchmarks/recommendation/**/*.py", "benchmark_p7/*.py", "backbone/*.py", "backbone/score.json", "configs/studies/*.json",
+            "benchmarks/recommendation/**/*.py", "benchmarks/recommendation/backbones/score.json", "configs/studies/*.json",
             "configs/benchmarks/p7.json", "configs/benchmarks/p9_reply.json", "configs/benchmarks/p10.json",
             "docs/p7/benchmark_manifest.json",
             "docs/p7/baseline_results.csv", "tests/test_p14.py",

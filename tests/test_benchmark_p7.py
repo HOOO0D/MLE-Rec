@@ -8,9 +8,9 @@ import pytest
 np = pytest.importorskip("numpy")
 pytest.importorskip("torch")
 
-from benchmark_p7 import prepare
-from benchmark_p7.calibrate import check_task
-from benchmark_p7.evaluate import measure
+from mle_rec.experiment.recommendation.datasets import prepare
+from mle_rec.experiment.recommendation.protocols.calibrate import check_task
+from mle_rec.experiment.recommendation.evaluation.evaluate import measure
 from mle_rec.harness import Harness
 from mle_rec.schemas import fingerprint
 
@@ -67,7 +67,7 @@ def test_task_and_vault_contract(tmp_path, monkeypatch):
     cfg = tmp_path/"fixture.json"
     cfg.write_text(json.dumps(dict(json.loads(prepare.CONFIG.read_text()), ratings_sha256=fingerprint(raw))))
     monkeypatch.setattr(prepare, "CONFIG", cfg)
-    monkeypatch.setattr("benchmark_p7.calibrate.CONFIG", cfg)
+    monkeypatch.setattr("mle_rec.experiment.recommendation.protocols.calibrate.CONFIG", cfg)
     with pytest.raises(ValueError, match="separate"):
         prepare.prepare(raw, public, public/"nested")
     path = prepare.prepare(raw, public, vault)

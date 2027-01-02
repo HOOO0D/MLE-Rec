@@ -83,7 +83,7 @@ def extract(runs):
 def fixed_parent(seed, rounds):
     # Exercise the real P6.5 uniform policy without training or making up observations.
     task = SimpleNamespace(mutation_policy={"level":"L1"})
-    menu = list(options(task, {"components.py":{"source":(ROOT/"backbone/components.py").read_text()}}))
+    menu = list(options(task, {"components.py":{"source":(ROOT/"benchmarks/recommendation/backbones/components.py").read_text()}}))
     policy = LocalPolicy(dict(GROUPS["G0"], search_seed=seed))
     seen, draws = set(), []
     for i in range(rounds):

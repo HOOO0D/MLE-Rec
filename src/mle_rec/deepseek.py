@@ -9,7 +9,8 @@ import re
 import ssl
 import time
 
-from . import ablation, context as research, egress, learned
+from . import ablation, context as research, egress
+from .skills import contract as skill_contract
 from .agent import OpenAICompatible, ProviderUnavailable
 from .decision import contracts as actions
 from .decision.stages import PLAN, REFLECT, validate_finding
@@ -270,7 +271,7 @@ class DeepSeek(OpenAICompatible):
 
     def reserve(self, operation):
         require(operation == REFLECT or operation == (PLAN if self.unit == "LIVE-A" else actions.OP)
-                or operation == learned.OP and not self.condition and self.unit == "LIVE-C" and self.role == "main",
+                or operation == skill_contract.OP and not self.condition and self.unit == "LIVE-C" and self.role == "main",
                 "unauthorized operation")
         self.receipt = dict(**profile(), live=self.live, operation=operation, status="PENDING", sent=False,
                             latency_ms=None, http_status=None, request_id=None, response_id=None,

@@ -107,7 +107,7 @@ class CampaignSpec:
 
 def initialize(root, db, task, state, config):
     if config.retrieval is not None:
-        from .retrieval import policy
+        from .memory.retrieval import policy
         policy(config.retrieval)
         require(task.context_mode == "ENHANCED_CONTEXT", "retrieval requires enhanced context")
         require(config.skill_mode not in ("LLM_DISTILL", "LEARNED_V1") or config.retrieval["mode"] != "off",
@@ -168,7 +168,7 @@ def initialize(root, db, task, state, config):
         spec.pop("retrieval")
     else:
         from .embedding import BGE
-        from .retrieval import policy
+        from .memory.retrieval import policy
         spec["retrieval"] = policy(config.retrieval)
         spec["memory_policy"]["encoder_sha256"] = BGE.fingerprint
     if task.provider == "offline_reply":
@@ -375,7 +375,7 @@ def boundary(manager, iteration):
     benchmark = (spec["stage"]=="BENCHMARK" and spec["skill_mode"]!="STATIC"
                  and iteration==spec["skill_distill_interval"]+1)
     if (s.get("study") or {}).get("comparison", {}).get("runtime", {}).get("research_space"):
-        from .learned import cutoff
+        from .skills.lifecycle import cutoff
         benchmark = (spec["stage"] == "BENCHMARK" and spec["skill_mode"] == "LEARNED_V1"
                      and iteration == cutoff(manager.db.history()) + 1)
     if not benchmark and iteration not in spec["activation_boundaries"]:

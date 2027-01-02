@@ -7,8 +7,8 @@ import torch
 from filelock import FileLock
 
 sys.path.insert(0,str(Path(__file__).resolve().parent/"src"))
-from benchmark_p7.evaluate import measure, model_scores
-from backbone.bpr_mf import BPRMF
+from mle_rec.experiment.recommendation.evaluation.evaluate import measure, model_scores
+from mle_rec.experiment.recommendation.backbones.bpr_mf import BPRMF
 from mle_rec import scoring
 from mle_rec.p7_integrity import extend, public, weights
 from mle_rec.schemas import dump, fingerprint, require, write

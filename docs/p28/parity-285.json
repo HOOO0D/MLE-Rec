@@ -1,0 +1,204 @@
+{
+  "version": "P28.5",
+  "reference": "P28.4",
+  "core_sha256": "cfe4c6f85446ede12b4db1b6911eb0ef111b9ed3fd0337c2a367c9ec79c37b85",
+  "reference_sha256": "bcda39037d03791f6cda0bd42a8547940a90d0a425f809b2f7dc3b771db94c43",
+  "restored_files": 240,
+  "tests": {
+    "runs/qa-9497498c": 341,
+    "runs/qa-74d561a1": 33,
+    "runs/qa-62f75902": 145,
+    "runs/qa-89dde945": 4,
+    "runs/qa-addcd6be": 103,
+    "runs/qa-f79cf475": 12
+  },
+  "distinct_passed": 638,
+  "comparison": {
+    "test": "test_terminal_skill_review_resume[intent_review]",
+    "reference_receipt": "runs/qa-42c7b568",
+    "receipt": "runs/qa-89dde945",
+    "synthetic": true,
+    "events_matched_by": [
+      "experiment",
+      "phase",
+      "action"
+    ],
+    "events": 251,
+    "rounds": [
+      {
+        "iteration": 0,
+        "gates": {
+          "G0": "PASS",
+          "G1": "PASS",
+          "G2": "PASS",
+          "G3": "PASS",
+          "G4": "PASS"
+        },
+        "decision": "BASELINE",
+        "actions": [],
+        "simulated_calls": 0,
+        "evidence": []
+      },
+      {
+        "iteration": 1,
+        "gates": {
+          "G0": "PASS",
+          "G1": "PASS",
+          "G2": "PASS",
+          "G3": "PASS",
+          "G4": "FAIL"
+        },
+        "decision": "REJECTED",
+        "actions": [
+          "acquire",
+          "assess",
+          "skills",
+          "diagnose",
+          "submit"
+        ],
+        "simulated_calls": 6,
+        "evidence": [
+          "EV:champion",
+          "diagnose"
+        ]
+      },
+      {
+        "iteration": 2,
+        "gates": {
+          "G0": "PASS",
+          "G1": "PASS",
+          "G2": "PASS",
+          "G3": "PASS",
+          "G4": "FAIL"
+        },
+        "decision": "REJECTED",
+        "actions": [
+          "acquire",
+          "assess",
+          "skills",
+          "diagnose",
+          "submit"
+        ],
+        "simulated_calls": 6,
+        "evidence": [
+          "EV:champion",
+          "diagnose",
+          "episode:LIVE-C_17-0001"
+        ]
+      },
+      {
+        "iteration": 3,
+        "gates": {
+          "G0": "PASS",
+          "G1": "PASS",
+          "G2": "PASS",
+          "G3": "PASS",
+          "G4": "FAIL"
+        },
+        "decision": "REJECTED",
+        "actions": [
+          "acquire",
+          "assess",
+          "skills",
+          "diagnose",
+          "submit"
+        ],
+        "simulated_calls": 6,
+        "evidence": [
+          "EV:champion",
+          "diagnose",
+          "episode:LIVE-C_17-0001",
+          "episode:LIVE-C_17-0002"
+        ]
+      },
+      {
+        "iteration": 4,
+        "gates": {
+          "G0": "NOT_VERIFIABLE",
+          "G1": "NOT_VERIFIABLE",
+          "G2": "NOT_VERIFIABLE",
+          "G3": "NOT_VERIFIABLE",
+          "G4": "NOT_VERIFIABLE"
+        },
+        "decision": "SKIPPED",
+        "actions": [
+          "acquire",
+          "assess",
+          "skills",
+          "abstain"
+        ],
+        "simulated_calls": 4,
+        "evidence": []
+      },
+      {
+        "iteration": 5,
+        "gates": {
+          "G0": "NOT_VERIFIABLE",
+          "G1": "NOT_VERIFIABLE",
+          "G2": "NOT_VERIFIABLE",
+          "G3": "NOT_VERIFIABLE",
+          "G4": "NOT_VERIFIABLE"
+        },
+        "decision": "SKIPPED",
+        "actions": [
+          "acquire",
+          "assess",
+          "skills",
+          "abstain"
+        ],
+        "simulated_calls": 5,
+        "evidence": []
+      },
+      {
+        "iteration": 6,
+        "gates": {
+          "G0": "NOT_VERIFIABLE",
+          "G1": "NOT_VERIFIABLE",
+          "G2": "NOT_VERIFIABLE",
+          "G3": "NOT_VERIFIABLE",
+          "G4": "NOT_VERIFIABLE"
+        },
+        "decision": "SKIPPED",
+        "actions": [
+          "acquire",
+          "assess",
+          "skills",
+          "abstain"
+        ],
+        "simulated_calls": 6,
+        "evidence": []
+      }
+    ],
+    "main_simulated_calls": 33,
+    "citation_comparison": "Resolve local action IDs to tool and episode, compare sorted references and related IDs.",
+    "related_experiment_order_changed": [
+      3
+    ],
+    "trial_checkpoint_pairs": 12,
+    "matching_tensor_buffers": 24,
+    "matching_search_values": 36,
+    "changed_checkpoint_metadata": [
+      "commit",
+      "parent",
+      "protocol"
+    ],
+    "validation": {
+      "phase": "PUBLISHED",
+      "decision": "REJECTED",
+      "held_out_seeds": true,
+      "reason": "no joint improvement or a guardrail regressed",
+      "branches": {
+        "A": {
+          "matched_decisions": 3,
+          "simulated_calls": 12,
+          "complete": true
+        },
+        "B": {
+          "matched_decisions": 3,
+          "simulated_calls": 12,
+          "complete": true
+        }
+      }
+    }
+  }
+}

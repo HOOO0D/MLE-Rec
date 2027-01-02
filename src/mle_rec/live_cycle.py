@@ -8,17 +8,21 @@ from dataclasses import asdict, replace
 from hashlib import sha256
 from pathlib import Path
 
-from . import ablation, actions, learned, live_budget, paired_cycle as paired, research_trace, sampling
+from . import ablation, actions, live_budget, paired_cycle as paired, research_trace, sampling
+from .skills import contract as skill_contract
+from .skills import evidence as skill_evidence
+from .skills import induction as skill_induction
 from . import study_runner as runner
 from .diagnostics import P7_VERSION
 from .memory import Memory, scope_of
-from .retrieval import Document
+from .memory.retrieval import Document
 from .schemas import fingerprint, require
 from .skills import SkillLibrary, digest
 from .storage import Store
 from .workspace import Workspace
-from .knowledge import experience, lifecycle
-from .knowledge.history import (
+from .memory import experience
+from .skills import lifecycle
+from .memory.history import (
     past, prior, _points, contrast, claim, negative_iterations, history_detail, previous,
     recall_record, packet_key, packet, recall, detail, prediction_audit, reflected,
 )
@@ -40,8 +44,8 @@ def expanded_design(runtime=None):
 def feedback(row, get, past_ids):
     record = contrast(row, get(row["parent_iteration"]))
     facts = []
-    review = learned.boundary_abstention(row)
-    if not row.get("memory_condition") and learned.due(row) and row["campaign_id"] == "LIVE-C_17" and (row["trials"] or review):
+    review = skill_induction.boundary_abstention(row)
+    if not row.get("memory_condition") and lifecycle.due(row) and row["campaign_id"] == "LIVE-C_17" and (row["trials"] or review):
         for eid in past_ids:
             old = get(int(eid[-4:]))
             require(old["experiment_id"] == eid and old["phase"] == "COMPLETED" and
@@ -107,7 +111,7 @@ def _contract(t, initial, cfg, spec):
             and spec["provider"] == rt["provider"] and t.provider == "deepseek"
             and initial == dict(comparison=arm, skills=[], batch=digest(spec))
             and not any(spec.get(k) for k in ("initial_memory", "static", "validated", "corpus", "method_evidence"))
-            and cfg.stage == "BENCHMARK" and cfg.skill_mode == learned.MODE and not cfg.literature
+            and cfg.stage == "BENCHMARK" and cfg.skill_mode == skill_contract.MODE and not cfg.literature
             and cfg.retrieval["mode"] == "legacy" and not cfg.retrieval.get("grants")
             and not cfg.api_retries and not cfg.invalid_retries and not t.max_repairs
             and cfg.actions["skills"] is True and cfg.actions["tools"] == 4 and cfg.actions["steps"] == 6
@@ -122,7 +126,7 @@ def _contract(t, initial, cfg, spec):
 
 def _plan(t, initial, cfg, spec, frozen, rows):
     rt = _contract(t, initial, cfg, spec)
-    plan = dict(cycle=VERSION, batch=initial["batch"], source=digest(rows[:learned.cutoff(rows)+1]), arms={},
+    plan = dict(cycle=VERSION, batch=initial["batch"], source=digest(rows[:lifecycle.cutoff(rows)+1]), arms={},
                 runtime_sha256=digest(rt), synthetic=not rt["live"], provider=t.provider, model="deepseek-flash",
                 qualification=("same frozen batch only; held-out training seeds, not independent tasks" if rt["live"]
                                else "synthetic simulation only; not a live qualification"))
@@ -289,7 +293,7 @@ def check_views(folder, state, row):
     arm = state["study"]["comparison"]
     root = folder/row["experiment_id"]
     entries = row.get("llm_calls", [])
-    review = arm["role"] == "main" and arm["runtime"]["unit"] == "LIVE-C" and learned.boundary_abstention(row)
+    review = arm["role"] == "main" and arm["runtime"]["unit"] == "LIVE-C" and skill_induction.boundary_abstention(row)
     if actions.staged(arm):
         check_stages(arm, row, runner.history(folder))
         review = row["actions"][-1]["status"] == "ABSTAINED"
@@ -356,7 +360,7 @@ def check_views(folder, state, row):
 
 @contextmanager
 def _parent(base, folder, t, arm, spec, state, *, readonly):
-    from .v15 import resolve
+    from .experiment.assignment import resolve
     root = base.parent.parent
     cell, = spec["cells"]
     require(cell["id"] == t.campaign_id and cell["seed"] == 17 and cell["group"] == "LIVE-C"
@@ -374,7 +378,7 @@ def _parent(base, folder, t, arm, spec, state, *, readonly):
             db.execute("PRAGMA query_only=ON")
         saved, live = store.load()
         rows = store.history()
-        at = learned.cutoff(rows)
+        at = lifecycle.cutoff(rows)
         lifecycle.verify_slots(rows, arm["runtime"])
         terminal = lifecycle.terminal(arm["runtime"], live["iterations"]) and at == live["iterations"]
         idle = dict(live, interventions=[*live["interventions"], dict(action="resume", iteration=None)])
@@ -399,9 +403,9 @@ def _parent(base, folder, t, arm, spec, state, *, readonly):
         paired._integrity(folder, t, live, rows)
         require(not live_budget.summary(root)["blocked"], "unsettled or exceeded batch budget")
         for r in rows[1:at+1]:
-            if not learned.boundary_abstention(r):
+            if not skill_induction.boundary_abstention(r):
                 continue
-            basis = learned.review_basis(memory, t, live, r["iteration"])
+            basis = skill_induction.review_basis(memory, t, live, r["iteration"])
             require(basis == r.get("abstention_basis"), "abstention history drift")
             if basis in ("INCOMPATIBLE_PAIRED_EVIDENCE", "INDUCTION_CONTEXT_LIMIT"):
                 require(r.get("distillation_skip") == basis and not r.get("structured_reflection")
@@ -412,13 +416,13 @@ def _parent(base, folder, t, arm, spec, state, *, readonly):
                         "skill_decision" in reflection.get("assessment_errors", {}), "missing abstention decision")
         frozen = paired._candidate(memory, t, live, rows)
         if len(rows) > at and rows[at].get("learned_output") is not None:
-            _wire(arm, rows[at]["llm_calls"][-1], learned.evidence(memory, t, live, at))
+            _wire(arm, rows[at]["llm_calls"][-1], skill_evidence.evidence(memory, t, live, at))
         plan, runs = _plan(t, initial, cfg, spec, frozen, rows)
         yield memory, frozen, plan, runs, rows
 
 
 def authorize(folder, t, study, config, replies, spec, cell, original, initial):
-    """Only v15.authorize can turn this successful check into a seed grant."""
+    """Only experiment.authorization.authorize can turn this successful check into a seed grant."""
     require(spec["cells"] == [cell] and replies is None and t.provider == "deepseek", "invalid LIVE-C child")
     paired._authorize(_parent, folder, t, study, config, replies, spec, cell, original, initial)
 
@@ -433,7 +437,7 @@ def verify(base, folder, t, arm, spec, state):
     """Read-only recovery check at round four and at closure; never send requests."""
     with paired._reconcile(), _parent(base, folder, t, arm, spec, state, readonly=True) as parent:
         memory, frozen, plan, runs, rows = parent
-        if len(rows) <= learned.cutoff(rows)+1 and state["status"] in ("COMPLETED", "FAILED") and not (base/"study_result.json").exists():
+        if len(rows) <= lifecycle.cutoff(rows)+1 and state["status"] in ("COMPLETED", "FAILED") and not (base/"study_result.json").exists():
             require(not (state["status"] == "COMPLETED" and lifecycle.terminal(arm["runtime"], state["iterations"])),
                     "unpublished terminal review")
             require(not (base/"studies").exists() and not (base/"study_reservation.json").exists()
@@ -481,7 +485,7 @@ def verify_followup(state, rows, outcome):
     require(outcome["cycle"] == VERSION and outcome["runtime_sha256"] == digest(rt)
             and outcome["synthetic"] is (not rt["live"]) and outcome["batch"] == state["study"]["batch"],
             "foreign follow-up outcome")
-    start = learned.cutoff(rows) + 1
+    start = lifecycle.cutoff(rows) + 1
     active = outcome["decision"] == "VALIDATED" and len(rows) > start
     advice = [dict(outcome["allocation"]["B"][0], confidence=.75)] if active else []
     require(state["skill_snapshot"] == advice and state["used_studies"] == ([outcome["study_id"]] if active else []),

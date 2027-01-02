@@ -13,7 +13,8 @@ from types import SimpleNamespace
 import pytest
 
 from acceptance.p17_sampler import fixture
-from mle_rec import campaign, learned, paired_cycle as paired, sampling, study, v15
+from mle_rec import campaign, learned, paired_cycle as paired, sampling, study
+from mle_rec.experiment import assignment as cell_assignment
 from mle_rec.memory import Memory, scope_of
 from mle_rec.schemas import dump, write
 from mle_rec.skills import digest
@@ -37,7 +38,7 @@ def _archive(folder, t, state, *, abstain):
             direction = digest([scope, {}, change["file"], change["variable"]])
             signature = digest([direction, change, t.random_seeds])
             row = dict(iteration=i, campaign_id=t.campaign_id, experiment_id=eid, phase="COMPLETED",
-                       git_commit=str(i), parent_commit="0", parent_experiment_id=t.campaign_id+"-0000",
+                       git_commit=str(i), parent_iteration=0 if i else None, parent_commit="0", parent_experiment_id=t.campaign_id+"-0000",
                        promotion_status="REJECTED" if i else "BASELINE", change=change, manifest={},
                        metric_name=t.primary_metric, memory_group=state["study"]["batch"], scope=scope,
                        random_seeds=t.random_seeds, protocol_hash=state["protocol_hash"], skills_used=[],
@@ -83,7 +84,7 @@ def setup(tmp_path, monkeypatch):
                      protocol_hash=digest([spec["inputs"], asdict(task), {}]))
         _archive(folder, task, state, abstain=abstain)
         monkeypatch.setattr(paired.runner, "load", lambda _: (spec, task))
-        monkeypatch.setattr(v15, "resolve", lambda *_: (task, initial, SimpleNamespace(skill_mode=learned.MODE), []))
+        monkeypatch.setattr(cell_assignment, "resolve", lambda *_: (task, initial, SimpleNamespace(skill_mode=learned.MODE), []))
         starts, runs, subjects = [], [], {}
 
         def validation(t, parent, batch, cid, advice):

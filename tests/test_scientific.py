@@ -7,7 +7,7 @@ import subprocess
 
 import pytest
 
-from backbone.benchmark import prepare
+from mle_rec.experiment.recommendation.datasets.benchmark import prepare
 from mle_rec.ablation import GROUPS, LocalPolicy, static_skills, transfer
 from mle_rec.heldout import evaluate_closed
 from mle_rec.schemas import TaskSpec, dump

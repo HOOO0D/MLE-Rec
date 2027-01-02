@@ -9,11 +9,11 @@ import torch
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT/"backbone"), str(ROOT/"src/mle_rec")]
-import evaluate
+sys.path[:0] = [str(ROOT/"benchmarks/recommendation/backbones"), str(ROOT/"src/mle_rec"), str(ROOT/"src")]
+from mle_rec.experiment.recommendation.evaluation import sampled as evaluate
 import modular
 import sasrec
-import train
+from mle_rec.experiment.recommendation.training import train
 from architecture import ArchitectureVerifier
 
 

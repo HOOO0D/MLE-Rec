@@ -84,7 +84,7 @@ def test_cold_start_and_independent_contract(options):
     assert experiment == control and len(control) == 3 and a.llm_call_budget == 12
     assert all([act["name"] for act in r["actions"]] == ["skills","diagnose","submit"]
                and not r["reflect_enhanced"].get("request_skill") for r in control)
-    state = dict(original=Workspace(options.root,t).manifest(v15.ROOT/"backbone"), inputs=t.inputs())
+    state = dict(original=Workspace(options.root,t).manifest(v15.ROOT/"benchmarks/recommendation/backbones"), inputs=t.inputs())
     assert scope_of(t,state) == scope_of(a,state) != scope_of(raw,state)
     p7_integrity.sampling_task(t)
     with pytest.raises(ValueError, match="anchor"):

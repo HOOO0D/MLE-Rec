@@ -2,7 +2,10 @@
 import re
 from ..experiment.recommendation.interventions.space import preflight_task
 
-from .. import ablation, context as research, egress, learned, sampling, scoring
+from .. import ablation, context as research, egress, sampling, scoring
+from ..skills import contract as skill_contract
+from ..skills import evidence as skill_evidence
+from ..skills import lifecycle as skill_lifecycle
 from ..schemas import dump, require
 from ..skills import digest
 from . import contracts as actions
@@ -69,8 +72,8 @@ def _resolve_induction(view, reply):
         return reply
     require(type(item) is dict and set(reply) == {"method"}, "invalid induction shape")
     ids = item.get("observations")
-    require(type(ids) is list and all(type(i) is int for i in ids) and learned.compatible(view)
-            and ids in (learned.groups(view) if view.get("window") in learned.EXTENDED[1:] else [[1, 2]]),
+    require(type(ids) is list and all(type(i) is int for i in ids) and skill_evidence.compatible(view)
+            and ids in (skill_evidence.groups(view) if view.get("window") in skill_lifecycle.EXTENDED[1:] else [[1, 2]]),
             "invalid induction references")
     facts = {x["fact"]["iteration"]: x["fact"] for x in view["experiments"].values()}
     return dict(method=dict(item, observations=[facts[i] for i in ids]))
@@ -214,8 +217,8 @@ def _validate(op, view, reply, context):
     """
     if op == REFLECT:
         return actions.check_reflection(view, dict(reply))  # Keep wire indices for the real agent.
-    if op == learned.OP:
-        learned.validate(view, reply)
+    if op == skill_contract.OP:
+        skill_contract.validate(view, reply)
         return
     if op == actions.OP:
         try:
@@ -259,7 +262,7 @@ def resolve(operation, view, reply, context, receipt, *, unit, role, focus, spac
         require(required <= reply.keys(), "missing action field")
         require(reply.keys() == required, "extra action field")
     resolved = _resolve_plan(view, reply) if operation == PLAN else reply
-    if operation == learned.OP:
+    if operation == skill_contract.OP:
         resolved = _resolve_induction(view, reply)
     indexed = operation == actions.OP and unit == "LIVE-C" and "refs" in reply
     if indexed:

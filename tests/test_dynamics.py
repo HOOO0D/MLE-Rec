@@ -6,7 +6,7 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
-from backbone.prepare import ROOT
+from mle_rec.experiment.recommendation.datasets.amazon import ROOT
 from calibration.audit import split
 from calibration.curves import materialize
 from dynamics.probe import METHODS, TrainProbe, initialize, observing, tensors_hash

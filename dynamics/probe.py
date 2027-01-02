@@ -9,8 +9,8 @@ import numpy as np
 import torch
 from torch.nn import functional as F
 
-from backbone.evaluate import ranks
-from backbone.prepare import negatives
+from mle_rec.experiment.recommendation.evaluation.sampled import ranks
+from mle_rec.experiment.recommendation.datasets.amazon import negatives
 
 METHODS = ("I0", "I1", "I2", "I3", "I4", "bpr-mf")
 PROBE_SEED = 6801

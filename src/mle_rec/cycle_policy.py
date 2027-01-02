@@ -1,7 +1,9 @@
 """Frozen offline policy for the P19 sampler exercise. No training or study authority."""
 from dataclasses import replace
 
-from . import actions, learned, paired_cycle, retrieval, sampling
+from . import actions, paired_cycle, sampling
+from .memory import retrieval
+from .skills import contract as skill_contract
 from .campaign import CampaignSpec
 from .diagnostics import P7_VERSION
 from .schemas import require
@@ -11,7 +13,7 @@ from .skills import digest
 def script(task, *, paired=False):
     from acceptance.p9_campaign import reply
     from acceptance.p13_actions import act
-    from .v15 import sampling_plan
+    from .experiment.simulation import sampling_plan
 
     def skills():
         return act("skills", "Check scoped advice on negative exposure", dict(query="negative sampling"))
@@ -39,14 +41,14 @@ def script(task, *, paired=False):
         sequence.append(pair)
     if not paired:
         sequence[-1]["reflect_enhanced"]["request_skill"] = True
-        sequence[-1][learned.OP] = dict(policy=paired_cycle.VERSION)
+        sequence[-1][skill_contract.OP] = dict(policy=paired_cycle.VERSION)
         # An explicit observation, not another trial of a failed or unchanged setting.
         sequence.append(dict(actions=[history(), skills(), act("abstain",
             "No further preregistered contrast after the sampler trials; advice alone is not new experimental evidence.")],
             reflect_enhanced={}))
     # P13 reserves a closing call even on a round that will abstain.
     require(len(sequence) == task.max_iterations and
-            sum(len(r["actions"]) + 1 + int(learned.OP in r) for r in sequence) <= task.llm_call_budget,
+            sum(len(r["actions"]) + 1 + int(skill_contract.OP in r) for r in sequence) <= task.llm_call_budget,
             "insufficient skill cycle budget")
     return sequence
 
@@ -97,7 +99,7 @@ def induce(ctx):
                 limitation="First-seed results do not establish causality or replication.",
                 reason=f"Both interventions were {first['decision'].lower()} under the frozen gates.",
                 observations=facts, counter_evidence=[], external_ids=[])
-    return learned.validate(ctx, dict(method=item))
+    return skill_contract.validate(ctx, dict(method=item))
 
 
 def verify_followup(rows, state):

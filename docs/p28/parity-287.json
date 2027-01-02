@@ -1,0 +1,383 @@
+{
+  "actual_cny": 0,
+  "baseline": {
+    "averages": {
+      "confirm": {
+        "Hit@10": 0.18223637650389243,
+        "NDCG@10": 0.06097425599957242,
+        "Recall@10": 0.10272736719127377
+      },
+      "search": {
+        "Hit@10": 0.18581560283687945,
+        "NDCG@10": 0.0647580044405073,
+        "Recall@10": 0.10773528087357875
+      }
+    },
+    "comparison_sha256": "9a70135a1eb9564e6c6e55de8ad9f9bb1a1acf76e9bc84d274f4fbe3c9eda5c0",
+    "dataset": "MovieLens-100K",
+    "device": "cpu",
+    "metrics_per_seed": 3,
+    "parameters": 83648,
+    "reference": "experiment.live.BASELINE",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "sha256": "1484bc98d7d00b0acab944ae9399e17f255a3097188d80949635a30792675f33",
+    "tensors": 6
+  },
+  "before": {
+    "files": 1075,
+    "zip_sha256": "9e3a5521008bf9dad768ff26f2775243233c410b8f6c7d3120c4e84569dd3af8"
+  },
+  "builder_sha256": "9bc1b7e23e9d0d1295460865d103fb941ab531b0649f4c8ff58d0547696d9dd0",
+  "checkout_including_launcher": {
+    "false": 285,
+    "true": 285
+  },
+  "date": "2027-01-02",
+  "design": {
+    "detached-parity": {
+      "actual": "runs/t287/git-false/export/runs/demo-audit/batch",
+      "actual_order": {
+        "ids": [
+          "EV:champion",
+          "step-4",
+          "episode-LIVE-C_17-0001",
+          "episode-LIVE-C_17-0002"
+        ],
+        "links": [
+          "LIVE-C_17-0001",
+          "LIVE-C_17-0002"
+        ]
+      },
+      "comparison_sha256": "5657d75b1cd8dcac3a50813bdd69b1817fa9246f019046ecee7800ee242180f2",
+      "confirm": 3,
+      "decisions": [
+        "BASELINE",
+        "REJECTED",
+        "REJECTED",
+        "REJECTED",
+        "SKIPPED",
+        "SKIPPED",
+        "SKIPPED"
+      ],
+      "projection_sha256": "75db6e2a8faf36ef73439154fbd569fdc39688f58d5afe6748dc4a72180836fa",
+      "reference": "runs/t254/f/t/test_p22_design_cycle0/b",
+      "reference_order": {
+        "ids": [
+          "EV:champion",
+          "step-4",
+          "episode-LIVE-C_17-0002",
+          "episode-LIVE-C_17-0001"
+        ],
+        "links": [
+          "LIVE-C_17-0002",
+          "LIVE-C_17-0001"
+        ]
+      },
+      "search": 12,
+      "simulated_calls": 30,
+      "strict": "round 3 drift ['structured_proposal', 'results', 'actions']"
+    },
+    "e2e-parity": {
+      "actual": "runs/qa-3c312f13/t/test_configured_cycle_memory_w0/batch",
+      "actual_order": {
+        "ids": [
+          "EV:champion",
+          "step-4",
+          "episode-LIVE-C_17-0001",
+          "episode-LIVE-C_17-0002"
+        ],
+        "links": [
+          "LIVE-C_17-0001",
+          "LIVE-C_17-0002"
+        ]
+      },
+      "comparison_sha256": "e48a96013790e943aadcd5bb08e7f06d0e7d367570198251d1e96cadb5ea900c",
+      "confirm": 3,
+      "decisions": [
+        "BASELINE",
+        "REJECTED",
+        "REJECTED",
+        "REJECTED",
+        "SKIPPED",
+        "SKIPPED",
+        "SKIPPED"
+      ],
+      "projection_sha256": "75db6e2a8faf36ef73439154fbd569fdc39688f58d5afe6748dc4a72180836fa",
+      "reference": "runs/t254/f/t/test_p22_design_cycle0/b",
+      "reference_order": {
+        "ids": [
+          "EV:champion",
+          "step-4",
+          "episode-LIVE-C_17-0002",
+          "episode-LIVE-C_17-0001"
+        ],
+        "links": [
+          "LIVE-C_17-0002",
+          "LIVE-C_17-0001"
+        ]
+      },
+      "search": 12,
+      "simulated_calls": 30,
+      "strict": "round 3 drift ['structured_proposal', 'results', 'actions']"
+    },
+    "integration-comparison": {
+      "actual": "runs/qa-79dde136/t/test_configured_cycle_memory_w0/batch",
+      "comparison_sha256": "45727f938e3ce1aa1151b5037a41600a33fa288fa1d5d5f380c6398b9885a7ae",
+      "confirm": 3,
+      "decisions": [
+        "BASELINE",
+        "REJECTED",
+        "REJECTED",
+        "REJECTED",
+        "SKIPPED",
+        "SKIPPED",
+        "SKIPPED"
+      ],
+      "projection_sha256": "7aefbb4272fb03b0f68a57c320e539c4387748ca227ad4dbe1c0aa4f96270e24",
+      "reference": "runs/t254/f/t/test_p22_design_cycle0/b",
+      "search": 12,
+      "simulated_calls": 30,
+      "strict": "MATCH"
+    },
+    "legacy-parity": {
+      "actual": "runs/qa-2b1aa9f6/t/test_p22_design_cycle0/b",
+      "comparison_sha256": "2ed31c682c95d6a20038ad2b9d0f1f003b071c2f0526d813e8e812f2d3f5a8a6",
+      "confirm": 3,
+      "decisions": [
+        "BASELINE",
+        "REJECTED",
+        "REJECTED",
+        "REJECTED",
+        "SKIPPED",
+        "SKIPPED",
+        "SKIPPED"
+      ],
+      "projection_sha256": "7aefbb4272fb03b0f68a57c320e539c4387748ca227ad4dbe1c0aa4f96270e24",
+      "reference": "runs/t254/f/t/test_p22_design_cycle0/b",
+      "search": 12,
+      "simulated_calls": 30,
+      "strict": "MATCH"
+    }
+  },
+  "earlier_failures": {
+    "runs/qa-3d0b37b2": "P20 legacy paths",
+    "runs/qa-79dde136": "OpenBLAS allocation failure, G3 train seed 44",
+    "runs/qa-b2d3951e": "P20 isolated reproduction"
+  },
+  "intent_review": {
+    "actual": "runs/qa-2b1aa9f6/t/test_terminal_skill_review_res1/b",
+    "branches": {
+      "A": {
+        "calls": 12,
+        "complete": true,
+        "decisions": 3
+      },
+      "B": {
+        "calls": 12,
+        "complete": true,
+        "decisions": 3
+      }
+    },
+    "comparison": "Bind measurements to each original candidate. Resolve episode and tool IDs before sorting submission references.",
+    "decisions": [
+      "BASELINE",
+      "REJECTED",
+      "REJECTED",
+      "REJECTED",
+      "SKIPPED",
+      "SKIPPED",
+      "SKIPPED"
+    ],
+    "event_count": 251,
+    "main_simulated_calls": 33,
+    "matching_search_values": 36,
+    "order_changes": {
+      "3": [
+        {
+          "cites": [
+            "EV:champion",
+            "diagnose",
+            "episode:LIVE-C_17-0002",
+            "episode:LIVE-C_17-0001"
+          ],
+          "links": [
+            "LIVE-C_17-0002",
+            "LIVE-C_17-0001"
+          ]
+        },
+        {
+          "cites": [
+            "EV:champion",
+            "diagnose",
+            "episode:LIVE-C_17-0001",
+            "episode:LIVE-C_17-0002"
+          ],
+          "links": [
+            "LIVE-C_17-0001",
+            "LIVE-C_17-0002"
+          ]
+        }
+      ]
+    },
+    "reference": "runs/qa-89dde945/t/test_terminal_skill_review_res0/b",
+    "sha256": "fde713f590e42e2fed95128fc552af39538c0458b9f7e592cef62e3d84f5aca5",
+    "tensor_buffers": 24,
+    "training_pairs": 12,
+    "validation": {
+      "decision": "REJECTED",
+      "held_out_seeds": true,
+      "phase": "PUBLISHED",
+      "reason": "no joint improvement or a guardrail regressed"
+    },
+    "verified_bindings_per_run": 3
+  },
+  "launcher_sha256": "270c4dc44e84c27dbf975142441bccf61563d5c4244be3475e0c2667f2ecde2e",
+  "original_files_changed": [
+    ".gitattributes",
+    "README.md",
+    "experiment.py",
+    "ops/p25/release.py",
+    "tests/test_experiment_entry.py",
+    "tests/test_p20_matrix.py",
+    "tests/test_p254.py",
+    "tests/test_release.py"
+  ],
+  "previous_files": [
+    ".gitattributes",
+    "ops/p25/release.py",
+    "tests/test_p20_matrix.py",
+    "tests/test_p254.py",
+    "tests/test_release.py"
+  ],
+  "prior_zip_sha256": "3e5e24ddd2b851a784662cf1854d42e97bf9c4c5485499de9b25ac8a4d4e1470",
+  "real_requests": 0,
+  "restored_bytes_equal": {
+    "P27.5": 205,
+    "P28.6": 282
+  },
+  "resume": {
+    "current": "runs/qa-3c312f13/t/test_staged_resume_after_settl0/demo-staged/batch",
+    "decisions": [
+      "BASELINE",
+      "REJECTED",
+      "REJECTED",
+      "REJECTED",
+      "SKIPPED",
+      "SKIPPED",
+      "SKIPPED"
+    ],
+    "events": 246,
+    "old": "runs/qa-e7efb8c8/t/test_staged_resume_after_settl0/demo-staged/batch",
+    "sha256": "66760e4b65f6b76c0377daf9ee10c92d3452bb3c3cb3540994ac88b32eb259cf",
+    "simulated_calls": 30
+  },
+  "source": {
+    "core": "6f7a29afcdfce9ed605db755a6ffeeee31ed1b9ea5a853b8971bc606a59b8d56",
+    "dependencies": {
+      "PyYAML": "6.0.3",
+      "filelock": "3.32.3",
+      "numpy": "2.4.6",
+      "pytest": "9.1.1",
+      "torch": "2.14.1+cu126"
+    },
+    "device": "cpu",
+    "files": 284,
+    "profiles": [
+      "active_memory",
+      "intent_review",
+      "memory_with_skill",
+      "no_memory",
+      "passive_memory",
+      "related_memory",
+      "skill_review"
+    ],
+    "python": "3.11.17",
+    "transport": "simulated"
+  },
+  "tests": {
+    "added": [
+      "tests/test_release.py::test_frozen_bytes_survive_checkout[false]",
+      "tests/test_release.py::test_frozen_bytes_survive_checkout[true]",
+      "tests/test_release.py::test_reconstruct_prior_version[--p286-ops/p25/release.py]"
+    ],
+    "inventory_sha256": "e3f15f440ba0141aa97f14e9245ccd62a66aac232936c1018e91a7dd9be208b9",
+    "layers": {
+      "e2e": 53,
+      "integration": 283,
+      "regression": 204,
+      "security": 371,
+      "unit": 38
+    },
+    "modules": 60,
+    "nodes": 949,
+    "receipts": {
+      "runs/qa-04eab20e": {
+        "events_sha256": "f1b243931aeef547091b384df1da67715ed98b762f5c51e3d22384dfb787418f",
+        "junit_sha256": "5e0122d2e88b0d370f862747e194257f9078252ad125225010dcf02854be21e4",
+        "layers": {
+          "unit": 37
+        },
+        "passed": 37
+      },
+      "runs/qa-264ce5c9": {
+        "events_sha256": "ce879a9c5a7ed1301af10147056cfe9a05ed86973b25bcda441a916c3cd6882e",
+        "junit_sha256": "c3ce91442c973ed5d125af7c3861910db12738a9e2fd20e3c4c4f15000782c6d",
+        "layers": {
+          "regression": 204
+        },
+        "passed": 204
+      },
+      "runs/qa-2b1aa9f6": {
+        "events_sha256": "0af6e6d6666af59005543b8618bbc000e6ab3acf3e98c1c16a2cffe18fd01f74",
+        "junit_sha256": "a912138c27ed7fe3fbca1da3231f53146b6798a9688459b6697d9728c1a469fa",
+        "layers": {
+          "e2e": 18,
+          "security": 1,
+          "unit": 1
+        },
+        "passed": 20
+      },
+      "runs/qa-3c312f13": {
+        "events_sha256": "dc23bb9019e3468014e54efdad84458b4a84786ab9e645d2128d4358060ad071",
+        "junit_sha256": "5de39c0e0c2d1d31d05d99866143fc5650cbf3d7afc8e3543f7e63b247a96cf8",
+        "layers": {
+          "e2e": 34
+        },
+        "passed": 34
+      },
+      "runs/qa-743b40cc": {
+        "events_sha256": "96fee1b345c334c3200f812153c795b185345df2e2af520d85b3a4bda856868e",
+        "junit_sha256": "f57fe83f980766990cf0ed0b503389a4313d1f99794635bfa24b01c85109ff09",
+        "layers": {
+          "e2e": 1,
+          "integration": 1
+        },
+        "passed": 2
+      },
+      "runs/qa-7ac679ca": {
+        "events_sha256": "cfd717dbe5169e0f5889531a1ac77d03c6ee5bdddac1f0bd5a66701753387b45",
+        "junit_sha256": "9e0d433556609a9c9615c559eb8e8a93ecb8be6ff8aa24997a23f981d4bab58f",
+        "layers": {
+          "security": 370
+        },
+        "passed": 370
+      },
+      "runs/qa-90356f69": {
+        "events_sha256": "28892b015f03a937e9a6d17b25892aacb5cda03fea1e635482aef0bb06ee3931",
+        "junit_sha256": "6d594832d3ac36c80babbdcfdf4ec0ccd2c601b708a2920a6be4acd40381f46a",
+        "layers": {
+          "integration": 283
+        },
+        "passed": 283
+      }
+    },
+    "repeated": [
+      "tests/test_experiment_entry.py::test_public_plan_matches_study_runner"
+    ]
+  },
+  "version": "P28.7"
+}

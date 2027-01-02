@@ -4,7 +4,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from benchmark_p7 import evaluate
+from mle_rec.experiment.recommendation.evaluation import evaluate
 from mle_rec import actions, observations
 from mle_rec.diagnostics import DatasetProfiler, P7Search, P7_VERSION
 from mle_rec.schemas import dump, fingerprint

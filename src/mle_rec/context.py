@@ -444,7 +444,7 @@ def _part(field, values):
 
 def assessment_fields(ctx, reply):
     """Consume only applicable fields. Unexpected keys remain for strict core validation."""
-    from .knowledge import experience
+    from .memory import experience
     fb = ctx["feedback"]
     needed = dict(prediction_verdict=fb.get("original") is not None,
                   negative_evidence=bool(fb.get("negative_iterations")),

@@ -303,7 +303,8 @@ class _Scope:
                     for k in METRICS), "misbound parent scores")
         review = "abstention_reason" in raw
         i = int(item["experiment"][-4:])
-        from .knowledge import experience, lifecycle
+        from .memory import experience
+        from .skills import lifecycle
         explicit = "binding" in raw
         if explicit:
             require(raw["binding"] in (experience.PROTOCOL, experience.SCOPED) and self.space and self.role == "main"
@@ -481,12 +482,14 @@ class _Scope:
         return result
 
     def induction(self, ctx):
-        from . import learned
+        from .skills import contract as skill_contract
+        from .skills import evidence as skill_evidence
+        from .skills import lifecycle as skill_lifecycle
         # One generation per campaign, excluding the current observation.
         require(self.unit == "LIVE-C" and self.role == "main" and ctx["parents"] == {}, "invalid induction")
         facts = {}
         window = ctx.get("window", 3)
-        late = window in learned.EXTENDED[1:]
+        late = window in skill_lifecycle.EXTENDED[1:]
         require("window" not in ctx or late and self.space and type(ctx["window"]) is int, "invalid window")
         for ident, item in ctx["experiments"].items():
             eid = self.experiment(ident)
@@ -514,8 +517,8 @@ class _Scope:
             facts[eid] = dict(fact=fact, target=target, external=None, setting=setting if self.space else _one(item["setting"], sampling.DOMAIN))
         require(2 <= len(facts) <= window - 1, "insufficient induction facts")
         if self.space:
-            require(learned.compatible(dict(experiments=facts, window=window)), "incompatible induction records")
-        return dict(operation=learned.OP, fields=list(learned.FIELDS), experiments=facts, parents={}, **({"window":window} if late else {}),
+            require(skill_evidence.compatible(dict(experiments=facts, window=window)), "incompatible induction records")
+        return dict(operation=skill_contract.OP, fields=list(skill_contract.FIELDS), experiments=facts, parents={}, **({"window":window} if late else {}),
                     metric_direction="maximize", task="next_rating_basket", backbone="BPR-MF")
 
     def paper(self, ctx, view):

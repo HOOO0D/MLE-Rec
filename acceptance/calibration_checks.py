@@ -12,7 +12,7 @@ import tempfile
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from backbone.prepare import DEFAULT_CSV, digest
+from mle_rec.experiment.recommendation.datasets.amazon import DEFAULT_CSV, digest
 from calibration.audit import load, save_json, split
 from calibration.curves import materialize
 

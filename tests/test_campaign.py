@@ -253,7 +253,7 @@ def test_cost_cap_does_not_treat_unknown_usage_as_free(monkeypatch):
 def test_expression_tree_contract_and_static_recheck():
     from mle_rec.mutation import (patch_template, expression_contract, render_expression,
                                   PatchValidator, MutationPolicy)
-    parent=dict(source=str(ROOT/"backbone"),git_commit="a"*40)
+    parent=dict(source=str(ROOT/"benchmarks/recommendation/backbones"),git_commit="a"*40)
     plan=dict(change=dict(variable="ffn"),hypothesis_id="b"*64,modification_summary="test")
     template=patch_template(parent,plan)
     names=expression_contract(template)["inputs"]

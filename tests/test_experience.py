@@ -123,7 +123,7 @@ def test_schedule_is_opt_in_and_shares_existing_limits():
 @pytest.mark.security
 def test_history_excludes_foreign_batch_even_with_same_campaign_and_scope(tmp_path, monkeypatch):
     import sqlite3
-    from mle_rec.knowledge import history
+    from mle_rec.memory import history
     monkeypatch.setattr(history, "scope_of", lambda task, state: "same")
     db = sqlite3.connect(":memory:")
     db.execute("ATTACH DATABASE ':memory:' AS mem")

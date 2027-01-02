@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 624" width="1100" height="624" role="img" aria-labelledby="title description" lang="zh-CN">
+  <title id="title">MLE-Rec 单 Agent 科研系统的控制与数据流</title>
+  <desc id="description">统一入口选择执行环境，StudyRunner 调度 Harness。Harness 交付证据并接收单一候选或弃权。Agent 通过受控接口调用模型和工具。独立作业执行训练、Search 与 Confirm，Harness 裁决并归档，技能另外验证。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#48617a"/></marker>
+    <style>
+      text{font-family:"Segoe UI","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#153048;font-size:17px}
+      .head{font-size:24px;font-weight:700}.name{font-size:20px;font-weight:700}.sub{font-size:16px;fill:#38536c}
+      .bar{fill:#19344f}.white{fill:white}.orange{fill:#fff3e3;stroke:#ca8239}.teal{fill:#e5f7f2;stroke:#298574}
+      .blue{fill:#edf4ff;stroke:#5681bc}.line{stroke:#48617a;stroke-width:2;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1100" height="624" rx="18" fill="#fafcfe"/>
+  <text class="head" x="34" y="44">MLE-Rec　单 Agent 的科研决策与执行权限</text>
+  <text class="sub" x="1066" y="43" text-anchor="end">LIVE-C　/　主线与验证分支</text>
+  <g text-anchor="middle">
+    <rect class="bar" x="34" y="70" width="304" height="82" rx="10"/>
+    <text class="name white" x="186" y="103">experiment.py</text>
+    <text class="white" x="186" y="131">检查源码 · 选择模拟或真实模式</text>
+    <path class="line" d="M338 111 H394"/>
+    <rect class="bar" x="400" y="70" width="300" height="82" rx="10"/>
+    <text class="name white" x="550" y="103">StudyRunner</text>
+    <text class="white" x="550" y="131">加载冻结批次 · 调度 · 恢复</text>
+    <path class="line" d="M700 111 H756"/>
+    <rect class="bar" x="762" y="70" width="304" height="82" rx="10"/>
+    <text class="name white" x="914" y="103">seal / results</text>
+    <text class="white" x="914" y="131">完成后封存 · 复核开发报告</text>
+    <path class="line" d="M550 152 V206"/>
+    <rect class="teal" x="34" y="212" width="262" height="150" rx="12"/>
+    <text class="name" x="165" y="248">ResearchAgent</text>
+    <text x="165" y="282">判断证据 · 假设 · 设计</text>
+    <text x="165" y="310">每轮至多一个正式候选</text>
+    <text x="165" y="338">反思 · 自主申请归纳</text>
+    <rect class="blue" x="400" y="212" width="300" height="150" rx="12"/>
+    <text class="name" x="550" y="248">Harness</text>
+    <text x="550" y="282">固定父代 · 维护状态和预算</text>
+    <text x="550" y="310">门禁 G0–G4 · 裁决晋升</text>
+    <text x="550" y="338">检查点 · 账本 · 证据绑定</text>
+    <rect class="orange" x="804" y="212" width="262" height="150" rx="12"/>
+    <text class="name" x="935" y="248">Benchmark / Worker</text>
+    <text x="935" y="282">受控研究空间 · BPR-MF</text>
+    <text x="935" y="310">独立训练与评价作业</text>
+    <text x="935" y="338">Search · 按条件 Confirm</text>
+    <path class="line" d="M400 264 H301"/><text class="sub" x="348" y="252">公开证据</text>
+    <path class="line" d="M296 331 H395"/><text class="sub" x="348" y="319">科研动作</text>
+    <path class="line" d="M700 264 H799"/><text class="sub" x="752" y="252">作业请求</text>
+    <path class="line" d="M804 331 H705"/><text class="sub" x="752" y="319">测量回执</text>
+    <path class="line" d="M165 362 V419"/>
+    <path class="line" d="M550 362 V419"/>
+    <path class="line" d="M635 362 V393 H914 V419"/>
+    <rect class="teal" x="34" y="425" width="304" height="100" rx="10"/>
+    <text class="name" x="186" y="457">Provider</text>
+    <text x="186" y="486">多次调用 · 外发校验 · 结算</text>
+    <text class="sub" x="186" y="510">真实传输另需显式批准</text>
+    <rect class="blue" x="400" y="425" width="300" height="100" rx="10"/>
+    <text class="name" x="550" y="457">Tools / Memory</text>
+    <text x="550" y="486">按权限检索与归档</text>
+    <text class="sub" x="550" y="510">下一轮按可见范围交付</text>
+    <rect class="blue" x="762" y="425" width="304" height="100" rx="10"/>
+    <text class="name" x="914" y="457">Skills / StudyRunner</text>
+    <text x="914" y="486">候选技能 · 独立 A/B 验证</text>
+    <text class="sub" x="914" y="510">通过后才有资格复用</text>
+    <path d="M34 554 H1066" stroke="#cad7e4"/>
+    <text class="sub" x="550" y="590">训练、评价与 Git 子进程不得持有凭据　·　Agent 不接收原始行为或 Confirm 明细　·　真实 Test 关闭</text>
+  </g>
+</svg>

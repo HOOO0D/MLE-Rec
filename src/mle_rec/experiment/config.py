@@ -5,7 +5,7 @@ import re
 import yaml
 
 from ..schemas import require
-from ..knowledge import lifecycle
+from ..skills import lifecycle
 from ..skills import digest
 
 

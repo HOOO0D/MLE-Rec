@@ -49,10 +49,10 @@ def tiny(tmp_path):
     search.write_text("0\t5\t1 2 3 4\n1\t2\t5 6 7 8\n")
     confirm.write_text("0\t6\t1 2 3 4\n1\t1\t5 6 7 8\n")
     evaluator = tmp_path/"evaluate.py"
-    shutil.copyfile(ROOT/"benchmark_p7/evaluate.py", evaluator)
+    shutil.copyfile(ROOT/"benchmarks/recommendation/evaluation/evaluate.py", evaluator)
     return TaskSpec(campaign_id="p11tiny", task_name="low Search NDCG fixture", task_type="basket",
-        backbone_name="BPR-MF", dataset_name="synthetic", source_dir=str(ROOT/"backbone"),
-        train_entrypoint=str(ROOT/"backbone/train.py"), evaluation_entrypoint=str(evaluator),
+        backbone_name="BPR-MF", dataset_name="synthetic", source_dir=str(ROOT/"benchmarks/recommendation/backbones"),
+        train_entrypoint=str(ROOT/"benchmarks/recommendation/training/train.py"), evaluation_entrypoint=str(evaluator),
         dataset_path=str(train), validation_path=str(search), confirmation_path=str(confirm),
         adapter="torch", provider="offline_reply", context_mode="ENHANCED_CONTEXT",
         mutation_mode=S.VERSION, allowed_modifications={S.MODEL: ["DIM", "INIT_STD"]},
@@ -108,7 +108,7 @@ def offline(root):
     os.environ["CUDA_VISIBLE_DEVICES"] = "-1"
     hashes = study.sources()
     for key in ("acceptance/p11_sources.py", "acceptance/p9_campaign.py",
-                "configs/benchmarks/p9_reply.json", "benchmark_p7/evaluate.py", "backbone/score.json"):
+                "configs/benchmarks/p9_reply.json", "benchmarks/recommendation/evaluation/evaluate.py", "benchmarks/recommendation/backbones/score.json"):
         hashes[key] = fingerprint(ROOT/key)
     write(root/"sources.json", dump(hashes))
     with patch.object(socket.socket, "connect", side_effect=AssertionError("network denied")) as guard:

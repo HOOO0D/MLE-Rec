@@ -17,14 +17,15 @@ import time
 import numpy as np
 import torch
 
-from backbone import train
-from backbone.prepare import DEFAULT_CSV, ROOT, digest
+from mle_rec.experiment.recommendation.adapter import PROJECT, BASE
+from mle_rec.experiment.recommendation.training import train
+from mle_rec.experiment.recommendation.datasets.amazon import DEFAULT_CSV, ROOT, digest
 from calibration.audit import load, save_csv, save_json, split
 from calibration.curves import materialize, measure, MostPop
 from .probe import (EDGES, METHODS, PROBE_SEED, TrainProbe, Updates, grouped_norm,
                     initialize, observing, tensors_hash)
 
-REFERENCE = ROOT.parent/"docs/p66/dev1500"
+REFERENCE = PROJECT/"docs/p66/dev1500"
 POINTS = (0,1,3,5,10,20,50)
 
 
@@ -248,7 +249,7 @@ def run(src, out, device, mode, methods):
     save_json(out/"histograms.json",dict(inner_edges=EDGES.tolist(),rows=records.pop("histograms")))
     for table, rows in records.items():
         write_table(out/f"{table}.csv",rows)
-    files = [*ROOT.glob("*.py"), *(ROOT.parent/"calibration").glob("*.py"),
+    files = [*BASE.rglob("*.py"), *(PROJECT/"calibration").glob("*.py"),
              Path(__file__),Path(__file__).with_name("probe.py")]
     save_json(out/"manifest.json",dict(mode=mode,device=device,python=platform.python_version(),
         torch=torch.__version__,numpy=np.__version__,cuda=torch.version.cuda,
@@ -256,7 +257,7 @@ def run(src, out, device, mode, methods):
         protocols=protocols,train_sha256=expected["train_sha256"],probe_seed=PROBE_SEED,
         probe_sha256=probe.sha256,points=points,seeds=seeds,methods=methods,checks=checks,
         elapsed_seconds=time.perf_counter()-started,
-        source={p.resolve().relative_to(ROOT.parent).as_posix():digest(p) for p in files}))
+        source={p.resolve().relative_to(PROJECT).as_posix():digest(p) for p in files}))
 
 
 if __name__=="__main__":

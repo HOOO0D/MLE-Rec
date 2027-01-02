@@ -22,6 +22,10 @@ else:
 from filelock import FileLock
 
 HERE = Path(__file__).resolve().parent
+BENCHMARK = HERE / "experiment/recommendation"
+if not BENCHMARK.is_dir():
+    BENCHMARK = HERE.parents[1] / "benchmarks/recommendation"
+MEASUREMENTS = BENCHMARK / "diagnostics/measurements.py"
 
 
 def trusted(path: Path):
@@ -94,8 +98,11 @@ def broker(req, base):
     target = Path("/work") if isolated else output
     predicting = req["stage"] in ("evaluate", "confirm")
     for name in ("worker.py", "worker_guard.py", "guard.py", "architecture.py", "prediction.py",
-                 "probe.py", "diagnostics.py"):
+                 "probe.py"):
         shutil.copyfile(HERE/name, stage/name)
+    diagnostics = stage / "experiment/recommendation/diagnostics/measurements.py"
+    diagnostics.parent.mkdir(parents=True)
+    shutil.copyfile(MEASUREMENTS, diagnostics)
     (stage/"source").mkdir()
     for name in ("amazon.py", "components.py", "sasrec.py", "modular.py"):
         shutil.copyfile(Path(req["source"])/name, stage/"source"/name)
@@ -136,7 +143,7 @@ def broker(req, base):
         order.read(output/"scores.bin", req["protocol"]["validation_users"])
         observer = None
         if req.get("diagnostic_groups"):
-            observer = trusted(HERE/"diagnostics.py").EvaluationDiagnostics(
+            observer = trusted(MEASUREMENTS).EvaluationDiagnostics(
                 json.loads(Path(req["diagnostic_groups"]).read_text()))
         metrics = trusted(Path(req["entry"])).evaluate(None, Path(req["validation_path"]),
             req["protocol"], req["seed"], observer=observer, predictions=order)

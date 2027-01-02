@@ -35,7 +35,7 @@ def for_runtime(runtime):
 
 
 def design(unit, space=None, condition=None, policy=None):
-    from .knowledge import lifecycle
+    from .skills import lifecycle
     require(policy is None or unit == "LIVE-C" and space and condition is None, "unexpected lifecycle")
     windows = lifecycle.windows(dict(lifecycle=policy))
     require(unit in ("LIVE-A", "LIVE-B", "LIVE-C"), "unknown budget unit")

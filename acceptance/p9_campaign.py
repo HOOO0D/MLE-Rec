@@ -6,7 +6,9 @@ from pathlib import Path
 import shutil
 
 from acceptance.p8_campaign import MANIFEST, check_baseline, check_contract
-from benchmark_p7.calibrate import check_task
+from mle_rec.experiment.recommendation.protocols.calibrate import check_task
+from mle_rec.experiment.recommendation.protocols.anchors import original_protocol, verify_sources
+from mle_rec.experiment.recommendation.adapter import matches
 from mle_rec import scoring, study_runner as study
 from mle_rec.campaign import CampaignSpec
 from mle_rec.harness import Harness
@@ -22,16 +24,14 @@ def development(path, mode):
     for name, value in (("train", task.dataset_path), ("search", task.validation_path),
                         ("confirm", task.confirmation_path)):
         require(Path(value) == public/(name+".tsv"), "unexpected public path")
-    require(Path(task.source_dir) == ROOT/"backbone"
-            and Path(task.train_entrypoint) == ROOT/"backbone/train.py"
-            and Path(task.evaluation_entrypoint) == ROOT/"benchmark_p7/evaluate.py", "unexpected entry")
+    require(matches(task), "unexpected entry")
     check_contract(task)
     task, cfg = check_task(path)
     frozen = study.read(MANIFEST)
     p = frozen["primary"]
-    require(frozen["status"] == "PASS" and p["config"] == cfg and task.protocol == p["protocol"]
+    require(frozen["status"] == "PASS" and p["config"] == cfg and original_protocol(task.protocol) == p["protocol"]
             and fingerprint(MANIFEST.with_name("baseline_results.csv")) == frozen["results_sha256"]
-            and all(fingerprint(ROOT/k) == v for k, v in p["source_sha256"].items()), "P7 drift")
+            and verify_sources(p["source_sha256"]), "P7 drift")
     require(mode in ("fixed", scoring.VERSION), "invalid generation mode")
     return replace(task, campaign_id="p9-"+mode, task_name=task.task_name+"-p9-"+mode,
                    provider="offline_reply", mutation_mode="NUMERIC_ONLY" if mode == "fixed" else mode)
@@ -53,12 +53,12 @@ def run(root, path, mode, resume=False):
     task = development(path, mode)
     hashes = study.sources()
     if mode == scoring.VERSION:
-        hashes["backbone/score.json"] = fingerprint(ROOT/"backbone/score.json")
+        hashes["benchmarks/recommendation/backbones/score.json"] = fingerprint(ROOT/"benchmarks/recommendation/backbones/score.json")
     for name in ("acceptance/p9_campaign.py", "acceptance/p8_campaign.py",
                  "configs/benchmarks/p9_reply.json", "docs/p7/benchmark_manifest.json",
                  "docs/p7/baseline_results.csv"):
         hashes[name] = fingerprint(ROOT/name)
-    hashes.update(study.read(MANIFEST)["primary"]["source_sha256"])
+    hashes.update(verify_sources(study.read(MANIFEST)["primary"]["source_sha256"]))
     frozen = dict(source=hashes, task=asdict(task), inputs=task.inputs(), mode=mode)
     code = root/"frozen-code"
     if resume:

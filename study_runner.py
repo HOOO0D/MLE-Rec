@@ -87,7 +87,7 @@ def main():
     # Route the new protocol before any legacy credential loader can be reached.
     if args.cmd=="freeze":
         if args.protocol=="p201-a":
-            from mle_rec.v15 import freeze_batch
+            from mle_rec.experiment.freeze import freeze_batch
             from mle_rec.skills import digest
             spec=freeze_batch(args)
             print(spec["cells"][0]["id"],digest(spec))
@@ -121,7 +121,7 @@ def main():
         load_settings_file(args.env_file)
     if args.cmd=="freeze":
         if args.protocol=="p7-v15":
-            from mle_rec.v15 import freeze_batch
+            from mle_rec.experiment.freeze import freeze_batch
             print([c["id"] for c in freeze_batch(args)["cells"]])
             return
         if (args.commitment or args.scripted or args.encoder or args.corpus or args.skill_sha256

@@ -24,10 +24,16 @@ markers = [
 
 [tool.setuptools.package-data]
 mle_rec = ["memory.sql"]
+"mle_rec.experiment.recommendation.backbones" = ["score.json"]
 
 [tool.setuptools]
 packages = [
   "mle_rec",
+  "mle_rec.agent",
+  "mle_rec.memory",
+  "mle_rec.tools",
+  "mle_rec.skills",
+  "mle_rec.harness",
   "mle_rec.decision",
   "mle_rec.knowledge",
   "mle_rec.experiment",

@@ -1,7 +1,6 @@
 """Check detached tree integrity on fresh synthetic copies only."""
-import json
+import os
 from pathlib import Path
-import zipfile
 import subprocess
 import sys
 
@@ -21,12 +20,11 @@ def verify(folder, ok=True):
 @pytest.fixture
 def detached(tmp_path):
     folder = tmp_path / "copy"
-    names = json.loads((ROOT / "docs/p25/p254.json").read_bytes())["files"]
-    with zipfile.ZipFile(ROOT / "docs/p25/p254-originals.zip") as old:
-        for name in set(names) | {"docs/p25/p254.json", BUILD}:
-            path = folder / name
-            path.parent.mkdir(exist_ok=True, parents=True)
-            path.write_bytes(old.read(name) if name in old.namelist() else (ROOT / name).read_bytes())
+    # Reconstruct through every pinned predecessor, including later changes to shared files.
+    subprocess.run([sys.executable, "-I", "-B", "-S", "ops/p25/release.py", "--legacy", folder],
+                   cwd=ROOT, check=True, capture_output=True, timeout=90,
+                   env={k: os.environ[k] for k in ("PATH", "SystemRoot", "TEMP", "TMP", "COMSPEC", "PATHEXT")
+                        if k in os.environ})
     return folder
 
 

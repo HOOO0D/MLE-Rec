@@ -7,7 +7,9 @@ from dataclasses import asdict, replace
 from hashlib import sha256
 from pathlib import Path
 
-from . import learned, paired_cycle, sampling, study, study_runner as runner, v15
+from . import paired_cycle, sampling, study, study_runner as runner
+from .skills import contract as skill_contract
+from .experiment import assignment, design, sealing
 from .campaign import CampaignSpec
 from .harness import Harness
 from .memory import scope_of, size
@@ -32,7 +34,7 @@ def _external(path):
 def _custody(source, seal_pin):
     require((source / "sealed.json").is_file(), "unsealed source")
     receipt = runner.read(source / "sealed.json")
-    require(digest(receipt) == seal_pin and receipt["version"] == v15.VERSION and
+    require(digest(receipt) == seal_pin and receipt["version"] == design.VERSION and
             set(receipt["winners"]) == {paired_cycle.CELL["id"]} and
             "skill_cycle" in receipt["winners"][paired_cycle.CELL["id"]], "wrong source seal")
     # One candidate per bootstrap batch. Keep the operator tombstone OUTSIDE the seal.
@@ -61,8 +63,8 @@ def _project(source, task, seal_pin, skill):
             batch["cells"] == [cell], "unauthorized source batch")
     # closure calls paired_cycle.verify and verify_followup: reconstruct induction,
     # allocation, both arms, exposure/claims, lifecycle, publication and round four.
-    spec, raw, receipt = v15.sealed(source, seal_pin)
-    original, allocation, _, _ = v15.resolve(spec, raw, cell)
+    spec, raw, receipt = sealing.sealed(source, seal_pin)
+    original, allocation, _, _ = assignment.resolve(spec, raw, cell)
     base = runner.directory(source, cell)
     state = runner.checkpoint(base / cell["id"])
     outcome = runner.read(base / "study_result.json")["outcome"]
@@ -75,7 +77,7 @@ def _project(source, task, seal_pin, skill):
     advice = state["skill_snapshot"][0]
     sid, version = advice["skill_id"], advice["version"]
     require(set(advice) == ADVICE_FIELDS and advice["category"] == "LEARNED" and type(version) is int and
-            skill == f"{sid}@{version}" and advice["strategy"] == learned.MODE and
+            skill == f"{sid}@{version}" and advice["strategy"] == skill_contract.MODE and
             advice["trust"] == "UNTRUSTED_ADVICE" and advice["confidence"] == .75 and
             all(outcome[k] == advice[k] for k in ("skill_id", "version", "content_hash")) and
             outcome["batch"] == digest(spec) and outcome["provider"] == original.provider == "offline_reply" and

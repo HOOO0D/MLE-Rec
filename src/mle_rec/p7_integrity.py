@@ -19,9 +19,10 @@ def sampling_task(task, *, benchmark=None):
     if benchmark is not None:
         # Never accept a caller-supplied seed override. Only the exact running paired
         # assignment may substitute held-out seeds; all other anchors stay identical.
-        from . import live_cycle, paired_cycle, v15
+        from . import live_cycle, paired_cycle
+        from .experiment.authorization import authorize
         folder, study, config, replies = benchmark
-        grant = v15.authorize(folder, task, study, config, replies)
+        grant = authorize(folder, task, study, config, replies)
         if grant == paired_cycle.VERSION:
             require(task.dataset_name == "synthetic" and task.provider == "offline_reply"
                     and set(seeds).isdisjoint(paired_cycle.SEEDS), "invalid sampler validation")
@@ -34,25 +35,8 @@ def sampling_task(task, *, benchmark=None):
                     and arm["runtime"]["live"] is (task.dataset_name != "synthetic")
                     and set(seeds).isdisjoint(paired_cycle.SEEDS), "invalid LIVE-C sampler validation")
             seeds = paired_cycle.SEEDS
-    p = task.protocol
-    training = dict(cfg["training"],n_users=p["users"],n_items=p["items"],train_file=task.dataset_path)
-    if task.dataset_name=="synthetic":
-        training.update(epochs=1,batch_size=8)
-    else:
-        require(p==anchor["protocol"], "sampling requires pinned P7 inputs")
-    require(all(fingerprint(root/k)==v for k,v in anchor["source_sha256"].items())
-            and task.training_config==training and task.random_seeds==seeds
-            and task.min_seed_wins==cfg["min_seed_wins"] and task.min_delta==cfg["min_delta"]
-            and task.verification_loss=="bce_logits" and task.metric_direction=="maximize"
-            and [task.primary_metric,*task.secondary_metrics]==["NDCG@10","Recall@10","Hit@10"]
-            and task.task_type=="next_rating_basket" and p["split"]=="validation" and p["tie_break"]=="item_id"
-            and all(p[k]==cfg[k] for k in ("split_rule","ranking","k"))
-            and Path(task.source_dir)==root/"backbone" and Path(task.train_entrypoint)==root/"backbone/train.py"
-            and Path(task.evaluation_entrypoint)==root/"benchmark_p7/evaluate.py", "sampling P7 anchor mismatch")
-    sampling.limits(p["users"],p["items"],1)
-    rows = public(task)
-    # public() validates the three development splits. Only train.tsv enters the sampler.
-    require(len(rows)==p["users"], "P7 users mismatch")
+    from .experiment.recommendation.protocols.p7 import validate_sampling
+    validate_sampling(task, cfg, anchor, seeds)
 
 
 def weights(folder, row, trial):

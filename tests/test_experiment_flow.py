@@ -64,7 +64,7 @@ def test_lock_and_budget_drift(tmp_path, monkeypatch):
 
 @pytest.mark.parametrize("name", ["no_memory", "passive_memory", "memory_with_skill"])
 def test_configured_cycle(tmp_path, monkeypatch, name):
-    from test_p201_runtime import DesignWire, Wire, act
+    from acceptance.simulated_transport import DesignWire, Wire, act
 
     class Abstain(Wire):
         def decide(self, view):

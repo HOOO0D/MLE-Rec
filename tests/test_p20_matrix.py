@@ -139,7 +139,26 @@ def test_mid_audit_drift_does_not_record(record, monkeypatch):
     assert not output.exists()
 
 
-def test_batch_requires_own_synthetic_public_files_and_matching_sources(tmp_path):
+@pytest.fixture
+def p20_layout(tmp_path, monkeypatch):
+    # The P20 auditor deliberately requires its original, pre-migration paths.
+    from shutil import copyfile
+    from mle_rec.experiment.recommendation import adapter
+
+    root = tmp_path / "candidate"
+    inputs = matrix.read(matrix.ROOT / "docs/p7/benchmark_manifest.json")["primary"]["source_sha256"]
+    for legacy, implementation in (("backbone/train.py", adapter.TRAIN),
+                                   ("benchmark_p7/evaluate.py", adapter.EVALUATE)):
+        target = root / legacy
+        target.parent.mkdir(parents=True)
+        copyfile(implementation, target)
+        assert fingerprint(target) == inputs[legacy]
+    copyfile(matrix.ROOT / "study_runner.py", root / "study_runner.py")
+    monkeypatch.setattr(matrix, "ROOT", root)
+    return root
+
+
+def test_batch_requires_own_synthetic_public_files_and_matching_sources(tmp_path, p20_layout):
     public = tmp_path/'public'
     for name in ('train.tsv', 'search.tsv', 'confirm.tsv'):
         put(public/name, [])
@@ -147,16 +166,19 @@ def test_batch_requires_own_synthetic_public_files_and_matching_sources(tmp_path
                 confirmation_path=str(public/'confirm.tsv'), train_entrypoint=str(matrix.ROOT/'backbone/train.py'),
                 evaluation_entrypoint=str(matrix.ROOT/'benchmark_p7/evaluate.py'), source_dir=str(matrix.ROOT/'backbone'),
                 dataset_name='synthetic', training_config={'device': 'cpu'})
-    files = {'study_runner.py': fingerprint(matrix.ROOT/'study_runner.py')}
+    files = {n: fingerprint(p20_layout / n) for n in
+             ('study_runner.py', 'backbone/train.py', 'benchmark_p7/evaluate.py')}
     spec = dict(version='p7-v15', live=False, encoder=None, groups={}, task=task, cells=[dict(id='Active_17')],
                 provider=dict(model='scripted-development'), code=dict(files=files))
     put(tmp_path/'arms/Active_17/Active_17/harness.sqlite3', {})
     put(tmp_path/'batch.json', spec)
     matrix._batch(tmp_path, public, files)
-    for bad in ({}, {'study_runner.py': 'f'*64}):
+    for bad in ({}, *({**files, name: 'f'*64} for name in files)):
         with pytest.raises(ValueError, match='foreign batch'):
             matrix._batch(tmp_path, public, bad)
     for bad in (dict(spec, live=True), dict(spec, task=dict(task, dataset_name='other')),
+                dict(spec, task=dict(task, train_entrypoint=task['evaluation_entrypoint'])),
+                dict(spec, task=dict(task, evaluation_entrypoint=task['train_entrypoint'])),
                 dict(spec, task=dict(task, validation_path=task['confirmation_path']))):
         put(tmp_path/'batch.json', bad)
         with pytest.raises(ValueError, match='foreign batch'):

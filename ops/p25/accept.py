@@ -53,14 +53,15 @@ def main():
     class Receipts:
         def pytest_runtest_logreport(self, report):
             # Keep just test identity and outcome. A complete pass requires teardown too.
-            with (work / "events.jsonl").open("a", encoding="utf8") as out:
-                out.write(json.dumps([report.nodeid, report.when, report.outcome]) + "\n")
+            out.write(json.dumps([report.nodeid, report.when, report.outcome]) + "\n")
 
     options = ["-q", "--tb=short", "-p", "no:cacheprovider", "--basetemp", str(work / "t"),
                "--junitxml", str(work / "results.xml")]
     if args.layer:
         options.extend(["-m", args.layer])
-    return pytest.main([*options, *(args.cases or ["tests"])], plugins=[Receipts()])
+    # A single line-buffered handle avoids Windows sharing conflicts between events.
+    with (work / "events.jsonl").open("x", buffering=1, encoding="utf8") as out:
+        return pytest.main([*options, *(args.cases or ["tests"])], plugins=[Receipts()])
 
 
 if __name__ == "__main__":

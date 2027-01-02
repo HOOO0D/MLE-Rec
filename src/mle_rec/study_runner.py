@@ -24,6 +24,7 @@ from .skills import digest
 from .storage import Store
 from .study import validate
 from .package_files import package_files
+from .experiment.recommendation import adapter
 
 ROOT=Path(__file__).resolve().parents[2]
 
@@ -33,7 +34,7 @@ def read(path):
 
 
 def sources():
-    files=[ROOT/"study_runner.py",*CONFIG.glob("*.json"),*(ROOT/"backbone").glob("*.py"),
+    files=[ROOT/"study_runner.py",*CONFIG.glob("*.json"),
            *package_files().values()]
     return {p.relative_to(ROOT).as_posix():fingerprint(p) for p in sorted(files)}
 
@@ -53,7 +54,7 @@ def archive(root, hashes):
         return subprocess.check_output(["git","-c","core.autocrlf=false","-c","user.name=Study",
             "-c","user.email=study@localhost",*args],cwd=code,env=env,timeout=30).decode().strip()
     git("init","--quiet")
-    git("add","-f","--","src","benchmarks","backbone","configs","study_runner.py")
+    git("add","-f","--","src","benchmarks","configs","study_runner.py")
     commit=git("commit-tree",git("write-tree"),"-m","P6.5 protocol snapshot")
     # Windows can briefly lock a freshly created ref. Only retry this idempotent
     # write inside the new snapshot, never a worker or a provider request.
@@ -66,7 +67,7 @@ def archive(root, hashes):
             if os.name!="nt" or attempt==7:
                 raise
             time.sleep(0.15*2**attempt)
-    return dict(harness_commit=commit,backbone_commit=commit,backbone_tree=git("rev-parse","HEAD:backbone"))
+    return dict(harness_commit=commit,backbone_commit=commit,backbone_tree=git("rev-parse","HEAD:benchmarks/recommendation/backbones"))
 
 
 def freeze(root: Path, task: TaskSpec, groups, seeds, *, vault=None, live=False,
@@ -86,7 +87,7 @@ def freeze(root: Path, task: TaskSpec, groups, seeds, *, vault=None, live=False,
                 "unauthorized literature group")
         literature_by_group = {g: policy(p, study=True) for g, p in literature_by_group.items()}
     if retrieval is not None:
-        from .retrieval import policy
+        from .memory.retrieval import policy
         retrieval = policy(retrieval)
         require(not transport, "retrieval studies require group-local memory")
     require(groups and len(set(groups))==len(groups) and set(groups)<=GROUPS.keys(),"select explicit arms")
@@ -105,9 +106,7 @@ def freeze(root: Path, task: TaskSpec, groups, seeds, *, vault=None, live=False,
         require(task.training_config.get("device","cpu")=="cpu","offline studies are CPU only")
     hidden=None
     if task.adapter=="torch":
-        require(Path(task.source_dir).resolve()==(ROOT/"backbone").resolve()
-                and Path(task.train_entrypoint).resolve()==ROOT/"backbone/train.py"
-                and Path(task.evaluation_entrypoint).resolve()==ROOT/"backbone/evaluate.py",
+        require(adapter.matches(task, sampled=True),
                 "untrusted benchmark entries")
         require(vault and task.confirmation_path and task.protocol.get("split_rule")=="amazon-user-time-distinct-4way-v1",
                 "independent research split required")
@@ -162,7 +161,7 @@ def load(root):
     spec=read(root/"batch.json")
     require(read(root/"freeze.json")["sha256"]==digest(spec),"batch changed")
     if spec["version"]=="p7-v15":
-        from .v15 import verify
+        from .experiment.integrity import verify
         return verify(root,spec)
     require("runtime" not in spec and spec["task"]["provider"]!="deepseek", "runtime requires P7")
     task=TaskSpec(**spec["task"])
@@ -191,8 +190,9 @@ def checkpoint(folder):
 def validate_boundary(base,folder,t,arm,spec,state):
     if "runtime" in (spec or {}):
         from . import live_cycle
+        from .skills.lifecycle import cutoff
         require(spec["runtime"]==arm.get("runtime") and spec["runtime"]["unit"]=="LIVE-C"
-                and arm.get("role")=="main" and state["iterations"]==live_cycle.learned.cutoff(history(folder)) and "skill_cycle" not in spec,
+                and arm.get("role")=="main" and state["iterations"]==cutoff(history(folder)) and "skill_cycle" not in spec,
                 "invalid LIVE-C boundary")
         return live_cycle.boundary(base,folder,t,arm,spec,state)
     if "skill_cycle" in (spec or {}):
@@ -238,7 +238,7 @@ def run_cell(root: Path, cell_id: str, *, authorize_live=False, resume=False, ba
         require("runtime" in spec or (not simulate and approve_batch is None and price_date is None),
                 "P20.1 controls require a P20.1 batch")
         if spec["version"]=="p7-v15":
-            from .v15 import execute
+            from .experiment.runner import execute
             return execute(root,spec,task,cell,authorize_live,resume,baseline_only,
                            simulate=simulate,approve_batch=approve_batch,price_date=price_date)
         require(not baseline_only,"baseline-only requires p7-v15")
@@ -295,7 +295,7 @@ def seal(root):
         spec,task=load(root)
         require(not (root/"sealed.json").exists(),"already sealed")
         if spec["version"]=="p7-v15":
-            from .v15 import closure
+            from .experiment.sealing import closure
             receipt=closure(root,spec,task)
             write(root/"sealed.json",dump(receipt))
             return digest(receipt)

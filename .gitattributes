@@ -26,12 +26,16 @@
 /docs/p20/rebuild.md text eol=lf
 /docs/p25/** text eol=lf
 /ops/p25/*.py text eol=lf
+/ops/p201c/credentials.py text eol=lf
 
 /src/mle_rec/**/*.py text eol=lf
 /docs/p25/*.zip binary
 /docs/p27/*.zip binary
 /docs/p27/*.json text eol=lf
+/docs/p28/*.zip binary
+/docs/p28/*.json text eol=lf
 /experiment.py text eol=lf
 
 /benchmarks/**/*.py text eol=lf
+/benchmarks/recommendation/backbones/score.json text eol=lf
 /configs/experiments/*.yaml text eol=lf

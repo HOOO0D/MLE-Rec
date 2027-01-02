@@ -14,7 +14,7 @@ def package_files():
             if path.is_dir():
                 if path.name != "__pycache__":
                     collect(path, base, prefix)
-            elif path.suffix.lower() in (".py", ".sql"):
+            elif path.suffix.lower() in (".py", ".sql") or path.name == "score.json":
                 name = prefix + path.relative_to(base).as_posix()
                 if not path.is_file() or path.stat().st_nlink != 1:
                     raise ValueError("invalid package source")

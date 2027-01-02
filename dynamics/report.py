@@ -10,7 +10,7 @@ import numpy as np
 
 from calibration.audit import save_csv, save_json
 from calibration.reliability import random_reference
-from backbone.prepare import digest
+from mle_rec.experiment.recommendation.datasets.amazon import digest
 from .probe import METHODS
 from .run import POINTS, REFERENCE, check_stream
 

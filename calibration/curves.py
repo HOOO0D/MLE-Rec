@@ -12,8 +12,10 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from backbone import evaluate, train
-from backbone.prepare import DEFAULT_CSV, NEGATIVES, ROOT, SPLIT_SEED, digest, negatives
+from mle_rec.experiment.recommendation.adapter import BASE
+from mle_rec.experiment.recommendation.training import train
+from mle_rec.experiment.recommendation.evaluation import sampled as evaluate
+from mle_rec.experiment.recommendation.datasets.amazon import DEFAULT_CSV, NEGATIVES, ROOT, SPLIT_SEED, digest, negatives
 from .audit import STAGES, load, save_csv, save_json, split
 from .reliability import analyze, random_reference
 
@@ -188,7 +190,7 @@ def run(args):
         save_csv(args.out/"measurements.csv", rows)
         save_csv(args.out/"training.csv", trace)
         save_json(args.out/"reliability.json", analyze(rows))
-        files = [*ROOT.glob("*.py"), *Path(__file__).resolve().parent.glob("*.py")]
+        files = [*BASE.rglob("*.py"), *Path(__file__).resolve().parent.glob("*.py")]
         save_json(args.out/"manifest.json", dict(**meta, **part.info, protocols=protocols,
             train_sha256=digest(folder/"train.tsv"), random_theory=references, epochs=args.epochs,
             seeds=args.seeds, paired=args.paired, device=args.device, python=platform.python_version(),

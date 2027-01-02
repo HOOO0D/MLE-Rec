@@ -83,8 +83,9 @@ class PyTorchAdapter:
         bind(request, self.task, self.workspace, job, record, checkpoint)
         if self.workspace.policy.level != "L0":
             request.update(architecture=True, reference=record["iteration"] == 0,
-                           backend=self.workspace.policy.backend,
-                           training_input=self.task.dataset_path)
+                           backend=self.workspace.policy.backend)
+            if checkpoint is None:
+                request["training_input"] = self.task.dataset_path
         if job["stage"] == "verify":
             request["reference_loss"] = self.task.verification_loss
             request["peak_limit"] = self.task.peak_gpu_limit_mb

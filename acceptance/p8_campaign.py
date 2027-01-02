@@ -5,7 +5,8 @@ from dataclasses import asdict, replace
 import os
 from pathlib import Path
 
-from benchmark_p7.check import verify
+from mle_rec.experiment.recommendation.protocols.check import verify
+from mle_rec.experiment.recommendation.protocols.anchors import original_protocol
 from mle_rec import study_runner as study
 from mle_rec.schemas import dump, fingerprint, require, write
 from mle_rec.skills import digest
@@ -18,6 +19,7 @@ SOURCE_DIGEST = "6ac462a32167aad552fff6f621b96d46c89794980638436314c58950ef56898
 
 def check_contract(task):
     fields = asdict(task)
+    fields["protocol"] = original_protocol(task.protocol)
     for key in ("source_dir", "dataset_path", "validation_path", "confirmation_path",
                 "train_entrypoint", "evaluation_entrypoint"):
         fields.pop(key)

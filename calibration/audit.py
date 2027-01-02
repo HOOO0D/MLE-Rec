@@ -8,8 +8,8 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 
-from backbone.benchmark import VERSION
-from backbone.prepare import DEFAULT_CSV, NEGATIVES, digest
+from mle_rec.experiment.recommendation.datasets.benchmark import VERSION
+from mle_rec.experiment.recommendation.datasets.amazon import DEFAULT_CSV, NEGATIVES, digest
 
 STAGES = ("search", "confirmation", "final_coverage_only")
 EXCLUDE = 10_000  # Includes the historical P5 and P6.5 prefixes.

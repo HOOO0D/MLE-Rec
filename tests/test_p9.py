@@ -10,7 +10,7 @@ import pytest
 torch = pytest.importorskip("torch")
 
 from acceptance.p9_campaign import reply
-from backbone.bpr_mf import BPRMF
+from mle_rec.experiment.recommendation.backbones.bpr_mf import BPRMF
 from mle_rec import scoring as S
 from mle_rec.ablation import NUMERIC
 from mle_rec.adapters import PyTorchAdapter
@@ -36,10 +36,10 @@ def task(tmp_path):
     search.write_text("0\t5\t1 2 3 4\n1\t2\t5 6 7 8\n")
     confirm.write_text("0\t6\t1 2 3 4\n1\t1\t5 6 7 8\n")
     evaluator = tmp_path/"evaluate.py"
-    shutil.copyfile(ROOT/"benchmark_p7/evaluate.py", evaluator)
+    shutil.copyfile(ROOT/"benchmarks/recommendation/evaluation/evaluate.py", evaluator)
     return TaskSpec(campaign_id="p9tiny", task_name="fixture", task_type="basket",
-        backbone_name="BPR-MF", dataset_name="synthetic", source_dir=str(ROOT/"backbone"),
-        train_entrypoint=str(ROOT/"backbone/train.py"), evaluation_entrypoint=str(evaluator),
+        backbone_name="BPR-MF", dataset_name="synthetic", source_dir=str(ROOT/"benchmarks/recommendation/backbones"),
+        train_entrypoint=str(ROOT/"benchmarks/recommendation/training/train.py"), evaluation_entrypoint=str(evaluator),
         dataset_path=str(train), validation_path=str(search), confirmation_path=str(confirm),
         adapter="torch", provider="offline_reply", context_mode="ENHANCED_CONTEXT",
         mutation_mode=S.VERSION, allowed_modifications={S.MODEL: ["DIM", "INIT_STD"]},

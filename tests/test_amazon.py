@@ -5,7 +5,7 @@ import sys
 
 import pytest
 
-from backbone.prepare import histories, prepare
+from mle_rec.experiment.recommendation.datasets.amazon import histories, prepare
 from mle_rec.schemas import TaskSpec
 from mle_rec.workspace import Workspace
 
@@ -54,7 +54,8 @@ def test_small_catalog_stops(csv_path, tmp_path):
 @pytest.mark.parametrize("model", ["sasrec", "bpr-mf"])
 def test_training_and_scoring(csv_path, tmp_path, monkeypatch, model):
     torch = pytest.importorskip("torch")
-    from backbone import train, evaluate
+    from mle_rec.experiment.recommendation.training import train
+    from mle_rec.experiment.recommendation.evaluation import sampled as evaluate
     from mle_rec import probe
     from pathlib import Path
 
@@ -99,7 +100,7 @@ def test_training_and_scoring(csv_path, tmp_path, monkeypatch, model):
 
 def test_ties_do_not_favor_first_candidate():
     torch = pytest.importorskip("torch")
-    from backbone.evaluate import ranks
+    from mle_rec.experiment.recommendation.evaluation.sampled import ranks
     assert ranks(torch.zeros(1, 3), torch.tensor([[5, 2, 9]])).item() == 2
     with pytest.raises(ValueError, match="invalid candidate scores"):
         ranks(torch.tensor([[float("nan")]]), torch.tensor([[1]]))

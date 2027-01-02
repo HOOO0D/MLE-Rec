@@ -1,7 +1,10 @@
 """Version-compatible public instructions. No model invocation or archive access."""
 import json
 
-from .. import ablation, context as research, learned, sampling, scoring
+from .. import ablation, context as research, sampling, scoring
+from ..skills import contract as skill_contract
+from ..skills import evidence as skill_evidence
+from ..skills import lifecycle as skill_lifecycle
 from ..schemas import dump, require
 from . import contracts as actions
 from .stages import PLAN, REFLECT
@@ -72,7 +75,7 @@ def _assessment_instruction(view):
                      "from universal claims. Report conflicts with falsification conditions. "
                      "Promotion alone does not prove a mechanism.")
     if feedback.get("negative_iterations"):
-        from ..knowledge import experience
+        from ..memory import experience
         scoped = feedback.get("binding") == experience.SCOPED
         if scoped:
             shape["negative_rounds"] = ["<prior round integer>"]
@@ -317,7 +320,7 @@ def instruction(op, view, focus=None):
             prompt += " Obtain a diagnosis of the parent before submitting."
         if "memory" in view["tools"] and "memory" not in used:
             prompt += " Use memory to check relevant prior outcomes when available."
-        if any(s.get("strategy") == learned.MODE for s in view["active_skills"]):
+        if any(s.get("strategy") == skill_contract.MODE for s in view["active_skills"]):
             prompt += (" If you adopted learned advice, add hypothesis.adopted_skills as a nonempty list "
                        "of unique visible LEARNED_V1 skill_id@version strings; otherwise omit it.")
         if "method_evidence" in view:
@@ -366,16 +369,16 @@ def instruction(op, view, focus=None):
                 'uncertainty. No evidence IDs in prose. Do not infer convergence or causality.' +
                 (' Optionally add "request_skill":true to request later evidence synthesis.'
                  if view.get("may_learn") else ""))
-    require(op == learned.OP, "unsupported operation")
-    method = dict.fromkeys(learned.TEXT, "string")
+    require(op == skill_contract.OP, "unsupported operation")
+    method = dict.fromkeys(skill_contract.TEXT, "string")
     method.update(action="new", parents=[], tags=["string"], steps=["first step", "second step"],
                   observations=[1, 2], counter_evidence=[], external_ids=[])
-    prompt = learned.INSTRUCTIONS
-    if view.get("window") in learned.EXTENDED[1:]:
+    prompt = skill_contract.INSTRUCTIONS
+    if view.get("window") in skill_lifecycle.EXTENDED[1:]:
         method["observations"] = []
         return (_COMMON + prompt + "JSON shape: " + _encode(dict(method=method)) +
                 " Use only new, parents=[], external_ids=[]. Choose one complete matching group of "
-                "observation iteration integers from " + _encode(learned.groups(view)) +
+                "observation iteration integers from " + _encode(skill_evidence.groups(view)) +
                 ". Include all remaining experiment IDs for that same target in counter_evidence. "
                 "Do not copy scores. Use 1..5 tags. Each prose field/tag/step 2..360 characters, "
                 "each step >=12 characters. Name the target variable in steps and NDCG@10 in verification. "

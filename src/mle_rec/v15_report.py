@@ -7,7 +7,7 @@ from .schemas import dump, require, write
 from .skills import digest
 from .statistical_analysis import charge, collect, contrast, ratio, total
 from .study_runner import directory, history, read
-from .v15 import sealed
+from .experiment.sealing import sealed
 
 
 def induction_status(rows, at=3):
@@ -15,7 +15,7 @@ def induction_status(rows, at=3):
         return "BOUNDARY_NOT_REACHED"
     row = rows[at]
     if not row["trials"]:
-        from .learned import boundary_abstention
+        from .skills.induction import boundary_abstention
         if not boundary_abstention(row):
             return "NO_ROUND_THREE_MEASUREMENT" if at == 3 else "NO_MEASUREMENT"
         if not row.get("structured_reflection"):
@@ -122,8 +122,8 @@ def development(root, receipt):
         summary = collect(base,cell,task,{},None)
         extra = [row for db in sorted((base/"studies").glob("*/*/*/harness.sqlite3"))
                  for row in history(db.parent)]
-        from . import learned
-        at = learned.cutoff(rows) if spec.get("runtime", {}).get("research_space") else spec["study_boundary"]
+        from .skills import lifecycle as skill_lifecycle
+        at = skill_lifecycle.cutoff(rows) if spec.get("runtime", {}).get("research_space") else spec["study_boundary"]
         points = curve(rows,extra,at)
         if extra and "cycle_design" in spec and len(rows) == at + 1:
             # No follow-up slot was consumed. Include the boundary study in the terminal cost.
@@ -173,7 +173,7 @@ def development(root, receipt):
             if "live_cycle" in winner:
                 from . import live_cycle
                 from .study_runner import checkpoint
-                from .v15 import resolve
+                from .experiment.assignment import resolve
                 t, study, _, _ = resolve(spec, task, cell)
                 folder = base / cell["id"]
                 state = checkpoint(folder)
@@ -196,7 +196,7 @@ def development(root, receipt):
                     summary["reflection_assessments"] = [
                         dict(iteration=r["iteration"], **r["research_trace"]["reflection_audit"])
                         for r in rows if "reflection_audit" in r.get("research_trace", {})]
-                    from .knowledge import lifecycle
+                    from .skills import lifecycle
                     if runtime.get("lifecycle"):
                         summary["skill_review"] = lifecycle.review(outcome, followup, rows)
                     summary["induction_windows"] = [

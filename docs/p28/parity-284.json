@@ -1,0 +1,294 @@
+{
+  "version": "P28.4",
+  "reference": "P28.3",
+  "core_sha256": "bcda39037d03791f6cda0bd42a8547940a90d0a425f809b2f7dc3b771db94c43",
+  "reference_sha256": "0f252bcb13511ff7c17052ff1f4c59feb9bd31ea212a27cd17f4c9bc68e08c55",
+  "restored_files": 223,
+  "mock": {
+    "scenario": [
+      "baseline",
+      "run",
+      "pause",
+      "resume",
+      "run"
+    ],
+    "events": 59,
+    "action_counts": {
+      "init": 1,
+      "created": 3,
+      "transition": 36,
+      "reserve": 13,
+      "provider_call": 4,
+      "paused": 1,
+      "resumed": 1
+    },
+    "trace_sha256": "e15baf868c77016e1bdfb696b1c7621f27a64cba6ca365c83e95e450fc1ffe83",
+    "matched": true,
+    "progress_fields": [
+      "status",
+      "active",
+      "iterations",
+      "champion",
+      "calls",
+      "reason"
+    ],
+    "progress": [
+      [
+        "READY",
+        null,
+        0,
+        0,
+        0,
+        null
+      ],
+      [
+        "READY",
+        null,
+        1,
+        1,
+        2,
+        null
+      ],
+      [
+        "READY",
+        null,
+        1,
+        1,
+        2,
+        null
+      ],
+      [
+        "COMPLETED",
+        null,
+        2,
+        1,
+        4,
+        "iterations"
+      ]
+    ],
+    "rounds": [
+      {
+        "actions": [
+          [
+            "verify",
+            42,
+            "OK",
+            "G2"
+          ],
+          [
+            "train",
+            42,
+            "OK",
+            "G3"
+          ],
+          [
+            "evaluate",
+            42,
+            "OK",
+            "G3"
+          ],
+          [
+            "train",
+            43,
+            "OK",
+            "G4"
+          ],
+          [
+            "evaluate",
+            43,
+            "OK",
+            "G4"
+          ]
+        ],
+        "gates": {
+          "G0": "PASS",
+          "G1": "PASS",
+          "G2": "PASS",
+          "G3": "PASS",
+          "G4": "PASS"
+        },
+        "outcome": [
+          "BASELINE",
+          "SUCCESS",
+          0.25,
+          0
+        ],
+        "parent": null
+      },
+      {
+        "actions": [
+          [
+            "verify",
+            42,
+            "OK",
+            "G2"
+          ],
+          [
+            "train",
+            42,
+            "OK",
+            "G3"
+          ],
+          [
+            "evaluate",
+            42,
+            "OK",
+            "G3"
+          ],
+          [
+            "train",
+            43,
+            "OK",
+            "G4"
+          ],
+          [
+            "evaluate",
+            43,
+            "OK",
+            "G4"
+          ]
+        ],
+        "gates": {
+          "G0": "PASS",
+          "G1": "PASS",
+          "G2": "PASS",
+          "G3": "PASS",
+          "G4": "PASS"
+        },
+        "outcome": [
+          "PROMOTED",
+          "SUCCESS",
+          0.75,
+          2
+        ],
+        "parent": 0
+      },
+      {
+        "actions": [
+          [
+            "verify",
+            42,
+            "OK",
+            "G2"
+          ],
+          [
+            "train",
+            42,
+            "OK",
+            "G3"
+          ],
+          [
+            "evaluate",
+            42,
+            "OK",
+            "G3"
+          ]
+        ],
+        "gates": {
+          "G0": "PASS",
+          "G1": "PASS",
+          "G2": "PASS",
+          "G3": "FAIL",
+          "G4": "NOT_VERIFIABLE"
+        },
+        "outcome": [
+          "REJECTED",
+          "SUCCESS",
+          0.5,
+          2
+        ],
+        "parent": 1
+      }
+    ]
+  },
+  "baseline": {
+    "input": "MovieLens-100K development",
+    "comparison_sha256": "513a98db3421b36361d3eee9f23abdf4d3cb745b4d62b9e3dfcc549cf159c449",
+    "matched": true,
+    "parameters": 83648,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "tensor_hashes": 6,
+    "metric_values": 18,
+    "events": 31,
+    "job_fields": [
+      "stage",
+      "seed",
+      "gate",
+      "status"
+    ],
+    "jobs": [
+      [
+        "verify",
+        42,
+        "G2",
+        "OK"
+      ],
+      [
+        "train",
+        42,
+        "G3",
+        "OK"
+      ],
+      [
+        "evaluate",
+        42,
+        "G3",
+        "OK"
+      ],
+      [
+        "train",
+        43,
+        "G4",
+        "OK"
+      ],
+      [
+        "evaluate",
+        43,
+        "G4",
+        "OK"
+      ],
+      [
+        "train",
+        44,
+        "G4",
+        "OK"
+      ],
+      [
+        "evaluate",
+        44,
+        "G4",
+        "OK"
+      ],
+      [
+        "confirm",
+        42,
+        "G4",
+        "OK"
+      ],
+      [
+        "confirm",
+        43,
+        "G4",
+        "OK"
+      ],
+      [
+        "confirm",
+        44,
+        "G4",
+        "OK"
+      ]
+    ],
+    "gates": {
+      "G0": "PASS",
+      "G1": "PASS",
+      "G2": "PASS",
+      "G3": "PASS",
+      "G4": "PASS"
+    }
+  },
+  "provider_requests": 0
+}

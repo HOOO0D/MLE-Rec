@@ -152,10 +152,12 @@ def prepare_view(manager,row,view,structure=None):
         view["outcome"]["gate_feedback"] = _probe_feedback(row)
     if arm.get("runtime", {}).get("unit") == "LIVE-C":
         from . import live_cycle
+        from .memory import history
+        from .skills import induction, lifecycle
         if arm["runtime"].get("memory_condition"):
             view["memory_condition"] = arm["runtime"]["memory_condition"]
         if structure is not None:
-            view["history_directory"] = list(live_cycle.past(manager, row))
+            view["history_directory"] = list(history.past(manager, row))
             if row.get("memory_condition"):
                 i = row["iteration"]
                 require(view["history_directory"] == [f"{row['campaign_id']}-{k:04d}" for k in range(1,i)],
@@ -166,13 +168,13 @@ def prepare_view(manager,row,view,structure=None):
                     view["history_directory"] = []
                     view["history_disabled"] = True
                 elif i > 1:
-                    view["previous"] = live_cycle.previous(live_cycle.prior(manager, row, view["history_directory"][-1]))
+                    view["previous"] = history.previous(history.prior(manager, row, view["history_directory"][-1]))
         else:
-            ids = list(live_cycle.past(manager, row))
-            if (not row.get("memory_condition") and live_cycle.learned.due(row) and arm["role"] == "main"
-                    and (row["trials"] or live_cycle.learned.boundary_abstention(row))):
+            ids = list(history.past(manager, row))
+            if (not row.get("memory_condition") and lifecycle.due(row) and arm["role"] == "main"
+                    and (row["trials"] or induction.boundary_abstention(row))):
                 for eid in ids:
-                    live_cycle.prior(manager, row, eid)
+                    history.prior(manager, row, eid)
             view["feedback"] = live_cycle.feedback(row, manager.db.get, ids)
     if (arm.get("runtime", {}).get("unit") == "LIVE-A" and arm.get("role") == "main"
             and arm.get("protocol") == "p7-v15"):

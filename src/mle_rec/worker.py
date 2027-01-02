@@ -26,41 +26,19 @@ def load_module(path: str):
     return module
 
 
+def _recommendation(relative):
+    # Isolated workers do not import application packages or use the candidate's sys.path.
+    package = Path(__file__).resolve().parent
+    base = package / "experiment/recommendation"
+    if not base.is_dir():
+        base = package.parents[1] / "benchmarks/recommendation"
+    return load_module(str(base / relative))
+
+
 def bind_design(entry, model, method, config, request):
-    """Bind pair scores for every stage. Only training and verification consume the objective."""
-    import torch
-    import torch.nn.functional as F
-    sampling = load_module(str(Path(__file__).with_name("sampling.py")))
-    scoring = sampling.scores()
-    settings = dict(DIM=model.user_embedding.embedding_dim, INIT_STD=model.init_std)
-    score = scoring.validate(sampling.score_spec(method), settings, config)
-    if "score" in method:
-        scoring.bind(model, score)
-    if request.get("parent_spec"):
-        model.parent_score = scoring.compile_score(request["parent_spec"])
-    if request["stage"] not in ("train", "verify"):
-        return
-    for p in model.parameters():
-        p.register_hook(check_gradient)
-    loss = method.get("LOSS", sampling.LOSS)
-    reg = method.get("REGULARIZATION", sampling.REG)
-
-    def objective(prediction, batch, cfg):
-        residual = loss["margin"] - prediction
-        if loss["kind"] == "softplus":
-            value = F.softplus(residual).mean()
-        else:
-            positive = F.relu(residual)
-            value = (positive if loss["kind"] == "hinge" else positive.square()).mean()
-        if reg["kind"] != "none":
-            users, pos, neg = batch["args"]
-            rows = (model.user_embedding(users), model.item_embedding(pos), model.item_embedding(neg))
-            penalty = sum((t.abs() if reg["kind"] == "l1" else t.square()).sum(-1) for t in rows)
-            value = value + reg["weight"] * penalty.mean()
-        return value
-
-    entry.compute_loss = objective
-    entry.design = dict(loss=loss, reg=reg)
+    objective = _recommendation("training/objective.py")
+    objective.bind_design(entry, model, method, config, request,
+                          _recommendation("interventions/sampling.py"), check_gradient)
 
 
 def check_gradient(grad):
@@ -115,7 +93,7 @@ def execute(request: dict, progress=None) -> dict:
             torch.cuda.reset_peak_memory_stats()
         entry = load_module(request["entry"])
         if method:
-            sampling = load_module(str(Path(__file__).with_name("sampling.py")))
+            sampling = _recommendation("interventions/sampling.py")
             spec = json.loads((source/sampling.FILE).read_bytes())
             sampling.verify_method(source,spec,method["method_sha256"])
             sampling.check(method["source_sha256"]==sampling.source_hash() and method["seed"]==seed
@@ -136,7 +114,7 @@ def execute(request: dict, progress=None) -> dict:
             initial = sampling.tensors(model)
         if binding:
             progress["probe_stage"] = "binding"
-            scoring = load_module(str(Path(__file__).with_name("scoring.py")))
+            scoring = _recommendation("interventions/scoring.py")
             spec = json.loads((source / scoring.FILE).read_bytes())
             if scoring.sha(scoring.normalize(spec)[0]) != binding["score_sha256"]:
                 raise ValueError("score integrity")
@@ -155,7 +133,7 @@ def execute(request: dict, progress=None) -> dict:
         if request.get("architecture"):
             sys.path.insert(0, str(Path(__file__).parent))
         if request.get("diagnostic_groups"):
-            tools = load_module(str(Path(__file__).with_name("diagnostics.py")))
+            tools = _recommendation("diagnostics/measurements.py")
             if stage == "train":
                 extra["observer"] = tools.TrainingDiagnostics(model, seed)
             elif stage == "evaluate":

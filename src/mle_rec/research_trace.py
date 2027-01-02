@@ -6,7 +6,7 @@ from statistics import fmean
 
 from . import ablation, sampling
 from .memory import Memory, scope_of
-from .retrieval import Document
+from .memory.retrieval import Document
 from .schemas import dump, number, require
 from .skills import digest
 from .storage import Store
@@ -73,7 +73,7 @@ def _observations(row, parent, expected, paired):
         shift, exposure = _assess(freq, original, expected, increase=False)
         return dict(seed=seed, search_ndcg_delta=gain, mean_train_frequency_delta=shift), ranking, exposure
 
-    from .learned import paired_search
+    from .skills.evidence import paired_search
     seeds = row["random_seeds"]
     available = [t["seed"] for t in row["trials"]]
     require(available == seeds[:len(available)], "unexpected trace seed order")
@@ -166,8 +166,8 @@ def enabled(state):
 
 
 def _reply_digest(operation, result, window=5):
-    from . import learned
-    if operation == learned.OP and result.get("method") is not None:
+    from .skills import contract as skill_contract
+    if operation == skill_contract.OP and result.get("method") is not None:
         item = result["method"]
         indices = [f["iteration"] for f in item["observations"]]
         require(2 <= len(indices) < window and all(type(i) is int and 1 <= i < window for i in indices)
@@ -188,7 +188,10 @@ def check_assessment(call, result, role):
 
 def check_calls(state, row):
     """Bind each autonomous P13 step to a single, settled phase-keyed result."""
-    from . import actions, campaign, learned
+    from . import actions, campaign
+    from .skills import contract as skill_contract
+    from .skills import induction as skill_induction
+    from .skills import lifecycle as skill_lifecycle
     arm = state["study"]["comparison"]
     rt = arm["runtime"]
     require(row.get("research_space") == rt.get("research_space"), "research space drift")
@@ -197,8 +200,8 @@ def check_calls(state, row):
     steps = row.get("actions", [])
     done = row["phase"] == "COMPLETED"
     require(row.get("memory_condition") == rt.get("memory_condition"), "foreign memory condition")
-    eligible = (not rt.get("memory_condition") and rt["unit"] == "LIVE-C" and arm["role"] == "main" and learned.due(row)
-                and (bool(row["trials"]) or learned.boundary_abstention(row)))
+    eligible = (not rt.get("memory_condition") and rt["unit"] == "LIVE-C" and arm["role"] == "main" and skill_lifecycle.due(row)
+                and (bool(row["trials"]) or skill_induction.boundary_abstention(row)))
     if eligible and not row["trials"]:
         require(not state.get("budget_pause") and
                 (not done or row.get("structured_reflection") or row.get("distillation_skip") in
@@ -262,10 +265,10 @@ def check_calls(state, row):
                         and row["plan"] == step["purpose"]
                         and not row["trials"] and not row.get("submission"), "unbound abstention")
     for op, phase, field in (("reflect_enhanced", "REFLECTION", "structured_reflection"),
-                             (learned.OP, "MEMORY_UPDATE", "learned_output")):
+                             (skill_contract.OP, "MEMORY_UPDATE", "learned_output")):
         key = campaign.call_key(dict(row, phase=phase), op)
         if key in cache or field in row:
-            require((op != learned.OP or requested) and key in cache and
+            require((op != skill_contract.OP or requested) and key in cache and
                     ((not done and field not in row) or digest(cache[key]) == digest(row[field])),
                     "reflection or induction drift")
             expected.append((key, op))
@@ -324,7 +327,7 @@ def _next(row, parent, traces, state):
         if row.get("actions") and row["actions"][-1]["status"] == "ABSTAINED":
             trace.update(abstention_reason=row["plan"], cited_evidence_ids=row["actions"][-1]["cited"])
         if rt.get("research_space") and h:
-            from .live_cycle import contrast, claim, prediction_audit, reflected
+            from .memory.history import contrast, claim, prediction_audit, reflected
             audit = prediction_audit(contrast(row, parent), claim(row))
             trace["prediction_audit"] = reflected(audit, reflection)
         if rt.get("intent_protocol"):
@@ -342,7 +345,7 @@ def _next(row, parent, traces, state):
             require(rt.get("research_space") and negative and ("skill_decision" in reflection or
                     "skill_decision" in reflection.get("assessment_errors", {})),
                     "unbound negative evidence")
-            from .knowledge import experience
+            from .memory import experience
             judgment = reflection["negative_evidence"]
             if rt.get("lifecycle"):
                 trace["negative_evidence"] = experience.bind(

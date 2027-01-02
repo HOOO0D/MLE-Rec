@@ -6,7 +6,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from backbone.benchmark import prepare
+from mle_rec.experiment.recommendation.datasets.benchmark import prepare
 from calibration import audit
 from calibration.reliability import analyze, describe, passes, random_reference
 
@@ -98,7 +98,7 @@ def test_replay_pairs_match_by_seed():
 def test_training_and_evaluation(events, tmp_path, monkeypatch):
     torch = pytest.importorskip("torch")
     from calibration import curves
-    from backbone import train
+    from mle_rec.experiment.recommendation.training import train
     monkeypatch.setattr(audit, "EXCLUDE", 0)
     out = tmp_path/"result"
     args = SimpleNamespace(csv=events, sample_seed=66, users=50, out=out,
@@ -140,8 +140,8 @@ def test_training_and_evaluation(events, tmp_path, monkeypatch):
 
 def test_model_contracts(monkeypatch):
     torch = pytest.importorskip("torch")
-    from backbone import train
-    from backbone.prepare import ROOT
+    from mle_rec.experiment.recommendation.training import train
+    from mle_rec.experiment.recommendation.datasets.amazon import ROOT
     monkeypatch.syspath_prepend(str(ROOT))
     from amazon import build
     cfg = dict(model="sasrec", device="cpu", n_items=120, n_users=2, max_len=5, modular=True)

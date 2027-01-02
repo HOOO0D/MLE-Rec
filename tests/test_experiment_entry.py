@@ -51,7 +51,11 @@ def test_no_unauthorized_switch_or_profile(tmp_path, args):
     from unittest.mock import patch
 
     main = runpy.run_path(str(ROOT / "experiment.py"))["main"]
-    with patch.dict(main.__globals__, ROOT=tmp_path, prepare=lambda: {}), \
+    # Exercise the real parser even when the verifier itself is replaced.
+    from mle_rec.experiment import cli
+    ready = lambda: ({}, {}, {"profiles": ("no_memory",)})
+    with patch.dict(main.__globals__, ROOT=tmp_path, prepare=ready), \
+            patch.object(runpy, "run_path", return_value={"parse": cli.parse}), \
             patch.object(sys, "argv", ["experiment.py", *args, "--name", "invalid"]), \
             contextlib.redirect_stderr(StringIO()), pytest.raises(SystemExit) as err:
         main()
@@ -70,7 +74,7 @@ def test_name_cannot_escape_demo_directory(name):
 @pytest.mark.e2e
 def test_exported_demo_and_receipt_integrity(tmp_path):
     root = tmp_path / "app"
-    index = "docs/p27/core-274.json"
+    index = "docs/p28/core-287.json"
     files = json.loads((ROOT / index).read_bytes())["files"]
     for n in [*files, index, "ops/p25/release.py", "experiment.py"]:
         source, dest = ROOT / n, root / n

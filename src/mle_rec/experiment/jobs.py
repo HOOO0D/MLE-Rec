@@ -1,9 +1,6 @@
-"""Bind task-specific worker inputs without handing the benchmark a manager or ledger."""
-from .recommendation.training import jobs as training
-from .recommendation.evaluation import jobs as evaluation
+"""Only a trusted adapter can bind worker inputs. The ledger stays in the Harness."""
+from .recommendation import adapter
 
 
 def bind(request, task, workspace, job, record, checkpoint):
-    training.bind(request, task, workspace, job, record)
-    if checkpoint:
-        evaluation.bind(request, task, job["stage"])
+    adapter.bind(request, task, workspace, job, record, checkpoint)

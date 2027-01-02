@@ -43,9 +43,9 @@ def fixture(base):
         tie_break="item_id",users=8,items=32,train_sha256=fingerprint(files["train"]),
         validation_sha256=fingerprint(files["search"]),confirmation_sha256=fingerprint(files["confirm"]),
         validation_users=8,confirmation_users=8,config_sha256=fingerprint(v15.CONFIG),
-        prepare_sha256=fingerprint(ROOT/"benchmark_p7/prepare.py"))
+        prepare_sha256=fingerprint(ROOT/"benchmarks/recommendation/datasets/prepare.py"))
     task = replace(tiny(tmp),task_name="P17 CPU synthetic",task_type="next_rating_basket",
-        campaign_id="reference",evaluation_entrypoint=str(ROOT/"benchmark_p7/evaluate.py"),
+        campaign_id="reference",evaluation_entrypoint=str(ROOT/"benchmarks/recommendation/evaluation/evaluate.py"),
         dataset_path=str(files["train"]),validation_path=str(files["search"]),confirmation_path=str(files["confirm"]),
         mutation_mode="NUMERIC_ONLY",random_seeds=cfg["seeds"],min_seed_wins=cfg["min_seed_wins"],
         module_bindings={"bpr_mf.py:DIM":"user_embedding.embedding_dim","bpr_mf.py:INIT_STD":"init_std"},
@@ -182,8 +182,8 @@ def run(base):
 def verify(base, pin):
     """Replay Search only from sealed tensor envelopes, using the original trusted dot model."""
     import torch
-    from benchmark_p7.evaluate import measure, model_scores
-    from backbone.bpr_mf import BPRMF
+    from mle_rec.experiment.recommendation.evaluation.evaluate import measure, model_scores
+    from mle_rec.experiment.recommendation.backbones.bpr_mf import BPRMF
     from mle_rec.p7_integrity import weights
     evidence = read(base/"evidence.json")
     require(digest(evidence)==pin and S.source_hash()==evidence["source"],"evidence drift")

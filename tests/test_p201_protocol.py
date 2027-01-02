@@ -10,6 +10,7 @@ import pytest
 
 from acceptance.p17_sampler import fixture
 from mle_rec import campaign, deepseek, live_budget, live_protocol, sampling, scoring, study_runner as runner, v15
+from mle_rec.experiment import freeze, runner as cell_runner, simulation
 from mle_rec.schemas import TaskSpec, dump, write
 from mle_rec.skills import digest
 from mle_rec.storage import Store
@@ -19,7 +20,7 @@ from mle_rec.storage import Store
 def options(tmp_path, monkeypatch):
     def forbidden(*args, **kwargs):
         pytest.fail("unexpected provider, legacy settings, script or live transport")
-    for module, name in ((v15, "settings"), (runner, "settings"), (campaign, "settings"), (v15, "replies_for"),
+    for module, name in ((freeze, "settings"), (cell_runner, "settings"), (runner, "settings"), (campaign, "settings"), (simulation, "replies_for"),
                          (deepseek, "authorized"), (deepseek, "_post")):
         monkeypatch.setattr(module, name, forbidden)
     fixture(tmp_path)
@@ -71,7 +72,7 @@ def test_frozen_assignment(options, unit, calls, rounds):
         v15.authorize(folder.parent/"studies/forged", t, study, cfg, replies)
     # Exercise the real SQLite campaign contract without starting a worker.
     folder.mkdir(parents=True)
-    original = v15.Workspace(folder, t).manifest(runner.ROOT/"backbone")
+    original = v15.Workspace(folder, t).manifest(runner.ROOT/"benchmarks/recommendation/backbones")
     state = dict(study=study, inputs=t.inputs(), original=original, environment=spec["code"]["environment"])
     state["protocol_hash"] = digest([state["inputs"], asdict(t), state["environment"]])
     db = Store(folder, create=True)
@@ -156,7 +157,7 @@ def test_cli_and_simulation_need_injected_transport(options, monkeypatch):
     with pytest.raises(ValueError, match="cannot authorize"):
         runner.run_cell(options.root, "LIVE-A_17", approve_batch="x")
     assert not (options.root/"arms").exists()
-    monkeypatch.setattr(v15, "_execute", lambda *args: args[3][0].provider)
+    monkeypatch.setattr(cell_runner, "_execute", lambda *args: args[3][0].provider)
     with deepseek.simulated(lambda _: pytest.fail("unexpected request")):
         assert runner.run_cell(options.root, "LIVE-A_17", simulate=True) == "deepseek"
 

@@ -102,7 +102,7 @@ def run(root):
     os.environ["CUDA_VISIBLE_DEVICES"]="-1"
     hashes = study.sources()
     for key in ("acceptance/p13_actions.py","acceptance/p11_sources.py","acceptance/p9_campaign.py",
-                "configs/benchmarks/p9_reply.json","benchmark_p7/evaluate.py","backbone/score.json"):
+                "configs/benchmarks/p9_reply.json","benchmarks/recommendation/evaluation/evaluate.py","benchmarks/recommendation/backbones/score.json"):
         hashes[key] = fingerprint(ROOT/key)
     write(root/"sources.json",dump(hashes))
     task = replace(tiny(root),campaign_id="branch",distill_interval=3,llm_call_budget=16)

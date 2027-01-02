@@ -8,7 +8,7 @@ import torch
 
 from acceptance.p17_sampler import fixture
 from acceptance.p9_campaign import reply
-from backbone.train import negative
+from mle_rec.experiment.recommendation.training.train import negative
 from mle_rec import sampling as S, v15
 from mle_rec import actions, campaign
 from mle_rec.agent import ResearchAgent

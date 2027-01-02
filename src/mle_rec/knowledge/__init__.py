@@ -1,1 +1,1 @@
-"""Scoped history reads, bounded observations and transactional archive writes."""
+"""Historical import paths. Implementations live in memory, tools and skills."""

@@ -4,7 +4,8 @@ from datetime import datetime
 from pathlib import Path
 import re
 
-from . import actions, retrieval, sampling, scoring, sources
+from . import actions, sampling, scoring, sources
+from .memory import retrieval
 from .ablation import NUMERIC, BPR_SPACE, registry
 from .campaign import CampaignSpec
 from .diagnostics import P7_VERSION
@@ -27,20 +28,21 @@ def isolated_environment():
 
 def _design(path, unit, live, commitment, code, corpus, pin, price_date=None, price_calendar=None, research_space=None,
             condition=None):
-    from . import deepseek, live_budget, v15
+    from . import deepseek, live_budget
+    from .experiment import design
     require(unit in UNITS and type(live) is bool, "invalid P20.1 unit or transport")
     isolated_environment()
     require(path.suffix.lower() in (".json", ".yaml", ".yml") and path.resolve() == path.absolute()
             and isinstance(commitment, dict) and set(commitment) == {"labels_sha256"}
             and re.fullmatch("[0-9a-f]{64}", commitment["labels_sha256"]), "invalid public task or commitment")
     # The original template's provider is only a P7 input anchor. Never construct that provider.
-    task = v15.validate_task(path, commitment, not live, runtime_live=live)
-    plan = read(v15.PLAN)
+    task = design.validate_task(path, commitment, not live, runtime_live=live)
+    plan = read(design.PLAN)
     validation = plan["validation"]
     active, learn = unit != "LIVE-A", unit == "LIVE-C" and not condition
     require(condition is None or (condition in ("M0","M1","M2") and unit == "LIVE-C"
             and research_space == BPR_SPACE), "invalid memory protocol")
-    group = dict(v15.arms(plan)["Active" if active else "Generated"], evolve=learn)
+    group = dict(design.arms(plan)["Active" if active else "Generated"], evolve=learn)
     require(group == dict(policy="agent", space="fixed" if active else "generated", retrieval="legacy",
                           snapshot=False, skills="none", evolve=learn, active=active), "unexpected P7 arm")
     runtime = dict(version=VERSION, gate_protocol=GATE_VERSION, unit=unit, live=live,
@@ -69,7 +71,7 @@ def _design(path, unit, live, commitment, code, corpus, pin, price_date=None, pr
             "invalid training or validation design")
     task = replace(task, max_iterations=limits["rounds"], distill_interval=3)
     cell = dict(id=unit+"_17", group=unit, seed=17, variant=None)
-    spec = dict(version=v15.VERSION, runtime=runtime, plan=plan, template=path.name, task=asdict(task),
+    spec = dict(version=design.VERSION, runtime=runtime, plan=plan, template=path.name, task=asdict(task),
                 template_sha256=fingerprint(path),
                 inputs=task.inputs(), groups={unit:group}, cells=[cell], provider=runtime["provider"], live=live,
                 wall=limits["wall_seconds"], commitment=commitment, code=code, static=[], validated=[], proof=None,
@@ -96,7 +98,7 @@ def _design(path, unit, live, commitment, code, corpus, pin, price_date=None, pr
 
 
 def freeze_batch(args):
-    from . import v15
+    from .experiment.freeze import candidate, persist
     live, simulate = getattr(args, "live", False), getattr(args, "simulate", False)
     unit = getattr(args, "unit", None)
     require(args.protocol == VERSION and unit in UNITS and type(live) is type(simulate) is bool and live != simulate,
@@ -120,7 +122,7 @@ def freeze_batch(args):
     price_date = getattr(args, "price_date", None)
     if live:
         check_date(price_date)
-    spec = _design(args.task, unit, live, read(args.commitment), v15.candidate(),
+    spec = _design(args.task, unit, live, read(args.commitment), candidate(),
                    read(source) if source else None, pin, price_date, getattr(args, "price_calendar", None),
                    getattr(args, "research_space", None), getattr(args,"memory_condition",None))
     if getattr(args, "experiment_config", None) is not None:
@@ -129,7 +131,7 @@ def freeze_batch(args):
     # Moving or cloning a batch must not grant another execution with the same approval.
     spec["root_sha256"] = digest(str(args.root.resolve()))
     resolve(spec, TaskSpec(**spec["task"]), spec["cells"][0])
-    return v15.persist(args.root, spec)
+    return persist(args.root, spec)
 
 
 def resolve(spec, task, cell):

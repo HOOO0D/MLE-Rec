@@ -1,0 +1,188 @@
+module,path,lines,in_degree,out_degree,module_imports,function_imports
+acceptance.amazon_smoke,acceptance/amazon_smoke.py,118,0,3,mle_rec.harness@13 mle_rec.schemas@14 mle_rec.storage@15,
+acceptance.audit_campaign,acceptance/audit_campaign.py,128,0,0,,
+acceptance.blind_review,acceptance/blind_review.py,52,0,0,,
+acceptance.bpr.bridge,acceptance/bpr/bridge.py,19,0,0,,
+acceptance.bpr.evaluator,acceptance/bpr/evaluator.py,23,0,0,,
+acceptance.bpr.trainer,acceptance/bpr/trainer.py,62,0,0,,
+acceptance.bpr_smoke,acceptance/bpr_smoke.py,104,0,2,mle_rec.harness@12 mle_rec.schemas@13,
+acceptance.calibration_checks,acceptance/calibration_checks.py,77,0,1,backbone.prepare@15,
+acceptance.calibration_figures,acceptance/calibration_figures.py,98,0,0,,
+acceptance.campaign,acceptance/campaign.py,74,0,5,mle_rec.campaign@11 mle_rec.harness@12 mle_rec.llm@13 mle_rec.schemas@14 mle_rec.storage@15,
+acceptance.campaign_chart,acceptance/campaign_chart.py,92,0,0,,
+acceptance.collect,acceptance/collect.py,130,0,0,,
+acceptance.collect_evolution,acceptance/collect_evolution.py,73,0,0,,
+acceptance.context_pair,acceptance/context_pair.py,128,0,7,mle_rec.agent@14 mle_rec.context@15 mle_rec.harness@16 mle_rec.llm@17 mle_rec.novelty@18 mle_rec.schemas@19 mle_rec.storage@20,
+acceptance.diagnostic_smoke,acceptance/diagnostic_smoke.py,92,0,4,mle_rec.agent@11 mle_rec.harness@12 mle_rec.schemas@13 mle_rec.storage@14,mle_rec.agent@54 mle_rec.harness@53
+acceptance.equivalence,acceptance/equivalence.py,53,0,0,,
+acceptance.evolution,acceptance/evolution.py,131,0,6,mle_rec.agent@16 mle_rec.harness@15 mle_rec.harness@17 mle_rec.llm@18 mle_rec.schemas@19 mle_rec.storage@20,mle_rec.context@30
+acceptance.p10_retrieval,acceptance/p10_retrieval.py,174,0,7,mle_rec.campaign@11 mle_rec.embedding@12 mle_rec.harness@13 mle_rec.memory@14 mle_rec.schemas@15 mle_rec.skills@16 mle_rec.study_runner@17,
+acceptance.p11_sources,acceptance/p11_sources.py,166,5,9,acceptance.p9_campaign@12 mle_rec.campaign@14 mle_rec.harness@15 mle_rec.literature@13 mle_rec.schemas@16 mle_rec.scoring@13 mle_rec.source_http@13 mle_rec.sources@13 mle_rec.study_runner@13,
+acceptance.p12_skills,acceptance/p12_skills.py,129,0,10,mle_rec.agent@8 mle_rec.campaign@9 mle_rec.harness@10 mle_rec.learned@7 mle_rec.memory@11 mle_rec.schemas@12 mle_rec.skills@13 mle_rec.storage@14 mle_rec.study@7 mle_rec.study_runner@7,
+acceptance.p13_actions,acceptance/p13_actions.py,148,3,12,acceptance.p11_sources@11 acceptance.p9_campaign@10 mle_rec.actions@12 mle_rec.agent@13 mle_rec.campaign@14 mle_rec.harness@15 mle_rec.memory@16 mle_rec.schemas@17 mle_rec.scoring@12 mle_rec.source_http@12 mle_rec.sources@12 mle_rec.study_runner@12,
+acceptance.p14_rc,acceptance/p14_rc.py,69,2,6,mle_rec.embedding@12 mle_rec.harness@13 mle_rec.schemas@15 mle_rec.skills@16 mle_rec.study_runner@17 mle_rec.workspace@14,
+acceptance.p14_study,acceptance/p14_study.py,148,2,10,acceptance.p11_sources@11 acceptance.p13_actions@12 benchmark_p7.prepare@13 mle_rec.p7_integrity@15 mle_rec.schemas@16 mle_rec.skills@17 mle_rec.study_runner@14,acceptance.p9_campaign@52 mle_rec.campaign@53 mle_rec.harness@54
+acceptance.p15_audit,acceptance/p15_audit.py,475,1,13,acceptance.p14_rc@16 acceptance.p15_collect@15 mle_rec.actions@17 mle_rec.memory@18 mle_rec.p7_integrity@19 mle_rec.schemas@20 mle_rec.scoring@17 mle_rec.skills@21 mle_rec.sources@17 mle_rec.study@17 mle_rec.study_runner@17 mle_rec.study_runner@22 mle_rec.v15@17,acceptance.p11_sources@276
+acceptance.p15_collect,acceptance/p15_collect.py,95,1,7,,acceptance.p14_study@28 mle_rec.agent@29 mle_rec.schemas@30 mle_rec.skills@31 mle_rec.storage@32 mle_rec.study_runner@33 study_runner@27
+acceptance.p16_observe,acceptance/p16_observe.py,166,0,15,acceptance.p14_study@12 mle_rec.actions@13 mle_rec.agent@14 mle_rec.campaign@15 mle_rec.diagnostics@16 mle_rec.harness@17 mle_rec.memory@18 mle_rec.p7_integrity@19 mle_rec.retrieval@13 mle_rec.schemas@20 mle_rec.skills@21 mle_rec.storage@22 mle_rec.study_runner@23 mle_rec.v15@13 study_runner@11,
+acceptance.p17_sampler,acceptance/p17_sampler.py,229,4,15,acceptance.p11_sources@11 acceptance.p9_campaign@12 mle_rec.campaign@14 mle_rec.diagnostics@15 mle_rec.harness@16 mle_rec.p7_integrity@17 mle_rec.sampling@13 mle_rec.schemas@18 mle_rec.skills@19 mle_rec.storage@20 mle_rec.study_runner@21 mle_rec.v15@13 study_runner@10,backbone.bpr_mf@186 benchmark_p7.evaluate@185 mle_rec.p7_integrity@187
+acceptance.p18_evidence,acceptance/p18_evidence.py,187,2,15,acceptance.p17_sampler@11 mle_rec.actions@12 mle_rec.agent@13 mle_rec.diagnostics@14 mle_rec.method_evidence@12 mle_rec.p7_integrity@15 mle_rec.sampling@12 mle_rec.schemas@16 mle_rec.skills@17 mle_rec.source_http@12 mle_rec.sources@12 mle_rec.storage@18 mle_rec.study_runner@19 mle_rec.v15@12 study_runner@10,
+acceptance.p19_cycle,acceptance/p19_cycle.py,336,1,14,acceptance.p17_sampler@11 acceptance.p18_evidence@12 mle_rec.actions@13 mle_rec.campaign@13 mle_rec.memory@14 mle_rec.p7_integrity@15 mle_rec.paired_cycle@13 mle_rec.schemas@16 mle_rec.skills@17 mle_rec.statistical_analysis@18 mle_rec.study@13 mle_rec.study_runner@19 mle_rec.v15@13 mle_rec.v15_report@13,
+acceptance.p201_rc,acceptance/p201_rc.py,139,0,0,,
+acceptance.p201b_rc,acceptance/p201b_rc.py,159,0,0,,
+acceptance.p20_chain,acceptance/p20_chain.py,307,1,20,acceptance.p18_evidence@11 backbone.bpr_mf@12 benchmark_p7.evaluate@13 mle_rec.actions@14 mle_rec.agent@15 mle_rec.campaign@14 mle_rec.diagnostics@16 mle_rec.memory@17 mle_rec.method_evidence@14 mle_rec.observations@14 mle_rec.p20_decision@14 mle_rec.p7_integrity@18 mle_rec.sampling@14 mle_rec.schemas@19 mle_rec.skills@20 mle_rec.source_http@14 mle_rec.storage@21 mle_rec.study_runner@22 mle_rec.v15@14 mle_rec.v15_report@14,
+acceptance.p20_matrix,acceptance/p20_matrix.py,322,0,11,acceptance.p15_audit@11 acceptance.p20_rc@11 mle_rec.actions@12 mle_rec.observations@12 mle_rec.p7_integrity@13 mle_rec.schemas@14 mle_rec.skills@15 mle_rec.study_runner@12 mle_rec.study_runner@16,acceptance.p17_sampler@245 acceptance.p19_cycle@245 acceptance.p20_chain@245
+acceptance.p20_rc,acceptance/p20_rc.py,247,1,0,,
+acceptance.p8_campaign,acceptance/p8_campaign.py,90,8,4,benchmark_p7.check@8 mle_rec.schemas@10 mle_rec.skills@11 mle_rec.study_runner@9,
+acceptance.p8_evidence,acceptance/p8_evidence.py,82,0,3,acceptance.p8_campaign@9 mle_rec.schemas@10 mle_rec.skills@11,
+acceptance.p8_fidelity,acceptance/p8_fidelity.py,76,0,3,mle_rec.campaign@8 mle_rec.schemas@9 mle_rec.skills@10,
+acceptance.p8_rc,acceptance/p8_rc.py,41,0,0,,
+acceptance.p9_campaign,acceptance/p9_campaign.py,120,6,7,acceptance.p8_campaign@8 benchmark_p7.calibrate@9 mle_rec.campaign@11 mle_rec.harness@12 mle_rec.schemas@13 mle_rec.scoring@10 mle_rec.study_runner@10,
+acceptance.pilot_audit,acceptance/pilot_audit.py,244,0,6,mle_rec.ablation@14 mle_rec.context@15 mle_rec.novelty@16 mle_rec.schemas@17 mle_rec.skills@18 mle_rec.study_runner@19,
+acceptance.pilot_plan,acceptance/pilot_plan.py,188,0,3,mle_rec.ablation@16 mle_rec.schemas@17 mle_rec.skills@18,
+acceptance.pipeline_replay,acceptance/pipeline_replay.py,34,0,3,mle_rec.agent@5 mle_rec.context@6 mle_rec.schemas@7,
+acceptance.ranking.eval_entry,acceptance/ranking/eval_entry.py,12,0,0,,
+acceptance.ranking.model,acceptance/ranking/model.py,12,0,0,,
+acceptance.ranking.train_entry,acceptance/ranking/train_entry.py,21,0,0,,
+acceptance.scenarios,acceptance/scenarios.py,196,0,6,mle_rec.agent@19 mle_rec.harness@20 mle_rec.memory@21 mle_rec.schemas@22 mle_rec.storage@23 mle_rec.study@24,
+acceptance.scientific_audit,acceptance/scientific_audit.py,103,0,0,,
+acceptance.scientific_figures,acceptance/scientific_figures.py,51,0,0,,
+acceptance.targeted_patch,acceptance/targeted_patch.py,53,0,4,mle_rec.agent@12 mle_rec.harness@11 mle_rec.llm@13 mle_rec.schemas@14,
+backbone.amazon,backbone/amazon.py,24,3,3,,backbone.bpr_mf@13 backbone.modular@8 backbone.sasrec@10
+backbone.benchmark,backbone/benchmark.py,134,0,1,backbone.prepare@12,
+backbone.bpr_mf,backbone/bpr_mf.py,27,4,0,,
+backbone.components,backbone/components.py,22,1,0,,
+backbone.evaluate,backbone/evaluate.py,65,0,1,,backbone.amazon@12 backbone.amazon@27
+backbone.modular,backbone/modular.py,69,1,2,backbone.components@7 backbone.sasrec@8,
+backbone.prepare,backbone/prepare.py,175,3,0,,
+backbone.sasrec,backbone/sasrec.py,88,2,0,,
+backbone.train,backbone/train.py,136,1,1,,backbone.amazon@15 backbone.amazon@51
+benchmark_p7,benchmark_p7/__init__.py,1,0,0,,
+benchmark_p7.calibrate,benchmark_p7/calibrate.py,156,4,5,backbone.train@15 benchmark_p7.evaluate@14 benchmark_p7.prepare@13 mle_rec.harness@16 mle_rec.schemas@17,
+benchmark_p7.check,benchmark_p7/check.py,86,1,4,benchmark_p7.calibrate@9 benchmark_p7.prepare@10 mle_rec.harness@11 mle_rec.skills@12,
+benchmark_p7.evaluate,benchmark_p7/evaluate.py,79,4,1,,backbone.amazon@14
+benchmark_p7.prepare,benchmark_p7/prepare.py,126,4,2,backbone.prepare@11 mle_rec.schemas@14,
+benchmark_p7.report,benchmark_p7/report.py,165,0,3,benchmark_p7.calibrate@11 benchmark_p7.prepare@12 mle_rec.skills@13,
+benchmarks.recommendation,benchmarks/recommendation/__init__.py,1,0,0,,
+control.live_c,runs/v275-1230/control/live_c.py,238,1,14,,acceptance.p8_campaign@186 mle_rec.ablation@139 mle_rec.deepseek@126 mle_rec.experiment.config@143 mle_rec.live_budget@126 mle_rec.live_cycle@131 mle_rec.live_protocol@131 mle_rec.live_protocol@184 mle_rec.schemas@185 mle_rec.skills@127 mle_rec.study_runner@126 mle_rec.v15@126 mle_rec.v15@184 ops.p201c.c2_baseline@101 ops.p201c.credentials@99 ops.p201c.live_a@102
+control.live_c_review,runs/v275-1230/control/live_c_review.py,185,0,10,,control.live_c@137 mle_rec.decision.intent@67 mle_rec.decision.replies@82 mle_rec.live_budget@157 mle_rec.live_cycle@52 mle_rec.research_trace@52 mle_rec.skills@53 mle_rec.skills@158 mle_rec.study_runner@157 mle_rec.v15_report@157 ops.p201c.c2_baseline@142
+experiment,experiment.py,251,0,8,,acceptance.p17_sampler@80 mle_rec.deepseek@173 mle_rec.experiment.config@81 mle_rec.experiment.config@169 mle_rec.live_budget@181 mle_rec.skills@130 mle_rec.skills@170 mle_rec.study_runner@95 mle_rec.study_runner@131 mle_rec.study_runner@174 mle_rec.v15@82 mle_rec.v15_report@129
+mle,mle.py,11,0,1,mle_rec.cli@8,
+mle_rec,src/mle_rec/__init__.py,1,0,0,,
+mle_rec.ablation,src/mle_rec/ablation.py,274,24,10,mle_rec.context@9 mle_rec.experiment.recommendation.interventions.space@15 mle_rec.mutation@11 mle_rec.schemas@12 mle_rec.scoring@10 mle_rec.skills@13 mle_rec.sources@10,mle_rec.actions@204 mle_rec.context@117 mle_rec.egress@62 mle_rec.live_cycle@154
+mle_rec.actions,src/mle_rec/actions.py,442,23,24,mle_rec.campaign@5 mle_rec.context@5 mle_rec.decision.contracts@12 mle_rec.decision.inquiry@11 mle_rec.decision.stages@13 mle_rec.diagnostics@7 mle_rec.knowledge.history@14 mle_rec.knowledge.tools@15 mle_rec.literature@5 mle_rec.memory@6 mle_rec.novelty@8 mle_rec.paper_evidence@5 mle_rec.retrieval@5 mle_rec.schemas@9 mle_rec.scoring@5 mle_rec.skills@10 mle_rec.sources@5,mle_rec.ablation@131 mle_rec.ablation@146 mle_rec.learned@320 mle_rec.live_budget@182 mle_rec.live_cycle@105 mle_rec.llm@76 mle_rec.llm@170 mle_rec.mutation@367 mle_rec.source_http@189
+mle_rec.adapters,src/mle_rec/adapters.py,127,2,4,mle_rec.schemas@13 mle_rec.worker_guard@12 mle_rec.workspace@14,mle_rec.experiment.jobs@82
+mle_rec.agent,src/mle_rec/agent.py,417,23,17,mle_rec.context@13 mle_rec.llm@12 mle_rec.mutation@16 mle_rec.schemas@17 mle_rec.scoring@14 mle_rec.sources@15,mle_rec.ablation@360 mle_rec.actions@82 mle_rec.actions@148 mle_rec.campaign@253 mle_rec.cycle_policy@38 mle_rec.decision.contracts@398 mle_rec.decision.stages@328 mle_rec.distillation@336 mle_rec.learned@148 mle_rec.learned@332 mle_rec.method_evidence@61 mle_rec.mutation@372 mle_rec.mutation@379 mle_rec.p20_decision@34 mle_rec.skills@299
+mle_rec.architecture,src/mle_rec/architecture.py,67,2,0,,
+mle_rec.campaign,src/mle_rec/campaign.py,447,31,14,mle_rec.agent@9 mle_rec.llm@10 mle_rec.memory@11 mle_rec.mutation@12 mle_rec.schemas@13 mle_rec.skills@14,mle_rec.ablation@185 mle_rec.actions@179 mle_rec.actions@306 mle_rec.actions@335 mle_rec.actions@344 mle_rec.embedding@170 mle_rec.learned@378 mle_rec.live_budget@75 mle_rec.live_budget@206 mle_rec.live_budget@221 mle_rec.live_budget@252 mle_rec.live_budget@285 mle_rec.retrieval@110 mle_rec.retrieval@171 mle_rec.sources@163 mle_rec.storage@127
+mle_rec.campaign_report,src/mle_rec/campaign_report.py,90,1,3,mle_rec.campaign@9 mle_rec.schemas@10,mle_rec.live_budget@80
+mle_rec.cli,src/mle_rec/cli.py,157,1,8,mle_rec.agent@14 mle_rec.harness@15 mle_rec.llm@16 mle_rec.memory@17 mle_rec.reporting@18 mle_rec.schemas@19 mle_rec.storage@20 mle_rec.study@21,
+mle_rec.comparison,src/mle_rec/comparison.py,62,2,1,mle_rec.schemas@4,
+mle_rec.context,src/mle_rec/context.py,524,19,12,mle_rec.diagnostics@10 mle_rec.mutation@8 mle_rec.paper_evidence@9 mle_rec.sampling@9 mle_rec.schemas@7 mle_rec.scoring@9,mle_rec.ablation@158 mle_rec.ablation@345 mle_rec.decision.intent@302 mle_rec.egress@392 mle_rec.knowledge.experience@447 mle_rec.method_evidence@336 mle_rec.skills@479
+mle_rec.cycle_policy,src/mle_rec/cycle_policy.py,115,3,12,mle_rec.actions@4 mle_rec.campaign@5 mle_rec.diagnostics@6 mle_rec.learned@4 mle_rec.paired_cycle@4 mle_rec.retrieval@4 mle_rec.sampling@4 mle_rec.schemas@7 mle_rec.skills@8,acceptance.p13_actions@13 acceptance.p9_campaign@12 mle_rec.v15@14
+mle_rec.cycle_snapshot,src/mle_rec/cycle_snapshot.py,149,0,11,mle_rec.campaign@11 mle_rec.harness@12 mle_rec.learned@10 mle_rec.memory@13 mle_rec.paired_cycle@10 mle_rec.sampling@10 mle_rec.schemas@14 mle_rec.skills@15 mle_rec.study@10 mle_rec.study_runner@10 mle_rec.v15@10,
+mle_rec.decision,src/mle_rec/decision/__init__.py,1,0,0,,
+mle_rec.decision.contracts,src/mle_rec/decision/contracts.py,106,5,7,mle_rec.context@4 mle_rec.decision.stages@8 mle_rec.diagnostics@5 mle_rec.memory@6 mle_rec.paper_evidence@4 mle_rec.schemas@7 mle_rec.sources@4,
+mle_rec.decision.inquiry,src/mle_rec/decision/inquiry.py,25,1,2,mle_rec.memory@4 mle_rec.schemas@5,
+mle_rec.decision.intent,src/mle_rec/decision/intent.py,69,8,4,mle_rec.schemas@2 mle_rec.skills@3,mle_rec.observations@41 mle_rec.sampling@21
+mle_rec.decision.prompts,src/mle_rec/decision/prompts.py,392,1,10,mle_rec.ablation@4 mle_rec.context@4 mle_rec.decision.contracts@6 mle_rec.decision.stages@7 mle_rec.learned@4 mle_rec.sampling@4 mle_rec.schemas@5 mle_rec.scoring@4,mle_rec.knowledge.experience@75 mle_rec.paper_evidence@324
+mle_rec.decision.replies,src/mle_rec/decision/replies.py,287,3,12,mle_rec.ablation@5 mle_rec.context@5 mle_rec.decision.contracts@8 mle_rec.decision.stages@9 mle_rec.egress@5 mle_rec.experiment.recommendation.interventions.space@3 mle_rec.learned@5 mle_rec.sampling@5 mle_rec.schemas@6 mle_rec.scoring@5 mle_rec.skills@7,mle_rec.decision.intent@176
+mle_rec.decision.stages,src/mle_rec/decision/stages.py,53,7,1,mle_rec.schemas@2,
+mle_rec.deepseek,src/mle_rec/deepseek.py,381,15,10,mle_rec.ablation@12 mle_rec.agent@13 mle_rec.context@12 mle_rec.decision.contracts@14 mle_rec.decision.prompts@16 mle_rec.decision.replies@17 mle_rec.decision.stages@15 mle_rec.egress@12 mle_rec.learned@12 mle_rec.schemas@21,
+mle_rec.diagnostics,src/mle_rec/diagnostics.py,347,16,0,,
+mle_rec.distillation,src/mle_rec/distillation.py,119,3,5,mle_rec.campaign@4 mle_rec.memory@5 mle_rec.schemas@6 mle_rec.skills@7,mle_rec.learned@42
+mle_rec.egress,src/mle_rec/egress.py,919,11,17,mle_rec.ablation@6 mle_rec.context@6 mle_rec.diagnostics@7 mle_rec.sampling@6 mle_rec.schemas@8 mle_rec.scoring@6 mle_rec.skills@9,mle_rec.decision.intent@557 mle_rec.decision.stages@650 mle_rec.knowledge.experience@306 mle_rec.knowledge.lifecycle@306 mle_rec.learned@484 mle_rec.live_cycle@335 mle_rec.live_cycle@452 mle_rec.live_protocol@786 mle_rec.paper_evidence@522 mle_rec.source_http@522 mle_rec.sources@522
+mle_rec.embedding,src/mle_rec/embedding.py,129,7,2,mle_rec.schemas@8 mle_rec.skills@9,
+mle_rec.execution,src/mle_rec/execution.py,159,1,1,mle_rec.worker_guard@16 mle_rec.worker_guard@20,
+mle_rec.experiment,src/mle_rec/experiment/__init__.py,7,0,0,,
+mle_rec.experiment.config,src/mle_rec/experiment/config.py,141,6,10,mle_rec.knowledge.lifecycle@8 mle_rec.schemas@7 mle_rec.skills@9,mle_rec.actions@18 mle_rec.decision.intent@105 mle_rec.deepseek@18 mle_rec.experiment.recommendation.interventions.space@19 mle_rec.live_budget@18 mle_rec.live_budget@108 mle_rec.live_cycle@108 mle_rec.live_protocol@18 mle_rec.schemas@127
+mle_rec.experiment.control,src/mle_rec/experiment/control.py,88,1,9,mle_rec.actions@2 mle_rec.agent@3 mle_rec.campaign@2 mle_rec.sampling@2 mle_rec.schemas@4 mle_rec.verification@2,mle_rec.deepseek@12 mle_rec.live_budget@12 mle_rec.live_protocol@58 mle_rec.live_protocol@84
+mle_rec.experiment.jobs,src/mle_rec/experiment/jobs.py,9,1,2,mle_rec.experiment.recommendation.evaluation.jobs@3 mle_rec.experiment.recommendation.training.jobs@2,
+mle_rec.experiment.recommendation.backbones,benchmarks/recommendation/backbones/__init__.py,1,0,0,,
+mle_rec.experiment.recommendation.backbones.bpr_mf,benchmarks/recommendation/backbones/bpr_mf.py,5,1,1,mle_rec.scoring@2,
+mle_rec.experiment.recommendation.backbones.sasrec,benchmarks/recommendation/backbones/sasrec.py,3,1,0,,
+mle_rec.experiment.recommendation.datasets,benchmarks/recommendation/datasets/__init__.py,1,0,0,,
+mle_rec.experiment.recommendation.datasets.movielens,benchmarks/recommendation/datasets/movielens.py,40,2,1,mle_rec.schemas@4,
+mle_rec.experiment.recommendation.diagnostics,benchmarks/recommendation/diagnostics/__init__.py,1,0,0,,
+mle_rec.experiment.recommendation.diagnostics.contract,benchmarks/recommendation/diagnostics/contract.py,23,1,3,mle_rec.diagnostics@5 mle_rec.sampling@4 mle_rec.schemas@6,
+mle_rec.experiment.recommendation.evaluation,benchmarks/recommendation/evaluation/__init__.py,1,0,0,,
+mle_rec.experiment.recommendation.evaluation.jobs,benchmarks/recommendation/evaluation/jobs.py,11,1,1,mle_rec.schemas@2,
+mle_rec.experiment.recommendation.interventions,benchmarks/recommendation/interventions/__init__.py,1,0,0,,
+mle_rec.experiment.recommendation.interventions.space,benchmarks/recommendation/interventions/space.py,132,3,5,mle_rec.experiment.recommendation.backbones.bpr_mf@6 mle_rec.experiment.recommendation.backbones.sasrec@6 mle_rec.sampling@4 mle_rec.schemas@5 mle_rec.scoring@4,
+mle_rec.experiment.recommendation.protocols,benchmarks/recommendation/protocols/__init__.py,1,0,0,,
+mle_rec.experiment.recommendation.protocols.p7,benchmarks/recommendation/protocols/p7.py,50,1,5,mle_rec.experiment.recommendation.datasets.movielens@6 mle_rec.schemas@5 mle_rec.scoring@4,acceptance.p8_campaign@38 benchmark_p7.calibrate@39
+mle_rec.experiment.recommendation.training,benchmarks/recommendation/training/__init__.py,1,0,0,,
+mle_rec.experiment.recommendation.training.jobs,benchmarks/recommendation/training/jobs.py,22,1,1,mle_rec.sampling@2,
+mle_rec.feedback,src/mle_rec/feedback.py,61,1,2,mle_rec.schemas@4 mle_rec.verification@5,
+mle_rec.guard,src/mle_rec/guard.py,79,0,1,,mle_rec.worker@69
+mle_rec.harness,src/mle_rec/harness.py,1064,26,44,mle_rec.actions@32 mle_rec.adapters@18 mle_rec.agent@19 mle_rec.campaign@17 mle_rec.comparison@20 mle_rec.context@21 mle_rec.diagnostics@22 mle_rec.distillation@17 mle_rec.feedback@17 mle_rec.literature@32 mle_rec.llm@25 mle_rec.memory@26 mle_rec.mutation@24 mle_rec.novelty@23 mle_rec.package_files@33 mle_rec.policy@27 mle_rec.reporting@28 mle_rec.retrieval@32 mle_rec.sampling@32 mle_rec.schemas@29 mle_rec.scoring@32 mle_rec.source_http@32 mle_rec.sources@32 mle_rec.storage@30 mle_rec.verification@17 mle_rec.workspace@31,mle_rec.ablation@105 mle_rec.ablation@463 mle_rec.ablation@490 mle_rec.ablation@539 mle_rec.ablation@691 mle_rec.agent@102 mle_rec.context@696 mle_rec.deepseek@67 mle_rec.deepseek@95 mle_rec.egress@801 mle_rec.experiment.control@210 mle_rec.experiment.control@384 mle_rec.knowledge.lifecycle@178 mle_rec.learned@118 mle_rec.learned@125 mle_rec.learned@200 mle_rec.learned@658 mle_rec.live_budget@67 mle_rec.live_cycle@140 mle_rec.live_cycle@1018 mle_rec.live_protocol@56 mle_rec.live_protocol@258 mle_rec.live_protocol@377 mle_rec.live_protocol@618 mle_rec.observations@262 mle_rec.observations@359 mle_rec.observations@372 mle_rec.observations@889 mle_rec.p7_integrity@862 mle_rec.paired_cycle@146 mle_rec.research_trace@200 mle_rec.research_trace@658 mle_rec.sandbox@905 mle_rec.skills@155 mle_rec.skills@975 mle_rec.study_runner@140 mle_rec.study_runner@146 mle_rec.study_runner@974 mle_rec.v15@866 mle_rec.worker_guard@309
+mle_rec.heldout,src/mle_rec/heldout.py,84,1,4,mle_rec.execution@12 mle_rec.schemas@13 mle_rec.skills@14 mle_rec.study_runner@15,
+mle_rec.knowledge,src/mle_rec/knowledge/__init__.py,1,0,0,,
+mle_rec.knowledge.archive,src/mle_rec/knowledge/archive.py,144,1,5,mle_rec.schemas@7 mle_rec.skills@8,mle_rec.distillation@38 mle_rec.learned@40 mle_rec.research_trace@46
+mle_rec.knowledge.experience,src/mle_rec/knowledge/experience.py,90,5,2,mle_rec.schemas@5 mle_rec.skills@6,
+mle_rec.knowledge.history,src/mle_rec/knowledge/history.py,219,3,5,mle_rec.memory@2 mle_rec.schemas@3 mle_rec.skills@4,mle_rec.context@63 mle_rec.memory@188 mle_rec.retrieval@73
+mle_rec.knowledge.lifecycle,src/mle_rec/knowledge/lifecycle.py,77,8,2,mle_rec.schemas@2,mle_rec.learned@49
+mle_rec.knowledge.tools,src/mle_rec/knowledge/tools.py,89,1,7,mle_rec.context@4 mle_rec.diagnostics@5 mle_rec.memory@6 mle_rec.retrieval@4 mle_rec.schemas@7,mle_rec.knowledge.history@23 mle_rec.knowledge.history@44 mle_rec.observations@34
+mle_rec.learned,src/mle_rec/learned.py,311,19,8,mle_rec.campaign@6 mle_rec.knowledge.lifecycle@7 mle_rec.memory@8 mle_rec.schemas@9 mle_rec.skills@10,mle_rec.ablation@97 mle_rec.decision.intent@100 mle_rec.research_trace@238
+mle_rec.literature,src/mle_rec/literature.py,213,5,8,mle_rec.campaign@6 mle_rec.schemas@7 mle_rec.skills@8 mle_rec.source_http@6 mle_rec.sources@6,mle_rec.actions@25 mle_rec.actions@58 mle_rec.method_evidence@207 mle_rec.paper_evidence@204
+mle_rec.live_budget,src/mle_rec/live_budget.py,429,20,4,mle_rec.campaign@15 mle_rec.schemas@16 mle_rec.skills@17,mle_rec.knowledge.lifecycle@38
+mle_rec.live_cycle,src/mle_rec/live_cycle.py,512,18,23,mle_rec.ablation@11 mle_rec.actions@11 mle_rec.diagnostics@13 mle_rec.knowledge.experience@20 mle_rec.knowledge.history@21 mle_rec.knowledge.lifecycle@20 mle_rec.learned@11 mle_rec.live_budget@11 mle_rec.memory@14 mle_rec.paired_cycle@11 mle_rec.research_trace@11 mle_rec.retrieval@15 mle_rec.sampling@11 mle_rec.schemas@16 mle_rec.skills@17 mle_rec.storage@18 mle_rec.study_runner@12 mle_rec.workspace@19,mle_rec.agent@336 mle_rec.context@56 mle_rec.context@335 mle_rec.deepseek@208 mle_rec.deepseek@249 mle_rec.deepseek@307 mle_rec.egress@71 mle_rec.egress@208 mle_rec.v15@359
+mle_rec.live_protocol,src/mle_rec/live_protocol.py,475,10,25,mle_rec.ablation@8 mle_rec.actions@7 mle_rec.campaign@9 mle_rec.diagnostics@10 mle_rec.embedding@11 mle_rec.retrieval@7 mle_rec.sampling@7 mle_rec.schemas@12 mle_rec.scoring@7 mle_rec.skills@13 mle_rec.sources@7 mle_rec.study_runner@14,mle_rec.ablation@80 mle_rec.campaign@266 mle_rec.deepseek@30 mle_rec.deepseek@185 mle_rec.experiment.config@127 mle_rec.experiment.config@146 mle_rec.live_budget@30 mle_rec.live_budget@179 mle_rec.live_budget@281 mle_rec.live_cycle@84 mle_rec.live_cycle@298 mle_rec.live_cycle@302 mle_rec.memory@237 mle_rec.novelty@449 mle_rec.paper_evidence@90 mle_rec.paper_evidence@166 mle_rec.policy@328 mle_rec.policy@354 mle_rec.research_trace@292 mle_rec.schemas@315 mle_rec.storage@253 mle_rec.v15@30 mle_rec.v15@99 mle_rec.verification@314 mle_rec.verification@327 mle_rec.verification@353 mle_rec.verification@375 mle_rec.verification@448 mle_rec.workspace@209
+mle_rec.llm,src/mle_rec/llm.py,92,12,1,mle_rec.schemas@10,
+mle_rec.memory,src/mle_rec/memory.py,217,27,5,mle_rec.agent@11 mle_rec.knowledge.archive@14 mle_rec.schemas@12 mle_rec.skills@13,mle_rec.retrieval@150
+mle_rec.method_evidence,src/mle_rec/method_evidence.py,231,9,7,mle_rec.literature@6 mle_rec.paper_evidence@6 mle_rec.sampling@6 mle_rec.schemas@7 mle_rec.skills@8 mle_rec.sources@6,mle_rec.actions@177
+mle_rec.mutation,src/mle_rec/mutation.py,222,10,3,mle_rec.sampling@10 mle_rec.schemas@9 mle_rec.scoring@10,
+mle_rec.novelty,src/mle_rec/novelty.py,36,5,1,mle_rec.schemas@3,
+mle_rec.observations,src/mle_rec/observations.py,170,7,7,mle_rec.comparison@5 mle_rec.diagnostics@7 mle_rec.experiment.recommendation.diagnostics.contract@10 mle_rec.sampling@6 mle_rec.schemas@8 mle_rec.skills@9,mle_rec.literature@15
+mle_rec.p20_decision,src/mle_rec/p20_decision.py,124,4,3,mle_rec.method_evidence@2 mle_rec.research_trace@3 mle_rec.schemas@4,
+mle_rec.p7_integrity,src/mle_rec/p7_integrity.py,162,13,9,mle_rec.experiment.recommendation.datasets.movielens@11 mle_rec.sampling@7 mle_rec.schemas@8 mle_rec.scoring@7 mle_rec.workspace@9,mle_rec.ablation@93 mle_rec.live_cycle@22 mle_rec.paired_cycle@22 mle_rec.v15@22
+mle_rec.package_files,src/mle_rec/package_files.py,29,2,0,,
+mle_rec.paired_cycle,src/mle_rec/paired_cycle.py,691,8,25,mle_rec.actions@15 mle_rec.adapters@17 mle_rec.agent@18 mle_rec.campaign@15 mle_rec.harness@19 mle_rec.learned@15 mle_rec.memory@20 mle_rec.observations@15 mle_rec.p7_integrity@15 mle_rec.policy@21 mle_rec.schemas@22 mle_rec.skills@23 mle_rec.storage@24 mle_rec.study@15 mle_rec.study_runner@15 mle_rec.verification@16 mle_rec.workspace@25,mle_rec.cycle_policy@120 mle_rec.embedding@542 mle_rec.live_budget@647 mle_rec.live_cycle@372 mle_rec.live_cycle@440 mle_rec.live_cycle@466 mle_rec.live_cycle@509 mle_rec.live_protocol@444 mle_rec.research_trace@306 mle_rec.retrieval@543 mle_rec.v15@159
+mle_rec.paper_evidence,src/mle_rec/paper_evidence.py,377,10,6,mle_rec.sampling@9 mle_rec.schemas@10 mle_rec.skills@11 mle_rec.source_http@9 mle_rec.sources@9,mle_rec.method_evidence@318 mle_rec.method_evidence@375
+mle_rec.policy,src/mle_rec/policy.py,74,7,2,mle_rec.schemas@5,mle_rec.campaign@16
+mle_rec.prediction,src/mle_rec/prediction.py,22,1,1,,mle_rec.architecture@9
+mle_rec.probe,src/mle_rec/probe.py,200,0,1,,mle_rec.architecture@63
+mle_rec.reporting,src/mle_rec/reporting.py,71,2,2,mle_rec.schemas@3,mle_rec.campaign_report@68
+mle_rec.research_trace,src/mle_rec/research_trace.py,396,12,17,mle_rec.ablation@7 mle_rec.memory@8 mle_rec.retrieval@9 mle_rec.sampling@7 mle_rec.schemas@10 mle_rec.skills@11 mle_rec.storage@12,mle_rec.actions@191 mle_rec.campaign@191 mle_rec.context@180 mle_rec.context@209 mle_rec.context@336 mle_rec.decision.intent@331 mle_rec.deepseek@228 mle_rec.egress@228 mle_rec.knowledge.experience@345 mle_rec.learned@76 mle_rec.learned@169 mle_rec.learned@191 mle_rec.live_cycle@327 mle_rec.p20_decision@163
+mle_rec.retrieval,src/mle_rec/retrieval.py,329,15,5,mle_rec.embedding@9 mle_rec.schemas@10 mle_rec.skills@11,mle_rec.ablation@292 mle_rec.memory@156 mle_rec.memory@230 mle_rec.memory@257
+mle_rec.sampling,src/mle_rec/sampling.py,209,27,1,,mle_rec.scoring@46
+mle_rec.sandbox,src/mle_rec/sandbox.py,119,1,0,,
+mle_rec.schemas,src/mle_rec/schemas.py,203,103,3,,mle_rec.mutation@112 mle_rec.sampling@130 mle_rec.scoring@130
+mle_rec.scoring,src/mle_rec/scoring.py,169,25,0,,
+mle_rec.skills,src/mle_rec/skills.py,210,69,1,mle_rec.schemas@9,
+mle_rec.source_http,src/mle_rec/source_http.py,273,10,2,mle_rec.schemas@15 mle_rec.skills@16,
+mle_rec.sources,src/mle_rec/sources.py,280,17,4,mle_rec.schemas@7 mle_rec.skills@8 mle_rec.source_http@6,mle_rec.paper_evidence@148
+mle_rec.statistical_analysis,src/mle_rec/statistical_analysis.py,206,3,3,mle_rec.schemas@10 mle_rec.skills@11 mle_rec.study_runner@12,
+mle_rec.storage,src/mle_rec/storage.py,92,23,1,mle_rec.schemas@10,
+mle_rec.study,src/mle_rec/study.py,184,9,8,mle_rec.harness@11 mle_rec.memory@12 mle_rec.schemas@13 mle_rec.skills@14 mle_rec.storage@15 mle_rec.workspace@16,mle_rec.campaign@126 mle_rec.study_runner@129
+mle_rec.study_runner,src/mle_rec/study_runner.py,316,37,17,mle_rec.ablation@16 mle_rec.campaign@17 mle_rec.harness@18 mle_rec.llm@19 mle_rec.memory@20 mle_rec.mutation@21 mle_rec.package_files@26 mle_rec.schemas@22 mle_rec.skills@23 mle_rec.storage@24 mle_rec.study@25,mle_rec.live_cycle@193 mle_rec.paired_cycle@199 mle_rec.retrieval@89 mle_rec.sources@84 mle_rec.v15@165 mle_rec.v15@241 mle_rec.v15@298 mle_rec.workspace@50
+mle_rec.supervisor,src/mle_rec/supervisor.py,97,0,1,mle_rec.worker_guard@15 mle_rec.worker_guard@19,
+mle_rec.v15,src/mle_rec/v15.py,594,24,40,acceptance.p14_rc@7 mle_rec.ablation@9 mle_rec.actions@8 mle_rec.campaign@10 mle_rec.diagnostics@11 mle_rec.embedding@13 mle_rec.harness@14 mle_rec.llm@15 mle_rec.memory@16 mle_rec.method_evidence@12 mle_rec.p7_integrity@17 mle_rec.retrieval@8 mle_rec.sampling@8 mle_rec.schemas@18 mle_rec.scoring@8 mle_rec.skills@19 mle_rec.sources@8 mle_rec.study_runner@8 mle_rec.study_runner@20 mle_rec.workspace@21,acceptance.p11_sources@250 acceptance.p13_actions@251 acceptance.p8_campaign@419 acceptance.p9_campaign@249 mle_rec.campaign@88 mle_rec.campaign@368 mle_rec.cycle_policy@247 mle_rec.cycle_policy@582 mle_rec.deepseek@434 mle_rec.experiment.config@197 mle_rec.experiment.config@206 mle_rec.experiment.recommendation.protocols.p7@37 mle_rec.knowledge.lifecycle@483 mle_rec.learned@474 mle_rec.live_cycle@399 mle_rec.live_protocol@80 mle_rec.live_protocol@209 mle_rec.live_protocol@298 mle_rec.live_protocol@430 mle_rec.live_protocol@449 mle_rec.live_protocol@502 mle_rec.observations@527 mle_rec.p20_decision@96 mle_rec.p20_decision@244 mle_rec.p7_integrity@530 mle_rec.paired_cycle@104 mle_rec.paired_cycle@304 mle_rec.paired_cycle@406 mle_rec.paired_cycle@581 mle_rec.paper_evidence@534 mle_rec.policy@494 mle_rec.research_trace@575 mle_rec.storage@496 mle_rec.study@42 mle_rec.verification@495
+mle_rec.v15_report,src/mle_rec/v15_report.py,218,6,11,mle_rec.schemas@6 mle_rec.skills@7 mle_rec.statistical_analysis@8 mle_rec.study_runner@9 mle_rec.v15@10,mle_rec.knowledge.lifecycle@199 mle_rec.learned@18 mle_rec.learned@125 mle_rec.live_budget@160 mle_rec.live_cycle@174 mle_rec.method_evidence@152 mle_rec.research_trace@77 mle_rec.research_trace@155 mle_rec.research_trace@160 mle_rec.study_runner@175 mle_rec.v15@176
+mle_rec.verification,src/mle_rec/verification.py,282,7,6,mle_rec.mutation@12 mle_rec.schemas@10 mle_rec.scoring@13 mle_rec.workspace@11,mle_rec.decision.intent@175 mle_rec.sampling@114 mle_rec.schemas@177
+mle_rec.worker,src/mle_rec/worker.py,237,1,2,mle_rec.worker_guard@13,mle_rec.prediction@179
+mle_rec.worker_guard,src/mle_rec/worker_guard.py,79,6,0,,
+mle_rec.workspace,src/mle_rec/workspace.py,209,13,5,mle_rec.mutation@12 mle_rec.sampling@13 mle_rec.schemas@11 mle_rec.scoring@13,mle_rec.ablation@161
+ops.p201c.c2_audit,ops/p201c/c2_audit.py,143,0,14,ops.p201c.c2_baseline@14,acceptance.p8_campaign@27 mle_rec.ablation@22 mle_rec.context@22 mle_rec.deepseek@22 mle_rec.egress@22 mle_rec.p7_integrity@22 mle_rec.policy@25 mle_rec.retrieval@22 mle_rec.schemas@23 mle_rec.scoring@22 mle_rec.skills@26 mle_rec.v15@22 mle_rec.workspace@24
+ops.p201c.c2_baseline,ops/p201c/c2_baseline.py,100,8,1,,ops.p201c.live_a@67
+ops.p201c.c3_live,ops/p201c/c3_live.py,121,1,5,,mle_rec.live_protocol@72 mle_rec.v15@72 ops.p201c.c2_baseline@56 ops.p201c.credentials@58 ops.p201c.live_a@57
+ops.p201c.c4,ops/p201c/c4.py,131,0,12,,acceptance.p8_campaign@79 mle_rec.deepseek@50 mle_rec.live_budget@50 mle_rec.live_protocol@77 mle_rec.schemas@78 mle_rec.skills@51 mle_rec.study_runner@50 mle_rec.v15@50 mle_rec.v15@77 ops.p201c.c2_baseline@34 ops.p201c.c3_live@35 ops.p201c.c3_live@76 ops.p201c.credentials@33 ops.p201c.live_a@36
+ops.p201c.connection,ops/p201c/connection.py,199,0,11,,mle_rec.agent@75 mle_rec.campaign@74 mle_rec.deepseek@74 mle_rec.deepseek@143 mle_rec.egress@143 mle_rec.harness@76 mle_rec.live_budget@74 mle_rec.live_budget@143 mle_rec.policy@77 mle_rec.skills@78 mle_rec.skills@144 mle_rec.storage@79 ops.p201c.credentials@32 ops.p201c.live_a@31
+ops.p201c.credentials,ops/p201c/credentials.py,98,7,0,,
+ops.p201c.live_a,ops/p201c/live_a.py,191,8,5,ops.p201c.credentials@14,mle_rec.live_budget@64 mle_rec.skills@65 mle_rec.study_runner@64 mle_rec.v15@64
+ops.p201c.live_c,ops/p201c/live_c.py,234,1,14,,acceptance.p8_campaign@182 mle_rec.ablation@139 mle_rec.deepseek@126 mle_rec.experiment.config@143 mle_rec.live_budget@126 mle_rec.live_cycle@131 mle_rec.live_protocol@131 mle_rec.live_protocol@180 mle_rec.schemas@181 mle_rec.skills@127 mle_rec.study_runner@126 mle_rec.v15@126 mle_rec.v15@180 ops.p201c.c2_baseline@101 ops.p201c.credentials@99 ops.p201c.live_a@102
+ops.p201c.live_c_review,ops/p201c/live_c_review.py,175,0,9,,mle_rec.decision.replies@77 mle_rec.live_budget@147 mle_rec.live_cycle@52 mle_rec.research_trace@52 mle_rec.skills@53 mle_rec.skills@148 mle_rec.study_runner@147 mle_rec.v15_report@147 ops.p201c.c2_baseline@132 ops.p201c.live_c@127
+ops.p201c.p24_audit,ops/p201c/p24_audit.py,104,0,9,mle_rec.actions@34 mle_rec.egress@34 mle_rec.live_budget@26 mle_rec.live_cycle@26 mle_rec.research_trace@34 mle_rec.skills@27 mle_rec.study_runner@26 ops.p201c.c2_baseline@12 ops.p201c.live_a@13,
+ops.p201c.test_c4,ops/p201c/test_c4.py,85,0,3,mle_rec.agent@21 mle_rec.deepseek@20 mle_rec.live_budget@22,
+ops.p201c.test_c4_gates,ops/p201c/test_c4_gates.py,53,0,2,mle_rec.policy@11 mle_rec.verification@10,
+ops.p201c.test_live_a,ops/p201c/test_live_a.py,227,0,5,ops.p201c.credentials@17 ops.p201c.live_a@16,mle_rec.deepseek@187 mle_rec.worker_guard@90 mle_rec.workspace@90
+ops.p25.accept,ops/p25/accept.py,67,0,0,,
+ops.p25.archive,ops/p25/archive.py,107,0,0,,
+ops.p25.audit,ops/p25/audit.py,171,0,0,,
+ops.p25.compare,ops/p25/compare.py,164,0,6,,mle_rec.actions@80 mle_rec.agent@38 mle_rec.context@38 mle_rec.egress@80 mle_rec.live_cycle@38 mle_rec.skills@39
+ops.p25.dependencies,ops/p25/dependencies.py,104,0,0,,
+ops.p25.mainline,ops/p25/mainline.py,121,0,0,,
+ops.p25.rebuild,ops/p25/rebuild.py,61,0,0,,
+ops.p25.release,ops/p25/release.py,174,0,0,,
+p7_final,p7_final.py,79,0,8,backbone.bpr_mf@11 benchmark_p7.evaluate@10 mle_rec.p7_integrity@13 mle_rec.schemas@14 mle_rec.scoring@12 mle_rec.skills@15 mle_rec.study_runner@16 mle_rec.v15@17,
+study_runner,study_runner.py,158,4,10,mle_rec.ablation@9 mle_rec.heldout@11 mle_rec.llm@12 mle_rec.statistical_analysis@13 mle_rec.study_runner@10,mle_rec.experiment.config@73 mle_rec.experiment.config@83 mle_rec.schemas@74 mle_rec.skills@75 mle_rec.skills@91 mle_rec.v15@90 mle_rec.v15@124 mle_rec.v15_report@152

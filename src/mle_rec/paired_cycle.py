@@ -12,7 +12,10 @@ import math
 from pathlib import Path
 import sqlite3
 
-from . import actions, campaign, learned, observations, p7_integrity, study, study_runner as runner
+from . import actions, campaign, observations, p7_integrity, study, study_runner as runner
+from .skills import contract as skill_contract
+from .skills import evidence as skill_evidence
+from .skills import lifecycle as skill_lifecycle
 from . import verification
 from .adapters import EvaluationAdapter
 from .agent import ResearchAgent
@@ -60,14 +63,14 @@ def _candidate(memory, t, state, rows):
     db = memory.db
     events = db.execute("SELECT status,snapshot FROM mem.skill_events ORDER BY rowid").fetchall()
     skills = memory.skills.list()
-    at = learned.cutoff(rows) if t.provider == "deepseek" else 3
+    at = skill_lifecycle.cutoff(rows) if t.provider == "deepseek" else 3
     row = rows[at] if len(rows) > at else {}
     output = row.get("learned_output")
     if t.provider == "deepseek":
         event = row.get("skill_event")
         expected = []
         if output is not None:
-            triggers = [learned.MODE, "new" if output["method"] else "abstain"]
+            triggers = [skill_contract.MODE, "new" if output["method"] else "abstain"]
             require(event and event["triggers"] == triggers, "missing induction event")
             expected.append((row["experiment_id"], dump(triggers), dump(event["versions"])))
         require(not any(r.get("skill_event") for r in rows if r is not row) and
@@ -75,13 +78,13 @@ def _candidate(memory, t, state, rows):
                 db.execute("SELECT episode,triggers,versions FROM mem.distillations").fetchall() == expected,
                 "unexpected LIVE-C distillation")
     if output is not None:
-        ctx = learned.evidence(memory, t, state, at)
+        ctx = skill_evidence.evidence(memory, t, state, at)
         require(row["learned_context_sha256"] == digest(ctx) and
                 row["structured_reflection"].get("request_skill") is True and
-                any(c["operation"] == learned.OP and c["status"] == ("OK" if t.provider == "deepseek" else "LOCAL") and
+                any(c["operation"] == skill_contract.OP and c["status"] == ("OK" if t.provider == "deepseek" else "LOCAL") and
                     row["operation_results"][c["key"]] == output for c in row["llm_calls"]),
                 "unbound induction")
-        learned.validate(ctx, output)
+        skill_contract.validate(ctx, output)
     if not output or output["method"] is None:
         require(not skills and not events and not (row.get("skill_event") or {}).get("versions"),
                 "unexpected candidate")
@@ -98,7 +101,7 @@ def _candidate(memory, t, state, rows):
     frozen = SkillLibrary._decode(events[1][1])
     evidence = frozen["supporting_experiments"] + frozen["counter_evidence"]
     require(frozen["skill_id"] == sid and frozen["version"] == 1 and frozen["method"] == item and
-            frozen["origin"] == "AGENT" and frozen["strategy"] == learned.MODE and item["action"] == "new" and
+            frozen["origin"] == "AGENT" and frozen["strategy"] == skill_contract.MODE and item["action"] == "new" and
             frozen["validation_status"] == "CANDIDATE" and frozen["confidence"] == .25 and
             frozen["episode"] == eid and frozen["iteration"] == at and frozen["campaign"] == t.campaign_id and
             frozen["group"] == state["study"]["batch"] and frozen["scope"] == scope and
@@ -156,7 +159,7 @@ def _plan(original, initial, spec, frozen, rows):
 
 @contextmanager
 def _parent(base, folder, t, arm, spec, state, *, readonly):
-    from .v15 import resolve
+    from .experiment.assignment import resolve
     root = base.parent.parent
     require(base == runner.directory(root, CELL) and folder == base/CELL["id"] and
             folder.absolute() == folder.resolve() and (base/"knowledge.sqlite3").is_file(), "wrong study root")
@@ -179,7 +182,7 @@ def _parent(base, folder, t, arm, spec, state, *, readonly):
         # Harness.resume records an idle intervention in memory only (no active row to save).
         idle = dict(live, interventions=[*live.get("interventions", []), dict(action="resume", iteration=None)])
         require(t == original == saved and initial == dict(skills=[], comparison=arm, batch=digest(spec)) and
-                config.skill_mode == learned.MODE and initial == live["study"] and replies == live["replies"] and
+                config.skill_mode == skill_contract.MODE and initial == live["study"] and replies == live["replies"] and
                 (state is None or digest(state) in (digest(live), digest(idle))) and live["active"] is None and
                 ((readonly and live["status"] in ("COMPLETED", "FAILED")) or
                  (live["status"] == "READY" and live["iterations"] == 3)) and
@@ -269,7 +272,7 @@ def _transition(memory, frozen, old, new):
 
 
 def authorize(folder, t, study, config, replies, spec, cell, original, initial):
-    """Called from v15.authorize, never from a script or a model."""
+    """Called from experiment.authorization.authorize, never from a script or a model."""
     require(cell == CELL, "invalid child cell")
     _authorize(_parent, folder, t, study, config, replies, spec, cell, original, initial)
 
@@ -434,7 +437,7 @@ def _integrity(folder, t, state, rows):
                         "evaluation receipt mismatch")
         if i:
             advice = state["study"]["skills"]
-            if t.provider == "deepseek" and i > learned.cutoff(rows):
+            if t.provider == "deepseek" and i > skill_lifecycle.cutoff(rows):
                 advice = state["skill_snapshot"]
             if t.provider == "deepseek":
                 from .live_cycle import check_views
@@ -474,7 +477,7 @@ def _decisions(rows, seeds):
                     [t["seed"] for t in row["trials"]] == seeds)
         if row.get("submission"):
             require(row["change"] in choices, "unavailable validation contrast")
-        stats = learned.paired_search(row, parent, seeds) if measured else None
+        stats = skill_evidence.paired_search(row, parent, seeds) if measured else None
         decisions.append(dict(iteration=i, parent_iteration=row["parent_iteration"],
                               choices=len(choices),
                               **(dict(change=row.get("change")) if row.get("research_space") else
@@ -540,7 +543,7 @@ def _inspect(root, run, plan, *, final):
 
 def _configuration(folder, t, state, assignment, cfg, replies):
     from .embedding import BGE
-    from .retrieval import policy
+    from .memory.retrieval import policy
     expected = cfg.resolve(t, state, assignment["skills"])
     expected.pop("literature")
     expected["retrieval"] = policy(cfg.retrieval)

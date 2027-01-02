@@ -1,11 +1,9 @@
 """Single-change menu and typed design validation shared by planning and execution."""
 from types import SimpleNamespace
 
-from mle_rec import sampling, scoring
+from . import sampling, scoring
 from mle_rec.schemas import require
-from ..backbones import bpr_mf, sasrec
-
-NUMERIC = {sasrec.MODEL: sasrec.SETTINGS, bpr_mf.MODEL: bpr_mf.SETTINGS}
+from .numeric import NUMERIC
 
 # D5: stable global IDs; filtering a parent menu must never renumber other targets.
 BPR_SPACE = "bpr-design-v2"
